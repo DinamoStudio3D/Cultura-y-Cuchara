@@ -412,3 +412,11 @@
  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a:nth-child(5) i{background:#b34274!important}
  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a:nth-child(6) i{background:#5064b2!important}
 }
+@layer vl-layout {
+ @media(hover:hover) and (pointer:fine){
+  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff;transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:4}
+  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a.vl-hover-pending::after{animation:vl-dwell-progress .5s linear forwards}
+ }
+ @keyframes vl-dwell-progress{to{transform:scaleX(1)}}
+ @media(prefers-reduced-motion:reduce){html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a.vl-hover-pending::after{animation:none!important;transform:scaleX(1)!important}}
+}
