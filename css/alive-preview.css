@@ -256,3 +256,29 @@
  }
 }
 @layer vl-colors {@media(max-width:767px){html.vl-alive-preview body #mobileExploreHub,html.vl-alive-preview body #homeBrandsOverview{background:#f5f9fd!important}html.vl-alive-preview body .vl-mobile-business{background:transparent!important}}}
+/* A section-based entrance on desktop and mobile. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body [data-mobile-away]{display:none!important}
+ html.vl-alive-preview.vl-section-portal body #mobileExploreHub:not([hidden]){display:block!important;max-width:1200px!important;padding:20px 18px!important;margin:auto!important}
+ html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-mobile-hub-heading{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;display:block!important;margin:0 0 18px!important}
+ html.vl-alive-preview.vl-section-portal #mobileExploreHub .vl-mobile-eyebrow,html.vl-alive-preview.vl-section-portal #mobileExploreHub .vl-mobile-map-link{display:none!important}
+ html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-portal-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid>a{position:relative;overflow:hidden;border-radius:20px;min-height:160px;text-decoration:none;display:flex;align-items:end;isolation:isolate}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid>a>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid>a::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06274922,#062749ed);z-index:-1}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid>a>span{padding:20px;display:grid;gap:7px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid strong{font-size:22px;line-height:1.2;font-weight:800}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid small{font-size:14px;line-height:1.4}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid i{font-size:23px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-grid a:focus-visible{outline:3px solid #0879dc;outline-offset:4px}
+ html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-mobile-business,html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-home-more{display:block!important;margin:14px 0 0!important}
+ html.vl-alive-preview.vl-section-portal body .vl-mobile-section-back:not([hidden]){display:flex!important;align-items:center;gap:14px;padding:16px 20px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-media{max-width:1100px;margin:auto;padding:30px 20px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-media h2{font-size:30px;font-weight:800;margin-bottom:20px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-media .vl-mobile-stories{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-media img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+ html.vl-alive-preview.vl-section-portal .vl-portal-media strong,html.vl-alive-preview.vl-section-portal .vl-portal-media small{display:block;padding:6px;font-size:16px}
+ @media(min-width:768px){html.vl-alive-preview.vl-section-portal body #inicio.vl-welcome>.vl-welcome-shell{min-height:410px!important;padding-top:35px!important;padding-bottom:35px!important}html.vl-alive-preview.vl-section-portal body #inicio .vl-visible-photo-carousel{height:330px!important}html.vl-alive-preview.vl-section-portal body #inicio #heroTitle{font-size:58px!important}}
+ @media(max-width:767px){html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html.vl-alive-preview.vl-section-portal .vl-portal-grid>a{min-height:132px;border-radius:16px}html.vl-alive-preview.vl-section-portal .vl-portal-grid>a>span{padding:14px;gap:6px}html.vl-alive-preview.vl-section-portal .vl-portal-grid strong{font-size:18px}html.vl-alive-preview.vl-section-portal .vl-portal-grid small{font-size:12px}html.vl-alive-preview.vl-section-portal .vl-portal-media .vl-mobile-stories{grid-template-columns:1fr}}
+}
+@layer vl-colors {html.vl-alive-preview.vl-section-portal .vl-portal-grid a,html.vl-alive-preview.vl-section-portal .vl-portal-grid a *{color:#fff!important;--vl-text:#fff;--vl-muted:#fff}html.vl-alive-preview.vl-section-portal .vl-mobile-section-back{background:#eaf3fd!important;color:#174b73!important}html.vl-alive-preview.vl-section-portal .vl-portal-media{color:#174b73!important}}

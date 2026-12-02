@@ -158,7 +158,7 @@
     function render() {
         syncExtraLinks();
         translateMobile();
-        const active = media.matches;
+        const active = media.matches || document.documentElement.classList.contains('vl-section-portal');
         document.documentElement.classList.toggle('vl-mobile-browse', active);
         const selected = rootFor(current);
         const home = current === 'inicio' || !selected;
@@ -183,7 +183,7 @@
         }
     }
     function open(id) {
-        if (!media.matches || !document.getElementById(id)) return;
+        if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
         window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, id);
         current = id;
@@ -210,7 +210,7 @@
         if (previous !== current) window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, current);
         render();
         if (previous !== current) window.VisitaLojaMobilePlaces?.afterSectionChange(previous, current);
-        if (media.matches && id && rootFor(id)) {
+        if ((media.matches || document.documentElement.classList.contains('vl-section-portal')) && id && rootFor(id)) {
             requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
         }
     }

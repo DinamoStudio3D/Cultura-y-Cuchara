@@ -47,80 +47,28 @@
  if(main)new MutationObserver(observe).observe(main,{childList:true,subtree:true});
 })();
 
-/* A bounded home selection from the existing published catalogue and agenda. */
+/* Home is a directory. Full content opens in its own section. */
 (() => {
- 'use strict';
- let events=[];
- const mobile=matchMedia('(max-width:767px)');
- const en=()=>document.getElementById('langSelector')?.value==='en';
- const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;};
- function group(id,title,href,label){
-  const section=node('section',null,'vl-home-feed');section.id=id;
-  const header=node('header');const heading=node('h2',title);heading.id=id+'Title';section.setAttribute('aria-labelledby',heading.id);
-  const link=node('a',label);link.href=href;header.append(heading,link);section.append(header);return section;
- }
- function render(){
-  const hub=document.getElementById('mobileExploreHub');if(!hub)return;
-  const previousRow=hub.querySelector('.vl-home-places');
-  const previousScroll=previousRow?.scrollLeft||0;
-  const focusedLink=document.activeElement?.closest?.('.vl-home-place');
-  const focusedHref=focusedLink?.getAttribute('href');
-  document.getElementById('homePlacesSelection')?.remove();document.getElementById('homeAgendaSelection')?.remove();
-  const more=hub.querySelector('details');
-  if(more&&!more.classList.contains('vl-home-more')){
-   more.classList.add('vl-home-more');
-   for(const item of hub.querySelectorAll(':scope > .vl-mobile-stories,:scope > .vl-mobile-passport-link,:scope > .vl-mobile-secondary-links'))more.insertBefore(item,more.querySelector('.vl-mobile-more'));
-  }
-  if(more)more.querySelector('summary').firstChild.textContent=en()?'More experiences ':'Más experiencias ';
-  let shortcuts=hub.querySelector('.vl-home-shortcuts');
-  if(!shortcuts){shortcuts=node('nav',null,'vl-home-shortcuts');shortcuts.setAttribute('aria-label','Más experiencias');more?.querySelector('summary')?.after(shortcuts);}
-  for(const [href,es,english,icon] of [['#loja-en-imagenes','Fotos','Photos','fa-camera'],['#loja-en-video','Videos','Videos','fa-circle-play'],['#pasaporte','Pasaporte','Passport','fa-stamp'],['#misiones','Misiones','Missions','fa-compass']]){
-   const link=hub.querySelector('a[href="'+href+'"]');if(!link)continue;
-   link.className='';link.replaceChildren();const symbol=node('i',null,'fa-solid '+icon);symbol.setAttribute('aria-hidden','true');link.append(symbol,node('span',en()?english:es));shortcuts.append(link);
-  }
-  const business=hub.querySelector('.vl-mobile-business strong');if(business)business.textContent=en()?'List your business':'Publica tu negocio';
-  const hubTitle=document.getElementById('mobileExploreTitle');if(hubTitle)hubTitle.textContent=en()?'What shall we do today?':'¿Qué hacemos hoy?';
-  const all=[...document.querySelectorAll('#localesGrid .local-item:not(.aliado)')];
-  const picked=[],categories=new Set();
-  for(const card of all){const category=card.querySelector('.vl17-media .absolute span')?.textContent.trim()||'';if(!categories.has(category)){picked.push(card);categories.add(category);}if(picked.length===3)break;}
-  for(const card of all)if(picked.length<3&&!picked.includes(card))picked.push(card);
-  if(picked.length){
-   const section=group('homePlacesSelection',en()?'Discover Loja':'Descubre Loja','#establecimientos',en()?'All stops':'Ver paradas');
-   const list=node('div',null,'vl-home-places');
-   const shown=picked;
-   for(const source of shown){
-    const target=source.querySelector('.discovery-card-links a');const photo=source.querySelector('.vl17-media img');if(!target||!photo)continue;
-    const url=new URL(target.href,location.href);if(url.origin!==location.origin)continue;
-    const title=source.querySelector('.local-title')?.textContent.trim()||'';
-    const card=node('a',null,'vl-home-place');card.href=url.href;
-    const image=node('img');image.src=photo.currentSrc||photo.src;image.alt=title;image.loading='lazy';image.decoding='async';image.addEventListener('error',()=>{image.src='assets/photos/photo-unavailable.svg';},{once:true});
-    const copy=node('div');copy.append(node('small',source.querySelector('.vl17-media .absolute span')?.textContent.trim()),node('h3',title));
-    if(!mobile.matches)copy.append(node('span',en()?'Discover this place':'Conocer el lugar'));
-    card.append(image,copy);list.append(card);
-   }
-   section.append(list);
-   hub.querySelector('.vl-mobile-intents')?.after(section);
-   list.scrollLeft=previousScroll;
-   if(focusedHref){const replacement=[...list.querySelectorAll('a')].find(link=>link.getAttribute('href')===focusedHref);replacement?.focus({preventScroll:true});list.scrollLeft=previousScroll;}
-  }
-  const upcoming=window.VisitaLojaEventsSpotlight?.upcoming(events,Date.now())||events.filter(e=>{const stamp=Date.parse(e.date+'T'+(/^\d{2}:\d{2}$/.test(e.time||'')?e.time:'18:00')+':00-05:00');return Number.isFinite(stamp)&&stamp+3600000>Date.now();});
-  const unique=new Map();for(const event of upcoming){const key=[event.date,event.time,event.title,event.location||event.place].join('|');if(!unique.has(key))unique.set(key,event);}
-  const selected=[...unique.values()].sort((a,b)=>(a.date+(a.time||'18:00')).localeCompare(b.date+(b.time||'18:00'))).slice(0,mobile.matches?1:2);
-  const agendaLink=hub.querySelector('.vl-mobile-secondary-links a[href="#agenda"]');
-  if(agendaLink)agendaLink.hidden=selected.length>0;
-  if(selected.length){
-   const section=group('homeAgendaSelection',en()?'Coming up in Loja':'Lo próximo en Loja','#agenda',en()?'View agenda':'Ver agenda');
-   const list=node('div',null,'vl-home-events');
-   for(const event of selected){const link=node('a');link.href='#agenda';const date=new Date(event.date+'T12:00:00-05:00');link.append(node('small',date.toLocaleDateString(en()?'en':'es-EC',{day:'numeric',month:'short'})+(event.time?' · '+event.time:'')),node('h3',en()&&event.titleEn?event.titleEn:event.title),node('span',event.location||event.place||'Loja'));list.append(link);}
-   section.append(list);more?.append(section);
-  }
- }
- window.addEventListener('visitaloja:home-events',event=>{events=event.detail||[];render();});
- window.addEventListener('visitaloja:places-rendered',render);
- mobile.addEventListener('change',render);
- window.addEventListener('languagechange',()=>requestAnimationFrame(render));
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
- setInterval(()=>{if(!document.hidden)render();},60000);
+ const hub=document.getElementById('mobileExploreHub'),main=document.getElementById('main-content');if(!hub||!main)return;
+ document.documentElement.classList.add('vl-section-portal');
+ const more=hub.querySelector('details');more?.classList.add('vl-home-more');
+ const grid=document.createElement('nav');grid.className='vl-portal-grid';grid.setAttribute('aria-label','Secciones principales');
+ const entries=[
+ ['#establecimientos','Paradas','Places','Restaurantes, cafés y hospedaje','Food, coffee and accommodation','fa-compass','assets/photos/jipiro-laguna.webp'],
+ ['#mapa','Mapa','Map','Encuentra tu próxima visita','Find your next visit','fa-map-location-dot','assets/photos/centro-loja-torre-reloj.webp'],
+ ['#agenda','Agenda','Events','Actividades y próximos eventos','Activities and upcoming events','fa-calendar-days','assets/photos/centro-loja-torre-reloj.webp'],
+ ['#pasaporte','Pasaporte y premios','Passport and rewards','Tus sellos y recompensas','Your stamps and rewards','fa-stamp','assets/photos/jipiro-laguna.webp'],
+ ['#multimedia','Fotos y videos','Photos and videos','Loja desde otra mirada','Another view of Loja','fa-camera','assets/photos/jipiro-laguna.webp'],
+ ['cantones.html','Cantones de Loja','Loja cantons','Descubre nuestra provincia','Explore our province','fa-mountain-sun','assets/photos/centro-loja-torre-reloj.webp']];
+ for(const [href,es,en,desc,descEn,icon,photo] of entries){const link=document.createElement('a');link.href=href;const image=document.createElement('img');image.src=photo;image.alt='';image.loading='lazy';image.decoding='async';const copy=document.createElement('span'),symbol=document.createElement('i'),title=document.createElement('strong'),small=document.createElement('small');symbol.className='fa-solid '+icon;symbol.setAttribute('aria-hidden','true');copy.append(symbol,title,small);link.append(image,copy);grid.append(link);link._portalCopy={title,small,es,en,desc,descEn};}
+ hub.querySelector('.vl-mobile-intents')?.remove();hub.querySelector('.vl-mobile-passport-link')?.remove();hub.querySelector('.vl-mobile-secondary-links a[href="#agenda"]')?.remove();
+ const secondary=hub.querySelector('.vl-mobile-secondary-links');if(secondary)more?.append(secondary);
+ const multimedia=document.createElement('section');multimedia.id='multimedia';multimedia.className='vl-portal-media';
+ const heading=document.createElement('h2');heading.textContent='Fotos y videos';multimedia.append(heading);
+ const stories=hub.querySelector('.vl-mobile-stories');if(stories)multimedia.append(stories);main.append(multimedia);
+ hub.querySelector('.vl-mobile-hub-heading')?.after(grid);
+ function copy(){const en=document.getElementById('langSelector')?.value==='en';for(const link of grid.children){const c=link._portalCopy;c.title.textContent=en?c.en:c.es;c.small.textContent=en?c.descEn:c.desc;}const title=document.getElementById('mobileExploreTitle');if(title)title.textContent=en?'Where shall we start?':'¿Por dónde empezamos?';heading.textContent=en?'Photos and videos':'Fotos y videos';const business=hub.querySelector('.vl-mobile-business strong');if(business)business.textContent=en?'List your business':'Publica tu negocio';}
+ copy();window.addEventListener('languagechange',()=>requestAnimationFrame(copy));
 })();
 /* Group supporting content so home has three visual blocks. */
 (() => {
