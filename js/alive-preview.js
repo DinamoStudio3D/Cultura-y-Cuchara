@@ -140,31 +140,3 @@
  }
  protect();new MutationObserver(protect).observe(hero,{childList:true,subtree:true});
 })();
-/* Preview experiment: a deliberate mouse dwell opens the selected destination. */
-(() => {
- const grid=document.querySelector('.vl-portal-grid');if(!grid)return;
- const mouse=matchMedia('(hover: hover) and (pointer: fine)');
- let timer,pending;
- function cancel(){clearTimeout(timer);pending?.classList.remove('vl-hover-pending');pending=null;}
- for(const link of grid.querySelectorAll('a')){
-  link.addEventListener('pointerenter',event=>{
-   cancel();
-   if(event.pointerType!=='mouse'||!mouse.matches||!document.documentElement.classList.contains('vl-portal-home'))return;
-   pending=link;link.classList.add('vl-hover-pending');
-   timer=setTimeout(()=>{
-    const chosen=pending;cancel();
-    if(chosen!==link||!mouse.matches||!document.documentElement.classList.contains('vl-portal-home')||document.hidden)return;
-    link.click();
-   },500);
-  });
-  link.addEventListener('pointerleave',()=>{if(pending===link)cancel();});
-  link.addEventListener('pointercancel',cancel);
-  link.addEventListener('pointerdown',cancel);
- }
- grid.addEventListener('click',cancel,true);
- grid.addEventListener('keydown',cancel);
- window.addEventListener('hashchange',cancel);
- window.addEventListener('blur',cancel);
- document.addEventListener('visibilitychange',cancel);
- mouse.addEventListener('change',cancel);
-})();

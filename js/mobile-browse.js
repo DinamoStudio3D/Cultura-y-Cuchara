@@ -189,8 +189,8 @@
         const target = rootFor(id);
         if (!target || typeof target.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         sectionTransition = target.animate([
-            { opacity: 0, transform: 'translateX(48px)', filter: 'blur(3px)' },
-            { opacity: 1, transform: 'translateX(0)', filter: 'blur(0)' }
+            { opacity: 0, transform: 'translate3d(32px,12px,0) scale(.985)', filter: 'blur(2px)' },
+            { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0)' }
         ], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
     }
     function open(id) {
