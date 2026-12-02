@@ -108,3 +108,21 @@
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>reveal(location.hash),{once:true});else reveal(location.hash);
 })();
+
+/* One complete welcome screen, with the section links inside the photograph. */
+(() => {
+ const hero=document.getElementById('inicio'),shell=hero?.querySelector('.vl-welcome-shell'),grid=document.querySelector('.vl-portal-grid');
+ if(!shell||!grid)return;
+ document.documentElement.classList.add('vl-screen-portal');shell.append(grid);
+ const heading=document.getElementById('mobileExploreTitle');if(heading)heading.closest('.vl-mobile-hub-heading')?.setAttribute('hidden','');
+ const menu=document.getElementById('mobileMenu');
+ if(menu){
+  const utilities=document.createElement('div');utilities.className='vl-screen-menu-tools';
+  for(const [target,es,en] of [['welcomeMusicToggle','Música de bienvenida','Welcome music'],['vl-photo-next','Cambiar fotografía de portada','Next cover photo'],['vl-photo-pause','Pausar o reanudar fotografías','Pause or resume photos']]){
+   const button=document.createElement('button');button.type='button';button.textContent=es;button.addEventListener('click',()=>document.getElementById(target)?.click());button.dataset.screenEs=es;button.dataset.screenEn=en;utilities.append(button);
+  }
+  menu.append(utilities);
+  const copy=()=>{const en=document.getElementById('langSelector')?.value==='en';for(const button of utilities.children)button.textContent=en?button.dataset.screenEn:button.dataset.screenEs;};copy();window.addEventListener('languagechange',copy);
+ }
+ window.dispatchEvent(new HashChangeEvent('hashchange'));
+})();

@@ -162,6 +162,7 @@
         document.documentElement.classList.toggle('vl-mobile-browse', active);
         const selected = rootFor(current);
         const home = current === 'inicio' || !selected;
+        document.documentElement.classList.toggle('vl-portal-home', home && document.documentElement.classList.contains('vl-section-portal'));
         for (const root of roots()) {
             const visible = home ? homeIds.has(root.id) : root === selected;
             root.toggleAttribute('data-mobile-away', !visible);
