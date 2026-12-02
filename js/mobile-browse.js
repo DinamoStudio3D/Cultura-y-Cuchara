@@ -183,12 +183,23 @@
             });
         }
     }
+    let sectionTransition;
+    function animateSection(id) {
+        sectionTransition?.cancel();
+        const target = rootFor(id);
+        if (!target || typeof target.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        sectionTransition = target.animate([
+            { opacity: 0, transform: 'translateX(22px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+        ], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
     function open(id) {
         if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
         window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, id);
         current = id;
         render();
+        if (previous !== current) animateSection(id);
         window.VisitaLojaMobilePlaces?.afterSectionChange(previous, id);
         if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
@@ -210,6 +221,7 @@
         else current = 'inicio';
         if (previous !== current) window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, current);
         render();
+        if (previous !== current) animateSection(current);
         if (previous !== current) window.VisitaLojaMobilePlaces?.afterSectionChange(previous, current);
         if ((media.matches || document.documentElement.classList.contains('vl-section-portal')) && id && rootFor(id)) {
             requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
