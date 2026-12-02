@@ -61,6 +61,10 @@
  }
  function render(){
   const hub=document.getElementById('mobileExploreHub');if(!hub)return;
+  const previousRow=hub.querySelector('.vl-home-places');
+  const previousScroll=previousRow?.scrollLeft||0;
+  const focusedLink=document.activeElement?.closest?.('.vl-home-place');
+  const focusedHref=focusedLink?.getAttribute('href');
   document.getElementById('homePlacesSelection')?.remove();document.getElementById('homeAgendaSelection')?.remove();
   const more=hub.querySelector('details');
   if(more&&!more.classList.contains('vl-home-more')){
@@ -96,6 +100,8 @@
    }
    section.append(list);
    hub.querySelector('.vl-mobile-intents')?.after(section);
+   list.scrollLeft=previousScroll;
+   if(focusedHref){const replacement=[...list.querySelectorAll('a')].find(link=>link.getAttribute('href')===focusedHref);replacement?.focus({preventScroll:true});list.scrollLeft=previousScroll;}
   }
   const upcoming=window.VisitaLojaEventsSpotlight?.upcoming(events,Date.now())||events.filter(e=>{const stamp=Date.parse(e.date+'T'+(/^\d{2}:\d{2}$/.test(e.time||'')?e.time:'18:00')+':00-05:00');return Number.isFinite(stamp)&&stamp+3600000>Date.now();});
   const unique=new Map();for(const event of upcoming){const key=[event.date,event.time,event.title,event.location||event.place].join('|');if(!unique.has(key))unique.set(key,event);}
@@ -132,4 +138,25 @@
  }
  const main=document.getElementById('main-content'),brands=document.getElementById('registeredBrands'),sponsors=document.getElementById('banco-de-loja-destacado');
  if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);group.append(brands,sponsors);}
+})();
+
+/* Reveal fragment destinations inside collapsed home/footer content. */
+(() => {
+ function reveal(hash){
+  let id;try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch{return;}
+  const target=id&&document.getElementById(id);if(!target)return;
+  const ancestors=[];for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS'&&!parent.open)ancestors.push(parent);
+  if(target.tagName==='DETAILS'&&!target.open)ancestors.push(target);
+  if(!ancestors.length)return;
+  ancestors.forEach(details=>{details.open=true;});
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));
+ }
+ window.addEventListener('hashchange',()=>reveal(location.hash));
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest?.('a[href]');if(!link)return;
+  const url=new URL(link.href,location.href);
+  if(url.origin===location.origin&&url.pathname===location.pathname&&url.search===location.search&&url.hash)reveal(url.hash);
+ });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>reveal(location.hash),{once:true});else reveal(location.hash);
 })();
