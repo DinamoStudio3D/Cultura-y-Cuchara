@@ -412,3 +412,69 @@
  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a:nth-child(5) i{background:#b34274!important}
  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a:nth-child(6) i{background:#5064b2!important}
 }
+/* Supporting content: clear spacing, a useful business link, balanced brand panels. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)!important;align-items:start!important;gap:20px!important;max-width:1180px!important;box-sizing:border-box!important;margin:0 auto!important;padding:32px 24px 12px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-mobile-business{display:flex!important;align-items:center!important;gap:18px!important;min-height:108px!important;padding:20px 24px!important;margin:0!important;border:1px solid #d7e4ef!important;border-radius:20px!important;box-shadow:0 5px 20px #173b6010!important;text-decoration:none!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-mobile-business>.vl-mobile-business-icon{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px!important;border-radius:15px!important;font-size:22px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>span:nth-child(2){display:grid!important;gap:5px!important;flex:1!important;min-width:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>span:nth-child(2)>small{display:block!important;font-size:11px!important;letter-spacing:.13em!important;font-weight:750!important;line-height:1.3!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business strong{display:block!important;font-size:21px!important;line-height:1.25!important;font-weight:800!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>span:nth-child(2)>span{display:block!important;font-size:14px!important;line-height:1.4!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>b{display:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-home-more{display:block!important;min-height:108px!important;border:1px solid #d7e4ef!important;border-radius:20px!important;padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:106px!important;padding:22px 24px!important;font-size:18px!important;font-weight:750!important;list-style:none!important;cursor:pointer!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary::-webkit-details-marker{display:none}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary>span{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;border-radius:50%!important;font-size:21px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more[open]>summary>span{transform:rotate(45deg)}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>.vl-mobile-more{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0!important;padding:0 16px 16px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-more :is(a,button){padding:10px!important;min-height:44px!important;font-size:14px!important;text-align:left!important;border-radius:10px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;gap:20px!important;max-width:1180px!important;padding:12px 24px 32px!important;margin:0 auto!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview>section{padding:24px!important;border:1px solid #d7e4ef!important;border-radius:20px!important;margin:0!important;box-sizing:border-box!important;min-width:0!important;overflow:hidden!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview h2{font-size:22px!important;font-weight:800!important;line-height:1.3!important;letter-spacing:-.025em!important;text-align:left!important;margin:0 0 20px!important;max-width:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-layout{display:block!important;max-width:none!important;width:100%!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-intro{display:block!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-subtitle{display:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-viewport{width:100%!important;max-width:none!important;padding:4px!important;box-sizing:border-box!important;overflow:hidden!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-group{min-width:0!important;gap:12px!important;padding-right:12px!important;justify-content:flex-start!important;flex-shrink:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-brand{width:128px!important;flex-basis:128px!important;height:88px!important;border:1px solid #dfE8f0!important;border-radius:14px!important;padding:10px!important;box-sizing:border-box!important;gap:5px!important;box-shadow:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-logo{max-width:100%!important;max-height:64px!important;object-fit:contain!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-brand:has(.vr-name) .vr-logo{max-height:45px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-name{font-size:12px!important;line-height:1.25!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands[data-motion=false] .vr-track{width:100%!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands[data-motion=false] .vr-group{width:100%!important;flex-wrap:wrap!important;padding:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-pause{font-size:12px!important;padding:7px 12px!important;margin:12px 0 0!important;border:1px solid #ccdce9!important;box-shadow:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__heading{margin:0!important;padding:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots{display:block!important;margin:0!important;padding:4px!important;list-style:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots li{width:100%!important;margin:0!important;padding:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:18px!important;min-height:88px!important;padding:10px 18px!important;border:1px solid #dfe8f0!important;border-radius:14px!important;outline:none!important;box-shadow:none!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots a::before,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots a::after{display:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots img{display:block!important;width:80px!important;height:60px!important;max-width:80px!important;object-fit:contain!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #banco-de-loja-destacado .vl-sponsor-showcase__slots strong{font-size:16px!important;line-height:1.3!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview a:focus-visible,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business:focus-visible{outline:3px solid #0872c5!important;outline-offset:3px!important}
+ @media(max-width:767px){
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub:not([hidden]){grid-template-columns:1fr!important;gap:12px!important;padding:20px 16px 12px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-mobile-business{padding:18px!important;min-height:100px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business strong{font-size:20px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-home-more{min-height:58px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary{min-height:58px!important;padding:14px 18px!important;font-size:16px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview{grid-template-columns:1fr!important;gap:12px!important;padding:0 16px 24px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview>section{padding:20px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview h2{font-size:20px!important;margin-bottom:14px!important}
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-brand{width:112px!important;flex-basis:112px!important;height:80px!important}
+ }
+}
+@layer vl-colors {
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview{background:#f5f8fc!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-mobile-business,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-home-more,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview>section{background:#fff!important;color:#173b60!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business-icon,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary>span{background:#e8f2fc!important;color:#0866b4!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business small{color:#647b91!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business strong{color:#15466f!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>span:nth-child(2)>span{color:#536f86!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview h2{color:#173b60!important}
+}
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-brand{background:#fff!important;color:#173b60!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #registeredBrands .vr-brand[data-institution=mesa]{background:#123b66!important;color:#fff!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content>footer.vl-site-footer{background:#082d51!important;color:#e4eef7!important}
+}
