@@ -126,3 +126,17 @@
  }
  window.dispatchEvent(new HashChangeEvent('hashchange'));
 })();
+/* A failed carousel photo must not leave an empty welcome screen. */
+(() => {
+ const hero=document.getElementById('inicio');if(!hero)return;
+ const seen=new WeakSet();
+ function protect(){
+  for(const img of hero.querySelectorAll('.vl-visible-photo-carousel img')){
+   if(seen.has(img))continue;seen.add(img);
+   const fallback=()=>{if(img.dataset.welcomeFallback)return;img.dataset.welcomeFallback='true';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src='assets/photos/jipiro-laguna.webp';};
+   img.addEventListener('error',fallback,{once:true});
+   if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))fallback();
+  }
+ }
+ protect();new MutationObserver(protect).observe(hero,{childList:true,subtree:true});
+})();
