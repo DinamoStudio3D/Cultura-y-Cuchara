@@ -193,15 +193,37 @@
             { opacity: 1, transform: 'translate3d(0,0,0) scale(1)', filter: 'blur(0)' }
         ], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
     }
+    let pageTransition;
     function open(id) {
         if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
-        window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, id);
-        current = id;
-        render();
-        if (previous !== current) animateSection(id);
-        window.VisitaLojaMobilePlaces?.afterSectionChange(previous, id);
-        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        if (previous === id) return;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const supported = !reduced && typeof document.startViewTransition === 'function';
+        pageTransition?.skipTransition();
+        if (supported) sectionTransition?.cancel();
+        const update = () => {
+            window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, id);
+            current = id;
+            render();
+            window.VisitaLojaMobilePlaces?.afterSectionChange(previous, id);
+            if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+            const scrollTarget = id === 'inicio' ? document.getElementById('inicio') : main;
+            scrollTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
+            if (!supported) animateSection(id);
+        };
+        if (supported) {
+            document.documentElement.classList.add('vl-section-transition');
+            const transition = document.startViewTransition(update);
+            pageTransition = transition;
+            transition.ready.catch(() => {});
+            transition.finished.catch(() => {}).finally(() => {
+                if (pageTransition === transition) {
+                    document.documentElement.classList.remove('vl-section-transition');
+                    pageTransition = null;
+                }
+            });
+        } else update();
     }
     window.VisitaLojaMobileBrowse = { open };
     document.addEventListener('click', event => {
@@ -209,8 +231,8 @@
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const url = new URL(link.href, location.href);
         if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
-        const id = decodeURIComponent(url.hash.slice(1));
-        if (id === 'inicio' || rootFor(id)) open(id);
+        let id;try { id = decodeURIComponent(url.hash.slice(1)); } catch { return; }
+        if (id === 'inicio' || rootFor(id)) { event.preventDefault(); open(id); }
     }, true);
     function fromHash() {
         const previous = current;
