@@ -282,3 +282,17 @@
  @media(max-width:767px){html.vl-alive-preview.vl-section-portal body #mobileExploreHub>.vl-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html.vl-alive-preview.vl-section-portal .vl-portal-grid>a{min-height:132px;border-radius:16px}html.vl-alive-preview.vl-section-portal .vl-portal-grid>a>span{padding:14px;gap:6px}html.vl-alive-preview.vl-section-portal .vl-portal-grid strong{font-size:18px}html.vl-alive-preview.vl-section-portal .vl-portal-grid small{font-size:12px}html.vl-alive-preview.vl-section-portal .vl-portal-media .vl-mobile-stories{grid-template-columns:1fr}}
 }
 @layer vl-colors {html.vl-alive-preview.vl-section-portal .vl-portal-grid a,html.vl-alive-preview.vl-section-portal .vl-portal-grid a *{color:#fff!important;--vl-text:#fff;--vl-muted:#fff}html.vl-alive-preview.vl-section-portal .vl-mobile-section-back{background:#eaf3fd!important;color:#174b73!important}html.vl-alive-preview.vl-section-portal .vl-portal-media{color:#174b73!important}}
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body #main-content>.vl-discovery-nav,html.vl-alive-preview.vl-section-portal body #inicio .vl-editorial-quicklinks{display:none!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview{max-width:1200px;margin:0 auto!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 18px!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview>section{min-width:0;padding:0!important;margin:0!important;border:0!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview h2{font-size:20px!important;line-height:1.3!important;margin:0 0 12px!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview #registeredBrands p,html.vl-alive-preview.vl-section-portal #banco-de-loja-destacado .vl-bank-spotlight__card,html.vl-alive-preview.vl-section-portal #banco-de-loja-destacado .vl-sponsor-showcase__heading p,html.vl-alive-preview.vl-section-portal .vl-sponsor-showcase__slots li:has(>div){display:none!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview .vl-sponsor-showcase__slots{display:block!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview .vl-sponsor-showcase__slots a{display:flex!important;align-items:center;justify-content:center;gap:16px;min-height:100px!important;padding:12px!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview .vl-sponsor-showcase__slots img{width:90px!important;height:70px!important;object-fit:contain!important}
+ html.vl-alive-preview.vl-section-portal #homeBrandsOverview .vl-sponsor-showcase__slots a>span{display:none!important}
+ html.vl-alive-preview.vl-section-portal body>footer.vl-site-footer{padding:20px 18px!important}
+ html.vl-alive-preview.vl-section-portal .vl-footer-all>summary{display:list-item!important;cursor:pointer;padding:14px 16px;min-height:48px;font-size:14px}
+ @media(max-width:767px){html.vl-alive-preview.vl-section-portal #homeBrandsOverview h2{font-size:16px!important}}
+}

@@ -82,7 +82,7 @@
   for(const child of [...footer.children])if(child!==brand&&child.tagName!=='STYLE')details.append(child);
   footer.append(details);
   const copy=()=>summary.textContent=document.getElementById('langSelector')?.value==='en'?'Information, contact and credits':'Información, contacto y créditos';
-  const layout=()=>{details.open=!media.matches;copy();};media.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
+  const layout=()=>{details.open=!media.matches&&!document.documentElement.classList.contains('vl-section-portal');copy();};media.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
  }
  const main=document.getElementById('main-content'),brands=document.getElementById('registeredBrands'),sponsors=document.getElementById('banco-de-loja-destacado');
  if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);group.append(brands,sponsors);}
