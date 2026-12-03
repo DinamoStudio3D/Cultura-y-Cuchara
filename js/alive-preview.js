@@ -54,7 +54,7 @@
  const more=hub.querySelector('details');more?.classList.add('vl-home-more');
  const grid=document.createElement('nav');grid.className='vl-portal-grid';grid.setAttribute('aria-label','Secciones principales');
  const entries=[
- ['#establecimientos','Paradas','Places','Restaurantes, cafés y hospedaje','Food, coffee and accommodation','fa-compass','assets/navigation/paradas.svg'],
+ ['#categorias','Paradas','Places','Restaurantes, cafés y hospedaje','Food, coffee and accommodation','fa-compass','assets/navigation/paradas.svg'],
  ['#mapa','Mapa','Map','Encuentra tu próxima visita','Find your next visit','fa-map-location-dot','assets/navigation/mapa.svg'],
  ['#agenda','Agenda','Events','Actividades y próximos eventos','Activities and upcoming events','fa-calendar-days','assets/navigation/agenda.svg'],
  ['#pasaporte','Pasaporte y premios','Passport and rewards','Tus sellos y recompensas','Your stamps and rewards','fa-stamp','assets/navigation/pasaporte.svg'],

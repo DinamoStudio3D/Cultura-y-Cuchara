@@ -497,3 +497,36 @@
   html.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle:not(.hidden){bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
  }
 }
+
+/* Paradas opens with a category directory, then the existing filtered list. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview[data-mobile-away],
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content #latestVideoBanner{display:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias{padding:36px 24px 56px!important;min-height:calc(100svh - 140px);background:#f4f8fc!important;color:#143a60!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias>div:last-child{max-width:1100px;margin:auto}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias h2{font-size:clamp(28px,4vw,42px)!important;line-height:1.15!important;color:#143a60!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias p{color:#536b82!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias button:not(.vl-place-category){padding:12px 20px;border-radius:24px;background:#fff!important;color:#164b80!important;border:1px solid #bfd2e5!important;min-height:44px}
+ html.vl-alive-preview.vl-section-portal body#body-content #exploreCategoryGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:28px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category{position:relative;isolation:isolate;display:flex;align-items:center;min-height:168px;overflow:hidden;border:1px solid #d0e1ee;border-radius:20px;padding:22px;text-align:left;background:#123b66!important;color:#fff!important;cursor:pointer;transition:transform .2s,border-color .2s}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071f3be8,#071f3b75 65%,#071f3b10);z-index:-1}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy{display:grid;gap:8px;max-width:80%;color:#fff!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy strong{font-size:19px;line-height:1.25;color:#fff!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy small{font-size:13px;color:#e5f2ff!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-symbol{font-size:26px;line-height:1}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-arrow{position:absolute;bottom:18px;right:18px;font-size:22px;color:#fff!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category:focus-visible{outline:3px solid #0781db;outline-offset:4px}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-places-back{display:inline-flex;gap:8px;padding:12px 16px;margin-bottom:18px;border:1px solid #c7daeb;border-radius:22px;color:#174b73!important;background:#fff!important;font-weight:700;font-size:14px}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category:hover{transform:translateY(-3px);border-color:#1688de}}
+ @media(max-width:767px){
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias{padding:24px 16px 40px!important}
+  html.vl-alive-preview.vl-section-portal body#body-content #exploreCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:22px!important}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category{min-height:148px;padding:15px;border-radius:16px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy{max-width:100%;gap:7px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy strong{font-size:15px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-copy small{font-size:12px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category-arrow{right:12px;bottom:10px;font-size:17px}
+ }
+ @media(prefers-reduced-motion:reduce){html.vl-alive-preview.vl-section-portal body#body-content .vl-place-category{transition:none}}
+}

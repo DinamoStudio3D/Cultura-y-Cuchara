@@ -6,7 +6,7 @@
     const homeIds = new Set(['inicio', 'mobileExploreHub', 'registeredBrands', 'banco-de-loja-destacado', 'homeBrandsOverview']);
     let current = 'inicio';
     const roots = () => [
-        ...main.querySelectorAll(':scope > section'),
+        ...main.querySelectorAll(':scope > section, :scope > #homeBrandsOverview, :scope > #latestVideoBanner'),
         ...document.querySelectorAll('body > #loja-en-imagenes, body > #loja-en-video')
     ];
     const hub = document.createElement('section');
@@ -79,7 +79,7 @@
     bar.setAttribute('aria-label', 'Navegación móvil');
     bar.innerHTML = [
         ['inicio', 'fa-house', 'Inicio'],
-        ['establecimientos', 'fa-compass', 'Paradas'],
+        ['categorias', 'fa-compass', 'Paradas'],
         ['mapa', 'fa-map-location-dot', 'Mapa']
     ].map(([id, icon, label]) => '<a href="#' + id + '"><i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' + label + '</span></a>').join('') +
         '<button type="button" aria-haspopup="dialog" aria-controls="accountModal"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>Mi cuenta</span></button>';
@@ -171,7 +171,7 @@
         back.hidden = home;
         back.lastElementChild.textContent = selected?.querySelector('h2')?.textContent?.trim() || '';
         for (const link of bar.querySelectorAll('a')) {
-            const selectedLink = link.hash === '#' + (home ? 'inicio' : selected?.id === 'categorias' ? 'establecimientos' : selected?.id);
+            const selectedLink = link.hash === '#' + (home ? 'inicio' : selected?.id === 'establecimientos' ? 'categorias' : selected?.id);
             if (selectedLink) link.setAttribute('aria-current', 'page');
             else link.removeAttribute('aria-current');
         }
