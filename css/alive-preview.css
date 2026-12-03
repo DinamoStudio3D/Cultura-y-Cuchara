@@ -715,3 +715,9 @@
  html.vl-alive-preview.vl-section-portal body#body-content #mapa .vl-detail-primary #previewGps{grid-column:1/-1!important}
  }
 }
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:46px!important;max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important;border-radius:12px!important;padding:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;grid-area:auto!important;box-shadow:none!important;z-index:auto!important;background:#eff6fd!important;color:#174c79!important;border:1px solid #c7dbed!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn::before,
+ html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn::after{display:none!important;content:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn[aria-pressed="true"]{background:#ddecff!important;border-color:#408ec9!important}
+}
