@@ -465,13 +465,14 @@
 <script src="/js/popup-schedule.js?v=2"></script>
 <link rel="stylesheet" href="/css/push-registration-invite.css?v=1">
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
-    <script defer src="js/mobile-browse.js?v=20"></script>
+    <script defer src="js/mobile-browse.js?v=21"></script>
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=25">
+<link rel="stylesheet" href="css/alive-preview.css?v=26">
 <script defer src="js/alive-preview.js?v=16"></script>
+<script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
 </head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
@@ -1203,6 +1204,7 @@
             </div>
 
             <div id="mapPreviewCard" data-empty="true" class="glass-card p-4 sm:p-6 rounded-2xl shadow-warm-glow border-2 border-gray-200 flex flex-col gap-4 min-h-[460px] md:min-h-[500px] lg:min-h-[520px] lg:h-auto lg:sticky lg:top-24 relative transition-colors duration-300">
+                <button id="previewReturnToPlaces" type="button" hidden onclick="window.VisitaLojaMobileBrowse?.returnToPlaces()">‹ Volver a mis resultados</button>
                 <button id="previewFavBtn" type="button" disabled aria-label="Añadir o quitar de mi ruta" onclick="toggleFavoriteCurrent(this)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10" title="Añadir a mi ruta">
                     <i id="previewFav" class="fa-solid fa-seedling"></i>
                 </button>
@@ -8111,7 +8113,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         let immersiveGalleryImages = [];
         let immersiveGalleryIndex = 0;
-        let immersiveGalleryTouchStart = 0;
+        let immersiveGalleryTouchStart = null;
 
         function renderImmersiveGallery(index) {
             if (!immersiveGalleryImages.length) return;
@@ -8178,8 +8180,16 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(!document.fullscreenElement) modal.requestFullscreen?.(); else document.exitFullscreen?.();
         }
 
-        document.getElementById('galleryStage')?.addEventListener('touchstart',event=>{immersiveGalleryTouchStart=event.changedTouches[0].clientX;},{passive:true});
-        document.getElementById('galleryStage')?.addEventListener('touchend',event=>{const distance=event.changedTouches[0].clientX-immersiveGalleryTouchStart;if(Math.abs(distance)>55)moveImmersiveGallery(distance<0?1:-1);},{passive:true});
+        document.getElementById('galleryStage')?.addEventListener('touchstart',event=>{
+            immersiveGalleryTouchStart=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY,time:Date.now()}:null;
+        },{passive:true});
+        document.getElementById('galleryStage')?.addEventListener('touchmove',event=>{if(event.touches.length!==1)immersiveGalleryTouchStart=null;},{passive:true});
+        document.getElementById('galleryStage')?.addEventListener('touchcancel',()=>{immersiveGalleryTouchStart=null;},{passive:true});
+        document.getElementById('galleryStage')?.addEventListener('touchend',event=>{
+            const start=immersiveGalleryTouchStart;immersiveGalleryTouchStart=null;if(!start||event.touches.length||!event.changedTouches[0])return;
+            const dx=event.changedTouches[0].clientX-start.x,dy=event.changedTouches[0].clientY-start.y;
+            if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-start.time<800)moveImmersiveGallery(dx<0?1:-1);
+        },{passive:true});
         document.addEventListener('keydown',event=>{if(document.getElementById('menuGalleryModal')?.classList.contains('hidden'))return;if(event.key==='ArrowLeft')moveImmersiveGallery(-1);else if(event.key==='ArrowRight')moveImmersiveGallery(1);});
 
         function initPassport() {

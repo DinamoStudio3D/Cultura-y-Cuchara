@@ -160,6 +160,8 @@
     const directoryHost=document.getElementById('placesSpotlightGrid');
     const gridAnchor=document.createComment('Original place list position');
     let directoryCategory='all',directoryLimit=4;
+    let placesReturn=null,restoringPlaces=false;
+    const placePositions=new Map();
     function syncDirectoryCards(){
         if(!placeGrid||!directoryHost)return;
         const en=document.getElementById('langSelector')?.value==='en',buttons=[...document.querySelectorAll('#exploreCategoryGrid [data-category]')];
@@ -194,7 +196,7 @@
         const active = media.matches || document.documentElement.classList.contains('vl-section-portal');
         document.documentElement.classList.toggle('vl-mobile-browse', active);
         if(placeGrid&&directoryHost){
-            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();syncDirectoryCards();}
+            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);if(!restoringPlaces){directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();}syncDirectoryCards();}
             else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
         }
         const selected = rootFor(current);
@@ -235,6 +237,10 @@
         if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
         if (previous === id) return;
+        if(['categorias','establecimientos'].includes(previous))placePositions.set(previous,window.scrollY||0);
+        if(id==='mapa'&&['categorias','establecimientos'].includes(previous))placesReturn=previous;
+        restoringPlaces=previous==='mapa'&&id===placesReturn;
+        const returnButton=document.getElementById('previewReturnToPlaces');if(returnButton)returnButton.hidden=!placesReturn;
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const supported = !reduced && typeof document.startViewTransition === 'function';
         pageTransition?.skipTransition();
@@ -246,7 +252,8 @@
             window.VisitaLojaMobilePlaces?.afterSectionChange(previous, id);
             if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
             const scrollTarget = id === 'inicio' ? document.getElementById('inicio') : main;
-            scrollTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
+            if(restoringPlaces){const top=placePositions.get(id)||0;requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));}
+            else scrollTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
             if (!supported) animateSection(id);
         };
         if (supported) {
@@ -262,7 +269,7 @@
             });
         } else update();
     }
-    window.VisitaLojaMobileBrowse = { open };
+    window.VisitaLojaMobileBrowse = { open, returnToPlaces(){if(placesReturn)open(placesReturn);} };
     document.addEventListener('click', event => {
         const link = event.target.closest('a[href]');
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -278,12 +285,14 @@
         if (!id) current = 'inicio';
         else if (id === 'inicio' || rootFor(id)) current = id;
         else current = 'inicio';
+        restoringPlaces=previous==='mapa'&&current===placesReturn;
         if (previous !== current) window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, current);
         render();
         if (previous !== current) animateSection(current);
         if (previous !== current) window.VisitaLojaMobilePlaces?.afterSectionChange(previous, current);
         if ((media.matches || document.documentElement.classList.contains('vl-section-portal')) && id && rootFor(id)) {
-            requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+            if(restoringPlaces)requestAnimationFrame(()=>window.scrollTo({top:placePositions.get(current)||0,behavior:'instant'}));
+            else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
         }
     }
     window.addEventListener('hashchange', fromHash);
