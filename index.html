@@ -461,7 +461,7 @@
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=29">
+<link rel="stylesheet" href="css/alive-preview.css?v=30">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -9657,6 +9657,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     let directoryCategory='all',directoryLimit=4;
     let placesReturn=null,restoringPlaces=false;
     const placePositions=new Map();
+    let quickFilters,loadingCards,retryPlaces;
+    function syncQuickFilters(en){
+        if(!quickFilters)return;
+        const near=document.getElementById('placesNearMeButton');
+        for(const [key,id] of [['open','placeOpenFilter'],['saved','placeSavedFilter'],['near','placesNearMeButton']]){
+            const button=quickFilters.querySelector('[data-quick-filter="'+key+'"]'),source=document.getElementById(id);
+            const pressed=key==='near'?source?.getAttribute('aria-pressed')==='true':source?.checked===true;
+            button.setAttribute('aria-pressed',String(pressed));button.disabled=!source||(key==='near'&&near.disabled);
+            button.textContent=key==='open'?(en?'Open now':'Abierto ahora'):key==='saved'?(en?'Saved':'Guardados'):(near?.disabled?(en?'Locating…':'Buscando ubicación…'):(en?'Near me':'Cerca de mí'));
+        }
+        quickFilters.querySelector('[data-clear-quick]').textContent=en?'Clear filters':'Limpiar filtros';
+    }
     function syncDirectoryCards(){
         if(!placeGrid||!directoryHost)return;
         const en=document.getElementById('langSelector')?.value==='en',buttons=[...document.querySelectorAll('#exploreCategoryGrid [data-category]')];
@@ -9666,13 +9678,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryLimit===4&&directoryCategory==='all'&&card.classList.contains('aliado'));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
         const sync=document.getElementById('dataSyncStatus')?.dataset.syncState||'loading',pending=sync==='loading'&&!cards.length,failed=['error','offline'].includes(sync)&&!cards.length;
         directoryHost.setAttribute('aria-busy',String(pending));
+        if(loadingCards)loadingCards.hidden=!pending;
+        if(retryPlaces){retryPlaces.hidden=!failed;retryPlaces.textContent=en?'Retry':'Reintentar';}
+        syncQuickFilters(en);
         const category=buttons.find(button=>button.dataset.category===directoryCategory)?.querySelector('strong')?.textContent||(en?'All places':'Todas las paradas');
         const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
-        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Recarga la página.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.');}
+        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.');}
         const more=document.getElementById('directoryLoadMore');if(more){more.hidden=shown>=matches.length||pending||failed;more.textContent=en?'Show more places':'Mostrar más paradas';}
     }
     if(placeGrid&&directoryHost){
         placeGrid.before(gridAnchor);
+        quickFilters=document.createElement('div');quickFilters.className='vl-directory-quick';quickFilters.setAttribute('role','group');quickFilters.setAttribute('aria-label','Filtros rápidos de paradas');
+        quickFilters.innerHTML='<button type="button" data-quick-filter="open" aria-pressed="false">Abierto ahora</button><button type="button" data-quick-filter="near" aria-pressed="false">Cerca de mí</button><button type="button" data-quick-filter="saved" aria-pressed="false">Guardados</button><button type="button" data-clear-quick>Limpiar filtros</button>';
+        directoryHost.before(quickFilters);
+        quickFilters.addEventListener('click',event=>{
+            const button=event.target.closest('button');if(!button)return;
+            if(button.hasAttribute('data-clear-quick')){window.VisitaLojaDirectory?.reset();return;}
+            directoryLimit=8;
+            if(button.dataset.quickFilter==='near')document.getElementById('placesNearMeButton')?.click();
+            else {const source=document.getElementById(button.dataset.quickFilter==='open'?'placeOpenFilter':'placeSavedFilter');if(source){source.checked=!source.checked;source.dispatchEvent(new Event('change',{bubbles:true}));}}
+            syncDirectoryCards();
+        });
+        const near=document.getElementById('placesNearMeButton');if(near)new MutationObserver(syncDirectoryCards).observe(near,{attributes:true,attributeFilter:['aria-pressed','aria-busy','disabled']});
+        loadingCards=document.createElement('div');loadingCards.className='vl-directory-loading';loadingCards.setAttribute('aria-hidden','true');loadingCards.hidden=true;
+        loadingCards.innerHTML=Array.from({length:4},()=>'<div><span></span><i></i><i></i></div>').join('');directoryHost.after(loadingCards);
+        retryPlaces=document.createElement('button');retryPlaces.type='button';retryPlaces.className='vl-directory-retry';retryPlaces.hidden=true;retryPlaces.textContent='Reintentar';retryPlaces.addEventListener('click',()=>window.location.reload());loadingCards.after(retryPlaces);
         new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
         const categoryGrid=document.getElementById('exploreCategoryGrid');if(categoryGrid)new MutationObserver(syncDirectoryCards).observe(categoryGrid,{childList:true});
         const sync=document.getElementById('dataSyncStatus');if(sync)new MutationObserver(syncDirectoryCards).observe(sync,{attributes:true,attributeFilter:['data-sync-state']});
