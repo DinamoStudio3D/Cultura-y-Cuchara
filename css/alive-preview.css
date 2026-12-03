@@ -634,3 +634,16 @@
   html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta{grid-column:1/-1;width:100%;white-space:normal}
  }
 }
+/* Card labels have their own space, separate from the photograph. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels{display:flex!important;flex-wrap:wrap!important;align-content:center!important;align-items:center!important;gap:6px!important;position:relative!important;inset:auto!important;min-height:86px!important;box-sizing:border-box!important;padding:12px!important;background:#f3f7fc!important;border-bottom:1px solid #dce6f0!important;z-index:1!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span{display:inline-flex!important;align-items:center!important;gap:4px!important;position:static!important;inset:auto!important;flex:none!important;width:auto!important;height:auto!important;min-height:24px!important;padding:4px 8px!important;line-height:1.3!important;font-size:10px!important;border-radius:8px!important;box-shadow:none!important;white-space:normal!important;text-align:left!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span:first-child{flex:1 0 100%!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;background:transparent!important;color:#18456d!important;padding:0!important;font-size:11px!important;font-weight:750!important;min-height:16px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span:nth-child(2):not(:last-child){background:#e2eefc!important;color:#164f84!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels i{color:inherit!important}
+ @media(max-width:767px){
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels{min-height:104px!important;padding:10px!important;gap:5px!important;align-content:flex-start!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span{font-size:9px!important;padding:4px 6px!important;max-width:100%!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span:first-child{font-size:10px!important}
+ }
+}
