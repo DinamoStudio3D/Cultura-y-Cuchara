@@ -539,3 +539,40 @@
  html.vl-alive-preview.vl-section-portal body#body-content #exploreCategoryGrid .vl-place-category-arrow{display:block!important;position:absolute!important;inset:auto 18px 18px auto!important;width:auto!important;height:auto!important;padding:0!important;background:none!important}
  @media(max-width:767px){html.vl-alive-preview.vl-section-portal body#body-content #exploreCategoryGrid .vl-place-category{padding:15px!important;min-height:148px!important}html.vl-alive-preview.vl-section-portal body#body-content #exploreCategoryGrid .vl-place-category-copy{max-width:100%!important}}
 }
+/* Compact discovery storefront: search, a category rail and four real places. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias{min-height:0!important;padding-bottom:40px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-search{margin:20px 0 24px;max-width:680px}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-search label{display:block;font-size:13px;font-weight:650;color:#4f6980!important;margin-bottom:8px}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-search>div{display:flex;gap:8px;padding:6px;background:#fff!important;border:1px solid #c6d9eb;border-radius:16px}
+ html.vl-alive-preview.vl-section-portal body#body-content #placesDirectoryQuery{flex:1;min-width:0;padding:10px 12px;background:#fff!important;color:#163a60!important;border:0;border-radius:12px;font-size:16px}
+ html.vl-alive-preview.vl-section-portal body#body-content #placesDirectorySearch button{background:#0869bc!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:10px 20px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-subtitle{font-size:17px;font-weight:750;color:#163a60!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:210px!important;gap:12px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:5px 3px 12px!important;margin-top:10px!important;scrollbar-width:thin}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category{min-height:104px!important;padding:14px!important;border-radius:15px!important;scroll-snap-align:start}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category-copy{gap:5px!important;max-width:95%!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category-symbol{display:none!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category-copy strong{font-size:15px!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category-copy small{font-size:12px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-recommendations{margin-top:26px}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-section-heading h3{font-size:24px!important;font-weight:800;color:#153a60!important;line-height:1.2}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-section-heading p{font-size:14px;margin-top:6px}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-place{display:flex!important;flex-direction:column;overflow:hidden;padding:0!important;min-width:0;min-height:0!important;border:1px solid #d1dfeb!important;border-radius:18px!important;text-align:left;background:#fff!important;color:#173b60!important;box-shadow:0 5px 18px #153b6008}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place>img{display:block;width:100%;height:170px;object-fit:contain;background:#f1f5f9!important;padding:8px;box-sizing:border-box}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1;width:100%;box-sizing:border-box}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy small{color:#5a7289!important;font-size:11px;line-height:1.35}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy strong{color:#123b66!important;font-size:17px;line-height:1.25}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy>span{margin-top:auto;padding-top:8px;color:#0968b8!important;font-size:12px;font-weight:750}
+ html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place:focus-visible{outline:3px solid #0781db;outline-offset:3px}
+ @media(max-width:767px){
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid{grid-auto-columns:165px!important}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-places{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place>img{height:130px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy{padding:12px;gap:6px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-place-copy strong{font-size:15px}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-section-heading{align-items:flex-start;flex-direction:column}
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-directory-section-heading h3{font-size:22px!important}
+ }
+}
