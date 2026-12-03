@@ -953,6 +953,7 @@
     <script src="js/admin-images.js?v=events-banner-2" defer></script>
     <script src="js/admin-time-audio.js?v=74" defer></script>
 <script src="js/podcast-media.js?v=80"></script>
+<script src="js/admin-module-loader.js?v=1"></script>
 <script>
 
 function generateChabaquitoMissionId(value){
@@ -2603,7 +2604,11 @@ function loadTourismCampaignForm(data={}){
     Object.entries(fields).forEach(([id,[key,fallback]])=>{document.getElementById(id).value=data[key]||fallback;});
 }
 
+const adminModuleLoader=window.VisitaLojaAdminModuleLoader.create({document,isCurrent:()=>!!auth.currentUser,onNotice(states){const notice=document.getElementById('adminLoadNotice');if(!notice)return;const failed=[...states].filter(([,state])=>state==='error').map(([id])=>ADMIN_MODULE_LABELS[id]||id);notice.hidden=failed.length===0;if(failed.length)notice.textContent='No se pudieron cargar: '+failed.join(', ')+'. Reintenta desde esos apartados. Los demás siguen disponibles.';}});
+let adminSessionGeneration=0;
 auth.onAuthStateChanged(async user => {
+    const sessionGeneration=++adminSessionGeneration;
+    adminModuleLoader.invalidate();
     loginView.classList.toggle('hidden', !!user);
     adminView.classList.toggle('hidden', !user);
     if (!user) {
@@ -2638,7 +2643,9 @@ auth.onAuthStateChanged(async user => {
         adminUserProfiles = [];
         return;
     }
-    if (!(await resolveAdminAccess(user))) {
+    const authorized=await resolveAdminAccess(user);
+    if(sessionGeneration!==adminSessionGeneration||auth.currentUser?.uid!==user.uid)return;
+    if (!authorized) {
         loginView.classList.remove('hidden');
         adminView.classList.add('hidden');
         message(document.getElementById('loginMessage'), 'Esta cuenta no tiene un rol administrativo activo.');
@@ -2646,11 +2653,13 @@ auth.onAuthStateChanged(async user => {
         return;
     }
     await recordAdminAudit('admin.login', 'access', 'Inicio de sesión administrativo');
+    if(sessionGeneration!==adminSessionGeneration||auth.currentUser?.uid!==user.uid)return;
     document.getElementById('sessionEmail').textContent = user.email || 'Usuario administrador';
     window.VisitaLojaBrandsAdmin?.start(db);
     if(['events','brands'].includes(new URLSearchParams(location.search).get('module')))showAdminModule(new URLSearchParams(location.search).get('module'));
     try {
-        const [snapshot, festivalSnapshot, tourismDaySnapshot, customCampaignsSnapshot, generalEventsSnapshot, chabaquitoSnapshot, passportSnapshot, settingsSnapshot, postcardsSnapshot, framesSnapshot, entrepreneursSnapshot, maintenanceSnapshot, subscriptionsSnapshot, storiesSnapshot] = await Promise.all([podcastRef.get(), festivalRef.get(), tourismDayRef.get(), customCampaignsRef.get(), generalEventsRef.get(), chabaquitoRef.get(), passportRef.get(), settingsRef.get(), postcardsRef.get(), postcardFramesRef.get(), entrepreneursRef.get(), maintenanceRef.get(), subscriptionsRef.get(), storiesRef.get()]);
+        await adminModuleLoader.load({podcast:podcastRef,festival:festivalRef,tourism:tourismDayRef,campaigns:customCampaignsRef,events:generalEventsRef,chabaquito:chabaquitoRef,passport:passportRef,settings:settingsRef,postcards:postcardsRef,frames:postcardFramesRef,entrepreneurs:entrepreneursRef,maintenance:maintenanceRef,subscriptions:subscriptionsRef,stories:storiesRef},[
+            {id:'podcast',deps:['podcast'],apply(snapshot){
         if (snapshot.exists) {
             currentData = snapshot.data();
             document.getElementById('podcastLabel').value = currentData.label || 'Canción de muestra';
@@ -2663,22 +2672,19 @@ auth.onAuthStateChanged(async user => {
 
         }
         renderAdminPodcastSaved(currentData);
-        loadFestivalForm(festivalSnapshot.exists ? festivalSnapshot.data() : {});
-        loadTourismCampaignForm(tourismDaySnapshot.exists ? tourismDaySnapshot.data() : {});
-        loadCustomCampaigns(customCampaignsSnapshot.exists ? customCampaignsSnapshot.data() : {});
-        loadStoriesAdmin(storiesSnapshot.exists?storiesSnapshot.data():{});
-        generalEvents = generalEventsSnapshot.exists && Array.isArray(generalEventsSnapshot.data().events) ? generalEventsSnapshot.data().events.map(item => ({ ...item })) : DEFAULT_GENERAL_EVENTS.map(item => ({ ...item }));
-        renderGeneralEvents();
-        const chabaquitoRaw = chabaquitoSnapshot.exists ? chabaquitoSnapshot.data() : {};
-        const chabaquitoNormalized = normalizeChabaquitoBrand(chabaquitoRaw);
-        loadChabaquitoForm(chabaquitoNormalized);
-        // Normalize the editor only. Opening the panel must never publish content.
-        loadPassportForm(passportSnapshot.exists ? passportSnapshot.data() : {});
-        loadSettingsForm(settingsSnapshot.exists ? settingsSnapshot.data() : {});
-        loadSubscriptionsForm(subscriptionsSnapshot.exists ? subscriptionsSnapshot.data() : {}, settingsSnapshot.exists ? settingsSnapshot.data() : {});
-        loadPostcardsForm(postcardsSnapshot.exists ? postcardsSnapshot.data() : {}, framesSnapshot.exists ? framesSnapshot.data() : {});
-        adminEntrepreneurs=entrepreneursSnapshot.exists&&Array.isArray(entrepreneursSnapshot.data().items)?entrepreneursSnapshot.data().items.map(item=>({...item})):DEFAULT_ENTREPRENEURS.map(item=>({...item}));renderAdminEntrepreneurs();
-        loadMaintenanceForm(maintenanceSnapshot.exists?maintenanceSnapshot.data():{});
+            }},
+            {id:'festival',deps:['festival','tourism','campaigns'],apply(festival,tourism,campaigns){loadFestivalForm(festival.exists?festival.data():{});loadTourismCampaignForm(tourism.exists?tourism.data():{});loadCustomCampaigns(campaigns.exists?campaigns.data():{});}},
+            {id:'stories',deps:['stories'],apply(stories){loadStoriesAdmin(stories.exists?stories.data():{});}},
+            {id:'events',deps:['events'],apply(events){generalEvents=events.exists&&Array.isArray(events.data().events)?events.data().events.map(item=>({...item})):DEFAULT_GENERAL_EVENTS.map(item=>({...item}));renderGeneralEvents();}},
+            {id:'chabaquito',deps:['chabaquito'],apply(chabaquito){const chabaquitoNormalized=normalizeChabaquitoBrand(chabaquito.exists?chabaquito.data():{});loadChabaquitoForm(chabaquitoNormalized);}},
+            {id:'passport',deps:['passport'],apply(passport){loadPassportForm(passport.exists?passport.data():{});}},
+            {id:'settings',deps:['settings'],apply(settings){loadSettingsForm(settings.exists?settings.data():{});}},
+            {id:'subscriptions',deps:['subscriptions','settings'],apply(subscriptions,settings){loadSubscriptionsForm(subscriptions.exists?subscriptions.data():{},settings.exists?settings.data():{});}},
+            {id:'postcards',deps:['postcards','frames'],apply(postcards,frames){loadPostcardsForm(postcards.exists?postcards.data():{},frames.exists?frames.data():{});}},
+            {id:'entrepreneurs',deps:['entrepreneurs'],apply(entrepreneurs){adminEntrepreneurs=entrepreneurs.exists&&Array.isArray(entrepreneurs.data().items)?entrepreneurs.data().items.map(item=>({...item})):DEFAULT_ENTREPRENEURS.map(item=>({...item}));renderAdminEntrepreneurs();}},
+            {id:'maintenance',deps:['maintenance'],apply(maintenance){loadMaintenanceForm(maintenance.exists?maintenance.data():{});}}
+        ]);
+        if(auth.currentUser?.uid!==user.uid)return;
         if (placesUnsubscribe) placesUnsubscribe();
         placesUnsubscribe = placesRef.onSnapshot(snapshot => {
             adminPlaces = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'es'));
