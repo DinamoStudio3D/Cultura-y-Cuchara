@@ -34,7 +34,10 @@ function mountAudio() {
     auth: {currentUser: {getIdToken: async () => 'fixture'}}, AbortController, setTimeout, clearTimeout, Event,
     fetch: async (_url, options) => { signal = options.signal; if (signal.aborted) throw Object.assign(Error('cancelled'), {name: 'AbortError'}); return new Promise((_resolve, reject) => options.signal.addEventListener('abort', () => reject(Object.assign(Error('cancelled'), {name: 'AbortError'})))); },
   };
-  vm.runInNewContext(readFileSync(new URL('../js/admin-time-audio.js', import.meta.url), 'utf8'), context);
+  const audioSource=readFileSync(new URL('../js/admin-time-audio.js', import.meta.url), 'utf8');
+  assert.match(audioSource,/await import\('\/js\/admin-audio-compression.js'\)/);
+  // Stub compression at the module boundary; this test exercises upload cancellation.
+  vm.runInNewContext(audioSource.replace("await import('/js/admin-audio-compression.js')", "await Promise.resolve({compressAudio: async file => ({file,summary:'fixture'})})"), context);
   return {nodes, getSignal: () => signal};
 }
 test('cancel upload preserves previous audio and unlocks saving; both languages have separate controls', async () => {
@@ -56,3 +59,4 @@ test('cancel upload preserves previous audio and unlocks saving; both languages 
   assert.equal(nodes.get('timeAudioUploadEs').disabled, false);
   assert(nodes.get('timeAudioCancelEs').classList.contains('hidden'));
 });
+

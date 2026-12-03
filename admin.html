@@ -112,6 +112,7 @@
         </section>
 
         <section id="adminView" class="hidden">
+<p id="adminLoadNotice" hidden role="alert" class="m-4 rounded-xl border border-amber-300 bg-amber-950 text-amber-100 p-4"></p>
             <div class="panel rounded-2xl px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div class="min-w-0"><p class="text-[10px] text-gray-500 font-black uppercase tracking-widest">Módulo actual</p><div class="flex flex-wrap items-center gap-2"><h2 id="currentModuleName" class="font-black text-lg">Inicio y resumen</h2><span id="adminSaveGuard" class="hidden items-center gap-1.5 text-[10px] font-black text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-full px-2.5 py-1"><i class="fa-solid fa-circle text-[6px]"></i>Cambios sin guardar</span><span class="hidden sm:inline text-gray-700">•</span><p id="sessionEmail" class="hidden sm:block text-xs text-gray-400 truncate"></p></div></div>
                 <div class="flex items-center gap-2"><button type="button" onclick="openAdminGlobalSearch()" class="border border-gray-700 hover:border-amber-400 hover:text-amber-200 rounded-xl px-3 py-2 text-sm" title="Buscar en todo el panel (Ctrl + K)"><i class="fa-solid fa-magnifying-glass mr-1"></i><span class="hidden sm:inline">Buscar</span><span class="hidden xl:inline ml-2 text-[10px] text-gray-500 border border-gray-700 rounded px-1.5 py-0.5">Ctrl K</span></button><button id="mobileAdminNavToggle" type="button" onclick="toggleAdminSidebar()" class="border border-amber-500/30 text-amber-200 rounded-xl px-3 py-2 text-sm font-bold" aria-expanded="false"><i class="fa-solid fa-bars mr-1"></i>Menú</button><button id="logoutBtn" type="button" class="border border-gray-700 hover:border-red-400 hover:text-red-300 rounded-xl px-3 py-2 text-sm"><i class="fa-solid fa-arrow-right-from-bracket mr-1"></i><span class="hidden sm:inline">Cerrar sesión</span></button></div>
@@ -2671,10 +2672,7 @@ auth.onAuthStateChanged(async user => {
         const chabaquitoRaw = chabaquitoSnapshot.exists ? chabaquitoSnapshot.data() : {};
         const chabaquitoNormalized = normalizeChabaquitoBrand(chabaquitoRaw);
         loadChabaquitoForm(chabaquitoNormalized);
-        if (chabaquitoSnapshot.exists && JSON.stringify(chabaquitoRaw) !== JSON.stringify(chabaquitoNormalized)) {
-            await chabaquitoRef.set(chabaquitoNormalized, { merge: true });
-            await recordAdminAudit('content.update', 'content', 'Actualizó la marca de Chabaquito a Visita Loja', { section: 'chabaquito' });
-        }
+        // Normalize the editor only. Opening the panel must never publish content.
         loadPassportForm(passportSnapshot.exists ? passportSnapshot.data() : {});
         loadSettingsForm(settingsSnapshot.exists ? settingsSnapshot.data() : {});
         loadSubscriptionsForm(subscriptionsSnapshot.exists ? subscriptionsSnapshot.data() : {}, settingsSnapshot.exists ? settingsSnapshot.data() : {});
@@ -2718,7 +2716,10 @@ auth.onAuthStateChanged(async user => {
         if(businessApplicationsUnsubscribe)businessApplicationsUnsubscribe();businessApplicationsUnsubscribe=businessApplicationsRef.orderBy('submittedAt','desc').limit(500).onSnapshot(snapshot=>{adminBusinessApplications=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));renderBusinessApplications();renderSubscriptionCenter();renderControlCenter();},()=>{adminBusinessApplications=[];renderBusinessApplications();renderControlCenter();message(document.getElementById('applicationsMessage'),'No fue posible cargar las solicitudes. Publica las reglas actualizadas de Firestore.');});
         if(userProfilesUnsubscribe)userProfilesUnsubscribe();userProfilesUnsubscribe=userProfilesRef.onSnapshot(snapshot=>{adminUserProfiles=snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).sort((a,b)=>(userProfileDate(b.createdAt)?.getTime()||0)-(userProfileDate(a.createdAt)?.getTime()||0));renderRegisteredUsers();},()=>{adminUserProfiles=[];renderRegisteredUsers();message(document.getElementById('usersMessage'),'No fue posible cargar los usuarios registrados. Revisa las reglas de Firestore.');});
     } catch (error) {
-        message(document.getElementById('formMessage'), 'Tu cuenta inició sesión, pero todavía no tiene permisos para leer el contenido. Deben configurarse las reglas de Firebase.');
+        console.warn('No se pudo cargar el contenido administrativo', error?.code || error);
+        const loadNotice=document.getElementById('adminLoadNotice');
+        if(loadNotice){loadNotice.hidden=false;loadNotice.textContent=error?.code==='permission-denied'?'Tu cuenta inició sesión, pero no tiene permiso para consultar uno de los módulos. No guardes cambios hasta revisar el acceso.':'No se pudo completar la carga del panel. Revisa tu conexión y recarga antes de editar o guardar contenido.';}
+        message(document.getElementById('formMessage'), error?.code==='permission-denied'?'No se pudo leer uno de los módulos por falta de permisos.':'No se pudo completar la carga. Revisa tu conexión y vuelve a intentarlo.');
     }
 });
 
@@ -3148,7 +3149,7 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/admin-presentation-preview.js?v=78"></script>
 <script src="js/admin-content-drafts.js?v=76"></script>
 <script src="js/homepage-editor.js?v=78"></script>
-<script src="js/canton-content.js?v=99"></script><script src="js/admin-cantons.js?v=99"></script><script src="js/admin-place-gallery.js?v=93"></script><script src="js/admin-canton-media.js?v=94.1"></script><script src="js/admin-workspace-v220.js"></script><script src="js/admin-places-organizer.js?v=2"></script>
+<script src="js/canton-content.js?v=99"></script><script src="js/admin-cantons.js?v=99"></script><script src="js/admin-place-gallery.js?v=93"></script><script src="js/admin-canton-media.js?v=94.1"></script><script src="js/admin-workspace-v220.js?v=2"></script><script src="js/admin-places-organizer.js?v=2"></script>
 <script src="js/admin-business-workflow-v222.js"></script>
 <script src="js/admin-business-journey.js?v=1"></script>
 <script src="js/admin-account-management-v224.js"></script>
@@ -3169,3 +3170,4 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/admin-announcements.js?v=2"></script>
 <script src="js/existing-rewards-admin.js?v=1"></script><script src="js/passport-reward-editor.js?v=1"></script></body>
 </html>
+

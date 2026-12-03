@@ -17,6 +17,9 @@
   chabaquito:['Experiencias con Chabaquito','Configura la presentación y las opciones del personaje en la web.','PERSONAJE','mascota personaje chabaquito'],
   chabaquitoMissions:['Experiencias con Chabaquito','Crea y revisa misiones, requisitos y recompensas antes de publicarlas.','MISIONES','misiones retos recompensas'],
   passport:['Experiencias con Chabaquito','Gestiona el pasaporte turístico y sus premios; la fidelidad de cada negocio se administra por separado.','PASAPORTE','pasaporte sellos premios turismo'],
+  photos:['Contenido turístico','Gestiona fotografías, autores y créditos de la web.','FOTOGRAFÍAS','fotos fotografías imágenes créditos autores'],
+  brands:['Contenido turístico','Selecciona las marcas visibles en el carrusel de aliados.','MARCAS ALIADAS','marcas aliados carrusel patrocinadores'],
+  notifications:['Configuración de la plataforma','Prepara y revisa los avisos antes de enviarlos a los usuarios.','NOTIFICACIONES','notificaciones avisos mensajes usuarios'],
   events:['Contenido turístico','Gestiona eventos, fechas, ubicaciones y afiches de la agenda.','AGENDA','eventos agenda afiche horarios'],
   festival:['Contenido turístico','Organiza las campañas y los contenidos del festival.','CAMPAÑAS','festival campañas'],
   stories:['Contenido turístico','Edita relatos, imágenes y publicación de las historias de Loja.','HISTORIAS','historia relatos'],
@@ -38,3 +41,4 @@
  root.VisitaLojaAdminWorkspace={update};
  update(typeof currentAdminModule==='string'?currentAdminModule:'dashboard');
 })(window);
+

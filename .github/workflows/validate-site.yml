@@ -2,7 +2,7 @@ name: Validar Cultura y Cuchara
 
 on:
   push:
-    branches: [main, integration/chabaquito-misiones-v2]
+    branches: [main, integration/chabaquito-misiones-v2, preview/admin-audit-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,6 +28,8 @@ jobs:
         run: |
           node scripts/validate-site.mjs
           node scripts/test-menu-image-signing.cjs
+      - name: Comprobar módulos y seguridad del panel administrativo
+        run: node --test scripts/test-admin*.mjs scripts/test-admin*.cjs
       - name: Comprobar navegación de administración, negocios y carga del mapa
         run: >-
           node --test
@@ -67,3 +69,4 @@ jobs:
 
       - name: Compilar y probar permisos con el emulador oficial
         run: npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-visitaloja 'node scripts/test-firestore-rules.mjs'
+
