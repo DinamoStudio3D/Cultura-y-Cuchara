@@ -674,3 +674,16 @@
  html.vl-alive-preview.vl-screen-portal:not(.vl-portal-home) body#body-content #welcomeMusicToggle:not(.hidden){bottom:calc(152px + env(safe-area-inset-bottom,0px))!important;font-size:11px!important}
  }
 }
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #directoryResultsStatus{font-size:14px!important;font-weight:750;color:#194d7a!important;margin:0 0 12px!important;min-height:20px}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #exploreCategoryGrid .vl-place-category[aria-pressed="true"]{outline:3px solid #138be0!important;outline-offset:2px!important;box-shadow:0 0 0 5px #d4ebfc!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #placesSpotlightGrid #localesGrid>.local-item.hidden-item{display:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #directoryLoadMore:not([hidden]){display:block!important;margin:18px auto 0!important;min-height:44px!important;padding:10px 20px!important;background:#e6f2ff!important;color:#15588e!important;border:1px solid #a5cbe8!important;border-radius:22px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #directoryLoadMore[hidden],html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightEmpty[hidden]{display:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid[aria-busy="true"]{min-height:220px;background:linear-gradient(110deg,#e8f0f7,#f5f8fc,#e8f0f7);border-radius:18px}
+ @media(max-width:767px){
+ html.vl-alive-preview.vl-section-portal:not(.vl-portal-home) body#body-content #webMascot{display:none!important}
+ html.vl-alive-preview.vl-section-portal:not(.vl-portal-home) body#body-content #webMascotRestore{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;left:12px!important;max-width:44px!important;max-height:44px!important}
+ html.vl-alive-preview.vl-section-portal:not(.vl-portal-home) body#body-content #accountFloatingInvite{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;right:12px!important;max-width:180px!important}
+ }
+}

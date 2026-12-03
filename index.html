@@ -465,12 +465,12 @@
 <script src="/js/popup-schedule.js?v=2"></script>
 <link rel="stylesheet" href="/css/push-registration-invite.css?v=1">
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
-    <script defer src="js/mobile-browse.js?v=19"></script>
+    <script defer src="js/mobile-browse.js?v=20"></script>
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=24">
+<link rel="stylesheet" href="css/alive-preview.css?v=25">
 <script defer src="js/alive-preview.js?v=16"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
 </head>
@@ -1066,8 +1066,8 @@
             <h3 class="vl-directory-subtitle" id="placesCategoryLabel">Explora por categoría</h3>
             <div id="exploreCategoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
             <div class="vl-directory-recommendations">
-                <div class="vl-directory-section-heading"><div><h3 id="placesSpotlightTitle">Lugares para descubrir</h3><p id="placesSpotlightHelp">Una primera mirada para elegir tu próxima visita.</p></div><button type="button" onclick="openCategoryList('all')" id="placesShowAll">Ver todas las paradas →</button></div>
-                <div id="placesSpotlightGrid" class="vl-directory-places"></div>
+                <div class="vl-directory-section-heading"><div><h3 id="placesSpotlightTitle">Lugares para descubrir</h3><p id="placesSpotlightHelp">Una primera mirada para elegir tu próxima visita.</p></div><button type="button" onclick="window.VisitaLojaDirectory?window.VisitaLojaDirectory.reset():openCategoryList('all')" id="placesShowAll">Ver todas las paradas →</button></div>
+                <p id="directoryResultsStatus" role="status" aria-live="polite"></p><div id="placesSpotlightGrid" class="vl-directory-places"></div><button id="directoryLoadMore" type="button" hidden>Mostrar más paradas</button>
                 <p id="placesSpotlightEmpty" role="status" hidden>Cargando las paradas publicadas…</p>
             </div>
             <aside class="vl-directory-partner" aria-labelledby="directoryPartnerTitle">
@@ -4415,6 +4415,7 @@
                 offline: ['fa-wifi text-amber-300', detail || 'Sin conexión · conecta para verificar las paradas'],
                 error: ['fa-triangle-exclamation text-red-300', detail || 'No se pudo verificar las paradas publicadas']
             };
+            status.dataset.syncState=state;
             if (state === 'ready') { status.classList.add('hidden'); return; }
             const [icon, text] = states[state] || states.loading;
             status.querySelector('i').className = `fa-solid ${icon} mr-2`;
@@ -5447,8 +5448,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function searchPlacesDirectory(){
             const query=document.getElementById('placesDirectoryQuery')?.value.trim()||'';
-            openCategoryList('all');
-            runSmartSearch(query);
+            if(window.VisitaLojaDirectory){window.VisitaLojaDirectory.search(query);return;}
+            openCategoryList('all');runSmartSearch(query);
         }
         function renderPlacesDirectory(){
             const en=currentLang==='en';
@@ -5474,7 +5475,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     const style=palette[index%palette.length],name=(currentLang==='en'&&category.nameEn)?category.nameEn:category.name,count=locations.filter(location=>location.category===category.id).length,places=currentLang==='en'?(count===1?'place':'places'):(count===1?'lugar':'lugares');
                     const illustrations=['hotel','hueca','urbana','cafe','heladeria','panaderia','bar','entretenimiento','turismo','artesania','aliado'];
                     const art=illustrations.includes(category.id)?category.id:'aliado';
-                    return `<button type="button" data-category="${escapeHTML(category.id)}" onclick="openCategoryList(this.dataset.category)" class="vl-place-category">
+                    return `<button type="button" data-category="${escapeHTML(category.id)}" onclick="window.VisitaLojaDirectory?window.VisitaLojaDirectory.choose(this.dataset.category):openCategoryList(this.dataset.category)" aria-pressed="false" class="vl-place-category">
                         <img src="assets/navigation/places-${art}.svg" alt="" loading="lazy" decoding="async">
                         <span class="vl-place-category-copy"><span class="vl-place-category-symbol" aria-hidden="true">${escapeHTML(category.icon||'📍')}</span><strong>${escapeHTML(name)}</strong><small>${count} ${places}</small></span>
                         <span class="vl-place-category-arrow" aria-hidden="true">↗</span>
@@ -8466,6 +8467,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             document.getElementById('placesOpenNowButton')?.setAttribute('aria-pressed',String(openOnly));
             document.getElementById('placesNearMeButton')?.setAttribute('aria-pressed',String(placeNearOnly));
             window.VisitaLojaMobilePlaces?.filtersChanged({query,cantonId,openOnly,savedOnly,nearOnly:placeNearOnly,category:placeDiscoveryCategory});
+            window.VisitaLojaDirectory?.refresh();
         }
 
         function filterItems(category, btnElement) {

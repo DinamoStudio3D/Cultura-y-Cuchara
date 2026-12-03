@@ -159,15 +159,34 @@
     const placeGrid=document.getElementById('localesGrid');
     const directoryHost=document.getElementById('placesSpotlightGrid');
     const gridAnchor=document.createComment('Original place list position');
+    let directoryCategory='all',directoryLimit=4;
+    function syncDirectoryCards(){
+        if(!placeGrid||!directoryHost)return;
+        const en=document.getElementById('langSelector')?.value==='en',buttons=[...document.querySelectorAll('#exploreCategoryGrid [data-category]')];
+        for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===directoryCategory));
+        const cards=[...placeGrid.children],matches=cards.filter(card=>!card.classList.contains('hidden-item'));
+        let shown=0;
+        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryLimit===4&&directoryCategory==='all'&&card.classList.contains('aliado'));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
+        const sync=document.getElementById('dataSyncStatus')?.dataset.syncState||'loading',pending=sync==='loading'&&!cards.length,failed=['error','offline'].includes(sync)&&!cards.length;
+        directoryHost.setAttribute('aria-busy',String(pending));
+        const category=buttons.find(button=>button.dataset.category===directoryCategory)?.querySelector('strong')?.textContent||(en?'All places':'Todas las paradas');
+        const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
+        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Recarga la página.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.');}
+        const more=document.getElementById('directoryLoadMore');if(more){more.hidden=shown>=matches.length||pending||failed;more.textContent=en?'Show more places':'Mostrar más paradas';}
+    }
     if(placeGrid&&directoryHost){
         placeGrid.before(gridAnchor);
-        function syncDirectoryCards(){
-            let shown=0;for(const card of placeGrid.children){const include=!card.classList.contains('aliado')&&shown<4;card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
-            const status=document.getElementById('placesSpotlightEmpty');if(status){status.hidden=placeGrid.children.length>0;const failed=document.getElementById('dataSyncStatus')?.textContent?.includes('No se pudo');status.textContent=failed?'No se pudieron cargar las paradas. Intenta recargar la página.':'Cargando las paradas publicadas…';}
-        }
         new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
-        syncDirectoryCards();
-        window.addEventListener('languagechange',syncDirectoryCards);
+        const categoryGrid=document.getElementById('exploreCategoryGrid');if(categoryGrid)new MutationObserver(syncDirectoryCards).observe(categoryGrid,{childList:true});
+        const sync=document.getElementById('dataSyncStatus');if(sync)new MutationObserver(syncDirectoryCards).observe(sync,{attributes:true,attributeFilter:['data-sync-state']});
+        document.getElementById('directoryLoadMore')?.addEventListener('click',()=>{directoryLimit+=8;syncDirectoryCards();});
+        window.VisitaLojaDirectory={
+            choose(category){directoryCategory=category;directoryLimit=8;window.filterItems?.(category,null);syncDirectoryCards();},
+            search(query){directoryLimit=8;const field=document.getElementById('searchInput');if(field)field.value=query;window.searchItems?.();syncDirectoryCards();},
+            reset(){directoryCategory='all';directoryLimit=8;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();syncDirectoryCards();},
+            refresh:syncDirectoryCards
+        };
+        syncDirectoryCards();window.addEventListener('languagechange',syncDirectoryCards);
     }
     function render() {
         syncExtraLinks();
@@ -175,7 +194,7 @@
         const active = media.matches || document.documentElement.classList.contains('vl-section-portal');
         document.documentElement.classList.toggle('vl-mobile-browse', active);
         if(placeGrid&&directoryHost){
-            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);window.clearAllPlaceFilters?.();}
+            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();syncDirectoryCards();}
             else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
         }
         const selected = rootFor(current);
