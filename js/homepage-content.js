@@ -1038,8 +1038,8 @@
     ["placeholder","Ejemplo de búsqueda","#welcomeSearch","Café, hotel, comida lojana…","Coffee, hotels, local food…","placeholder"]
   ]});
   blocks.find(block=>block.id==="agendaIntro").fields.push(
-    ["categoryAgendaTitle","Tarjeta de agenda entre categorías","#exploreCategoryGrid > button:last-child strong","Agenda cultural","Cultural agenda"],
-    ["categoryAgendaHelp","Descripción de esa tarjeta","#exploreCategoryGrid > button:last-child > span:last-child","Eventos y actividades","Events and activities"]
+    ["categoryAgendaTitle","Tarjeta de agenda entre categorías","#exploreCategoryGrid > button[data-category='agenda'] strong","Agenda cultural","Cultural agenda"],
+    ["categoryAgendaHelp","Descripción de esa tarjeta","#exploreCategoryGrid > button[data-category='agenda'] > span:last-child","Eventos y actividades","Events and activities"]
   );
   blocks.push({id:"placesCardText",name:"Textos de las tarjetas de lugares",adminModule:"places",selector:"#localesGrid",noVisibility:true,fields:[
     ["title","Antetítulo de las tarjetas","#localesGrid .vl-card-kicker","DESCUBRE LOJA","DISCOVER LOJA"],
