@@ -51,15 +51,15 @@
  const hub=document.getElementById('mobileExploreHub'),main=document.getElementById('main-content');if(!hub||!main)return;
  document.documentElement.classList.add('vl-section-portal');
  const more=hub.querySelector('details');more?.classList.add('vl-home-more');
- const grid=document.createElement('nav');grid.className='vl-portal-grid';grid.setAttribute('aria-label','Secciones principales');
+ const grid=document.createElement('nav');grid.className='vl-portal-grid vl-portal-photographic';grid.setAttribute('aria-label','Secciones principales');
  const entries=[
- ['#categorias','Paradas','Places','Restaurantes, cafés y hospedaje','Food, coffee and accommodation','fa-compass','assets/navigation/paradas.svg'],
- ['#mapa','Mapa','Map','Encuentra tu próxima visita','Find your next visit','fa-map-location-dot','assets/navigation/mapa.svg'],
- ['#agenda','Agenda','Events','Actividades y próximos eventos','Activities and upcoming events','fa-calendar-days','assets/navigation/agenda.svg'],
- ['#pasaporte','Pasaporte y premios','Passport and rewards','Tus sellos y recompensas','Your stamps and rewards','fa-stamp','assets/navigation/pasaporte.svg'],
- ['#multimedia','Fotos y videos','Photos and videos','Loja desde otra mirada','Another view of Loja','fa-camera','assets/navigation/multimedia.svg'],
- ['cantones.html','Cantones de Loja','Loja cantons','Descubre nuestra provincia','Explore our province','fa-mountain-sun','assets/navigation/cantones.svg']];
- for(const [href,es,en,desc,descEn,icon,photo] of entries){const link=document.createElement('a');link.href=href;const image=document.createElement('img');image.src=photo;image.alt='';image.loading='lazy';image.decoding='async';const copy=document.createElement('span'),symbol=document.createElement('i'),title=document.createElement('strong'),small=document.createElement('small');symbol.className='fa-solid '+icon;symbol.setAttribute('aria-hidden','true');copy.append(symbol,title,small);link.append(image,copy);grid.append(link);link._portalCopy={title,small,es,en,desc,descEn};}
+ ['#categorias','Paradas','Places','Restaurantes, cafés y hospedaje','Food, coffee and accommodation','fa-compass','assets/photos/repe-lojano.webp'],
+ ['#mapa','Mapa','Map','Encuentra tu próxima visita','Find your next visit','fa-map-location-dot','assets/photos/responsive/panoramica-loja-blanco-negro-640.webp'],
+ ['#agenda','Agenda','Events','Actividades y próximos eventos','Activities and upcoming events','fa-calendar-days','assets/photos/responsive/centro-loja-torre-reloj-640.webp'],
+ ['#pasaporte','Pasaporte y premios','Passport and rewards','Tus sellos y recompensas','Your stamps and rewards','fa-stamp','assets/photos/loja-puerta.webp'],
+ ['#multimedia','Fotos y videos','Photos and videos','Loja desde otra mirada','Another view of Loja','fa-camera','assets/photos/responsive/jipiro-pagoda-laguna-640.webp'],
+ ['cantones.html','Cantones de Loja','Loja cantons','Descubre nuestra provincia','Explore our province','fa-mountain-sun','assets/photos/eolicas-atardecer-panoramica.webp']];
+ for(const [href,es,en,desc,descEn,icon,photo] of entries){const link=document.createElement('a');link.href=href;const image=document.createElement('img');image.src=photo;image.alt='';image.loading='lazy';image.decoding='async';image.width=640;image.height=360;image.addEventListener('error',()=>{image.hidden=true;},{once:true});const copy=document.createElement('span'),symbol=document.createElement('i'),title=document.createElement('strong'),small=document.createElement('small');symbol.className='fa-solid '+icon;symbol.setAttribute('aria-hidden','true');copy.append(symbol,title,small);link.append(image,copy);grid.append(link);link._portalCopy={title,small,es,en,desc,descEn};}
  hub.querySelector('.vl-mobile-intents')?.remove();hub.querySelector('.vl-mobile-passport-link')?.remove();hub.querySelector('.vl-mobile-secondary-links a[href="#agenda"]')?.remove();
  const secondary=hub.querySelector('.vl-mobile-secondary-links');if(secondary)more?.append(secondary);
  const multimedia=document.createElement('section');multimedia.id='multimedia';multimedia.className='vl-portal-media';
@@ -139,3 +139,4 @@
  }
  protect();new MutationObserver(protect).observe(hero,{childList:true,subtree:true});
 })();
+

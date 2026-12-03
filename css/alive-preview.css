@@ -753,3 +753,19 @@
  html.vl-alive-preview body#body-content .vl-directory-loading i:last-child{width:55%;margin-bottom:10px}
  @media(max-width:767px){html.vl-alive-preview body#body-content .vl-directory-loading{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 }
+
+
+/* Local photographs for the main six section buttons. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a{background:#0a3253!important;backdrop-filter:none!important;justify-content:flex-end!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a::before{background:linear-gradient(180deg,rgba(5,24,43,.04) 0%,rgba(5,24,43,.25) 30%,rgba(5,24,43,.92) 100%)!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a>img{object-position:50% 45%!important;filter:none!important;opacity:1!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a>img[hidden]{display:none!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a>span{position:relative!important;z-index:1!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a:nth-child(4)>img{object-position:50% 58%!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic strong,
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic small{color:#fff!important;text-shadow:0 1px 5px #001326!important}
+ @media(max-width:767px){
+  html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a::before{background:linear-gradient(180deg,rgba(5,24,43,.02) 0%,rgba(5,24,43,.25) 25%,rgba(5,24,43,.94) 100%)!important}
+ }
+}
