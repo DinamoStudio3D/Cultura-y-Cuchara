@@ -614,3 +614,23 @@
  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid .local-item .local-title{font-size:15px!important}
  }
 }
+/* A single business invitation after the place cards, never a floating overlay. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner{grid-column:1/-1;display:flex!important;align-items:center;gap:20px;padding:26px 28px;margin-top:12px;border-radius:20px;border:1px solid #3979b4;background:linear-gradient(115deg,#0b345b,#0868b8)!important;color:#fff!important;box-shadow:0 10px 26px #0d426817;position:relative;overflow:hidden}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-icon{display:grid;place-items:center;width:62px;height:62px;flex:none;border-radius:18px;border:1px solid #ffffff40;background:#ffffff14!important;color:#fff!important;font-size:27px}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-copy{flex:1;min-width:0;display:grid;gap:7px}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias #directoryPartnerBadge{color:#bfe4ff!important;font-size:10px;letter-spacing:.14em;font-weight:800}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias #directoryPartnerTitle{color:#fff!important;font-family:inherit!important;font-size:24px!important;font-weight:800!important;line-height:1.2!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias #directoryPartnerDescription{color:#e2effb!important;font-size:14px!important;line-height:1.5!important;margin:0!important;max-width:56ch}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:14px 20px;min-height:48px;box-sizing:border-box;border-radius:13px;border:1px solid #fff;background:#fff!important;color:#104a7d!important;text-decoration:none;font-size:14px;font-weight:800;white-space:nowrap}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta span{color:#104a7d!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta:hover{background:#e8f5ff!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta:focus-visible{outline:3px solid #83d5ff!important;outline-offset:4px}
+ @media(max-width:767px){
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner{display:grid!important;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:20px;margin-top:10px;border-radius:17px}
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-icon{width:40px;height:44px;border-radius:12px;font-size:21px;align-self:start}
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias #directoryPartnerTitle{font-size:20px!important}
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias #directoryPartnerDescription{font-size:13px!important}
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias .vl-directory-partner-cta{grid-column:1/-1;width:100%;white-space:normal}
+ }
+}
