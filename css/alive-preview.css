@@ -721,3 +721,17 @@
  html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn::after{display:none!important;content:none!important}
  html.vl-alive-preview.vl-section-portal body#body-content #mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary #previewFavBtn[aria-pressed="true"]{background:#ddecff!important;border-color:#408ec9!important}
 }
+
+/* Keep account forms usable above mobile browser chrome and the keyboard. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-mobile-overlay-open,
+ html.vl-alive-preview.vl-mobile-overlay-open body {overflow:hidden!important;overscroll-behavior:none}
+ html.vl-alive-preview.vl-mobile-overlay-open body#body-content :is(#welcomeMusicToggle,#accountFloatingInvite,.vl-mobile-bottom){visibility:hidden!important;pointer-events:none!important}
+ html.vl-alive-preview body#body-content #accountModal>div{overscroll-behavior:contain;max-height:calc(100dvh - 32px)!important}
+ @media(max-width:767px){
+  html.vl-alive-preview body#body-content #accountModal{padding:12px!important;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important;align-items:center!important}
+  html.vl-alive-preview body#body-content #accountModal>div{max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px))!important;border-radius:20px!important}
+  html.vl-alive-preview body#body-content #accountModal input,
+  html.vl-alive-preview body#body-content #accountModal select{font-size:16px!important}
+ }
+}

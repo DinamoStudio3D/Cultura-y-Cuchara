@@ -461,7 +461,7 @@
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=28">
+<link rel="stylesheet" href="css/alive-preview.css?v=29">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -595,10 +595,10 @@
         </div>
     </nav>
 
-    <div id="accountModal" class="fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4" aria-hidden="true">
+    <div id="accountModal" aria-labelledby="accountDialogTitle" class="fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4" aria-hidden="true">
         <div class="bg-white text-brandDark w-full max-w-lg rounded-3xl shadow-2xl border border-brandGold/30 overflow-hidden max-h-[92vh] overflow-y-auto">
             <div class="bg-brandDark text-white px-6 py-5 flex items-start justify-between gap-4">
-                <div><p class="text-brandGold text-[10px] font-black uppercase tracking-[.22em]">Tu cuenta Visita Loja</p><h2 class="text-2xl font-black mt-1">Personaliza tu experiencia</h2><p class="text-sm text-gray-300 mt-1">Identifícate para disfrutar tu pasaporte y los beneficios de Visita Loja.</p></div>
+                <div><p class="text-brandGold text-[10px] font-black uppercase tracking-[.22em]">Tu cuenta Visita Loja</p><h2 id="accountDialogTitle" class="text-2xl font-black mt-1">Personaliza tu experiencia</h2><p class="text-sm text-gray-300 mt-1">Identifícate para disfrutar tu pasaporte y los beneficios de Visita Loja.</p></div>
                 <button type="button" onclick="closeModal('accountModal')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-6">
@@ -9574,7 +9574,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         ['mapa', 'fa-map-location-dot', 'Mapa']
     ].map(([id, icon, label]) => '<a href="#' + id + '"><i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' + label + '</span></a>').join('') +
         '<button type="button" aria-haspopup="dialog" aria-controls="accountModal"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>Mi cuenta</span></button>';
-    bar.querySelector('button').addEventListener('click', () => document.getElementById('accountNavButton')?.click());
+    bar.querySelector('button').addEventListener('click', () => {
+        // Keep the real mobile opener focused so closing the dialog returns here.
+        if (typeof window.openAccountModal === 'function') window.openAccountModal();
+        else document.getElementById('accountNavButton')?.click();
+    });
     document.body.append(bar);
     const back = document.createElement('div');
     back.className = 'vl-mobile-section-back';
