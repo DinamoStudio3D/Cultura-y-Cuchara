@@ -465,12 +465,12 @@
 <script src="/js/popup-schedule.js?v=2"></script>
 <link rel="stylesheet" href="/css/push-registration-invite.css?v=1">
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
-    <script defer src="js/mobile-browse.js?v=18"></script>
+    <script defer src="js/mobile-browse.js?v=19"></script>
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=20">
+<link rel="stylesheet" href="css/alive-preview.css?v=21">
 <script defer src="js/alive-preview.js?v=16"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
 </head>
@@ -1054,8 +1054,8 @@
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
                 <div>
                     <p class="text-brandGold text-[11px] font-black uppercase tracking-[.22em] mb-2">¿Qué quieres descubrir?</p>
-                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight">¿Dónde vamos hoy?</h2>
-                    <p class="text-gray-400 text-sm mt-2">Elige una categoría para ver su lista de lugares y experiencias.</p>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Paradas de VisitaLoja</h2>
+                    <p class="text-gray-400 text-sm mt-2">Encuentra dónde comer, descansar y descubrir Loja.</p>
                 </div>
 
             </div>
@@ -1068,7 +1068,7 @@
             <div class="vl-directory-recommendations">
                 <div class="vl-directory-section-heading"><div><h3 id="placesSpotlightTitle">Lugares para descubrir</h3><p id="placesSpotlightHelp">Una primera mirada para elegir tu próxima visita.</p></div><button type="button" onclick="openCategoryList('all')" id="placesShowAll">Ver todas las paradas →</button></div>
                 <div id="placesSpotlightGrid" class="vl-directory-places"></div>
-                <p id="placesSpotlightEmpty" role="status" hidden>Aún no hay lugares disponibles.</p>
+                <p id="placesSpotlightEmpty" role="status" hidden>Cargando las paradas publicadas…</p>
             </div>
 
 
@@ -2744,7 +2744,7 @@
                 welcomePhotoTitle: 'Loja, a tu ritmo.',
                 welcomeNow: '¿Qué hacer ahora?',
                 welcomePlaces: 'Comer y alojarse',
-                welcomePlacesHelp: '¿Dónde vamos hoy?',
+                welcomePlacesHelp: 'Paradas de VisitaLoja',
                 welcomePassport: 'Tu pasaporte',
                 welcomePassportHelp: 'Colecciona experiencias',
                 welcomeMissions: 'Con Chabaquito',
@@ -5446,22 +5446,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             runSmartSearch(query);
         }
         function renderPlacesDirectory(){
-            const host=document.getElementById('placesSpotlightGrid');if(!host)return;
             const en=currentLang==='en';
-            const labels={placesSpotlightTitle:en?'Places to discover':'Lugares para descubrir',placesSpotlightHelp:en?'A first look to choose your next visit.':'Una primera mirada para elegir tu próxima visita.',placesShowAll:en?'See all places →':'Ver todas las paradas →',placesCategoryLabel:en?'Explore by category':'Explora por categoría',placesSpotlightEmpty:en?'No places available yet.':'Aún no hay lugares disponibles.'};
+            const labels={placesSpotlightTitle:en?'Discover Loja':'Descubre Loja',placesSpotlightHelp:en?'Choose a place to see its details.':'Elige un lugar para conocerlo.',placesShowAll:en?'See all places →':'Ver todas las paradas →',placesCategoryLabel:en?'Categories':'Categorías'};
             for(const [id,text] of Object.entries(labels)){const el=document.getElementById(id);if(el)el.textContent=text;}
-            const field=document.getElementById('placesDirectoryQuery');if(field){field.placeholder=en?'Coffee, hotel, local food…':'Café, hotel, comida lojana…';document.querySelector('label[for="placesDirectoryQuery"]').textContent=en?'Search by name or what you feel like':'Busca por nombre o lo que te apetece';document.querySelector('#placesDirectorySearch button').textContent=en?'Search →':'Buscar →';}
-            const selected=[],seen=new Set(),candidates=locations.filter(loc=>loc.category!=='aliado');
-            for(const loc of candidates){if(!seen.has(loc.category)){selected.push(loc);seen.add(loc.category);}if(selected.length===4)break;}
-            for(const loc of candidates){if(selected.length===4)break;if(!selected.includes(loc))selected.push(loc);}
-            host.replaceChildren();document.getElementById('placesSpotlightEmpty').hidden=selected.length>0;
-            for(const loc of selected){
-                const title=(en&&loc.titleEn)||loc.title||'',category=categories.find(cat=>cat.id===loc.category),name=(en&&category?.nameEn)||category?.name||loc.tag||'';
-                const card=document.createElement('button');card.type='button';card.className='vl-directory-place';card.setAttribute('aria-label',(en?'Discover ':'Conocer ')+title);
-                const image=document.createElement('img');image.src=window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.gallery?.[0]?.img||loc.customLogoUrl||''))||'assets/photos/photo-unavailable.svg';image.alt='';image.loading='lazy';image.decoding='async';image.addEventListener('error',()=>{image.src='assets/photos/photo-unavailable.svg';},{once:true});
-                const copy=document.createElement('span');copy.className='vl-directory-place-copy';const small=document.createElement('small'),strong=document.createElement('strong'),cta=document.createElement('span');small.textContent=name;strong.textContent=title;cta.textContent=en?'Discover this place →':'Conocer este lugar →';copy.append(small,strong,cta);card.append(image,copy);
-                card.addEventListener('click',()=>{const index=locations.findIndex(item=>item.id===loc.id);if(index>=0)simulateMapClick(index);});host.append(card);
-            }
+            const field=document.getElementById('placesDirectoryQuery');if(field){field.placeholder=en?'Coffee, hotel, local food…':'Café, hotel, comida lojana…';document.querySelector('label[for="placesDirectoryQuery"]').textContent=en?'Find a place':'Encuentra una parada';document.querySelector('#placesDirectorySearch button').textContent=en?'Search →':'Buscar →';}
         }
         function renderCategoriesUI() {
             renderPlacesDirectory();

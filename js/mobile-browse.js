@@ -155,11 +155,29 @@
         const element = document.getElementById(id);
         return roots().find(root => root === element || root.contains(element));
     }
+    // Reuse the real place cards in the directory; never maintain a second list.
+    const placeGrid=document.getElementById('localesGrid');
+    const directoryHost=document.getElementById('placesSpotlightGrid');
+    const gridAnchor=document.createComment('Original place list position');
+    if(placeGrid&&directoryHost){
+        placeGrid.before(gridAnchor);
+        function syncDirectoryCards(){
+            let shown=0;for(const card of placeGrid.children){const include=!card.classList.contains('aliado')&&shown<4;card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
+            const status=document.getElementById('placesSpotlightEmpty');if(status){status.hidden=placeGrid.children.length>0;const failed=document.getElementById('dataSyncStatus')?.textContent?.includes('No se pudo');status.textContent=failed?'No se pudieron cargar las paradas. Intenta recargar la página.':'Cargando las paradas publicadas…';}
+        }
+        new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
+        syncDirectoryCards();
+        window.addEventListener('languagechange',syncDirectoryCards);
+    }
     function render() {
         syncExtraLinks();
         translateMobile();
         const active = media.matches || document.documentElement.classList.contains('vl-section-portal');
         document.documentElement.classList.toggle('vl-mobile-browse', active);
+        if(placeGrid&&directoryHost){
+            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);window.clearAllPlaceFilters?.();}
+            else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
+        }
         const selected = rootFor(current);
         const home = current === 'inicio' || !selected;
         document.documentElement.classList.toggle('vl-portal-home', home && document.documentElement.classList.contains('vl-section-portal'));
