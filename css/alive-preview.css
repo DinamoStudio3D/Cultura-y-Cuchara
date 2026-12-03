@@ -647,3 +647,30 @@
  html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels>span:first-child{font-size:10px!important}
  }
 }
+/* Explicit card parts: labels are never treated as photographs. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels{height:auto!important;max-height:none!important;aspect-ratio:auto!important;flex:0 0 auto!important;min-height:80px!important;overflow:visible!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels::before,
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels::after{content:none!important;display:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important;gap:22px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item:not(.hidden-item){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:0!important;height:auto!important;max-height:none!important;grid-template-rows:none!important;grid-template-columns:none!important;align-self:start!important;overflow:hidden!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-media{display:flex!important;flex-direction:column!important;position:relative!important;flex:0 0 auto!important;height:260px!important;min-height:260px!important;max-height:260px!important;width:100%!important;aspect-ratio:auto!important;padding:0!important;background:#f1f6fb!important;overflow:hidden!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-media::after{display:none!important;content:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-media>img{display:block!important;position:static!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;object-fit:contain!important;flex:1 1 auto!important;padding:0!important;box-sizing:border-box!important;transform:none!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-media>.vl-video-photo-badge{position:absolute!important;inset:auto 10px 10px auto!important;margin:0!important;order:0!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-detail{display:block!important;flex:0 0 auto!important;min-height:0!important;height:auto!important;width:100%!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .vl-card-content{display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important;height:auto!important;padding:18px!important;box-sizing:border-box!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .local-title{min-height:0!important;font-size:21px!important;line-height:1.25!important;margin:0!important;overflow-wrap:anywhere}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .local-desc{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;min-height:0!important;max-height:3.3em!important;margin:0!important;font-size:13px!important;line-height:1.6!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .vl18-tools{margin:0!important;padding-top:0!important;min-height:0!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .discovery-card-links{display:flex!important;gap:8px!important;flex-wrap:wrap!important;position:static!important;margin:0!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid .discovery-card-links a{flex:1 1 100px!important;min-height:44px!important;box-sizing:border-box!important;font-size:12px!important;line-height:1.4!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:10px!important}
+ html.vl-alive-preview.vl-screen-portal:not(.vl-portal-home) body#body-content #welcomeMusicToggle:not(.hidden){bottom:96px!important;max-width:calc(100vw - 24px)!important}
+ @media(max-width:1023px) and (min-width:768px){html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:767px){
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #establecimientos #localesGrid>.local-item>.vl17-media{height:240px!important;min-height:240px!important;max-height:240px!important}
+ html.vl-alive-preview.vl-section-portal body#body-content #localesGrid .local-item>.vl-card-labels{min-height:86px!important}
+ html.vl-alive-preview.vl-screen-portal:not(.vl-portal-home) body#body-content #welcomeMusicToggle:not(.hidden){bottom:calc(152px + env(safe-area-inset-bottom,0px))!important;font-size:11px!important}
+ }
+}
