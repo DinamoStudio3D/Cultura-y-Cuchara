@@ -769,3 +769,9 @@
   html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-photographic>a::before{background:linear-gradient(180deg,rgba(5,24,43,.02) 0%,rgba(5,24,43,.25) 25%,rgba(5,24,43,.94) 100%)!important}
  }
 }
+
+/* Passport campaign artwork: retain both the book and Chabaquito in the crop. */
+@layer vl-layout {
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a[href="#pasaporte"]>img{object-position:50% 40%!important}
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a[href="#pasaporte"]::before{background:linear-gradient(180deg,rgba(5,24,43,0) 0%,rgba(5,24,43,.04) 28%,rgba(5,24,43,.88) 100%)!important}
+}
