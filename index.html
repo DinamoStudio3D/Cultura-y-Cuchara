@@ -467,6 +467,35 @@
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
 <style id="mobile-map-repair">
 @layer vl-layout {
+  #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
+    background:#fff!important;border:0!important;border-radius:16px!important;
+    box-shadow:0 5px 22px #0b284433!important;
+  }
+  #mapa #lojaMap .vl-place-pin .leaflet-popup-content {
+    width:min(228px,calc(100vw - 104px))!important;margin:16px!important;
+    white-space:normal!important;word-break:normal!important;
+  }
+  #mapa #lojaMap .vl-pin-info {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;text-align:left!important}
+  #mapa #lojaMap .vl-pin-info :is(span,strong) {
+    word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important;
+    line-height:1.32!important;letter-spacing:normal!important;
+  }
+  #mapa #lojaMap .vl-pin-info .vl-pin-category {
+    color:#48647e!important;font:600 12px/1.35 system-ui!important;padding-right:20px!important;
+  }
+  #mapa #lojaMap .vl-pin-info strong {font:700 18px/1.3 system-ui!important;color:#102d4a!important}
+  #mapa #lojaMap .vl-pin-info button {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;max-width:none!important;height:44px!important;margin-top:7px!important;
+    padding:0 8px!important;white-space:nowrap!important;letter-spacing:normal!important;
+    text-transform:none!important;font:700 14px/1.2 system-ui!important;
+    border-radius:10px!important;background:#075cb5!important;color:white!important;
+  }
+  #mapa #lojaMap .vl-place-pin a.leaflet-popup-close-button {
+    width:32px!important;height:32px!important;line-height:32px!important;top:2px;right:2px;
+  }
+}
+@layer vl-layout {
  @media(max-width:767px){
   html.vl-mobile-browse body#body-content #mapa {padding:12px!important;scroll-margin-top:70px}
   html.vl-mobile-browse body#body-content #mapa>div.grid {grid-template-columns:minmax(0,1fr)!important}
@@ -483,11 +512,6 @@
   html.vl-mobile-browse body#body-content #mapa.show-place>div.text-center {display:none!important}
   html.vl-mobile-browse body#body-content #mapa #previewReturnToPlaces[hidden]{display:none!important}
   html.vl-mobile-browse body#body-content #mapa #previewMapLink {display:block!important;color:#075bab!important;background:#edf5ff!important;border-radius:12px;font-weight:700}
-  html.vl-mobile-browse body#body-content #mapa #lojaMap .vl-place-pin .leaflet-popup-content {width:min(234px,calc(100vw - 100px))!important;margin:16px!important;overflow-wrap:normal!important;word-break:normal!important}
-  #lojaMap .vl-place-pin .leaflet-popup-content :is(span,b,button) {word-break:normal!important;overflow-wrap:break-word!important;letter-spacing:normal!important;line-height:1.4!important}
-  #lojaMap .vl-place-pin .leaflet-popup-content span {display:block;font-size:11px!important}
-  #lojaMap .vl-place-pin .leaflet-popup-content b {display:block;font-size:15px!important}
-  #lojaMap .vl-place-pin .leaflet-popup-content button {font-size:12px!important;white-space:nowrap!important}
   html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content #welcomeMusicToggle:not(.hidden) {width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
   html.vl-alive-preview.vl-screen-portal body#body-content #welcomeMusicToggle::after {content:none!important}
  }
@@ -5678,16 +5702,13 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     }
 
                     const popupContent = `
-                        <div class="text-center p-1">
-                            <span class="bg-brandGold/20 text-brandDark text-[9px] font-bold px-2 py-0.5 rounded uppercase">${locTag}</span>
-                            <b class="text-brandDark text-xs block my-1">${locTitle}</b>
+                        <div class="vl-pin-info">
+                            <span class="vl-pin-category">${locTag}</span>
+                            <strong>${locTitle}</strong>
                             ${distanciaTexto}
-                            <button type="button" onclick="window.handlePopupClick(${realIndex})" class="bg-brandGold text-white px-3 py-1.5 rounded-full text-[10px] font-bold shadow hover:bg-brandDark hover:text-brandGold transition-colors w-full uppercase tracking-wider mt-1">
-                                Ver detalles <i class="fa-solid fa-arrow-down ml-1"></i>
-                            </button>
-                        </div>
-                    `;
-                    marker.bindPopup(popupContent, {className:'vl-place-pin', autoPanPadding:[18,24]});
+                            <button type="button" onclick="window.handlePopupClick(${realIndex})">${currentLang==='en'?'View details':'Ver detalles'}</button>
+                        </div>`;
+                    marker.bindPopup(popupContent, {className:'vl-place-pin', autoPanPadding:[14,24]});
                     markersMap[loc.id] = marker;
                     markersLayer.addLayer(marker);
                 }
