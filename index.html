@@ -465,6 +465,35 @@
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
+<style id="mobile-map-repair">
+@layer vl-layout {
+ @media(max-width:767px){
+  html.vl-mobile-browse body#body-content #mapa {padding:12px!important;scroll-margin-top:70px}
+  html.vl-mobile-browse body#body-content #mapa>div.grid {grid-template-columns:minmax(0,1fr)!important}
+  html.vl-mobile-browse body#body-content #mapa>div.text-center {margin:0 0 10px!important}
+  html.vl-mobile-browse body#body-content #mapa h2[data-i18n="mapTitle"] {font-size:24px!important;line-height:1.15!important;margin:0 0 5px!important}
+  html.vl-mobile-browse body#body-content #mapa [data-i18n="mapDesc"] {font-size:13px!important;line-height:1.4!important;margin:0!important}
+  html.vl-mobile-browse body#body-content #mapa #mapLegendPanel {scrollbar-width:none;overflow-x:auto!important;margin:8px 0 0!important;padding:0!important;gap:6px!important}
+  #mapLegendPanel::-webkit-scrollbar {display:none}
+  html.vl-mobile-browse body#body-content #mapa #mapLegendPanel>* {flex:none!important;min-height:44px!important;padding:6px 10px!important}
+  html.vl-mobile-browse body#body-content #mapa #mapCanvasShell {height:auto!important;min-width:0}
+  html.vl-mobile-browse body#body-content #mapa #lojaMap {height:clamp(360px,68dvh,700px)!important}
+  html.vl-mobile-browse body#body-content #mapa #mapPreviewCard {display:none!important}
+  html.vl-mobile-browse body#body-content #mapa.show-place #mapPreviewCard[data-empty="false"] {display:flex!important;order:-1!important;flex-direction:column!important;max-width:100%;scroll-margin-top:76px}
+  html.vl-mobile-browse body#body-content #mapa.show-place>div.text-center {display:none!important}
+  html.vl-mobile-browse body#body-content #mapa #previewReturnToPlaces[hidden]{display:none!important}
+  html.vl-mobile-browse body#body-content #mapa #previewMapLink {display:block!important;color:#075bab!important;background:#edf5ff!important;border-radius:12px;font-weight:700}
+  html.vl-mobile-browse body#body-content #mapa #lojaMap .vl-place-pin .leaflet-popup-content {width:min(234px,calc(100vw - 100px))!important;margin:16px!important;overflow-wrap:normal!important;word-break:normal!important}
+  #lojaMap .vl-place-pin .leaflet-popup-content :is(span,b,button) {word-break:normal!important;overflow-wrap:break-word!important;letter-spacing:normal!important;line-height:1.4!important}
+  #lojaMap .vl-place-pin .leaflet-popup-content span {display:block;font-size:11px!important}
+  #lojaMap .vl-place-pin .leaflet-popup-content b {display:block;font-size:15px!important}
+  #lojaMap .vl-place-pin .leaflet-popup-content button {font-size:12px!important;white-space:nowrap!important}
+  html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content #welcomeMusicToggle:not(.hidden) {width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
+  html.vl-alive-preview.vl-screen-portal body#body-content #welcomeMusicToggle::after {content:none!important}
+ }
+}
+#previewMapLink {display:none}
+</style>
 </head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -1158,7 +1187,7 @@
     <section id="mapa" data-vl-surface="light" class="py-16 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto reveal">
         <div class="text-center mb-8">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brandDark mb-2" data-i18n="mapTitle">Mapa Interactivo de Loja</h2>
-            <p class="text-gray-600 text-sm max-w-xl mx-auto" data-i18n="mapDesc">Desliza libremente por el mapa o pulsa los pines para explorar los sitios.</p><div id="mapLegendPanel" class="vl113-map-toolbar" role="group" aria-label="Filtrar puntos del mapa">
+            <p class="text-gray-600 text-sm max-w-xl mx-auto" data-i18n="mapDesc">Toca un marcador para ver la parada.</p><div id="mapLegendPanel" class="vl113-map-toolbar" role="group" aria-label="Filtrar puntos del mapa">
                         <button type="button" aria-pressed="true" data-map-group="all" onclick="filterMapGroup('all')" class="map-legend-option w-full flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold bg-brandDark text-white"><span class="w-7 h-7 rounded-full bg-brandDark text-brandGold grid place-items-center"><i class="fa-solid fa-border-all"></i></span><span data-i18n="mapAllPoints">Todos los puntos</span> <b id="mapCountAll" class="ml-auto bg-white/15 rounded-full px-2 py-0.5">0</b></button>
                         <button type="button" aria-pressed="false" data-map-group="food" onclick="filterMapGroup('food')" class="map-legend-option w-full flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-gray-700 hover:bg-orange-50"><span class="w-7 h-7 rounded-full bg-orange-100 text-orange-600 grid place-items-center"><i class="fa-solid fa-utensils"></i></span><span data-i18n="mapFood">Gastronomía</span> <b id="mapCountFood" class="ml-auto bg-orange-100 text-orange-700 rounded-full px-2 py-0.5">0</b></button>
                         <button type="button" aria-pressed="false" data-map-group="stay" onclick="filterMapGroup('stay')" class="map-legend-option w-full flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-gray-700 hover:bg-sky-50"><span class="w-7 h-7 rounded-full bg-sky-100 text-sky-600 grid place-items-center"><i class="fa-solid fa-hotel"></i></span><span data-i18n="mapStay">Hospedaje</span> <b id="mapCountStay" class="ml-auto bg-sky-100 text-sky-700 rounded-full px-2 py-0.5">0</b></button>
@@ -1194,8 +1223,9 @@
                 </div>
             </div>
 
-            <div id="mapPreviewCard" data-empty="true" class="glass-card p-4 sm:p-6 rounded-2xl shadow-warm-glow border-2 border-gray-200 flex flex-col gap-4 min-h-[460px] md:min-h-[500px] lg:min-h-[520px] lg:h-auto lg:sticky lg:top-24 relative transition-colors duration-300">
-                <button id="previewReturnToPlaces" type="button" hidden onclick="window.VisitaLojaMobileBrowse?.returnToPlaces()">‹ Volver a mis resultados</button>
+            <div id="mapPreviewCard" tabindex="-1" data-empty="true" class="glass-card p-4 sm:p-6 rounded-2xl shadow-warm-glow border-2 border-gray-200 flex flex-col gap-4 min-h-[460px] md:min-h-[500px] lg:min-h-[520px] lg:h-auto lg:sticky lg:top-24 relative transition-colors duration-300">
+                <button id="previewMapLink" type="button" onclick="showMobileMap()">Ver en el mapa</button>
+                    <button id="previewReturnToPlaces" type="button" hidden onclick="window.VisitaLojaMobileBrowse?.returnToPlaces()">‹ Volver a mis resultados</button>
                 <button id="previewFavBtn" type="button" disabled aria-label="Añadir o quitar de mi ruta" onclick="toggleFavoriteCurrent(this)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10" title="Añadir a mi ruta">
                     <i id="previewFav" class="fa-solid fa-seedling"></i>
                 </button>
@@ -2784,7 +2814,7 @@
                 sugTitle: "Experiencias Sugeridas",
                 sugDesc: "Elige un recorrido especializado para tu viaje.",
                 mapTitle: "Mapa Interactivo de Loja",
-                mapDesc: "Desliza libremente por el mapa o pulsa los pines para explorar los sitios.",
+                mapDesc: "Toca un marcador para ver la parada.",
                 mapPointTypes: "Tipos de puntos", mapAllPoints: "Todos los puntos", mapFood: "Gastronomía", mapStay: "Hospedaje", mapAttractions: "Atractivos", mapPartners: "Marcas aliadas", agendaAll: "Todos", agendaSaved: "Mis guardados",
                 smartSearchPlaceholder: "Ej.: cafetería abierta, hotel cerca, comida lojana…", smartSearchHelp: "Busca por nombre, actividad, horario o cercanía.", smartOpenNow: "Abierto ahora", smartLojaFood: "Comida lojana", smartAccommodation: "Hospedaje", smartPassport: "Para mi pasaporte",
                 expTitle: "Mi experiencia Visita Loja", expStamps: "Sellos", expFavorites: "Favoritos", expRoute: "En mi ruta", expAgenda: "Mi agenda", expPassport: "Pasaporte", expNext: "Siguiente sugerencia", expSavedPlaces: "Mis lugares guardados", expViewAll: "Ver todos", expCulturalAgenda: "Mi agenda cultural", expViewAgenda: "Ver agenda", expPlanRoute: "Planificar ruta", expEditProfile: "Editar perfil", expSignOut: "Cerrar sesión",
@@ -2994,7 +3024,7 @@
                 sugTitle: "Suggested Experiences",
                 sugDesc: "Choose a specialized tour for your trip.",
                 mapTitle: "Interactive Map of Loja",
-                mapDesc: "Drag freely with one finger on the map or tap the pins to explore spots.",
+                mapDesc: "Tap a marker to see the place.",
                 mapPointTypes: "Point types", mapAllPoints: "All points", mapFood: "Food & dining", mapStay: "Accommodation", mapAttractions: "Attractions", mapPartners: "Partner brands", agendaAll: "All", agendaSaved: "My saved events",
                 smartSearchPlaceholder: "E.g. open coffee shop, nearby hotel, Loja food…", smartSearchHelp: "Search by name, activity, opening hours or proximity.", smartOpenNow: "Open now", smartLojaFood: "Loja food", smartAccommodation: "Accommodation", smartPassport: "For my passport",
                 expTitle: "My Visita Loja experience", expStamps: "Stamps", expFavorites: "Favorites", expRoute: "My route", expAgenda: "My agenda", expPassport: "Passport", expNext: "Next suggestion", expSavedPlaces: "My saved places", expViewAll: "View all", expCulturalAgenda: "My cultural agenda", expViewAgenda: "View agenda", expPlanRoute: "Plan route", expEditProfile: "Edit profile", expSignOut: "Sign out",
@@ -4951,7 +4981,7 @@
                 const title = (currentLang === 'en' && loc.titleEn) ? loc.titleEn : loc.title;
                 document.title = `${title} | Visita Loja`;
                 window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (markersMap[loc.id]) markersMap[loc.id].openPopup();
+                if (!matchMedia('(max-width:767px)').matches && markersMap[loc.id]) markersMap[loc.id].openPopup();
                 showToast(currentLang === 'en' ? `Showing ${title}` : `Descubre ${title}`);
             }, 350);
         }
@@ -5657,7 +5687,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                             </button>
                         </div>
                     `;
-                    marker.bindPopup(popupContent);
+                    marker.bindPopup(popupContent, {className:'vl-place-pin', autoPanPadding:[18,24]});
                     markersMap[loc.id] = marker;
                     markersLayer.addLayer(marker);
                 }
@@ -5843,7 +5873,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function centerOnLoja() {
             const lojaLat = -3.9931;
             const lojaLng = -79.2042;
-            document.getElementById('mapa')?.classList.remove('vl192-selected-stop');
+            document.getElementById('mapa')?.classList.remove('vl192-selected-stop','show-place');
             clearSpotlightPin();
             if(map) { map.closePopup(); map.invalidateSize({ pan: false }); map.setView([lojaLat, lojaLng], 15, { animate: true }); }
             renderMapAndGrid();
@@ -7882,6 +7912,11 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function safeBusinessProfileUrl(value){const url=String(value||'').trim();return/^https?:\/\//i.test(url)?url:'';}
         function renderBusinessProfile(loc){const container=document.getElementById('previewBusinessProfile');if(!container)return;const profile=loc?.businessProfile||{},amenities=profile.amenities||{},payments=Array.isArray(profile.paymentMethods)?profile.paymentMethods:[],en=currentLang==='en',features=[['wifi','fa-wifi',en?'Wi-Fi':'Wi‑Fi'],['parking','fa-square-parking',en?'Parking':'Estacionamiento'],['accessible','fa-wheelchair',en?'Accessible':'Accesibilidad'],['familyFriendly','fa-people-roof',en?'Family friendly':'Para familias'],['petFriendly','fa-paw',en?'Pet friendly':'Acepta mascotas'],['takeaway','fa-bag-shopping',en?'Takeaway':'Para llevar'],['delivery','fa-motorcycle',en?'Delivery':'Entrega'],['outdoorSeating','fa-umbrella-beach',en?'Outdoor seating':'Mesas exteriores']].filter(([key])=>amenities[key]===true),paymentLabels={cash:en?'Cash':'Efectivo',card:en?'Card':'Tarjeta',transfer:en?'Bank transfer':'Transferencia',qr:en?'QR payment':'Pago QR'},links=[['website','fa-globe','Web'],['instagram','fa-brands fa-instagram','Instagram'],['facebook','fa-brands fa-facebook-f','Facebook'],['tiktok','fa-brands fa-tiktok','TikTok']].map(([key,icon,label])=>({url:safeBusinessProfileUrl(profile[key]),icon,label})).filter(item=>item.url),phone=String(profile.phone||'').trim(),whatsapp=String(profile.whatsapp||'').replace(/\D/g,''),hasContent=features.length||payments.length||links.length||phone||whatsapp||profile.priceRange;if(!hasContent){container.classList.add('hidden');container.innerHTML='';return;}const chips=[...(profile.priceRange?[{icon:'fa-wallet',label:`${en?'Price':'Precio'} ${profile.priceRange}`}]:[]),...payments.map(key=>({icon:key==='cash'?'fa-money-bill-wave':key==='card'?'fa-credit-card':key==='transfer'?'fa-building-columns':'fa-qrcode',label:paymentLabels[key]||key})),...features.map(([,icon,label])=>({icon,label}))];container.innerHTML=`${chips.length?`<div class="vl-profile-section-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${en?'Services and payment options':'Servicios y formas de pago'}</div><div class="vl-profile-chip-list flex flex-wrap gap-1.5">${chips.map(item=>`<span class="bg-violet-50 text-violet-800 border border-violet-100 rounded-full px-2.5 py-1 text-[9px] font-bold"><i class="fa-solid ${item.icon} mr-1"></i>${escapeHTML(item.label)}</span>`).join('')}</div>`:''}${phone||whatsapp||links.length?`<div class="vl-profile-section-title vl-profile-contact-title"><i class="fa-solid fa-address-card" aria-hidden="true"></i> ${en?'Contact and social media':'Contacto y redes sociales'}</div><div class="vl-profile-links flex flex-wrap gap-2 mt-3">${phone?`<a href="tel:${escapeHTML(phone.replace(/[^\d+]/g,''))}" class="bg-gray-100 text-gray-700 rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-solid fa-phone mr-1"></i>${en?'Call':'Llamar'}</a>`:''}${whatsapp?`<a href="https://wa.me/${whatsapp}" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 text-white rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>`:''}${links.map(item=>`<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="bg-violet-50 text-violet-800 rounded-lg px-3 py-2 text-[10px] font-black"><i class="${item.icon} mr-1"></i>${item.label}</a>`).join('')}</div>`:''}`;container.classList.remove('hidden');}
 
+        function showMobileMap() {
+            document.getElementById('mapa').classList.remove('show-place','vl192-selected-stop');
+            map?.invalidateSize({pan:false});
+            document.getElementById('mapa').scrollIntoView({block:'start'});
+        }
         window.handlePopupClick = function(index) {
             selectLocation(index);
             if (!window.matchMedia('(max-width: 767px)').matches) document.getElementById('mapPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -7899,7 +7934,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             currentLocationId = null;
             currentLocationIndex = -1;
             document.getElementById('mapPreviewCard').dataset.empty = 'true';
-            document.getElementById('mapa')?.classList.remove('vl192-selected-stop');
+            document.getElementById('mapa')?.classList.remove('vl192-selected-stop','show-place');
             for (const [id, value] of Object.entries({previewTitle: currentLang === 'en' ? 'Select a place on the map' : 'Selecciona un lugar en el mapa', previewDesc: currentLang === 'en' ? 'Choose a published place to see its details.' : 'Selecciona una parada publicada para consultar su información.', previewTag: 'Explora Loja', previewDish: '', previewHours: '', previewAddress: ''})) {
                 document.getElementById(id).textContent = value;
             }
@@ -7924,10 +7959,25 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             map?.closePopup();
         }
 
-        function selectLocation(index, shouldCenterMap = true, trackSelection = true) {
+        function selectLocation(index, shouldCenterMap = true, trackSelection = true, showDetails = false) {
             stopAudioGuide();
             const loc = locations[index];
             if(!loc) return;
+            if (trackSelection && (shouldCenterMap || showDetails)) {
+                const section=document.getElementById('mapa');
+                section.classList.add('show-place');
+                document.getElementById('previewMapLink').textContent=currentLang==='en'?'View on map':'Ver en el mapa';
+                if (matchMedia('(max-width:767px)').matches) {
+                    map?.closePopup?.();
+                    requestAnimationFrame(()=>{
+                        const card=document.getElementById('mapPreviewCard');
+                        if(card.getClientRects().length){
+                            card.focus({preventScroll:true});
+                            card.scrollIntoView({block:'start',behavior:'instant'});
+                        }
+                    });
+                }
+            }
             if (shouldCenterMap) window.VisitaLojaMobileBrowse?.open('mapa');
             currentLocationIndex = index;
             currentLocationId = loc.id || null;
@@ -8041,7 +8091,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             window.VisitaLojaMobileBrowse?.open('mapa');
             const section = document.getElementById('mapa');
             section?.classList.add('vl192-selected-stop');
-            selectLocation(index, false);
+            selectLocation(index, false, true, true);
             if (map) {
                 const coordinates=publicPlaceCoordinates(loc);
                 if (coordinates) {
@@ -8052,6 +8102,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 } else map.closePopup?.();
             }
             completeChabaquitoMission('mapa');
+            if (matchMedia('(max-width:767px)').matches) { map?.closePopup?.(); return; }
             const target = document.getElementById('mapCanvasShell') || section;
             target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         }
@@ -9724,7 +9775,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);if(!restoringPlaces){directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();}syncDirectoryCards();}
             else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
         }
-        const selected = rootFor(current);
+        if(current!=='mapa') document.getElementById('mapa')?.classList.remove('show-place');
+    const selected = rootFor(current);
         const home = current === 'inicio' || !selected;
         document.documentElement.classList.toggle('vl-portal-home', home && document.documentElement.classList.contains('vl-section-portal'));
         for (const root of roots()) {
@@ -9801,7 +9853,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         const url = new URL(link.href, location.href);
         if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
         let id;try { id = decodeURIComponent(url.hash.slice(1)); } catch { return; }
-        if (id === 'inicio' || rootFor(id)) { event.preventDefault(); open(id); }
+        if (id === 'inicio' || rootFor(id)) {
+      event.preventDefault();
+      if(id==='mapa' && current==='mapa' && media.matches) { showMobileMap(); return; }
+      open(id);
+    }
     }, true);
     function fromHash() {
         const previous = current;
