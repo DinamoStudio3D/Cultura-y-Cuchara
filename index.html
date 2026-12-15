@@ -518,6 +518,26 @@
 }
 #previewMapLink {display:none}
 </style>
+<style id="passport-tile">
+@layer vl-layout {
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a[href="#pasaporte"] {
+  background:#092b4c!important;
+  &>img {width:72%!important;left:auto!important;object-position:50% 40%!important}
+  &::before {background:linear-gradient(90deg,#092b4c 31%,#092b4ce0 46%,transparent 62%),linear-gradient(0deg,#041d3b99,transparent 52%)!important}
+  &>span {display:block!important;max-width:60%!important;padding:12px!important;align-self:center!important}
+  & strong {display:block!important;line-height:1.12!important}
+  & small {display:block;margin-top:6px;max-width:120px;text-wrap:balance}
+  & i {display:none!important}
+  @media(max-width:767px){
+   &>img {width:100%!important;object-position:50% 26%!important}
+   &::before {background:linear-gradient(0deg,#041d3b 0%,#041d3bc9 22%,transparent 53%)!important}
+   &>span {max-width:100%!important;padding:6px 3px!important;align-self:end!important;text-align:center!important}
+   & strong {font-size:clamp(11px,3.25vw,15px)!important;text-wrap:balance}
+   & small {display:none!important}
+  }
+ }
+}
+</style>
 </head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
