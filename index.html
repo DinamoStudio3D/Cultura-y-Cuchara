@@ -551,6 +551,25 @@
  }
 }
 </style>
+<style id="portal-loja-art">
+@layer vl-layout {
+ html.vl-alive-preview.vl-screen-portal body#body-content #inicio .vl-portal-grid>a:is([href="#categorias"],[href="#agenda"],[href="#multimedia"],[href="cantones.html"]) {
+  &>img {object-position:76% 50%!important}
+  &::before {background:linear-gradient(90deg,#071933cf,#07193396 36%,transparent 68%)!important}
+  &>span {display:block!important;padding:12px!important;align-self:center!important;max-width:52%!important}
+  & i {display:none!important}
+  & strong {display:block!important;font-size:clamp(15px,1.65vw,18px)!important;text-wrap:balance}
+  & small {display:block;margin-top:5px;text-wrap:balance;font-size:clamp(11px,1.25vw,13px)!important}
+  @media(max-width:767px){
+    &>img {object-position:80% 50%!important}
+    &>span {max-width:100%!important;align-self:end!important;padding:8px!important}
+    &::before {background:linear-gradient(0deg,#03152cf5,transparent 63%)!important}
+    & small {display:none!important}
+    & strong {font-size:14px!important}
+  }
+ }
+}
+</style>
 </head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
