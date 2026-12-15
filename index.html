@@ -4909,7 +4909,7 @@
                     const index = locations.findIndex(loc => String(loc.id) === String(selectedId));
                     if (index >= 0) selectLocation(index, false, false);
                     else clearCurrentLocation();
-                }
+                } else if(history.state?.vlMap?.place) window.VisitaLojaMobileBrowse?.restoreMapEntry();
                 categories=categories.filter(category=>!String(category.id+' '+category.name+' '+(category.nameEn||'')).toLowerCase().includes('motel'));
                 scheduleSubscriptionRefresh();
                 renderEverything();
@@ -5895,6 +5895,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const lojaLat = -3.9931;
             const lojaLng = -79.2042;
             document.getElementById('mapa')?.classList.remove('vl192-selected-stop','show-place');
+            window.VisitaLojaMobileBrowse?.saveMapEntry();
             clearSpotlightPin();
             if(map) { map.closePopup(); map.invalidateSize({ pan: false }); map.setView([lojaLat, lojaLng], 15, { animate: true }); }
             renderMapAndGrid();
@@ -7935,6 +7936,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function showMobileMap() {
             document.getElementById('mapa').classList.remove('show-place','vl192-selected-stop');
+            window.VisitaLojaMobileBrowse?.saveMapEntry();
             map?.invalidateSize({pan:false});
             document.getElementById('mapa').scrollIntoView({block:'start'});
         }
@@ -7984,7 +7986,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             stopAudioGuide();
             const loc = locations[index];
             if(!loc) return;
-            if (trackSelection && (shouldCenterMap || showDetails)) {
+            if ((trackSelection && shouldCenterMap) || showDetails) {
                 const section=document.getElementById('mapa');
                 section.classList.add('show-place');
                 document.getElementById('previewMapLink').textContent=currentLang==='en'?'View on map':'Ver en el mapa';
@@ -8008,7 +8010,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             videoButton.hidden=!window.VisitaLojaPlaceVideo?.eligible(loc,paidPlaceBenefits(loc));
             videoButton.querySelector('span').textContent=currentLang==='en'?'Meet this place on video':'Conoce este lugar en vídeo';
             if (trackSelection) trackBusinessEvent(loc.id,'view');
-            maybeShowPlacePromotion(loc);
+            if (!showDetails || trackSelection) maybeShowPlacePromotion(loc);
             window.VisitaLojaDigitalMenu.attach(document.getElementById('previewDigitalMenuBtn'),loc,db,currentLang);
             const restaurantMenu=restaurantMenuFor(loc),menuButton=document.getElementById('previewRestaurantMenuBtn');
             if(menuButton){menuButton.classList.toggle('hidden',!restaurantMenu);menuButton.classList.toggle('flex',!!restaurantMenu);const label=document.getElementById('previewRestaurantMenuLabel');if(label)label.textContent=currentLang==='en'?'View featured products':'Ver productos destacados';}renderCommerceActions(loc);
@@ -8104,6 +8106,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
             if(shouldCenterMap&&map){const coordinates=publicPlaceCoordinates(loc);if(coordinates)map.setView(coordinates,16,{animate:true,duration:0.5});else map.closePopup?.();}
             window.VisitaLojaMobilePlaces?.selection(loc.id, trackSelection);
+            if(trackSelection && (shouldCenterMap || showDetails)) window.VisitaLojaMobileBrowse?.saveMapEntry();
         }
 
         function simulateMapClick(index) {
@@ -9796,7 +9799,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);if(!restoringPlaces){directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();}syncDirectoryCards();}
             else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
         }
-        if(current!=='mapa') document.getElementById('mapa')?.classList.remove('show-place');
+        if(current!=='mapa') document.getElementById('mapa')?.classList.remove('show-place','vl192-selected-stop');
     const selected = rootFor(current);
         const home = current === 'inicio' || !selected;
         document.documentElement.classList.toggle('vl-portal-home', home && document.documentElement.classList.contains('vl-section-portal'));
@@ -9830,14 +9833,42 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             { opacity: 1 }
         ], { duration: 240, easing: 'ease-out' });
     }
+    // Remember the place per history entry, using its stable ID rather than its list position.
+    function saveMapEntry() {
+        if(current!=='mapa' || location.hash!=='#mapa') return;
+        const section=document.getElementById('mapa');
+        const place=section.classList.contains('show-place') ? currentLocationId : null;
+        history.replaceState({...history.state,vlMap:{place,from:placesReturn,
+            selected:!!place && section.classList.contains('vl192-selected-stop')}},'');
+    }
+    function resetUnselectedMap() {
+        if(current!=='mapa' || history.state?.vlMap?.place ||
+           document.getElementById('mapa').classList.contains('show-place')) return;
+        if(currentLocationId) clearCurrentLocation();
+    }
+    function restoreMapEntry() {
+        if(current!=='mapa') return false;
+        const entry=history.state?.vlMap;
+        const index=entry?.place ? locations.findIndex(loc=>String(loc.id)===String(entry.place)) : -1;
+        if(index<0) return false;
+        selectLocation(index,false,false,true);
+        const section=document.getElementById('mapa');
+        section.classList.toggle('vl192-selected-stop',!!entry.selected);
+        if(map){
+            const coords=publicPlaceCoordinates(locations[index]);
+            map.closePopup();
+            if(coords) map.setView(coords,Math.min(entry.selected?18:16,map.getMaxZoom()),{animate:false});
+        }
+        return true;
+    }
     let pageTransition;
     function open(id) {
         if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
         if (previous === id) return;
         if(['categorias','establecimientos'].includes(previous))placePositions.set(previous,window.scrollY||0);
-        if(id==='mapa'&&['categorias','establecimientos'].includes(previous))placesReturn=previous;
         restoringPlaces=previous==='mapa'&&id===placesReturn;
+        placesReturn=id==='mapa' && ['categorias','establecimientos'].includes(previous) ? previous : null;
         const returnButton=document.getElementById('previewReturnToPlaces');if(returnButton)returnButton.hidden=!placesReturn;
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const supported = !reduced && typeof document.startViewTransition === 'function';
@@ -9849,6 +9880,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             render();
             window.VisitaLojaMobilePlaces?.afterSectionChange(previous, id);
             if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+            if(id==='mapa') {
+                saveMapEntry();
+                requestAnimationFrame(resetUnselectedMap);
+            }
             const scrollTarget = id === 'inicio' ? document.getElementById('inicio') : main;
             if(restoringPlaces){const top=placePositions.get(id)||0;requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));}
             else scrollTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -9867,7 +9902,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             });
         } else update();
     }
-    window.VisitaLojaMobileBrowse = { open, returnToPlaces(){if(placesReturn)open(placesReturn);} };
+    window.VisitaLojaMobileBrowse = { open, saveMapEntry, restoreMapEntry, returnToPlaces(){if(placesReturn)open(placesReturn);} };
     document.addEventListener('click', event => {
         const link = event.target.closest('a[href]');
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -9888,13 +9923,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         else if (id === 'inicio' || rootFor(id)) current = id;
         else current = 'inicio';
         restoringPlaces=previous==='mapa'&&current===placesReturn;
+        const origin=current==='mapa' ? history.state?.vlMap?.from : null;
+        placesReturn=['categorias','establecimientos'].includes(origin) ? origin : null;
+        const backButton=document.getElementById('previewReturnToPlaces');
+        if(backButton) backButton.hidden=!placesReturn;
         if (previous !== current) window.VisitaLojaMobilePlaces?.beforeSectionChange(previous, current);
         render();
+        const restored=restoreMapEntry();
+        if(!restored && current==='mapa' && !history.state?.vlMap?.place) resetUnselectedMap();
         if (previous !== current) animateSection(current);
         if (previous !== current) window.VisitaLojaMobilePlaces?.afterSectionChange(previous, current);
         if ((media.matches || document.documentElement.classList.contains('vl-section-portal')) && id && rootFor(id)) {
             if(restoringPlaces)requestAnimationFrame(()=>window.scrollTo({top:placePositions.get(current)||0,behavior:'instant'}));
-            else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+            else if(!restored || !media.matches) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
         }
     }
     window.addEventListener('hashchange', fromHash);
