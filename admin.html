@@ -1838,7 +1838,31 @@ function renderPassportMerchantOptions(touristValue=document.getElementById('pas
 async function prepareExistingPassportRewardCodes(){const items=adminPassportCompletions.filter(item=>item.claimCode&&item.campaignId&&item.mode);if(!items.length){message(document.getElementById('passportMessage'),'No existen códigos para preparar.');return;}if(!confirm(`Se prepararán ${items.length} códigos del pasaporte. ¿Continuar?`))return;try{for(let offset=0;offset<items.length;offset+=400){const batch=db.batch();items.slice(offset,offset+400).forEach(item=>batch.set(passportRewardClaimCodesRef.doc(item.claimCode),{completionId:item.id,campaignId:item.campaignId,mode:item.mode,userId:item.userId||'',createdAt:item.completedAt||firebase.firestore.FieldValue.serverTimestamp()},{merge:true}));await batch.commit();}message(document.getElementById('passportMessage'),`${items.length} códigos preparados para los negocios.`,true);}catch(_){message(document.getElementById('passportMessage'),'No se pudieron preparar los códigos. Publica primero las reglas nuevas.');}}
 function passportCompletionDate(item){const value=item.completedAt?.toDate?item.completedAt.toDate():new Date(item.completedAt||0);return Number.isNaN(value.getTime())?'Fecha no disponible':value.toLocaleString('es-EC');}
 function renderPassportRedemptions(){const list=document.getElementById('passportRedemptionsList');if(!list)return;const search=(document.getElementById('passportClaimSearch')?.value||'').trim().toUpperCase(),items=currentPassportCompletionItems().filter(item=>!search||String(item.claimCode||item.id).toUpperCase().includes(search));list.innerHTML=items.length?items.map(item=>{const delivered=item.status==='delivered',code=escapeAdminHtml(item.claimCode||`LEGACY-${item.id.slice(-6).toUpperCase()}`),mode=item.mode==='turista'?'Turista':'Lojano';return`<article class="border ${delivered?'border-violet-500/30 bg-violet-500/10':'border-amber-500/30 bg-amber-500/10'} rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"><div><div class="flex flex-wrap items-center gap-2"><strong class="tracking-widest text-lg">${code}</strong><span class="text-[10px] font-black uppercase rounded-full px-2 py-1 ${delivered?'bg-violet-500/20 text-violet-200':'bg-amber-500/20 text-amber-200'}">${delivered?'Entregado':'Pendiente'}</span></div><p class="text-xs text-gray-400 mt-1">${mode}${item.rewardSnapshot?.title?' · '+escapeAdminHtml(item.rewardSnapshot.title):''} · Completado: ${escapeAdminHtml(passportCompletionDate(item))}</p>${delivered?`<p class="text-[10px] text-violet-200 mt-1">Entregado ${escapeAdminHtml(item.deliveredAt?.toDate?item.deliveredAt.toDate().toLocaleString('es-EC'):'')}</p>`:''}</div><button type="button" onclick="markPassportReward('${escapeAdminHtml(item.id)}','${delivered?'pending':'delivered'}')" class="${delivered?'border border-gray-600 text-gray-300':'bg-emerald-500 text-black'} rounded-lg px-4 py-2 text-xs font-black">${delivered?'<i class="fa-solid fa-rotate-left mr-1"></i>Reabrir':'<i class="fa-solid fa-gift mr-1"></i>Marcar entregado'}</button></article>`;}).join(''):'<p class="text-sm text-gray-500 border border-dashed border-gray-700 rounded-xl p-5 text-center">No hay canjes que coincidan con esta búsqueda.</p>';}
-async function markPassportReward(id,status){const item=adminPassportCompletions.find(entry=>entry.id===id);if(!item)return;if(status==='delivered'&&!confirm(`¿Confirmas que entregaste el premio del código ${item.claimCode||id}?`))return;try{await passportCompletionsRef.doc(id).update({status,deliveredAt:status==='delivered'?firebase.firestore.FieldValue.serverTimestamp():firebase.firestore.FieldValue.delete(),deliveredBy:status==='delivered'?auth.currentUser.email:firebase.firestore.FieldValue.delete()});}catch(error){message(document.getElementById('passportMessage'),error.code==='permission-denied'?'Firestore no permitió actualizar este canje.':'No se pudo actualizar la entrega.');}}
+async function markPassportReward(id,status){
+    const item=adminPassportCompletions.find(entry=>entry.id===id);
+    if(!item || !['pending','delivered'].includes(status))return;
+    const delivering=status==='delivered',expected=delivering?'pending':'delivered';
+    const promptText=delivering?'¿Confirmas que entregaste el premio del código '+(item.claimCode||id)+'?':
+        '¿Reabrir el canje '+(item.claimCode||id)+'? El premio volverá a estar disponible para entrega.';
+    if(!confirm(promptText))return;
+    const ref=passportCompletionsRef.doc(id);
+    try{
+        await db.runTransaction(async tx=>{
+            const snap=await tx.get(ref);
+            const live=snap.exists?snap.data():null;
+            if(!live || live.status!==expected || (live.claimCode||'')!==(item.claimCode||'') ||
+                (!delivering && (live.deliveredBy!==item.deliveredBy ||
+                  live.deliveredAt?.toMillis?.()!==item.deliveredAt?.toMillis?.())))throw new Error('claim-changed');
+            const fields=firebase.firestore.FieldValue;
+            tx.update(ref,{status,deliveredAt:delivering?fields.serverTimestamp():fields.delete(),
+                deliveredBy:delivering?auth.currentUser.email:fields.delete()});
+        });
+    }catch(error){
+        const text=error.message==='claim-changed'?'El canje cambió. Revisa el estado actualizado antes de continuar.':
+            error.code==='permission-denied'?'Firestore no permitió actualizar este canje.':'No se pudo actualizar la entrega.';
+        message(document.getElementById('passportMessage'),text);
+    }
+}
 
 const PLAN_SERVICE_CATALOG=[
  {key:'logoPin',icon:'fa-location-dot',label:'Logo en el mapa'},
