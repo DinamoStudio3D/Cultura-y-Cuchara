@@ -26,7 +26,10 @@ function metadata(x){
  const headline=title+" | "+label+" en "+locality+" | VisitaLoja.com";
  const canonical=BASE+"/parada/"+encodeURIComponent(slug(x.slug||x.title||x.id));
  const address=clean(pick(x,"address"));
- const details=clean(pick(x,"desc"))||[clean(pick(x,"dish")),address,clean(pick(x,"hours"))].filter(Boolean).join(" · ");
+ const story=clean(pick(x,"desc")).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu," ").replace(/\s+/g," ").trim();
+ const start=story.search(/\b(?:Descubre|Disfruta|Encuentra|Visita|Prueba|Conoce)\b/i);
+ const intro=start>0&&start<120&&slug(story.slice(0,start)).includes(slug(title))?story.slice(start):story;
+ const details=intro||[clean(pick(x,"dish")),address,clean(pick(x,"hours"))].filter(Boolean).join(" · ");
  const summary=title+" · "+label+" en "+locality+". "+(details||"Conoce esta parada y consulta cómo llegar en VisitaLoja.");
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
  let image=BASE+"/visita-loja-compartir.png";
