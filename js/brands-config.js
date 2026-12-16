@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const initialPartners=[{name:'Prefectura de Loja',image:'https://i.imgur.com/5AUlBxH.png',href:''},
- {name:"Marca aliada de VisitaLoja",image:'https://i.imgur.com/0hPDERn.png',href:''}];
+ {name:"Cámara de Emprendedores de Loja",image:'https://i.imgur.com/0hPDERn.png',href:''}];
 function https(value){
  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
 }
