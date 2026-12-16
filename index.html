@@ -2,7 +2,15 @@
 <html lang="es" class="scroll-smooth vl-alive-preview">
 <head>
     <meta name="google-site-verification" content="_LduSu1kIJq6vx_CBaNcBBa93jtlFsUqhSZKMdrnNmw" />
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><style id="sponsor-grid">@layer sponsor-layout {
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;min-width:0!important}
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado .sponsor-static{display:flex!important}
+
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-showcase__slots{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-showcase__slots li>:is(a,.sponsor-static){display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:10px 4px!important;gap:6px!important;height:100%!important;min-height:108px!important;background:white!important;border:1px solid #dfe8f0!important;border-radius:14px!important;box-sizing:border-box!important;text-align:center!important}
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-showcase__slots strong{font-size:14px!important;color:#10385d!important;-webkit-text-fill-color:#10385d!important;overflow-wrap:anywhere!important}
+html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-showcase__slots img{width:95%!important;max-width:132px!important;height:64px!important;object-fit:contain!important}
+}</style>
     <script>
     // Legacy printed QR links must leave the homepage before branding or media load.
     (()=>{const params=new URLSearchParams(location.search);if(!params.has('qr')||params.has('checkin'))return;document.documentElement.style.visibility='hidden';const target=new URL('/qr.html',location.origin);target.searchParams.set('qr',params.get('qr')||'');location.replace(target.href);})();
@@ -1281,16 +1289,16 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
     </section>
 
     <!-- Map Section -->
-    <section id="banco-de-loja-destacado" class="vl-bank-spotlight" data-vl-surface="dark" aria-labelledby="vl-sponsor-showcase-title">
+    <section style="display:block!important" id="banco-de-loja-destacado" class="vl-bank-spotlight" data-vl-surface="dark" aria-labelledby="vl-sponsor-showcase-title">
         <header class="vl-sponsor-showcase__heading">
             <p>Patrocinadores de VisitaLoja</p>
             <h2 id="vl-sponsor-showcase-title">Marcas que impulsan Loja</h2>
         </header>
         <ul class="vl-sponsor-showcase__slots" aria-label="Espacios de patrocinio">
             <li><a href="/banco-de-loja.html"><img src="/banco-de-loja.png" alt="" width="256" height="213" loading="lazy"><strong>Banco de Loja</strong><span>Sector financiero <span aria-hidden="true">↗</span></span></a></li>
-            <li><div><span class="vl-sponsor-showcase__number" aria-hidden="true">02</span><strong>Espacio 2</strong><span>Marca por definir</span></div></li>
-            <li><div><span class="vl-sponsor-showcase__number" aria-hidden="true">03</span><strong>Espacio 3</strong><span>Marca por definir</span></div></li>
-            <li><div><span class="vl-sponsor-showcase__number" aria-hidden="true">04</span><strong>Espacio 4</strong><span>Marca por definir</span></div></li>
+            <li><section class="sponsor-static"><img src="/ile.png" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Grupo ILE</strong></section></li>
+            <li><section class="sponsor-static"><img src="/netplus.png" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Nettplus</strong></section></li>
+            <li><section class="sponsor-static"><img src="https://i.imgur.com/QflCUU9.jpeg" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Racing Moto</strong></section></li>
         </ul>
         <article class="vl-bank-spotlight__card" aria-labelledby="vl-bank-spotlight-title">
             <picture class="vl-bank-spotlight__visual">
@@ -9464,8 +9472,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
 </script>
 <script src="js/events-spotlight.js?v=2"></script>
 <script src="js/events-billboard.js?v=5"></script>
-<script src="js/brands-config.js?v=3"></script>
-<script src="js/registered-brands.js?v=8"></script>
+<script src="js/brands-config.js?v=4"></script>
+<script src="js/registered-brands.js?v=9"></script>
 <script src="js/mobile-photo-layout-preview.js?v=1"></script>
 <script src="js/promo-dialog.js?v=1"></script>
 <script src="js/video-gallery-model.js?v=1"></script>
