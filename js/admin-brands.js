@@ -5,7 +5,33 @@ let places=[],draft=model.normalize(),saved=model.normalize(),revision=0,dirty=f
 const status=text=>{el('brandsStatus').textContent=text;};
 function mark(value){dirty=value;if(typeof setAdminUnsavedChanges==='function')setAdminUnsavedChanges(value);}
 function read(){for(const[k,id]of Object.entries(fields)){const f=el(id);draft[k]=f.type==='checkbox'?f.checked:f.value;}draft=model.normalize(draft);}
-function fill(){for(const[k,id]of Object.entries(fields)){const f=el(id);if(f.type==='checkbox')f.checked=draft[k];else f.value=draft[k];}rows();preview();}
+let editing=-1;
+const partnerFields=['partnerName','partnerImage','partnerHref'];
+function resetPartner(){
+ editing=-1;partnerFields.forEach(id=>el(id).value='');el('partnerAdd').textContent='Agregar marca';el('partnerCancel').hidden=true;el('partnerNotice').textContent='';
+}
+function partnerRows(){
+ const list=el('partnerList');list.replaceChildren();
+ draft.partners.forEach((p,index)=>{
+  const row=document.createElement('div'),name=document.createElement('strong');
+  row.className='flex flex-wrap gap-3 items-center';name.textContent=p.name;name.style.overflowWrap='anywhere';
+  row.append(name,button('Editar','Editar '+p.name,()=>{
+   editing=index;[p.name,p.image,p.href].forEach((v,i)=>el(partnerFields[i]).value=v);
+   el('partnerAdd').textContent='Aplicar cambios';el('partnerCancel').hidden=false;el('partnerName').focus();
+  }),button('Quitar','Quitar '+p.name,()=>{
+   draft.partners.splice(index,1);resetPartner();partnerRows();mark(true);preview();
+  }));list.append(row);
+ });
+}
+el('partnerCancel').onclick=resetPartner;
+el('partnerAdd').onclick=()=>{
+ const [name,image,href]=partnerFields.map(id=>el(id).value.trim());
+ const partner=model.normalize({partners:[{name,image,href}]}).partners[0],notice=el('partnerNotice');
+ if(!partner||(href&&!partner.href)){notice.textContent='Revisa el nombre y los enlaces HTTPS.';return;}
+ if(draft.partners.some((p,i)=>i!==editing&&(p.image===partner.image||p.name.toLowerCase()===name.toLowerCase()))){notice.textContent='Esta marca o logo ya está en la lista.';return;}
+ draft.partners[editing<0?draft.partners.length:editing]=partner;resetPartner();partnerRows();mark(true);preview();notice.textContent='Guarda el carrusel para publicar los cambios.';
+};
+function fill(){resetPartner();partnerRows();for(const[k,id]of Object.entries(fields)){const f=el(id);if(f.type==='checkbox')f.checked=draft[k];else f.value=draft[k];}rows();preview();}
 function preview(){root.VisitaLojaRegisteredBrands.render(places,{host:el('registeredBrands'),config:draft,open:id=>{if(typeof editAdminPlace==='function'){if(showAdminModule('places')!==false)editAdminPlace(id);}}});el('brandsPreviewEmpty').hidden=!el('registeredBrands').hidden;}
 function ordered(){const rank=new Map(draft.orderIds.map((id,i)=>[id,i]));return places.filter(p=>model.eligible(p)).map((p,i)=>({p,i})).sort((a,b)=>(rank.get(String(a.p.id))??100000+a.i)-(rank.get(String(b.p.id))??100000+b.i)).map(x=>x.p);}
 function selected(id){return draft.mode==='all'?!draft.excludedIds.includes(id):draft.selectedIds.includes(id);}
@@ -28,9 +54,9 @@ for(const id of Object.values(fields))el(id).addEventListener('input',()=>{read(
 el('brandsSearch').addEventListener('input',rows);
 el('brandsSelectAll').addEventListener('click',()=>{ordered().forEach(p=>choose(String(p.id),true));mark(true);rows();preview();});
 el('brandsSelectNone').addEventListener('click',()=>{ordered().forEach(p=>choose(String(p.id),false));mark(true);rows();preview();});
-el('brandsDefaults').addEventListener('click',()=>{draft=model.normalize();mark(true);fill();status('Opciones restablecidas en la vista previa. Guarda para aplicarlas.');});
+el('brandsDefaults').addEventListener('click',()=>{draft=model.normalize({partners:draft.partners});mark(true);fill();status('Opciones restablecidas en la vista previa. Guarda para aplicarlas.');});
 el('brandsReload').addEventListener('click',async()=>{if(dirty&&!confirm('¿Descartar los cambios sin guardar?'))return;if(!ref)return;try{const s=await ref.get({source:'server'}),data=s.exists?s.data():{};saved=model.normalize(data);revision=Number(data.revision)||0;ready=true;discard();available();status('Configuración recargada.');}catch{status('No se pudo recargar. Conservamos tus cambios.');}});
-form.addEventListener('submit',async event=>{event.preventDefault();if(!ready||!placesReady||saving||!ref)return;read();if(!draft.title){status('Escribe el título en español.');el('brandsTitle').focus();return;}const expected=revision,data=model.normalize(draft),database=ref.firestore;
+form.addEventListener('submit',async event=>{event.preventDefault();if(!ready||!placesReady||saving||!ref)return;if(partnerFields.some(id=>el(id).value.trim())){el("partnerNotice").textContent="Aplica los cambios de la marca antes de guardar.";el("partnerAdd").focus();return;}read();if(!draft.title){status('Escribe el título en español.');el('brandsTitle').focus();return;}const expected=revision,data=model.normalize(draft),database=ref.firestore;
  saving=true;available();status('Guardando…');
  try{await database.runTransaction(async tx=>{const current=await tx.get(ref);if((Number(current.data()?.revision)||0)!==expected)throw new Error('conflict');tx.set(ref,{...data,revision:expected+1,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.email||auth.currentUser.uid});});saved=data;revision=expected+1;mark(false);status('Configuración guardada. La franja de la web se actualiza automáticamente.');if(typeof recordAdminAudit==='function')recordAdminAudit('brands.configure','registeredBrands','Configuración del carrusel de paradas').catch(()=>{});}
  catch(error){status(error.message==='conflict'?'Otro administrador cambió la configuración. Recarga para revisar antes de guardar.':error.code==='permission-denied'?'No tienes permiso para guardar esta configuración.':'No se pudo guardar. Tus cambios siguen en la vista previa.');}
