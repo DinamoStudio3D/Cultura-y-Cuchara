@@ -9,10 +9,9 @@
     </script>
     <script>
         const fiavlProgramPath = '/programacion-fiavl-2026';
-        const fiavlProgramPage = location.pathname.replace(/\/$/, '') === fiavlProgramPath;
-        const fiavlPreviewRequested = new URLSearchParams(location.search).get('fiavl2026') === 'preview';
-        if (fiavlProgramPage) document.documentElement.classList.add('fiavl-program-page');
-        else if (fiavlPreviewRequested && location.hash === '#festival-agenda') location.replace(fiavlProgramPath);
+        const fiavlProgramPage = false;
+        if(location.pathname.replace(/\/$/,'') === fiavlProgramPath) location.replace('/#agenda');
+        else if(['#fiavl','#festival-live','#festival-agenda'].includes(location.hash)) history.replaceState(null,'','#agenda');
     </script>
     <style>
         body.vl-fiavl-visible :is(#webMascot,#webMascotRestore,#accountFloatingInvite),
@@ -588,7 +587,6 @@
       &>i{display:none!important}
       &::before{content:'';display:block;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background-color:#dfedff!important;background-repeat:no-repeat;background-position:center;background-size:27px}
       &::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M12%202a10%2010%200%201%200%20.1%200%22%2F%3E%3Cpath%20d%3D%22M16%208l-3%206-6%203%203-6Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
-&[href="#festival-live"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%205h20v14H2zM8%2022h8%22%2F%3E%3Cpath%20d%3D%22M10%209l5%203-5%203Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#patrocinadores"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M8%204H3q0%209%206%209M16%204h5q0%209-6%209M12%2016v5M7%2021h10%22%2F%3E%3Cpath%20d%3D%22M7%203h10v7q-1%206-5%206T7%2010Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#tendencia"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2018l7-7%204%204%209-10%22%2F%3E%3Cpath%20d%3D%22M15%205h7v7%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23d87508%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#historias"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M12%206Q7%203%202%204v14q6-1%2010%202V6%22%2F%3E%3Cpath%20d%3D%22M12%206q5-3%2010-2v14q-6-1-10%202Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
@@ -598,7 +596,6 @@
 &[data-mobile-route]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6%2016a3%203%200%201%200%20.1%200M9%2019h9a3%203%200%200%200%200-6H6a3%203%200%200%201%200-6h4%22%2F%3E%3Cpath%20d%3D%22M17%2012q-9-9%200-10%209%201%200%2010ZM17%206v.1%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23d87508%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="tienda.html"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M4%208h16l1%2013H3zM8%2010V6a4%204%200%200%201%208%200v4%22%2F%3E%3Cpath%20d%3D%22M9%2014q3%205%206%200%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23d87508%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="cantones.html"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2019l9-15%209%2015ZM14%209l3-4%206%2014h-3%22%2F%3E%3Cpath%20d%3D%22M7%2011l4-7%204%207-4-1Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
-&[href="#fiavl"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M5%203v19M2%2022h6%22%2F%3E%3Cpath%20d%3D%22M5%204c6-5%2010%205%2016%200v10c-6%205-10-5-16%200Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#especias"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2%2013h20M8%2020h8M8%209q-3-2%200-5M13%209q-3-2%200-6M18%209q-3-2%200-5%22%2F%3E%3Cpath%20d%3D%22M3%2013q1%207%209%207t9-7Z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#podcast"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M5%2011a7%207%200%200%200%2014%200M12%2018v4M8%2022h8%22%2F%3E%3Cpath%20d%3D%22M9%206a3%203%200%200%201%206%200v5a3%203%200%200%201-6%200z%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23074e98%22%2F%3E%3C%2Fsvg%3E")!important}
 &[href="#loja-tiempo"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23074e98%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3%2010a9%209%200%201%201%202%208M3%204v6h6%22%2F%3E%3Cpath%20d%3D%22M12%207v6l4%202%22%20fill%3D%22%23ffc454%22%20stroke%3D%22%23d87508%22%2F%3E%3C%2Fsvg%3E")!important}
@@ -685,10 +682,6 @@
                 <a href="#mapa" class="hover:text-brandGold transition-colors" data-i18n="menuMap">El Mapa</a>
                 <a href="#categorias" class="hover:text-brandGold transition-colors" data-i18n="menuRoute">La Ruta</a>
                 <a href="#emprendedores" class="hover:text-brandGold transition-colors" data-i18n="menuEntrepreneurs">Emprendedores</a>
-                <a href="#fiavl" class="hover:text-brandGold transition-colors flex items-center gap-1.5 text-brandGold font-bold">
-                    <i class="fa-solid fa-masks-theater text-base"></i>
-                    <span>FIAVL 2026</span>
-                </a>
                 <a href="#loja-tiempo" class="hover:text-brandGold transition-colors" data-i18n="menuTime">Loja en el Tiempo</a>
                 <a href="#postales" class="hover:text-brandGold transition-colors" data-i18n="menuPostcards">Postales</a>
                 <a href="#pasaporte" class="hover:text-brandGold transition-colors relative">
@@ -716,7 +709,7 @@
 <div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-0" onclick="vl29ToggleMenu(this)"><span>Descubrir</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-0" class="vl29-dropdown" hidden><a href="#categorias">Categorías turísticas</a><a href="cantones.html">Cantones de Loja</a><a href="#loja-en-video" data-video-gallery-link hidden>Loja en video</a><a href="#categorias" onclick="openCategoryList('turismo')">Atractivos turísticos</a></div></div>
 <div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-1" onclick="vl29ToggleMenu(this)"><span>Explorar</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-1" class="vl29-dropdown" hidden><a href="#mapa">Mapa interactivo</a><a href="#categorias">Establecimientos</a><a href="#mapa" onclick="filterMapGroup('food')">Gastronomía</a><a href="#mapa" onclick="filterMapGroup('stay')">Hoteles y alojamientos</a></div></div>
 <div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-2" onclick="vl29ToggleMenu(this)"><span>Experiencias</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-2" class="vl29-dropdown" hidden><a href="#misiones">Misiones de Chabaquito</a><a href="#pasaporte">Pasaporte turístico</a><button type="button" onclick="vl29CloseMenus();openSavedPlaces()">Mis favoritos</button><button type="button" onclick="vl29CloseMenus();openModal('itineraryModal')">Mis rutas</button></div></div>
-<div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-3" onclick="vl29ToggleMenu(this)"><span>Eventos</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-3" class="vl29-dropdown" hidden><a href="#agenda">Agenda turística</a><a href="#fiavl">Festival FIAVL</a></div></div>
+<div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-3" onclick="vl29ToggleMenu(this)"><span>Eventos</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-3" class="vl29-dropdown" hidden><a href="#agenda">Agenda turística</a></div></div>
 <div class="vl29-nav-group"><button type="button" aria-expanded="false" aria-controls="vl29-group-4" onclick="vl29ToggleMenu(this)"><span>Más</span><i class="fa-solid fa-chevron-down"></i></button><div id="vl29-group-4" class="vl29-dropdown" hidden><a href="#loja-tiempo">Loja en el Tiempo</a><a href="#postales">Postales</a><a href="#emprendedores">Emprendedores</a><a href="tienda.html">Tienda</a><a href="sumar-negocio.html">Sumar mi negocio</a><button type="button" onclick="vl29CloseMenus();openAccountModal()">Ingresar / Mi cuenta</button></div></div>
 </div>
 <div class="vl28-nav-actions"><button type="button" class="vl28-route-button" onclick="openModal('itineraryModal')"><i class="fa-solid fa-route"></i> Mi ruta</button><button type="button" class="vl29-account" onclick="openAccountModal()" aria-label="Ingresar o abrir mi cuenta"><i class="fa-solid fa-circle-user"></i><span>Ingresar</span></button></div>
@@ -728,7 +721,7 @@
 
         <!-- Single Responsive Mobile / Tablet Dropdown Menu -->
         <div id="mobileMenu" class="hidden 2xl:hidden pt-4 pb-4 border-t border-gray-800 mt-3 glass-nav px-4">
-            <div class="vl29-mobile-groups mb-3"><a href="#inicio" onclick="toggleMobileMenu()" class="vl29-mobile-home">Inicio</a><details class="vl29-mobile-section"><summary>Descubrir</summary><div class="vl29-mobile-items"><a href="#categorias" onclick="toggleMobileMenu()">Categorías turísticas</a><a href="cantones.html" onclick="toggleMobileMenu()">Cantones de Loja</a><a href="#loja-en-video" data-video-gallery-link hidden onclick="toggleMobileMenu()">Loja en video</a><a href="#categorias" onclick="openCategoryList('turismo');toggleMobileMenu()">Atractivos turísticos</a></div></details><details class="vl29-mobile-section"><summary>Explorar</summary><div class="vl29-mobile-items"><a href="#mapa" onclick="toggleMobileMenu()">Mapa interactivo</a><a href="#categorias" onclick="toggleMobileMenu()">Establecimientos</a><a href="#mapa" onclick="filterMapGroup('food');toggleMobileMenu()">Gastronomía</a><a href="#mapa" onclick="filterMapGroup('stay');toggleMobileMenu()">Hoteles y alojamientos</a></div></details><details class="vl29-mobile-section"><summary>Experiencias</summary><div class="vl29-mobile-items"><a href="#misiones" onclick="toggleMobileMenu()">Misiones de Chabaquito</a><a href="#pasaporte" onclick="toggleMobileMenu()">Pasaporte turístico</a><button type="button" onclick="toggleMobileMenu();openSavedPlaces()">Mis favoritos</button><button type="button" onclick="openModal('itineraryModal');toggleMobileMenu()">Mis rutas</button></div></details><details class="vl29-mobile-section"><summary>Eventos</summary><div class="vl29-mobile-items"><a href="#agenda" onclick="toggleMobileMenu()">Agenda turística</a><a href="#fiavl" onclick="toggleMobileMenu()">Festival FIAVL</a></div></details><details class="vl29-mobile-section"><summary>Más</summary><div class="vl29-mobile-items"><a href="#loja-tiempo" onclick="toggleMobileMenu()">Loja en el Tiempo</a><a href="#postales" onclick="toggleMobileMenu()">Postales</a><a href="#emprendedores" onclick="toggleMobileMenu()">Emprendedores</a><a href="tienda.html" onclick="">Tienda</a><a href="sumar-negocio.html" onclick="">Sumar mi negocio</a><button type="button" onclick="openAccountModal();toggleMobileMenu()">Ingresar / Mi cuenta</button></div></details></div>
+            <div class="vl29-mobile-groups mb-3"><a href="#inicio" onclick="toggleMobileMenu()" class="vl29-mobile-home">Inicio</a><details class="vl29-mobile-section"><summary>Descubrir</summary><div class="vl29-mobile-items"><a href="#categorias" onclick="toggleMobileMenu()">Categorías turísticas</a><a href="cantones.html" onclick="toggleMobileMenu()">Cantones de Loja</a><a href="#loja-en-video" data-video-gallery-link hidden onclick="toggleMobileMenu()">Loja en video</a><a href="#categorias" onclick="openCategoryList('turismo');toggleMobileMenu()">Atractivos turísticos</a></div></details><details class="vl29-mobile-section"><summary>Explorar</summary><div class="vl29-mobile-items"><a href="#mapa" onclick="toggleMobileMenu()">Mapa interactivo</a><a href="#categorias" onclick="toggleMobileMenu()">Establecimientos</a><a href="#mapa" onclick="filterMapGroup('food');toggleMobileMenu()">Gastronomía</a><a href="#mapa" onclick="filterMapGroup('stay');toggleMobileMenu()">Hoteles y alojamientos</a></div></details><details class="vl29-mobile-section"><summary>Experiencias</summary><div class="vl29-mobile-items"><a href="#misiones" onclick="toggleMobileMenu()">Misiones de Chabaquito</a><a href="#pasaporte" onclick="toggleMobileMenu()">Pasaporte turístico</a><button type="button" onclick="toggleMobileMenu();openSavedPlaces()">Mis favoritos</button><button type="button" onclick="openModal('itineraryModal');toggleMobileMenu()">Mis rutas</button></div></details><details class="vl29-mobile-section"><summary>Eventos</summary><div class="vl29-mobile-items"><a href="#agenda" onclick="toggleMobileMenu()">Agenda turística</a></div></details><details class="vl29-mobile-section"><summary>Más</summary><div class="vl29-mobile-items"><a href="#loja-tiempo" onclick="toggleMobileMenu()">Loja en el Tiempo</a><a href="#postales" onclick="toggleMobileMenu()">Postales</a><a href="#emprendedores" onclick="toggleMobileMenu()">Emprendedores</a><a href="tienda.html" onclick="">Tienda</a><a href="sumar-negocio.html" onclick="">Sumar mi negocio</a><button type="button" onclick="openAccountModal();toggleMobileMenu()">Ingresar / Mi cuenta</button></div></details></div>
             
             <div class="flex items-center justify-between py-2 border-t border-gray-800">
                 <span class="text-xs text-gray-400">Idioma / Language:</span>
@@ -1338,9 +1331,6 @@
                     <button type="button" onclick="centerOnLoja()" class="bg-white text-brandDark px-3 py-2.5 rounded-full shadow-xl hover:bg-gray-100 transition text-xs font-bold flex items-center gap-1.5 border border-gray-300" title="Centrar mapa en Loja">
                         <i class="fa-solid fa-crosshairs text-brandGold"></i> <span data-i18n="btnCenter">Centrar Loja</span>
                     </button>
-                    <button id="festivalMapToggle" aria-pressed="true" aria-label="Mostrar u ocultar eventos FIAVL" type="button" onclick="toggleFestivalMapMarkers()" class="bg-fuchsia-600 text-white px-3 py-2.5 rounded-full shadow-xl hover:bg-fuchsia-500 transition text-xs font-bold flex items-center gap-1.5 border border-fuchsia-300" title="Mostrar u ocultar eventos FIAVL">
-                        <i class="fa-solid fa-masks-theater"></i> <span>FIAVL</span>
-                    </button>
                     <button type="button" id="generalEventsMapToggle" onclick="toggleGeneralEventMarkers()" aria-pressed="true" class="bg-orange-600 text-white rounded-full px-3 py-2.5 text-xs font-bold shadow-lg border border-white/20">📅 Eventos: visibles</button>
                 </div>
             </div>
@@ -1609,7 +1599,7 @@
                     Crea tu Postal <span class="text-brandGold">Visita Loja</span>
                 </h2>
                 <p class="text-gray-600 text-xs sm:text-sm mt-2 max-w-2xl mx-auto leading-relaxed" data-i18n="postcardDesc">
-                    Sube tu foto, escoge tu marco favorito (FIAVL 2026, Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.
+                    Sube tu foto, escoge tu marco favorito (Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.
                 </p>
             </div>
 
@@ -1649,7 +1639,7 @@
                         <label><span data-i18n="pcOutput">Formato de los marcos Visita Loja</span><select id="postcardOutputFormat" onchange="postcardOutputFormat=this.value;renderPostcardPreview()" disabled><option value="story" data-i18n="pcStory">Historia · 9:16</option><option value="portrait" data-i18n="pcPortrait">Publicación · 4:5</option><option value="square" data-i18n="pcSquare">Cuadrado · 1:1</option></select></label>
                         <label><span data-i18n="pcFit">Encuadre</span><select id="postcardPhotoFit" onchange="setPostcardPhotoFit(this.value)"><option value="cover" data-i18n="pcCover">Llenar el marco</option><option value="contain" data-i18n="pcContain">Mostrar foto completa</option></select></label>
                         <label><span data-i18n="pcMood">Ambiente</span><select id="postcardFilterSelect" onchange="setPostcardFilter(this.value)"><option value="none" data-i18n="pcNatural">Natural</option><option value="sunset" data-i18n="pcWarm">Atardecer cálido</option><option value="sepia" data-i18n="pcSepia">Recuerdo sepia</option><option value="teatro" data-i18n="pcMono">Blanco y negro</option></select></label>
-                        <label><span data-i18n="pcStamp">Sello decorativo</span><select id="postcardStickerSelect" onchange="setPostcardSticker(this.value)"><option value="none" data-i18n="pcNoStamp">Sin sello</option><option value="cepa" selected data-i18n="pcTradition">Tradición lojana</option><option value="fiavl" data-i18n="pcArts">Artes vivas</option><option value="cafe" data-i18n="pcCoffee">Ruta del café</option><option value="centinela" data-i18n="pcFrontier">Centinela del Sur</option></select></label>
+                        <label><span data-i18n="pcStamp">Sello decorativo</span><select id="postcardStickerSelect" onchange="setPostcardSticker(this.value)"><option value="none" data-i18n="pcNoStamp">Sin sello</option><option value="cepa" selected data-i18n="pcTradition">Tradición lojana</option><option value="cafe" data-i18n="pcCoffee">Ruta del café</option><option value="centinela" data-i18n="pcFrontier">Centinela del Sur</option></select></label>
                     </div><div class="vl167-transform-actions"><button type="button" onclick="rotatePostcardPhoto()"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="pcRotate">Girar foto 90°</span></button><button type="button" id="postcardMirrorButton" aria-pressed="false" onclick="mirrorPostcardPhoto()"><i class="fa-solid fa-arrows-left-right"></i> <span data-i18n="pcMirror">Foto en espejo</span></button></div><p data-i18n="pcOriginal">Los ajustes cambian tu postal; tu fotografía original se conserva.</p></fieldset>
                     <label class="flex items-center gap-3 text-sm font-bold"><input id="postcardShowTextsToggle" type="checkbox" checked onchange="postcardShowTexts=this.checked;renderPostcardPreview()"> <span data-i18n="pcShowText">Mostrar mi nombre, lugar y frase</span></label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1699,170 +1689,6 @@
         </div>
     </section>
 
-    <!-- FIAVL 2026 Section -->
-    <section id="fiavl" data-vl-surface="dark" class="py-16 lg:py-24 px-4 md:px-8 lg:px-12 bg-gradient-to-b from-[#161616] via-brandDark to-[#191919] text-white border-t border-b border-brandGold/30 relative overflow-hidden reveal">
-        <div class="absolute -top-32 -right-32 w-96 h-96 bg-brandGold/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div id="fiavlProgramHeader" hidden>
-                <a href="/">VisitaLoja.com</a>
-                <h1>Programación FIAVL 2026</h1>
-                <p>12 al 22 de noviembre · Loja, Ecuador</p>
-                <div id="fiavlProgramActions">
-                    <a href="/#mapa">Ver mapa interactivo</a>
-                    <button type="button" onclick="shareFiavlProgram()">Compartir programación</button>
-                </div>
-                <p id="fiavlShareStatus" role="status"></p>
-                <input id="fiavlShareUrl" type="url" readonly hidden aria-label="Enlace directo a la programación">
-            </div>
-            <div id="fiavlOverview" class="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
-                <div class="w-full lg:w-1/2 text-center lg:text-left flex flex-col items-center lg:items-start">
-                    
-                    <!-- Imagen destacada grandecita con halo dorado y efecto flotante -->
-                    <div class="relative group mb-6">
-                        <div class="absolute -inset-3 bg-gradient-to-r from-brandGold via-amber-500 to-orange-600 rounded-3xl blur-2xl opacity-40 group-hover:opacity-75 transition duration-700 animate-pulse"></div>
-                        <div class="relative w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-3xl bg-black/80 border-2 border-brandGold p-4 shadow-2xl flex items-center justify-center backdrop-blur-md">
-                            <img id="fiavlFeaturedImage" src="https://i.imgur.com/wQwm8wX.png" alt="FIAVL 2026 Loja" class="w-full h-full object-contain filter drop-shadow-[0_10px_25px_rgba(234,88,12,0.45)] group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-
-                    <div class="inline-flex items-center gap-2 bg-brandGold/15 border border-brandGold/40 px-4 py-1.5 rounded-full mb-4 shadow-warm-glow">
-                        <i class="fa-solid fa-masks-theater text-brandGold text-base"></i>
-                        <span class="text-brandGold font-bold uppercase tracking-widest text-[11px]" data-i18n="fiavlBadge">Loja, Capital Cultural del Ecuador</span>
-                    </div>
-
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-3" data-i18n="fiavlTitle">
-                        FIAVL <span class="text-brandGold">2026</span>
-                    </h2>
-
-                    <h3 class="text-base sm:text-lg font-bold text-gray-200 mb-3" data-i18n="fiavlSubTitle">
-                        Festival Internacional de Artes Vivas de Loja
-                    </h3>
-
-                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0" data-i18n="fiavlDesc">
-                        Loja se transforma en el escenario cultural más grande del país. Obras de teatro, danza contemporánea, circo, artes plásticas e intervenciones escénicas de compañías nacionales e internacionales se toman teatros, plazas y calles emblemáticas de nuestra ciudad.
-                    </p>
-
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                        <a id="fiavlAgendaLink" href="#agenda" class="bg-brandGold text-white font-bold px-6 py-3 rounded-xl shadow-warm-glow hover:bg-brandGoldHover transition-all text-xs uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-check"></i> <span data-i18n="btnFiavlAgenda">Ver Agenda y Teatros</span>
-                        </a>
-                        <a href="#categorias" class="bg-white/10 text-white font-bold px-6 py-3 rounded-xl border border-white/20 hover:bg-white/20 transition-all text-xs uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-hotel"></i> <span data-i18n="btnFiavlHotels">Hoteles y Cafés Cercanos</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="w-full lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-black/50 border border-brandGold/30 p-5 rounded-2xl flex flex-col justify-between shadow-warm-glow hover:border-brandGold transition-all">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-12 h-12 rounded-xl bg-brandGold/20 flex items-center justify-center text-brandGold text-xl border border-brandGold/40 shadow">
-                                <i class="fa-solid fa-masks-theater"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-white" data-i18n="fiavlCard1Title">Teatro en Salas</h4>
-                                <span class="text-[10px] text-brandGold font-bold uppercase tracking-wider" data-i18n="fiavlCard1Tag">Salas Oficiales</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-400 leading-relaxed" data-i18n="fiavlCard1Desc">
-                            Obras estelares en el Teatro Benjamín Carrión Mora, Teatro Bolívar y Centro Cultural Alfredo Mora Reyes.
-                        </p>
-                    </div>
-
-                    <div class="bg-black/50 border border-brandGold/30 p-5 rounded-2xl flex flex-col justify-between shadow-warm-glow hover:border-brandGold transition-all">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-12 h-12 rounded-xl bg-brandGold/20 flex items-center justify-center text-brandGold text-xl border border-brandGold/40 shadow">
-                                <i class="fa-solid fa-people-roof"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-white" data-i18n="fiavlCard2Title">Arte en la Calle</h4>
-                                <span class="text-[10px] text-brandGold font-bold uppercase tracking-wider" data-i18n="fiavlCard2Tag">Espacios Abiertos</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-400 leading-relaxed" data-i18n="fiavlCard2Desc">
-                            Intervenciones vivas, circo, comparsas y arte visual en la Calle Bolívar, Plaza de San Sebastián y Plaza Central.
-                        </p>
-                    </div>
-
-                    <div class="bg-black/50 border border-brandGold/30 p-5 rounded-2xl flex flex-col justify-between shadow-warm-glow hover:border-brandGold transition-all">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-12 h-12 rounded-xl bg-brandGold/20 flex items-center justify-center text-brandGold text-xl border border-brandGold/40 shadow">
-                                <i class="fa-solid fa-mug-hot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-white" data-i18n="fiavlCard3Title">Ruta Escénica & Café</h4>
-                                <span class="text-[10px] text-brandGold font-bold uppercase tracking-wider" data-i18n="fiavlCard3Tag">Gastronomía Nocturna</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-400 leading-relaxed" data-i18n="fiavlCard3Desc">
-                            Cafeterías de especialidad y huecas tradicionales listas para acoger turistas tras cada función estelar.
-                        </p>
-                    </div>
-
-                    <div class="bg-black/50 border border-brandGold/30 p-5 rounded-2xl flex flex-col justify-between shadow-warm-glow hover:border-brandGold transition-all">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-12 h-12 rounded-xl bg-brandGold/20 flex items-center justify-center text-brandGold text-xl border border-brandGold/40 shadow">
-                                <i class="fa-solid fa-certificate"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-white" data-i18n="fiavlCard4Title">Sello FIAVL Especial</h4>
-                                <span class="text-[10px] text-brandGold font-bold uppercase tracking-wider" data-i18n="fiavlCard4Tag">En tu Pasaporte</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-400 leading-relaxed" data-i18n="fiavlCard4Desc">
-                            Visita los puntos artísticos autorizados y obtén validaciones exclusivas en tu pasaporte interactivo.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Agenda y cuenta regresiva integradas dentro de FIAVL 2026 -->
-            <!-- FIAVL Live Mode -->
-    <section id="festival-live" data-vl-surface="dark" class="max-w-7xl mx-auto mt-12 lg:mt-16 rounded-3xl bg-[#090914] text-white py-10 px-4 sm:px-6 lg:px-10 border border-fuchsia-500/30 relative overflow-hidden shadow-2xl">
-        <div id="festivalCampaignGlow" class="absolute inset-0 opacity-20 pointer-events-none" style="background:radial-gradient(circle at 15% 20%,#ec4899 0,transparent 30%),radial-gradient(circle at 85% 70%,#06b6d4 0,transparent 32%)"></div>
-        <div class="absolute -right-12 -top-12 vl-decoration text-[13rem] text-white -rotate-12 pointer-events-none" aria-hidden="true"><i id="festivalCampaignIcon" class="fa-solid fa-masks-theater"></i></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div id="festivalCampaignHeader" class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-                <div>
-                    <span id="festivalModeBadge" class="inline-flex items-center gap-2 bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/40 px-3 py-1.5 rounded-full text-xs font-black uppercase tracking-widest"><span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span> Próximo Festival</span>
-                    <h2 id="festivalModeTitle" class="text-3xl sm:text-4xl font-black mt-4">Loja se convierte en escenario</h2>
-                    <p id="festivalModeSubtitle" class="text-sm text-gray-300 mt-2 max-w-2xl">Descubre qué sucede ahora y organiza tu experiencia durante el Festival Internacional de Artes Vivas.</p>
-                </div>
-                <div id="festivalCountdown" class="grid grid-cols-4 gap-2 text-center min-w-full sm:min-w-[390px] lg:min-w-[430px]">
-                    <div class="bg-white/10 border border-white/15 rounded-xl p-3"><strong id="festivalDays" class="block text-2xl text-fuchsia-300">--</strong><span class="text-[10px] uppercase text-gray-400">Días</span></div>
-                    <div class="bg-white/10 border border-white/15 rounded-xl p-3"><strong id="festivalHours" class="block text-2xl text-cyan-300">--</strong><span class="text-[10px] uppercase text-gray-400">Horas</span></div>
-                    <div class="bg-white/10 border border-white/15 rounded-xl p-3"><strong id="festivalMinutes" class="block text-2xl text-yellow-300">--</strong><span class="text-[10px] uppercase text-gray-400">Min</span></div>
-                    <div class="bg-white/10 border border-white/15 rounded-xl p-3"><strong id="festivalSeconds" class="block text-2xl text-orange-300">--</strong><span class="text-[10px] uppercase text-gray-400">Seg</span></div>
-                </div>
-            </div>
-
-            <div id="festivalNowCard" class="bg-gradient-to-r from-fuchsia-700/50 to-cyan-700/40 border border-white/20 rounded-2xl p-5 sm:p-6 mb-7 shadow-2xl">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-full bg-white text-fuchsia-600 flex items-center justify-center text-lg flex-shrink-0"><i id="festivalNowIcon" class="fa-solid fa-hourglass-half"></i></div>
-                        <div><p id="festivalNowLabel" class="text-xs font-black text-yellow-300 uppercase tracking-widest">Próximamente</p><h3 id="festivalNowTitle" class="text-xl font-black mt-1">Preparando la agenda del Festival</h3><p id="festivalNowMeta" class="text-sm text-gray-200 mt-1">La próxima actividad aparecerá aquí.</p></div>
-                    </div>
-                    <a id="festivalNowMap" href="#festival-agenda" class="bg-white text-gray-950 font-black rounded-xl px-5 py-3 text-sm text-center hover:bg-yellow-300 transition"><i class="fa-solid fa-calendar-days mr-2"></i>Ver agenda</a>
-                </div>
-            </div>
-
-            <div id="fiavlParadeHighlight" hidden class="rounded-2xl border border-fuchsia-400/40 bg-white/10 p-4 mb-7">
-                <p id="fiavlParadeHighlightLabel" class="text-xs font-black uppercase tracking-wider text-fuchsia-300"></p>
-                <p id="fiavlParadeHighlightTime" class="mt-1 text-sm font-bold text-white"></p>
-                <button id="fiavlParadeHighlightLink" type="button" class="mt-2 text-sm font-bold text-cyan-300 underline"></button>
-            </div>
-
-            <div id="festival-agenda">
-                <h3 class="text-xl font-black mb-4">Agenda diaria</h3>
-                <div id="festivalDayTabs" class="flex gap-2 overflow-x-auto pb-3 mb-3"></div>
-                <div id="festivalAgendaGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-                <p id="festivalEmpty" class="hidden text-center text-gray-400 bg-white/5 rounded-2xl p-8">No hay actividades cargadas para este día.</p>
-            </div>
-        </div>
-    </section>
-    </section>
 
     <!-- Agenda -->
     <section id="agenda" data-vl-surface="light" class="py-16 px-4 md:px-8 lg:px-12 bg-white border-t border-gray-200 reveal">
@@ -2656,7 +2482,7 @@
                         <form onsubmit="handleSavePostcardSettings(event)" class="space-y-4">
                             <div>
                                 <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Texto de Marca / Watermark Inferior</label>
-                                <input type="text" id="setPostcardWatermark" required placeholder="VISITA LOJA • FIAVL 2026" class="w-full bg-[#121212] border border-brandGold/50 rounded-xl p-2.5 text-xs text-white outline-none">
+                                <input type="text" id="setPostcardWatermark" required placeholder="VISITA LOJA" class="w-full bg-[#121212] border border-brandGold/50 rounded-xl p-2.5 text-xs text-white outline-none">
                             </div>
                             <div>
                                 <label class="block text-[10px] text-gray-400 mb-1 uppercase font-semibold">URL de Foto de Muestra / Default (Fondo)</label>
@@ -3004,7 +2830,7 @@
                 pcMyPace: "Loja, a mi ritmo",
                 pcCreatorLink: "Compartir el enlace del creador",
                 smartSearchFieldLabel: "Buscar una parada",
-                postcardDesc: "Sube tu foto, escoge tu marco favorito (FIAVL 2026, Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.",
+                postcardDesc: "Sube tu foto, escoge tu marco favorito (Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.",
                 postcardUploadLabel: "1. Sube tu Foto de Loja",
                 postcardFrameLabel: "2. Elige el Estilo del Marco",
                 postcardNameLabel: "Tu Nombre o Apodo",
@@ -3214,7 +3040,7 @@
                 pcMyPace: "Loja, at my own pace",
                 pcCreatorLink: "Share the postcard creator link",
                 smartSearchFieldLabel: "Search for a place",
-                postcardDesc: "Upload your photo, pick a signature frame (FIAVL 2026, Coffee Route or Loja Heritage), customize your memory, and export it ready for your Instagram & WhatsApp Stories.",
+                postcardDesc: "Upload your photo, pick a signature frame (Coffee Route or Loja Heritage), customize your memory, and export it ready for your Instagram & WhatsApp Stories.",
                 postcardUploadLabel: "1. Upload your Loja Photo",
                 postcardFrameLabel: "2. Choose Frame Style",
                 postcardNameLabel: "Your Name or Handle",
@@ -4079,7 +3905,7 @@
                 { id: 'fiavl-demo-4', title: 'Encuentro familiar con Chabaquito', date: '2026-11-14', time: '11:00', durationMinutes: 90, place: 'Parque Central', category: 'Familiar', free: true, lat: -3.9967, lng: -79.2018, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Parque+Central+Loja' }
             ]
         };
-        let festivalConfig = { ...defaultFestivalConfig };
+        let festivalConfig = { ...defaultFestivalConfig, active:false, events:[] };
         let festivalSource = defaultFestivalConfig;
         let fiavlPreviewEvents = [];
         const fiavlPreviewIds = new Set();
@@ -4088,7 +3914,7 @@
         let festivalEventLayer = null;
         let generalEventLayer = null;
         let generalEventsVisible = true;
-        let festivalEventsVisible = true;
+        let festivalEventsVisible = false;
 
         function festivalDateTime(event) {
             return new Date(`${event.date}T${event.time || '00:00'}:00-05:00`);
@@ -4479,25 +4305,6 @@
             }
         }
 
-        if (fiavlProgramPage) {
-            document.getElementById('fiavlProgramHeader').hidden = false;
-            document.getElementById('festivalEmpty').textContent = 'Cargando programación…';
-        }
-        // Read-only festival schedule. Published events keep their existing source.
-        fetch('/data/fiavl-2026-import-preview.json', { cache: 'no-store' })
-            .then(response => {
-                if (!response.ok) throw Error('FIAVL schedule HTTP ' + response.status);
-                return response.json();
-            })
-            .then(payload => {
-                if (!Array.isArray(payload.events) || payload.events.length !== 394) throw Error('FIAVL schedule data incomplete');
-                fiavlPreviewEvents = payload.events;
-                applyFestivalConfiguration(festivalSource);
-            })
-            .catch(error => {
-                console.warn('FIAVL schedule data not loaded', error);
-                if (fiavlProgramPage) document.getElementById('festivalEmpty').textContent = 'No se pudo cargar la programación. Vuelve a intentarlo.';
-            });
         if (db) {
             db.collection('siteContent').doc('tourismDay').onSnapshot(
                 snapshot => window.applyTourismDayConfiguration?.(snapshot.exists ? snapshot.data() : null),
@@ -4506,10 +4313,6 @@
             db.collection('siteContent').doc('customCampaigns').onSnapshot(
                 snapshot => applyCustomCampaigns(snapshot.exists ? snapshot.data() : {}),
                 () => applyCustomCampaigns({})
-            );
-            db.collection('siteContent').doc('festival').onSnapshot(
-                snapshot => applyFestivalConfiguration(snapshot.exists ? snapshot.data() : defaultFestivalConfig),
-                () => applyFestivalConfiguration(defaultFestivalConfig)
             );
         }
 
@@ -4696,7 +4499,7 @@
         let loadedCustomFrameImages = {};
 
         let postcardSettings = safeReadJSON('cyc_postcard_settings', {
-            watermark: "VISITA LOJA • FIAVL 2026",
+            watermark: "VISITA LOJA",
             sampleImg: "assets/photos/photo-unavailable.svg",
             defaultMsg: "¡Qué elegancia de la de Francia, qué sabor el de mi Loja!"
         });
@@ -4707,7 +4510,7 @@
                 postcardSettings = { ...postcardSettings, ...snapshot.data() };
                 localStorage.setItem('cyc_postcard_settings', JSON.stringify(postcardSettings));
                 if (typeof availableBrandedPostcardFrames === 'function') {
-                    if (currentPostcardTheme.startsWith('brand-') && !availableBrandedPostcardFrames().some(frame=>frame.id===currentPostcardTheme)) currentPostcardTheme='fiavl';
+                    if (currentPostcardTheme.startsWith('brand-') && !availableBrandedPostcardFrames().some(frame=>frame.id===currentPostcardTheme)) currentPostcardTheme = 'vintage';
                     renderPublicFrameButtons();
                 }
                 if (typeof renderPostcardPreview === 'function') renderPostcardPreview();
@@ -4721,7 +4524,7 @@
                 if (typeof renderPostcardPreview === 'function') renderPostcardPreview();
             }, error => console.warn('No se pudieron sincronizar los marcos de postales:', error));
         }
-        let currentPostcardTheme = 'fiavl';
+        let currentPostcardTheme = 'vintage';
         let currentPostcardFilter = 'none';
         let currentPostcardSticker = 'cepa';
         let currentUploadedImageObj = null;
@@ -4932,7 +4735,6 @@
             if(window.VisitaLojaMapTileLoading)window.VisitaLojaMapTileLoading.mount(baseMapTiles,map,document.getElementById('lojaMap'));
             else baseMapTiles.addTo(map);
             markersLayer = L.layerGroup().addTo(map);
-            festivalEventLayer = L.layerGroup().addTo(map);
             generalEventLayer = L.layerGroup().addTo(map);
         } catch(e) { 
             console.warn('Map initialization:', e); 
@@ -6831,9 +6633,6 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if (!container) return;
 
             let html = `
-                <button type="button" onclick="setPostcardTheme('fiavl')" id="btnThemeFiavl" class="${currentPostcardTheme === 'fiavl' ? 'px-2.5 py-2.5 rounded-xl text-xs font-bold border-2 border-brandGold bg-brandDark text-brandGold transition flex flex-col items-center gap-1 shadow-sm' : 'px-2.5 py-2.5 rounded-xl text-xs font-bold border border-gray-300 bg-white text-gray-700 transition flex flex-col items-center gap-1 hover:border-brandGold'}">
-                    <span>🎭</span> <span class="text-[10px] font-bold">FIAVL 2026</span>
-                </button>
                 <button type="button" onclick="setPostcardTheme('vintage')" id="btnThemeVintage" class="${currentPostcardTheme === 'vintage' ? 'px-2.5 py-2.5 rounded-xl text-xs font-bold border-2 border-brandGold bg-brandDark text-brandGold transition flex flex-col items-center gap-1 shadow-sm' : 'px-2.5 py-2.5 rounded-xl text-xs font-bold border border-gray-300 bg-white text-gray-700 transition flex flex-col items-center gap-1 hover:border-brandGold'}">
                     <span>📜</span> <span class="text-[10px] font-bold">Postal Clásica</span>
                 </button>
@@ -6859,7 +6658,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             });
 
             container.innerHTML = html;
-            const themes=['fiavl','vintage','cafe','polaroid',...availableBrandedPostcardFrames().map(frame=>frame.id),...customPostcardFrames.map(frame=>frame.id)];
+            const themes=['vintage','cafe','polaroid',...availableBrandedPostcardFrames().map(frame=>frame.id),...customPostcardFrames.map(frame=>frame.id)];
             container.querySelectorAll('button').forEach((button,index)=>button.setAttribute('aria-pressed',String(themes[index]===currentPostcardTheme)));
         }
 
@@ -7442,7 +7241,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             // 8. PIE DE MARCA INSTITUCIONAL
             ctx.fillStyle = "rgba(234, 88, 12, 0.95)";
             ctx.font = "900 22px sans-serif";
-            ctx.fillText(postcardSettings.watermark || "VISITA LOJA • FIAVL 2026", W / 2, H - 120);
+            ctx.fillText(/fiavl/i.test(postcardSettings.watermark) ? "VISITA LOJA" : postcardSettings.watermark || "VISITA LOJA", W / 2, H - 120);
 
             ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
             ctx.font = "600 16px sans-serif";
@@ -7573,7 +7372,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 db.collection("settings").doc("postcard_frames").set({ frames: customPostcardFrames }, { merge: true }).catch(err => console.log(err));
             }
             if (currentPostcardTheme === id) {
-                currentPostcardTheme = 'fiavl';
+                currentPostcardTheme = 'vintage';
             }
             renderAdminFramesList();
             renderPublicFrameButtons();
@@ -7725,7 +7524,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             } else if(tab === 'postales') {
                 document.getElementById('adminTabPostales').classList.remove('hidden');
                 document.getElementById('tabBtnPostales').className = "px-3 py-2.5 rounded-lg text-brandGold bg-brandGold/10 border border-brandGold/30 transition whitespace-nowrap";
-                document.getElementById('setPostcardWatermark').value = postcardSettings.watermark || "VISITA LOJA • FIAVL 2026";
+                document.getElementById('setPostcardWatermark').value = postcardSettings.watermark || "VISITA LOJA";
                 document.getElementById('setPostcardSampleImg').value = postcardSettings.sampleImg || "assets/photos/photo-unavailable.svg";
                 document.getElementById('setPostcardDefaultMsg').value = postcardSettings.defaultMsg || "¡Enamorándome de los sabores de Loja!";
                 renderAdminFramesList();
@@ -8494,9 +8293,6 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         window.addEventListener('DOMContentLoaded', function() {
             cargarDatosDesdeFirestore();
-            renderFestivalAgenda();
-            if (festivalClockTimer) clearInterval(festivalClockTimer);
-            festivalClockTimer = setInterval(updateFestivalClock, 1000);
             initPassport();
             initTimeSliderEvents();
             if (!fiavlProgramPage) {
@@ -8505,7 +8301,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
             // Keep the main welcome, adventure actions and contact clear of fixed invitations.
             if ('IntersectionObserver' in window) {
-                for (const [selector, state] of [['body > footer', 'vl-footer-visible'], ['#inicio', 'vl-welcome-visible'], ['#pasaporte', 'vl-passport-visible'], ['#misiones', 'vl-adventure-visible'], ['#agenda', 'vl-agenda-visible'], ['#fiavl', 'vl-fiavl-visible']]) {
+                for (const [selector, state] of [['body > footer', 'vl-footer-visible'], ['#inicio', 'vl-welcome-visible'], ['#pasaporte', 'vl-passport-visible'], ['#misiones', 'vl-adventure-visible'], ['#agenda', 'vl-agenda-visible']]) {
                     const surface = document.querySelector(selector);
                     if (surface) new IntersectionObserver(([entry]) => document.body.classList.toggle(state, entry.isIntersecting)).observe(surface);
                 }
@@ -9076,7 +8872,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
         }
 
-        const chabaquitoMissionIds = ['mapa', 'ruta', 'fiavl', 'postal', 'podcast'];
+        const chabaquitoMissionIds = ['mapa', 'ruta', 'postal', 'podcast'];
         let completedChabaquitoMissions = safeReadJSON('vive_loja_chabaquito_missions', []);
 
         function renderChabaquitoMissions() {
@@ -9118,7 +8914,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             completedChabaquitoMissions.push(id);
             try { localStorage.setItem('vive_loja_chabaquito_missions', JSON.stringify(completedChabaquitoMissions)); } catch (_) {}
             renderChabaquitoMissions();
-            const remaining = chabaquitoMissionIds.length - completedChabaquitoMissions.length;
+            const remaining = chabaquitoMissionIds.filter(id=>!completedChabaquitoMissions.includes(id)).length;
             const message=currentLang==='en'
                 ? (remaining>0?`Mission completed! ${remaining} left to earn your badge.`:'Congratulations! You unlocked the Loja Explorer badge.')
                 : (remaining>0?`¡Misión completada! Te faltan ${remaining} para obtener tu insignia.`:'¡Felicitaciones! Desbloqueaste la insignia Explorador de Loja.');
@@ -9642,7 +9438,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
     <script src="js/chabaquito-guide.js?v=1" defer></script>
     <script src="js/welcome-settings.js?v=78" defer></script>
-    <script src="js/homepage-content.js?v=84" defer></script>
+    <script src="js/homepage-content.js?v=85" defer></script>
 <script src="js/mobile-ui.js?v=66" defer></script>
 
 <script id="visitaloja-dropdown-navigation-js-v29">
@@ -9677,7 +9473,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     hub.id = 'mobileExploreHub';
     hub.className = 'vl-mobile-hub';
     hub.setAttribute('aria-labelledby', 'mobileExploreTitle');
-    hub.innerHTML = "<div class=\"vl-mobile-hub-heading\"><div><p class=\"vl-mobile-eyebrow\">Loja, Ecuador</p><h2 id=\"mobileExploreTitle\">¿Qué se te antoja hoy?</h2></div><a href=\"#mapa\" class=\"vl-mobile-map-link\"><i class=\"fa-solid fa-map-location-dot\" aria-hidden=\"true\"></i> Ver mapa</a></div>\n<nav class=\"vl-mobile-intents\" aria-label=\"Elige qué descubrir\">\n<a href=\"#establecimientos\" data-mobile-category=\"food\"><i class=\"fa-solid fa-utensils\" aria-hidden=\"true\"></i><span>Comer</span></a>\n<a href=\"#establecimientos\" data-mobile-category=\"hotel\"><i class=\"fa-solid fa-bed\" aria-hidden=\"true\"></i><span>Hospedarse</span></a>\n<a href=\"#establecimientos\" data-mobile-category=\"turismo\"><i class=\"fa-solid fa-compass\" aria-hidden=\"true\"></i><span>Visitar</span></a>\n</nav>\n<div class=\"vl-mobile-stories\">\n<a href=\"#loja-en-imagenes\"><img src=\"assets/photos/jipiro-laguna.webp\" alt=\"Laguna del parque Jipiro\" loading=\"lazy\" decoding=\"async\"><span><strong>Loja en imágenes</strong><small>Lugares que dan ganas de ir</small></span><i class=\"fa-solid fa-arrow-up-right-from-square\" aria-hidden=\"true\"></i></a>\n<a href=\"#loja-en-video\"><img src=\"assets/photos/centro-loja-torre-reloj.webp\" alt=\"Centro histórico de Loja\" loading=\"lazy\" decoding=\"async\"><span><strong>Historias en video</strong><small>Mira lo que te espera</small></span><i class=\"fa-solid fa-circle-play\" aria-hidden=\"true\"></i></a>\n</div>\n<a class=\"vl-mobile-passport-link\" href=\"#pasaporte\"><i class=\"fa-solid fa-stamp\" aria-hidden=\"true\"></i><span><small>Cada visita cuenta</small><strong>Tu pasaporte de Loja</strong><span>Consulta tus sellos y recompensas</span></span><span aria-hidden=\"true\">→</span></a>\n<div class=\"vl-mobile-secondary-links\"><a href=\"#agenda\"><i class=\"fa-regular fa-calendar\" aria-hidden=\"true\"></i> Agenda de eventos</a><a href=\"#misiones\"><i class=\"fa-solid fa-compass\" aria-hidden=\"true\"></i> Misiones de Chabaquito</a></div>\n<details open><summary>Más experiencias <span aria-hidden=\"true\">＋</span></summary><div class=\"vl-mobile-more\"><a href=\"#emprendedores\">Emprendedores</a><a href=\"#postales\">Crear una postal</a><a href=\"#loja-tiempo\">Loja en el tiempo</a><a href=\"#podcast\">Podcast</a><a href=\"#especias\">Sabores y tradiciones</a><a href=\"#fiavl\">Festival FIAVL</a><a href=\"cantones.html\">Cantones de Loja</a><a href=\"tienda.html\">Tienda</a><button type=\"button\" data-mobile-route>Planificar una ruta</button><button type=\"button\" data-mobile-guide>Hablar con Chabaquito</button></div></details>";
+    hub.innerHTML = "<div class=\"vl-mobile-hub-heading\"><div><p class=\"vl-mobile-eyebrow\">Loja, Ecuador</p><h2 id=\"mobileExploreTitle\">¿Qué se te antoja hoy?</h2></div><a href=\"#mapa\" class=\"vl-mobile-map-link\"><i class=\"fa-solid fa-map-location-dot\" aria-hidden=\"true\"></i> Ver mapa</a></div>\n<nav class=\"vl-mobile-intents\" aria-label=\"Elige qué descubrir\">\n<a href=\"#establecimientos\" data-mobile-category=\"food\"><i class=\"fa-solid fa-utensils\" aria-hidden=\"true\"></i><span>Comer</span></a>\n<a href=\"#establecimientos\" data-mobile-category=\"hotel\"><i class=\"fa-solid fa-bed\" aria-hidden=\"true\"></i><span>Hospedarse</span></a>\n<a href=\"#establecimientos\" data-mobile-category=\"turismo\"><i class=\"fa-solid fa-compass\" aria-hidden=\"true\"></i><span>Visitar</span></a>\n</nav>\n<div class=\"vl-mobile-stories\">\n<a href=\"#loja-en-imagenes\"><img src=\"assets/photos/jipiro-laguna.webp\" alt=\"Laguna del parque Jipiro\" loading=\"lazy\" decoding=\"async\"><span><strong>Loja en imágenes</strong><small>Lugares que dan ganas de ir</small></span><i class=\"fa-solid fa-arrow-up-right-from-square\" aria-hidden=\"true\"></i></a>\n<a href=\"#loja-en-video\"><img src=\"assets/photos/centro-loja-torre-reloj.webp\" alt=\"Centro histórico de Loja\" loading=\"lazy\" decoding=\"async\"><span><strong>Historias en video</strong><small>Mira lo que te espera</small></span><i class=\"fa-solid fa-circle-play\" aria-hidden=\"true\"></i></a>\n</div>\n<a class=\"vl-mobile-passport-link\" href=\"#pasaporte\"><i class=\"fa-solid fa-stamp\" aria-hidden=\"true\"></i><span><small>Cada visita cuenta</small><strong>Tu pasaporte de Loja</strong><span>Consulta tus sellos y recompensas</span></span><span aria-hidden=\"true\">→</span></a>\n<div class=\"vl-mobile-secondary-links\"><a href=\"#agenda\"><i class=\"fa-regular fa-calendar\" aria-hidden=\"true\"></i> Agenda de eventos</a><a href=\"#misiones\"><i class=\"fa-solid fa-compass\" aria-hidden=\"true\"></i> Misiones de Chabaquito</a></div>\n<details open><summary>Más experiencias <span aria-hidden=\"true\">＋</span></summary><div class=\"vl-mobile-more\"><a href=\"#emprendedores\">Emprendedores</a><a href=\"#postales\">Crear una postal</a><a href=\"#loja-tiempo\">Loja en el tiempo</a><a href=\"#podcast\">Podcast</a><a href=\"#especias\">Sabores y tradiciones</a><a href=\"cantones.html\">Cantones de Loja</a><a href=\"tienda.html\">Tienda</a><button type=\"button\" data-mobile-route>Planificar una ruta</button><button type=\"button\" data-mobile-guide>Hablar con Chabaquito</button></div></details>";
     const business = document.createElement('a');
     business.href = 'planes.html';
     business.className = 'vl-mobile-business';
@@ -9704,7 +9500,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             ['historias', 'Historias de Loja'],
             ['tendencia', 'En tendencia'],
             ['dia-turismo', null],
-            ['festival-live', null],
             ['patrocinadores', 'Alianzas de VisitaLoja'],
             ...Array.from(main.querySelectorAll('[data-custom-campaign-id]'), section => [section.id, null])
         ];
@@ -9802,7 +9597,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         'Más experiencias':'More experiences', 'Emprendedores':'Local ventures',
         'Crear una postal':'Create a postcard', 'Loja en el tiempo':'Loja through time',
         'Podcast':'Podcast', 'Sabores y tradiciones':'Flavours and traditions',
-        'Festival FIAVL':'FIAVL festival', 'Cantones de Loja':'Cantons of Loja', 'Tienda':'Shop',
+        'Cantones de Loja':'Cantons of Loja', 'Tienda':'Shop',
         'Planificar una ruta':'Plan a route', 'Hablar con Chabaquito':'Talk to Chabaquito',
         'PARA NEGOCIOS':'FOR BUSINESSES', 'Haz que más personas te descubran':'Help more people discover you',
         'Conoce los planes de VisitaLoja':'Discover VisitaLoja business plans',
