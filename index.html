@@ -613,7 +613,21 @@
  }
 }
 </style>
-</head>
+<style id="stop-design">
+@layer vl-colors {
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-place-actions-head,html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-action-discover:not(:has(button:not([hidden],.hidden))),html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-action-visit:not(:has(button:not([hidden],.hidden):not(.hidden button,[hidden] button))){display:none!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewTitle{font-size:clamp(25px,3vw,36px)!important;line-height:1.13!important;letter-spacing:-.025em!important;overflow-wrap:anywhere!important;color:#0b335d!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewPlacePhoto{object-fit:contain!important;background:#eef5fc!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] div[hidden]:has(>#previewDish){display:none!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-action-discover button:only-child,html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewAudioGuideBtn{grid-column:1/-1!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #openFullStop{border:0!important;background:#0b3968!important;color:white!important;-webkit-text-fill-color:white!important;width:100%!important;display:flex!important;gap:10px!important;align-items:center!important;justify-content:center!important;min-height:46px!important;font-size:15px!important;border-radius:14px!important;margin:14px 0!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #openFullStop:hover{background:#075eb4!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #openFullStop i{color:white!important;-webkit-text-fill-color:white!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] div:has(>div>#previewHours){padding:14px!important;background:#f2f7fd!important;border-radius:16px!important;border:1px solid #dae7f5!important;display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] :is(#previewHours,#previewAddress,#previewDish){font-size:14px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-map-more summary{min-height:48px!important;white-space:normal!important}
+html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewTag{white-space:normal!important;overflow-wrap:anywhere!important}
+}</style></head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -1353,7 +1367,9 @@
                     </div>
                     <p id="previewDesc" class="text-gray-600 text-xs sm:text-sm mb-3 leading-relaxed">Selecciona una parada publicada para consultar su información.</p>
                     <button id="previewReadMore" type="button" hidden aria-expanded="false" aria-controls="previewDesc" onclick="togglePreviewDescription()">Leer más</button>
-                    <div id="previewPromotion" class="hidden mb-3 rounded-xl border border-amber-300 bg-gradient-to-r from-orange-50 to-amber-50 p-3 text-xs text-amber-900"></div>
+                    <button id="openFullStop" type="button" onclick="openBusinessPageForCurrent()" class="w-full bg-orange-50 text-orange-800 py-2.5 rounded-xl font-bold text-xs hover:bg-orange-100 transition shadow border border-orange-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-store"></i> Ver página completa
+                    </button><div id="previewPromotion" class="hidden mb-3 rounded-xl border border-amber-300 bg-gradient-to-r from-orange-50 to-amber-50 p-3 text-xs text-amber-900"></div>
                     <div class="space-y-2.5 text-xs sm:text-sm text-gray-700 border-t border-gray-100 pt-3">
                         <div class="flex items-center gap-2"><i id="previewDetailIcon" class="fa-solid fa-utensils text-brandGold w-4"></i> <span id="previewDish"></span></div>
                         <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-brandGold w-4"></i> <span id="previewHours"></span></div>
@@ -1371,8 +1387,6 @@
                         <i class="fa-solid fa-film mr-2"></i> <span data-i18n="btnMedia">Ver Vídeo y Galería de Fotos</span>
                     </button><button id="previewAudioGuideBtn" type="button" onclick="toggleLocationAudioGuide()" class="w-full bg-brandGold/10 text-brandDark py-2.5 rounded-xl font-bold text-xs hover:bg-brandGold hover:text-white transition border border-brandGold/40 flex items-center justify-center gap-2" aria-label="Escuchar audioguía del lugar seleccionado">
                         <i class="fa-solid fa-volume-high"></i> <span id="previewAudioGuideLabel">Escuchar audioguía</span>
-                    </button><button type="button" onclick="openBusinessPageForCurrent()" class="w-full bg-orange-50 text-orange-800 py-2.5 rounded-xl font-bold text-xs hover:bg-orange-100 transition shadow border border-orange-200 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-store"></i> Ver página completa
                     </button></div></div>
                     <details class="vl-map-more"><summary><span><i class="fa-solid fa-ellipsis"></i> Tu experiencia y recuerdos</span><i class="fa-solid fa-chevron-down vl-more-chevron"></i></summary><div class="vl-map-more-body"><a style="background:#ffffff!important;color:#244765!important;-webkit-text-fill-color:#244765!important" id="previewWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="min-h-11 bg-white text-brandDark px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center hover:bg-gray-100 transition shadow" title="Compartir por WhatsApp">
                             <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> <span style="color:#244765!important;-webkit-text-fill-color:#244765!important;background:transparent!important">Compartir por WhatsApp</span>
@@ -7972,7 +7986,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     : loc.category === 'turismo'
                         ? (currentLang === 'en' ? 'Experience: ' : 'Experiencia: ')
                         : (currentLang === 'en' ? 'Dish: ' : 'Plato: ');
-            document.getElementById('previewDish').innerText = detailPrefix + (dishText || '');
+            document.getElementById('previewDish').innerText = dishText ? detailPrefix + dishText : '';
+            document.getElementById('previewDish').parentElement.hidden = !dishText;
             const previewStampButton=document.getElementById('previewStampButton');if(previewStampButton)previewStampButton.classList.toggle('hidden',!['hotel','hueca','cafe','urbana','heladeria','panaderia','bar'].includes(loc.category));
             document.getElementById('previewHours').innerText = loc.hours || (currentLang==='en'?'Hours to be confirmed':'Horario por confirmar');
             document.getElementById('previewAddress').innerText = loc.address || (currentLang === 'en' ? 'Ask the business for its address' : 'Consulta la dirección con el negocio');
