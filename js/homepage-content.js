@@ -316,8 +316,8 @@
             "description",
             "Descripción",
             '[data-i18n="postcardDesc"]',
-            "Sube tu foto, escoge tu marco favorito (FIAVL 2026, Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.",
-            "Upload your photo, pick a signature frame (FIAVL 2026, Coffee Route or Loja Heritage), customize your memory, and export it ready for your Instagram & WhatsApp Stories.",
+            "Sube tu foto, escoge tu marco favorito (Ruta del Café o Tradición Lojana), personaliza tu recuerdo y descárgalo con formato listo para tus Historias de Instagram y WhatsApp.",
+            "Upload your photo, pick a signature frame (Coffee Route or Loja Heritage), customize your memory, and export it ready for your Instagram & WhatsApp Stories.",
           ],
         ],
       },
@@ -1143,6 +1143,9 @@
   }
   function setText(element, value) {
     if (!element) return;
+    if (element.dataset.i18n === "postcardDesc" && /fiavl/i.test(value)) {
+      value = document.documentElement.lang === "en" ? "Choose a frame and create your own Loja postcard." : "Elige un marco y crea tu propia postal de Loja.";
+    }
     element.dataset.homeManaged = "true";
     const icons = Array.from(element.children)
       .filter((e) => e.tagName === "I")
