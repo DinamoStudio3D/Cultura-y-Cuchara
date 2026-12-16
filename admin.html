@@ -544,6 +544,17 @@
 <form id="brandsConfigForm" class="mt-6 space-y-5">
 <div class="grid sm:grid-cols-2 gap-4">
 <label><input id="brandsActive" type="checkbox"> Mostrar la franja en la web</label>
+<div class="col-span-full rounded-xl border border-white/20 p-4 space-y-3">
+<h3 class="font-bold">Aliados sin parada</h3>
+<p class="text-sm">Agrega instituciones o marcas al carrusel. Usa un enlace directo al logo. El sitio web es opcional.</p>
+<div id="partnerList" class="space-y-2"></div>
+<label>Nombre de la marca<input id="partnerName" maxlength="100" type="text"></label>
+<label>Logo (HTTPS)<input id="partnerImage" type="text" placeholder="https://…/logo.png"></label>
+<label>Sitio web opcional<input id="partnerHref" type="text" placeholder="https://…"></label>
+<button type="button" class="rounded-xl px-4 py-3 bg-blue-700 text-white" id="partnerAdd">Agregar marca</button>
+<button type="button" id="partnerCancel" hidden>Cancelar edición</button>
+<p role="status" id="partnerNotice" class="text-sm"></p>
+</div>
 <label><input id="brandsIncludeMesa" type="checkbox"> Incluir a la Mesa Turística de Loja como respaldo institucional</label>
 <label><input id="brandsClickable" type="checkbox"> Abrir la ficha al pulsar el logo</label>
 <label>Título en español<input id="brandsTitle" maxlength="120" required></label>
@@ -3188,10 +3199,10 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/admin-photo-manager.js?v=6"></script>
 <link rel="stylesheet" href="css/registered-brands.css?v=7">
 <link rel="stylesheet" href="css/admin-brands.css?v=2">
-<script src="js/brands-config.js?v=3"></script>
+<script src="js/brands-config.js?v=4"></script>
 
-<script src="js/registered-brands.js?v=7"></script>
-<script src="js/admin-brands.js?v=3"></script>
+<script src="js/registered-brands.js?v=9"></script>
+<script src="js/admin-brands.js?v=4"></script>
 <link rel="stylesheet" href="css/video-gallery.css?v=1">
 <link rel="stylesheet" href="css/admin-video-gallery.css?v=1">
 <script src="js/video-gallery-model.js?v=1"></script>
