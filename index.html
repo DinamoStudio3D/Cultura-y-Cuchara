@@ -4658,8 +4658,17 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         let handledCheckinUrl = false;
         let subscriptionScheduleTimer=null;
         
-        function scheduleTime(value,endOfDay=false){if(!value)return null;const normalized=/^\d{4}-\d{2}-\d{2}$/.test(value)?`${value}T${endOfDay?'23:59:59':'00:00:00'}`:value,time=new Date(normalized).getTime();return Number.isFinite(time)?time:null;}
-        function paidPlaceBenefits(loc){const subscription=loc?.subscription||{};if(['paused','pending','expired','suspended'].includes(subscription.status)||subscription.plan==='free'||!subscription.plan)return{};const now=Date.now(),start=scheduleTime(subscription.startAt||subscription.startDate),end=scheduleTime(subscription.endAt||subscription.endDate,true);if((start&&now<start)||(end&&now>end))return{};return subscription.benefits||{};}
+        function scheduleTime(value,end=false){
+ if(value==null||value==='')return null;
+ if(typeof value.toMillis==='function')return value.toMillis();
+ if(Number.isFinite(value.seconds))return value.seconds*1000;
+ if(typeof value==='number'||value instanceof Date)return new Date(value).getTime();
+ let raw=String(value);
+ if(/^\d{4}-\d\d-\d\d$/.test(raw))raw+=end?'T23:59:59.999':'T00:00:00';
+ if(/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(raw))raw+='-05:00';
+ return Date.parse(raw);
+}
+        function paidPlaceBenefits(loc){const subscription=loc?.subscription||{};if(['paused','pending','expired','suspended'].includes(subscription.status)||subscription.plan==='free'||!subscription.plan)return{};const now=Date.now(),start=scheduleTime(subscription.startAt||subscription.startDate),end=scheduleTime(subscription.endAt||subscription.endDate,true);if((start!==null&&!(now>=start))||(end!==null&&!(now<=end)))return{};return subscription.benefits||{};}
         function trackBusinessEvent(placeId,type){
             window.VisitaLojaMetrics?.record(db,locations.find(item=>item.id===placeId),type);
         }
