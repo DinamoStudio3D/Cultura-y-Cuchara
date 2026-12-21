@@ -18,7 +18,10 @@
   if(!button)return false;const generation={};bindings.set(button,generation);button.hidden=true;button.onclick=null;
   const id=place?.menuQrId;if(!validId(id))return false;
   try{const snapshot=await db.collection('qrCodes').doc(id).get({source:'server'});if(bindings.get(button)!==generation)return false;if(!snapshot.exists||!available(id,snapshot.data()))return false;
-   button.textContent=language==='en'?'View menu':'Ver menú';button.setAttribute('aria-haspopup','dialog');button.hidden=false;button.onclick=()=>open(id,place.title||'',language,button);return true;
+   button.textContent=language==='en'?'View menu':'Ver menú';button.setAttribute('aria-haspopup','dialog');button.hidden=false;button.onclick=()=>{
+    open(id,place.title||'',language,button);
+    root.VisitaLojaMetrics?.record(db,place,'product');
+   };return true;
   }catch(_){return false;}
  }
  const api={validId,available,path,attach,close};if(typeof module==='object'&&module.exports)module.exports=api;else root.VisitaLojaDigitalMenu=api;
