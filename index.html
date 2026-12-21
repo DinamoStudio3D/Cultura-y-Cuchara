@@ -659,25 +659,32 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
   const events=readyEvents?upcomingSortedEvents().filter(e=>e.date===day&&e.title&&/^\d\d:\d\d$/.test(e.time)&&upcomingEventTimestamp(e)+3600000>+now):[];
   const places=locations.filter(p=>p.id&&p.title&&p.category!=='aliado'&&getLocationSlug(p));
   const items=events.map(e=>({e,id:'e'+(e.id||e.title+e.time)}));
-  const open=[],other=[];
+  const open=[],other=[],later=[];
   for(const p of places){
    const always=/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/i.test([p.hours,p.hoursEn].join(' '));
    const known=always||[p.openHour,p.closeHour].every(v=>v!=null&&String(v).trim()!==''&&Number(v)>=0&&Number(v)<=24);
-   if(known&&!isLocOpenNow(p,now))continue;
+   if(known&&!isLocOpenNow(p,now)){
+    const minute=Math.round(Number(p.openHour)*60)%1440;
+    const start=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+    const label=Number(p.openHour)===Number(p.closeHour)?'':start;
+    later.push({p,start:label,id:'p'+p.id});
+    continue;
+   }
    (known?open:other).push({p,known,id:'p'+p.id});
   }
   for(const group of [open,other]){
    const start=Math.floor((+now-18000000)/86400000)%Math.max(1,group.length);
    items.push(...group.slice(start),...group.slice(0,start));
   }
+  items.push(...later);
   let box=document.getElementById('lojaToday');
   if(!items.length){box?.remove();last=key='';return;}
   const prev=items.findIndex(i=>i.id===key);
   index=((prev<0?0:prev)+items.length+step)%items.length;
-  const {e,p,id,known}=items[index];
+  const {e,p,id,known,start}=items[index];
   key=index||step?id:'';
   const title=(en&&(e||p).titleEn)||(e||p).title;
-  const meta=e?[e.time,e.location].filter(Boolean).join(' · '):known?(en?'Open according to posted hours':'Abierto según su horario'):(en?'Check hours before visiting':'Consulta el horario antes de ir');
+  const meta=e?[e.time,e.location].filter(Boolean).join(' · '):start?(en?'Outside posted hours · Usual opening ':'Fuera de horario · Apertura habitual ')+start:known?(en?'Open according to posted hours':'Abierto según su horario'):(en?'Check hours before visiting':'Consulta el horario antes de ir');
   const url=p?buildLocationShareUrl(p):'';
   const dest=p||e;
   const gps=[dest.lat,dest.lng].every(v=>v!=null&&String(v).trim()!==''&&Number.isFinite(Number(v)))&&Math.abs(+dest.lat)<=90&&Math.abs(+dest.lng)<=180&&(+dest.lat!==0||+dest.lng!==0);
