@@ -2672,7 +2672,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             </div>
             <div class="p-6">
                 <p id="passportCampaignIntro" class="text-xs text-gray-600 mb-2 text-center">Visita las paradas participantes, consigue seis sellos y desbloquea una recompensa especial.</p>
-                <p class="text-xs text-gray-700 mb-4 text-center font-black" id="passportRuleDesc">Meta: 1 Hotel + 5 Gastronomía</p><p id="passportUniqueStopHint" class="text-xs text-gray-700 mb-4 text-center">Cada parada aporta un solo sello al pasaporte. Las visitas repetidas pueden seguir sumando en la tarjeta de fidelidad del negocio.</p>
+                <p class="text-xs text-gray-700 mb-4 text-center font-black" id="passportRuleDesc">Meta: 1 Hotel + 5 Gastronomía</p><p id="passportUniqueStopHint" class="text-xs text-gray-700 mb-4 text-center">Cada parada aporta un sello al pasaporte por campaña. Si vuelves, puedes seguir sumando en la tarjeta del negocio según su límite diario.</p>
                 <div class="grid grid-cols-3 gap-3 mb-6 max-h-64 overflow-y-auto p-1" id="passportStampsGrid"></div>
                 <div class="bg-gray-100 rounded-xl p-4 text-center border border-gray-200">
                     <p class="text-sm font-bold text-brandDark mb-1"><i class="fa-solid fa-gift text-brandGold mr-1"></i> <span data-i18n="passRewardTitle">Progreso de Recompensa</span></p>
@@ -8217,7 +8217,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const ruleDesc = document.getElementById('passportRuleDesc');
             if(ruleDesc) ruleDesc.innerText = currentLang==='en'?(passportMode==='turista'?'Your goal: 1 hotel + 5 food stops':'Your goal: 6 food stops'):(passportMode==='turista'?'Tu meta: 1 hotel + 5 paradas gastronómicas':'Tu meta: 6 paradas gastronómicas');
             const uniqueHint=document.getElementById('passportUniqueStopHint');
-            if(uniqueHint)uniqueHint.textContent=currentLang==='en'?'Each place adds only one passport stamp. Repeat visits may still count toward that business’s loyalty card.':'Cada parada aporta un solo sello al pasaporte. Las visitas repetidas pueden seguir sumando en la tarjeta de fidelidad del negocio.';
+            if(uniqueHint)uniqueHint.textContent=currentLang==='en'?'Each stop adds one passport stamp per campaign. Return visits can still count toward the business’s loyalty card, subject to its daily limit.':'Cada parada aporta un sello al pasaporte por campaña. Si vuelves, puedes seguir sumando en la tarjeta del negocio según su límite diario.';
             const gastronomicCategories=new Set(['hueca','cafe','urbana','heladeria','panaderia','bar']);
             const visited=passportVisitedPlaceIds(visitedLocations).map(id=>locations.find(location=>location.id===id)).filter(Boolean);
             const visitedHotels=visited.filter(location=>location.category==='hotel');
