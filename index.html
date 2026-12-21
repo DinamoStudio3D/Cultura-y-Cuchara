@@ -635,7 +635,77 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] div:has(>
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] :is(#previewHours,#previewAddress,#previewDish){font-size:14px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-map-more summary{min-height:48px!important;white-space:normal!important}
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewTag{white-space:normal!important;overflow-wrap:anywhere!important}
-}</style></head>
+}</style><style>
+#mobileExploreHub #lojaToday{grid-column:1/-1;min-width:0;display:block!important;text-align:left;padding:18px 20px;border:1px solid #c3daef;border-radius:20px;background:radial-gradient(circle at 97% 0%,#ffdfa6 0 26px,transparent 27px),linear-gradient(105deg,#eff8ff,#fff8ec);color:#102f51}
+#lojaToday h2{font:800 clamp(18px,3vw,23px)/1.25 system-ui;margin:0 24px 13px 0;color:#102f51}
+#lojaToday .todayLine,#lojaToday .todayNav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#lojaToday .todayInfo{flex:1 1 225px;min-width:0;overflow-wrap:anywhere}
+#lojaToday strong,#lojaToday small{display:block;color:#133759;font:750 17px/1.4 system-ui}
+#lojaToday small,#lojaToday output{font:600 13px/1.5 system-ui;color:#305877}
+#lojaToday :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:#103f76;color:white;font:700 14px system-ui;padding:0 14px;text-decoration:none;cursor:pointer}
+#lojaToday .todayNav button{background:white;border:1px solid #bdd3ea;color:#164572;font-size:20px;padding:0}
+#lojaToday .todayNav{gap:5px;margin-left:auto}
+#lojaToday .todayNav[hidden]{display:none}
+@media(max-width:520px){#mobileExploreHub #lojaToday{padding:14px}#lojaToday .todayInfo{flex-basis:100%}#lojaToday :is(button,a){padding:0 10px}}
+</style><script>(()=>{
+ let index=0,key='',last='',readyEvents=false;
+ const draw=(step=0)=>{
+  const hub=document.getElementById('mobileExploreHub');
+  if(!hub||document.readyState==='loading')return;
+  const en=currentLang==='en',now=new Date(),day=new Date(+now-18000000).toISOString().slice(0,10);
+  const events=readyEvents?upcomingSortedEvents().filter(e=>e.date===day&&e.title&&/^\d\d:\d\d$/.test(e.time)&&upcomingEventTimestamp(e)+3600000>+now):[];
+  const places=locations.filter(p=>p.id&&p.title&&p.category!=='aliado'&&getLocationSlug(p));
+  const items=events.map(e=>({e,id:'e'+(e.id||e.title+e.time)}));
+  const open=[],other=[];
+  for(const p of places){
+   const always=/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/i.test([p.hours,p.hoursEn].join(' '));
+   const known=always||[p.openHour,p.closeHour].every(v=>v!=null&&String(v).trim()!==''&&Number(v)>=0&&Number(v)<=24);
+   if(known&&!isLocOpenNow(p,now))continue;
+   (known?open:other).push({p,known,id:'p'+p.id});
+  }
+  for(const group of [open,other]){
+   const start=Math.floor((+now-18000000)/86400000)%Math.max(1,group.length);
+   items.push(...group.slice(start),...group.slice(0,start));
+  }
+  let box=document.getElementById('lojaToday');
+  if(!items.length){box?.remove();last=key='';return;}
+  const prev=items.findIndex(i=>i.id===key);
+  index=((prev<0?0:prev)+items.length+step)%items.length;
+  const {e,p,id,known}=items[index];
+  key=index||step?id:'';
+  const title=(en&&(e||p).titleEn)||(e||p).title;
+  const meta=e?[e.time,e.location].filter(Boolean).join(' · '):known?(en?'Open according to posted hours':'Abierto según su horario'):(en?'Check hours before visiting':'Consulta el horario antes de ir');
+  const url=p?buildLocationShareUrl(p):'';
+  const signature=JSON.stringify([day,en,id,title,meta,index,items.length,url]);
+  if(box&&last===signature)return;
+  last=signature;
+  if(!box){
+   box=document.createElement('div');box.id='lojaToday';box.style.setProperty('display','block','important');box.setAttribute('role','region');box.setAttribute('aria-labelledby','todayHeading');
+   box.innerHTML='<h2 id="todayHeading"></h2><div class="todayLine"><div class="todayInfo" aria-live="polite" aria-atomic="true"><small></small><strong></strong></div><div class="todayAction"></div><div class="todayNav"><button type="button">←</button><output></output><button type="button">→</button></div></div>';
+   hub.prepend(box);
+  }
+  const get=q=>box.querySelector(q);
+  get('h2').textContent=en?'What’s on in Loja today?':'¿Qué hacer hoy en Loja?';
+  get('small').textContent=meta;get('strong').textContent=title;
+  const action=document.createElement(p?'a':'button');
+  if(p){action.href=url;action.textContent=en?'View place →':'Ver parada →'}
+  else{
+   action.type='button';action.textContent=en?'View event →':'Ver evento →';
+   action.onclick=()=>{
+    const n=upcomingSortedEvents().findIndex(v=>v===e||(e.id&&v.id===e.id)||(!e.id&&v.title===e.title&&e.date===v.date&&e.time===v.time));
+    if(n<0){draw();return;}
+    openUpcomingEventsModal();upcomingEventModalIndex=n;renderUpcomingEventModal();
+   };
+  }
+  get('.todayAction').replaceChildren(action);
+  get('.todayNav').hidden=items.length<2;
+  get('output').textContent=(index+1)+' / '+items.length;
+  box.querySelectorAll('.todayNav button').forEach((b,i)=>{b.setAttribute('aria-label',en?(i?'Next plan':'Previous plan'):(i?'Siguiente plan':'Plan anterior'));b.onclick=()=>draw(i?1:-1)});
+ };
+ window.addEventListener('loja:today',ev=>{if(ev.detail==='events')readyEvents=true;requestAnimationFrame(()=>draw())});
+ for(const name of ['DOMContentLoaded','languagechange','pageshow'])window.addEventListener(name,()=>requestAnimationFrame(()=>draw()));
+ setInterval(()=>{if(!document.hidden)draw()},60000);
+})();</script></head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -4445,7 +4515,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             db.collection('siteContent').doc('events').onSnapshot(snapshot => {
                 const sourceEvents = snapshot.exists && Array.isArray(snapshot.data().events) ? snapshot.data().events : [];
                 const syncedEvents = sourceEvents.map(event => ({ ...event })).filter(isPublicContent);
-                eventsList = syncedEvents;
+                eventsList = syncedEvents;window.dispatchEvent(new CustomEvent('loja:today',{detail:'events'}));
                 localStorage.setItem('cyc_dynamic_events', JSON.stringify(eventsList));
                 renderEverything();
                 checkLiveEventsBanner();
@@ -4835,7 +4905,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     const searchable = [location.category, location.tag, location.title, location.type].join(' ').toLowerCase();
                     if (isPublicContent(location) && !searchable.includes('motel')) nextLocations.push(location);
                 });
-                locations = nextLocations; // Empty is authoritative, too.
+                locations = nextLocations;window.dispatchEvent(new Event('loja:today')); // Empty is authoritative, too.
                 window.VisitaLojaPlaceVideo?.sync(locations,paidPlaceBenefits);
                 const selectedId = currentLocationId;
                 if (selectedId) {
