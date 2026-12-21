@@ -88,7 +88,23 @@
 <script src="/js/place-digital-menu.js?v=1"></script>
 <script src="/js/admin-place-directory.js?v=1"></script>
 <script src="/js/popup-schedule.js?v=2"></script>
-<link rel="stylesheet" href="/css/admin-announcements.css?v=1"><link rel="stylesheet" href="css/existing-rewards.css?v=3"></head>
+<link rel="stylesheet" href="/css/admin-announcements.css?v=1"><link rel="stylesheet" href="css/existing-rewards.css?v=3"><style>
+#financeOverview{margin:16px 0 24px;padding:clamp(12px,2vw,22px);border-radius:18px;border:1px solid #385779;background:linear-gradient(120deg,#0d2541,#101a2d);color:#f4f9ff}
+#financeOverview .fin-head,#financeOverview .fin-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+#financeOverview h3{font-size:19px;font-weight:800}
+#financeOverview label,#financeOverview p,#financeOverview small{font-size:13px;color:#c6d8ec;line-height:1.5}
+#financeOverview input{background:#10223a;border:1px solid #547394;border-radius:9px;padding:8px;color:white;max-width:100%;color-scheme:dark}
+#financeOverview .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:10px;margin:14px 0}
+#financeOverview .fin-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;text-align:left;min-width:0;padding:14px;border:1px solid #385779;border-radius:14px;background:#142e4c;font-size:14px;overflow-wrap:anywhere}
+#financeOverview .fin-item:first-child{background:#0d4685}
+#financeOverview strong{font-size:clamp(20px,2vw,27px);font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
+#financeOverview .fin-head button,#financeOverview summary{color:#a5d9ff;cursor:pointer;font-weight:700;font-size:14px;padding:12px 0}
+#financeOverview button:hover,#financeOverview summary:hover{color:white;text-decoration:underline}
+#financeOverview details{border-block:1px solid #385779;margin-bottom:12px}
+#financeOverview .fin-row{padding:10px 0;font-size:14px;overflow-wrap:anywhere;border-top:1px solid #385779}
+#finRows{max-height:300px;overflow:auto}
+#financeOverview #finNote{color:#ffd18b}
+</style></head>
 <body class="min-h-screen text-white antialiased">
     <header class="sticky top-0 z-50 border-b border-white/10 bg-[#080b10]/90 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
@@ -219,6 +235,22 @@
 
                 <section id="dashboardModule" class="panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6"><div><p class="text-indigo-400 text-xs font-bold uppercase tracking-widest">Control general</p><h2 class="text-2xl font-black mt-1">Tu centro de administración</h2><p class="text-sm text-gray-400 mt-1">Gestiona los lugares, las experiencias y el contenido de Visita Loja desde un solo lugar.</p></div><button id="dashboardRefreshBtn" type="button" onclick="loadDashboardSummary()" class="border border-indigo-400/40 text-indigo-200 hover:bg-indigo-500/15 rounded-xl px-4 py-2.5 text-sm font-bold"><i class="fa-solid fa-rotate mr-1"></i>Actualizar</button></div>
+<section id="financeOverview" aria-labelledby="financeTitle">
+ <div class="fin-head"><h3 id="financeTitle">Resumen financiero</h3><label>Mes de cobro <input id="finMonth" type="month" onchange="renderFinance()"></label></div>
+ <p id="finStatus" role="status">Cargando los pagos registrados…</p>
+ <div id="finData" hidden>
+  <div class="fin-grid">
+   <div class="fin-item"><span>Pagos del mes</span><strong id="finPaid"></strong><small id="finCount"></small></div>
+   <div class="fin-item"><span>Proyección mensual</span><strong id="finMonthly"></strong><small id="finActive"></small></div>
+   <button type="button" class="fin-item" onclick="financeGo('pending')"><span>Pago pendiente ↗</span><strong id="finPending"></strong><small id="finFees"></small></button>
+   <button type="button" class="fin-item" onclick="financeGo('expiring')"><span>Vencen pronto ↗</span><strong id="finSoon"></strong><small>Hoy y próximos 7 días</small></button>
+  </div>
+  <div class="fin-head"><button type="button" onclick="financeGo('expired')" id="finExpired"></button><button type="button" onclick="financeGo('all')">Ver suscripciones →</button></div>
+  <details><summary>Movimientos del mes</summary><div id="finRows"></div></details>
+  <p>El mes seleccionado solo cambia los pagos y movimientos. Los demás indicadores reflejan el estado actual en Loja. La proyección suma las cuotas de planes vigentes. Las cuotas pendientes son una referencia, no una deuda confirmada.</p>
+  <p id="finNote"></p>
+ </div>
+</section>
 <section class="admin-dashboard-attention" aria-label="Tareas por atender"><h3>Por atender</h3><p>Resumen de los registros consultados. Abre cada área para revisar los detalles.</p><div id="dashboardAttentionCards" class="admin-dashboard-attention-grid"><p>Cargando tareas…</p></div></section><div class="admin-workspace"><div class="admin-workspace-heading"><h3>¿Qué quieres gestionar hoy?</h3><p>Elige un área para comenzar.</p></div><div class="admin-workspace-grid"><button type="button" onclick="showAdminModule('places')" class="admin-workspace-card"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Paradas y negocios</strong><small>Edita fichas, fotos y publicación.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" onclick="showAdminModule('cantons')" class="admin-workspace-card"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span><strong>Los 16 cantones</strong><small>Portadas, guías, rutas y paradas.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" onclick="showAdminModule('events')" class="admin-workspace-card"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span><strong>Eventos y agenda</strong><small>Organiza las próximas actividades.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" onclick="showAdminModule('chabaquitoMissions')" class="admin-workspace-card"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i><span><strong>Misiones de Chabaquito</strong><small>Retos, insignias y participación.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" onclick="showAdminModule('fidelity')" class="admin-workspace-card"><i class="fa-solid fa-gift" aria-hidden="true"></i><span><strong>Fidelidad por negocio</strong><small>Programas, clientes y beneficios.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" onclick="showAdminModule('applications')" class="admin-workspace-card"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span><strong>Solicitudes nuevas</strong><small>Revisa las propuestas recibidas.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div></div>
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
                         <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-2xl p-4"><i class="fa-solid fa-location-dot text-cyan-300"></i><strong id="dashboardPlaces" class="block text-3xl mt-2">—</strong><span class="text-xs text-gray-400">Paradas</span></div>
@@ -1715,7 +1747,7 @@ function renderDashboardAvailability(backup){
     Object.entries(counters).forEach(([id,collection])=>{if(missing.has(collection))document.getElementById(id).textContent='—';});
     if(missing.size){document.getElementById('dashboardHealthStatus').textContent='Consulta incompleta';document.getElementById('dashboardHealthStatus').className='text-xs font-black rounded-full px-3 py-1.5 bg-amber-500/20 text-amber-200';document.getElementById('dashboardHealthDetail').textContent='Algunas colecciones no pudieron consultarse. Los guiones indican datos no disponibles; vuelve a actualizar.';}
 }
-async function loadDashboardSummary(){const button=document.getElementById('dashboardRefreshBtn');if(button)button.disabled=true;const healthStatus=document.getElementById('dashboardHealthStatus');if(healthStatus){healthStatus.textContent='Comprobando…';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-black/30 text-gray-300';}try{const backup=await collectFirebaseBackup();const site=backup.data.siteContent,settings=backup.data.settings,storedPlaces=Object.values(backup.data.locales||{}),publicPlaces=storedPlaces.filter(place=>{const searchable=[place.category,place.tag,place.title,place.type].join(' ').toLowerCase();return(!place.publicationStatus||place.publicationStatus==='published')&&!searchable.includes('motel');}),excludedPlaces=storedPlaces.length-publicPlaces.length;document.getElementById('dashboardPlaces').textContent=storedPlaces.length;document.getElementById('dashboardEvents').textContent=Array.isArray(site.events?.events)?site.events.events.length:0;document.getElementById('dashboardEntrepreneurs').textContent=Array.isArray(site.entrepreneurs?.items)?site.entrepreneurs.items.length:0;document.getElementById('dashboardTime').textContent=Object.keys(backup.data.loja_tiempo).length;document.getElementById('dashboardFrames').textContent=Array.isArray(settings.postcard_frames?.frames)?settings.postcard_frames.frames.length:0;document.getElementById('dashboardQrCodes').textContent=Object.keys(backup.data.qrCodes).length;document.getElementById('dashboardFestival').textContent=site.festival?.active===false?'Inactivo':'Activo';document.getElementById('dashboardHealthStored').textContent=storedPlaces.length;document.getElementById('dashboardHealthPublic').textContent=publicPlaces.length;document.getElementById('dashboardHealthExcluded').textContent=excludedPlaces;document.getElementById('dashboardHealthChecked').textContent=new Date().toLocaleString('es-EC',{dateStyle:'short',timeStyle:'short',timeZone:'America/Guayaquil'});document.getElementById('dashboardHealthDetail').textContent=excludedPlaces?`${excludedPlaces} parada(s) no se muestran por estado de publicación o categoría excluida.`:'Las paradas guardadas cumplen el filtro de publicación. Revisa archivos y contenido en el Centro de revisión.';healthStatus.textContent=publicPlaces.length?'Paradas consultadas':'Sin paradas públicas';healthStatus.className=`text-xs font-black rounded-full px-3 py-1.5 ${publicPlaces.length?'bg-emerald-500/20 text-emerald-200':'bg-red-500/20 text-red-200'}`;renderDashboardAvailability(backup);}catch(error){if(healthStatus){healthStatus.textContent='Sin conexión';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-red-500/20 text-red-200';}document.getElementById('dashboardAttentionCards').innerHTML='<p>No se pudieron cargar las tareas. Vuelve a actualizar.</p>';document.getElementById('dashboardHealthDetail').textContent='No se pudo consultar Firestore. Las paradas no fueron modificadas.';message(document.getElementById('backupMessage'),'No se pudo actualizar el resumen.');}finally{if(button)button.disabled=false;}}
+async function loadDashboardSummary(){renderFinance();const button=document.getElementById('dashboardRefreshBtn');if(button)button.disabled=true;const healthStatus=document.getElementById('dashboardHealthStatus');if(healthStatus){healthStatus.textContent='Comprobando…';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-black/30 text-gray-300';}try{const backup=await collectFirebaseBackup();const site=backup.data.siteContent,settings=backup.data.settings,storedPlaces=Object.values(backup.data.locales||{}),publicPlaces=storedPlaces.filter(place=>{const searchable=[place.category,place.tag,place.title,place.type].join(' ').toLowerCase();return(!place.publicationStatus||place.publicationStatus==='published')&&!searchable.includes('motel');}),excludedPlaces=storedPlaces.length-publicPlaces.length;document.getElementById('dashboardPlaces').textContent=storedPlaces.length;document.getElementById('dashboardEvents').textContent=Array.isArray(site.events?.events)?site.events.events.length:0;document.getElementById('dashboardEntrepreneurs').textContent=Array.isArray(site.entrepreneurs?.items)?site.entrepreneurs.items.length:0;document.getElementById('dashboardTime').textContent=Object.keys(backup.data.loja_tiempo).length;document.getElementById('dashboardFrames').textContent=Array.isArray(settings.postcard_frames?.frames)?settings.postcard_frames.frames.length:0;document.getElementById('dashboardQrCodes').textContent=Object.keys(backup.data.qrCodes).length;document.getElementById('dashboardFestival').textContent=site.festival?.active===false?'Inactivo':'Activo';document.getElementById('dashboardHealthStored').textContent=storedPlaces.length;document.getElementById('dashboardHealthPublic').textContent=publicPlaces.length;document.getElementById('dashboardHealthExcluded').textContent=excludedPlaces;document.getElementById('dashboardHealthChecked').textContent=new Date().toLocaleString('es-EC',{dateStyle:'short',timeStyle:'short',timeZone:'America/Guayaquil'});document.getElementById('dashboardHealthDetail').textContent=excludedPlaces?`${excludedPlaces} parada(s) no se muestran por estado de publicación o categoría excluida.`:'Las paradas guardadas cumplen el filtro de publicación. Revisa archivos y contenido en el Centro de revisión.';healthStatus.textContent=publicPlaces.length?'Paradas consultadas':'Sin paradas públicas';healthStatus.className=`text-xs font-black rounded-full px-3 py-1.5 ${publicPlaces.length?'bg-emerald-500/20 text-emerald-200':'bg-red-500/20 text-red-200'}`;renderDashboardAvailability(backup);}catch(error){if(healthStatus){healthStatus.textContent='Sin conexión';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-red-500/20 text-red-200';}document.getElementById('dashboardAttentionCards').innerHTML='<p>No se pudieron cargar las tareas. Vuelve a actualizar.</p>';document.getElementById('dashboardHealthDetail').textContent='No se pudo consultar Firestore. Las paradas no fueron modificadas.';message(document.getElementById('backupMessage'),'No se pudo actualizar el resumen.');}finally{if(button)button.disabled=false;}}
 async function downloadFirebaseBackup(){const button=document.getElementById('backupDownloadBtn'),notice=document.getElementById('backupMessage');if(!window.confirm('El respaldo contiene datos personales. ¿Confirmas que lo guardarás en un lugar seguro y con acceso restringido?'))return;button.disabled=true;try{const backup=await collectFirebaseBackup();const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`respaldo-visita-loja-${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);await recordAdminAudit('backup.download','security','Descargó un respaldo administrativo',{version:backup.version,collections:Object.keys(backup.data).length});message(notice,'Respaldo descargado correctamente. Guárdalo cifrado y con acceso restringido.',true);}catch(error){message(notice,'No se pudo generar el respaldo. Revisa la conexión e inténtalo otra vez.');}finally{button.disabled=false;}}
 
 function analyticsItemDate(item,field){return auditDate(item?.[field]);}
@@ -1981,6 +2013,65 @@ function reminderPhone(value){
  return /^[1-9]\d{9,14}$/.test(digits)?digits:'';
 }
 function openSubscriptionReminder(id){const place=adminPlaces.find(item=>item.id===id);if(!place)return;const contact=subscriptionContactFor(place),subscription=place.subscription||{},state=subscriptionCenterState(place),endValue=subscription.endAt||subscription.endDate,end=endValue?new Date(planTime(endValue,true)):null,date=end&&!Number.isNaN(end.getTime())?end.toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'}):'sin fecha definida',amount=Number(subscription.monthlyAmount)||0,greeting=contact.name?`Hola, ${contact.name}.`:'Hola.';let body=state.key==='expired'?`Te informamos que la suscripción de “${place.title}” venció el ${date}.`:state.key==='pending'?`La mensualidad de “${place.title}” se encuentra pendiente de pago.`:`Te recordamos que la suscripción de “${place.title}” vence el ${date}.`;const text=`${greeting} ${body}\n\nPlan: ${subscriptionPlanName(subscription.plan)}${amount?`\nCuota mensual: USD ${amount.toFixed(2)}`:''}\n\nCuando realices el pago, por favor envíanos el comprobante para renovar los beneficios. Gracias por formar parte de Visita Loja.`;const phone=reminderPhone(contact.phone);if(!phone){window.prompt('Revisa el número de WhatsApp. Puedes copiar el mensaje:',text);return;}window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,'_blank','noopener');}
+let financeSource='loading';
+function financeMonth(ms){return new Date(ms-18000000).toISOString().slice(0,7)}
+function financeTotals(places,month,now){
+ const data={paid:0,monthly:0,active:0,pending:0,fees:0,expiring:0,expired:0,invalid:0,missing:0,truncated:false,rows:[]};
+ for(const place of places){
+  const s=place.subscription||{},history=Array.isArray(s.paymentHistory)?s.paymentHistory:[];
+  if(history.length>=120)data.truncated=true;
+  for(const payment of history){
+   const ms=planTime(payment?.paidAt),amount=Number(payment?.amount);
+   if(!Number.isFinite(ms)||payment?.amount==null||payment.amount===''||!Number.isFinite(amount)||amount<0){data.invalid++;continue;}
+   if(ms>now||financeMonth(ms)!==month)continue;
+   const cents=Math.round(amount*100);
+   data.paid+=cents;data.rows.push({ms,cents,title:place.title||'Sin nombre',method:paymentMethodLabel(payment.method)});
+  }
+  if(!s.plan||s.plan==='free')continue;
+  const key=subscriptionCenterState(place).key,fee=Math.round(Number(s.monthlyAmount)*100);
+  if(['active','expiring','pending'].includes(key)){
+   const valid=Number.isFinite(fee)&&fee>0;
+   if(!valid)data.missing++;
+   if(key==='pending'){data.pending++;if(valid)data.fees+=fee;}
+   else{data.active++;if(valid)data.monthly+=fee;}
+  }
+  if(key==='expiring'||key==='expired')data[key]++;
+ }
+ data.rows.sort((a,b)=>b.ms-a.ms);return data;
+}
+function financeGo(key){
+ if(showAdminModule('subscriptions')===false)return;
+ const filter=document.getElementById('subscriptionCenterFilter');
+ document.getElementById('subscriptionCenterSearch').value='';
+ filter.value=key;renderSubscriptionCenter();filter.scrollIntoView({block:'center'});filter.focus({preventScroll:true});
+}
+function renderFinance(){
+ const by=id=>document.getElementById(id),month=by('finMonth'),box=by('finData'),status=by('finStatus');
+ if(!month)return;
+ const now=Date.now();month.max=financeMonth(now);if(!month.value)month.value=month.max;
+ box.hidden=true;by('finRows').replaceChildren();
+ if(financeSource==='loading'||financeSource==='error'){status.textContent=financeSource==='error'?'No se pudieron consultar los pagos. Vuelve a cargar la página.':'Cargando los pagos registrados…';return;}
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month.value)||month.value>month.max){status.textContent='Selecciona el mes actual o uno anterior.';return;}
+ const d=financeTotals(adminPlaces,month.value,now);
+ const money=n=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(n/100);
+ const count=(n,singular,plural)=>n+' '+(n===1?singular:plural);
+ status.textContent=financeSource==='cache'||navigator.onLine===false?'Datos locales. Las cifras pueden estar incompletas.':'';
+ by('finPaid').textContent=money(d.paid);by('finCount').textContent=count(d.rows.length,'registro','registros');
+ by('finMonthly').textContent=money(d.monthly);by('finActive').textContent=count(d.active,'plan vigente','planes vigentes');
+ by('finPending').textContent=count(d.pending,'plan','planes');by('finFees').textContent='Cuotas mensuales: '+money(d.fees);
+ by('finSoon').textContent=count(d.expiring,'plan','planes');by('finExpired').textContent=count(d.expired,'plan vencido','planes vencidos')+' ↗';
+ const rows=by('finRows');
+ if(!d.rows.length)rows.textContent='Sin movimientos registrados en este mes.';
+ for(const row of d.rows){
+  const line=document.createElement('div'),title=document.createElement('span'),value=document.createElement('b');
+  line.className='fin-row';title.textContent=paymentDate(row.ms)+' · '+row.title+' · '+row.method;
+  value.textContent=money(row.cents);line.append(title,value);rows.append(line);
+ }
+ by('finNote').textContent=[d.missing?'Planes sin cuota positiva: '+d.missing+'.':'',d.invalid?'Registros omitidos por fecha o importe inválido: '+d.invalid+'.':'',d.truncated?'El historial conserva hasta 120 pagos por parada. Los meses anteriores pueden estar incompletos.':''].filter(Boolean).join(' ');
+ box.hidden=false;
+}
+window.addEventListener('offline',renderFinance);
+window.addEventListener('online',renderFinance);
 function renderSubscriptionCenter(){const list=document.getElementById('subscriptionCenterList');if(!list)return;const paid=adminPlaces.filter(place=>place.subscription?.plan&&place.subscription.plan!=='free'),states=paid.map(place=>({place,state:subscriptionCenterState(place)}));const totals={active:0,expiring:0,expired:0,pending:0,paused:0,scheduled:0,invalid:0};states.forEach(item=>totals[item.state.key]=(totals[item.state.key]||0)+1);document.getElementById('subscriptionExtraCounts').textContent='Programados: '+totals.scheduled+' · Suspendidos: '+totals.paused+' · Revisar fechas: '+totals.invalid;document.getElementById('subscriptionCenterActive').textContent=totals.active;document.getElementById('subscriptionCenterExpiring').textContent=totals.expiring;document.getElementById('subscriptionCenterExpired').textContent=totals.expired;document.getElementById('subscriptionCenterPending').textContent=totals.pending;const income=states.filter(item=>['active','expiring'].includes(item.state.key)).reduce((sum,item)=>sum+(Number(item.place.subscription?.monthlyAmount)||0),0);document.getElementById('subscriptionCenterIncome').textContent=`$${income.toFixed(2)}`;const filter=document.getElementById('subscriptionCenterFilter')?.value||'all',search=normalizeUserSearch(document.getElementById('subscriptionCenterSearch')?.value||'').trim(),items=states.filter(item=>(filter==='all'||item.state.key===filter)&&(!search||[item.place.title,subscriptionContactFor(item.place).name,subscriptionContactFor(item.place).phone,subscriptionPlanName(item.place.subscription.plan)].some(value=>normalizeUserSearch(value).includes(search)))).sort((a,b)=>(planTime(a.place.subscription.endAt||a.place.subscription.endDate,true)??Infinity)-(planTime(b.place.subscription.endAt||b.place.subscription.endDate,true)??Infinity));document.getElementById('subscriptionFilteredCount').textContent=items.length+' de '+paid.length+' suscripciones de pago';list.innerHTML=items.length?items.map(({place,state})=>{const subscription=place.subscription||{},contact=subscriptionContactFor(place),endValue=subscription.endAt||subscription.endDate,end=endValue?new Date(planTime(endValue,true)):null,endLabel=end&&!Number.isNaN(end.getTime())?end.toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'}):'Sin vencimiento',amount=Number(subscription.monthlyAmount)||0;return`<article class="bg-black/30 border border-gray-800 rounded-xl p-4"><div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><h4 class="font-black">${escapeAdminHtml(place.title||'Sin nombre')}</h4><span class="text-[9px] font-black uppercase border rounded-full px-2 py-0.5 ${state.tone}">${escapeAdminHtml(state.label)}</span></div><p class="text-xs text-gray-400 mt-1">${escapeAdminHtml(subscriptionPlanName(subscription.plan))} · ${amount?`${amount.toFixed(2)} al mes · `:''}Vencimiento: ${escapeAdminHtml(endLabel)}</p><p class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-user mr-1"></i>${escapeAdminHtml(contact.name||'Sin contacto')} · <i class="fa-brands fa-whatsapp ml-2 mr-1"></i>${escapeAdminHtml(contact.phone||'Sin número')}</p></div><div class="flex flex-wrap gap-2"><button type="button" ${state.key==='invalid'?'disabled title="Corrige las fechas antes de preparar el recordatorio"':''} onclick="openSubscriptionReminder('${escapeAdminHtml(place.id)}')" class="bg-emerald-500 text-black rounded-lg px-3 py-2 text-xs font-black"><i class="fa-brands fa-whatsapp mr-1"></i>Preparar recordatorio</button><button type="button" onclick="editAdminPlace('${escapeAdminHtml(place.id)}')" class="border border-teal-400/40 text-teal-200 rounded-lg px-3 py-2 text-xs font-bold"><i class="fa-solid fa-pen mr-1"></i>Editar o renovar</button></div></div></article>`;}).join(''):'<p class="text-sm text-gray-500 border border-dashed border-gray-700 rounded-xl p-5 text-center">No hay suscripciones que coincidan con este filtro.</p>';}
 function renderSubscriptionEditors(){
     document.getElementById('subscriptionPlansEditor').innerHTML=subscriptionDraftPlans.map((plan,index)=>`<article class="bg-black/30 border ${plan.recommended?'border-orange-500/60':'border-gray-800'} rounded-2xl p-4 space-y-4"><div class="flex items-center justify-between gap-3"><strong class="text-teal-200">${escapeAdminHtml(plan.name||`Plan ${index+1}`)}</strong><label class="flex items-center gap-2 text-xs font-bold"><input data-plan-field="active" data-plan-index="${index}" type="checkbox" class="accent-teal-500" ${plan.active!==false?'checked':''}> Visible</label></div><div class="grid sm:grid-cols-2 gap-3"><label><span class="text-xs font-semibold block mb-1">Nombre</span><input data-plan-field="name" data-plan-index="${index}" class="field" maxlength="80" value="${escapeAdminHtml(plan.name||'')}"></label><label><span class="text-xs font-semibold block mb-1">Texto del botón</span><input data-plan-field="cta" data-plan-index="${index}" class="field" maxlength="60" value="${escapeAdminHtml(plan.cta||'')}"></label><label><span class="text-xs font-semibold block mb-1">Precio mensual ($)</span><input data-plan-field="monthly" data-plan-index="${index}" class="field" type="number" min="0" step="0.01" value="${Number(plan.monthly)||0}"></label><label><span class="text-xs font-semibold block mb-1">Precio anual ($)</span><input data-plan-field="annual" data-plan-index="${index}" class="field" type="number" min="0" step="0.01" value="${Number(plan.annual)||0}"></label></div><label class="block"><span class="text-xs font-semibold block mb-1">Descripción</span><textarea data-plan-field="description" data-plan-index="${index}" class="field min-h-20" maxlength="240">${escapeAdminHtml(plan.description||'')}</textarea></label><label class="block"><span class="text-xs font-semibold block mb-1">Beneficios (uno por línea)</span><textarea data-plan-field="benefits" data-plan-index="${index}" class="field min-h-36">${escapeAdminHtml((plan.benefits||[]).join('\n'))}</textarea></label><label class="block"><span class="text-xs font-semibold block mb-1">Máximo de productos destacados (independiente de la galería)</span><input class="field" type="number" min="0" max="100" data-plan-field="maxFeaturedProducts" data-plan-index="${index}" value="${Number(plan.features?.maxFeaturedProducts)||0}"></label><label class="block"><span class="text-xs font-semibold block mb-1">Historial de estadísticas (meses; 0 = sin estadísticas)</span><input class="field" type="number" min="0" max="36" data-plan-field="analyticsPeriodMonths" data-plan-index="${index}" value="${Number(plan.features?.analyticsPeriodMonths)||0}"></label><div><span class="text-xs font-semibold block mb-2">Servicios que incluye este plan</span><div class="grid sm:grid-cols-2 gap-2">${PLAN_SERVICE_CATALOG.map(service=>`<label class="flex items-center gap-2 bg-black/25 border border-gray-800 rounded-lg p-2.5 text-xs"><input type="checkbox" data-plan-feature="${service.key}" data-plan-index="${index}" class="accent-teal-500" ${planFeatures(plan)[service.key]?'checked':''}><i class="fa-solid ${service.icon} text-teal-300"></i><span>${service.label}</span></label>`).join('')}</div></div><label class="flex items-center gap-2 text-sm font-bold text-orange-200"><input data-plan-field="recommended" data-plan-index="${index}" type="checkbox" class="accent-orange-500" ${plan.recommended?'checked':''}> Mostrar como “Más recomendado”</label></article>`).join('');
@@ -2782,6 +2873,7 @@ auth.onAuthStateChanged(async user => {
         window.VisitaLojaAdminImages?.cancel();
         window.VisitaLojaHomepageEditor?.cancelUploads();
         if (placesUnsubscribe) placesUnsubscribe();
+        financeSource='loading';renderFinance();
         if (timeUnsubscribe) timeUnsubscribe();
         if (qrUnsubscribe) qrUnsubscribe();
         if (businessEventsUnsubscribe) businessEventsUnsubscribe();
@@ -2851,7 +2943,11 @@ auth.onAuthStateChanged(async user => {
         ]);
         if(auth.currentUser?.uid!==user.uid)return;
         if (placesUnsubscribe) placesUnsubscribe();
-        placesUnsubscribe = placesRef.onSnapshot(snapshot => {
+        let financeInitial=true;
+        placesUnsubscribe = placesRef.onSnapshot({includeMetadataChanges:true},snapshot => {
+            financeSource=snapshot.metadata.fromCache?'cache':'ready';
+            if(!financeInitial&&!snapshot.docChanges().length){renderFinance();return;}
+            financeInitial=false;
             adminPlaces = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'es'));
             // Refrescar los selectores del Top semanal una vez que las paradas
             // reales ya fueron cargadas desde Firestore.
@@ -2862,14 +2958,14 @@ auth.onAuthStateChanged(async user => {
                 populateTrendingManualOptions(savedTrendingIds);
             }
             window.VisitaLojaBrandsAdmin?.setPlaces(adminPlaces);
-            renderAdminPlaces();
+            renderFinance();renderAdminPlaces();
             window.VisitaLojaCantonAdmin?.renderPlaces();
             storyRelatedOptions([...document.getElementById('storyRelatedPlaces').selectedOptions].map(option=>option.value));
             renderSubscriptionCenter();
             renderControlCenter();
             populateAnalyticsPlaces();renderAnalyticsDashboard();
             // Read-only subscription: PIN migration requires a separate approved operation.
-        }, () => { document.getElementById('placesList').innerHTML = '<p class="text-red-300 text-sm">No fue posible cargar las paradas. Revisa los permisos de Firestore.</p>'; });
+        }, () => { financeSource='error';renderFinance();document.getElementById('placesList').innerHTML = '<p class="text-red-300 text-sm">No fue posible cargar las paradas. Revisa los permisos de Firestore.</p>'; });
         if (timeUnsubscribe) timeUnsubscribe();
         timeUnsubscribe = timeRef.onSnapshot(snapshot => {
             // An empty collection must stay empty; opening the panel never seeds real data.
