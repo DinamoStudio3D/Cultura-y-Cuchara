@@ -645,6 +645,9 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 #lojaToday :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:#103f76;color:white;font:700 14px system-ui;padding:0 14px;text-decoration:none;cursor:pointer}
 #lojaToday .todayNav button{background:white;border:1px solid #bdd3ea;color:#164572;font-size:20px;padding:0}
 #lojaToday .todayNav{gap:5px;margin-left:auto}
+#lojaToday .todayAction{display:flex;gap:6px;flex-wrap:wrap}
+#lojaToday .todayAction a[target]{background:white;color:#103f76;border:1px solid #b8cde4}
+@media(max-width:520px){#lojaToday .todayAction{width:100%}#lojaToday .todayAction>*{flex:1 0 auto}#lojaToday .todayNav{width:100%;justify-content:space-between}}
 #lojaToday .todayNav[hidden]{display:none}
 @media(max-width:520px){#mobileExploreHub #lojaToday{padding:14px}#lojaToday .todayInfo{flex-basis:100%}#lojaToday :is(button,a){padding:0 10px}}
 </style><script>(()=>{
@@ -676,7 +679,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
   const title=(en&&(e||p).titleEn)||(e||p).title;
   const meta=e?[e.time,e.location].filter(Boolean).join(' · '):known?(en?'Open according to posted hours':'Abierto según su horario'):(en?'Check hours before visiting':'Consulta el horario antes de ir');
   const url=p?buildLocationShareUrl(p):'';
-  const signature=JSON.stringify([day,en,id,title,meta,index,items.length,url]);
+  const dest=p||e;
+  const gps=[dest.lat,dest.lng].every(v=>v!=null&&String(v).trim()!==''&&Number.isFinite(Number(v)))&&Math.abs(+dest.lat)<=90&&Math.abs(+dest.lng)<=180&&(+dest.lat!==0||+dest.lng!==0);
+  const route=gps?itineraryDirectionsUrl(dest):'';
+  const signature=JSON.stringify([route,day,en,id,title,meta,index,items.length,url]);
   if(box&&last===signature)return;
   last=signature;
   if(!box){
@@ -698,6 +704,13 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
    };
   }
   get('.todayAction').replaceChildren(action);
+  if(route){
+   const link=document.createElement('a');
+   link.href=route;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=en?'Directions ↗':'Cómo llegar ↗';
+   if(p)link.addEventListener('click',()=>trackBusinessEvent(p.id,'directions'));
+   get('.todayAction').append(link);
+  }
   get('.todayNav').hidden=items.length<2;
   get('output').textContent=(index+1)+' / '+items.length;
   box.querySelectorAll('.todayNav button').forEach((b,i)=>{b.setAttribute('aria-label',en?(i?'Next plan':'Previous plan'):(i?'Siguiente plan':'Plan anterior'));b.onclick=()=>draw(i?1:-1)});
@@ -915,7 +928,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             
             <div class="bg-brandCream p-4 rounded-2xl border border-brandGold/40 mb-4 flex flex-col items-center">
                 <div class="w-24 h-24 bg-white p-2 rounded-xl border border-gray-300 shadow-inner flex items-center justify-center mb-2 overflow-hidden">
-                    <img id="qrLocalAvatarImg" src="https://i.imgur.com/mmWzHK4.png?visita-loja-v4" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
+                    <img id="qrLocalAvatarImg" loading="lazy" decoding="async" src="https://i.imgur.com/mmWzHK4.png?visita-loja-v4" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
                 </div>
                 <span id="qrLocalNameDisplay" class="text-xs font-bold text-brandDark">Local Aliado</span>
             </div>
@@ -2773,7 +2786,20 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
     <!-- Bibliotecas funcionales: se ejecutan al terminar de construir la interfaz -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="js/map-tile-loading.js?v=1"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>let celebrationScript;
+        function celebrateVisit(options){
+            if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
+            if(!celebrationScript){
+                celebrationScript=new Promise(resolve=>{
+                    const script=document.createElement('script');
+                    script.src='https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
+                    script.onload=()=>resolve(window.confetti);
+                    script.onerror=()=>{script.remove();celebrationScript=null;resolve(null);};
+                    document.head.appendChild(script);
+                });
+            }
+            celebrationScript.then(play=>play?.(options)).catch(()=>{});
+        }</script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -5097,7 +5123,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     const fallback=image.parentElement?.querySelector('[data-splash-brand-fallback]');
                     if(fallback)fallback.hidden=ready;
                     image.parentElement?.classList.toggle('vl-brand-ready',ready);
-                    if(ready)window.__vlSplashLogoReady?.();
+                    if(ready){
+                        window.__vlLogoVisibleSince??=performance.now();
+                        window.__vlSplashLogoReady?.();
+                    }else window.__vlLogoVisibleSince=undefined;
                 }
             };
             image.onload=reveal;
@@ -7367,7 +7396,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
             try {
-                confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                celebrateVisit({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
             } catch(e){}
             completeChabaquitoMission('postal');
             showToast(currentLang === 'en' ? '🎉 Postcard downloaded!' : '🎉 ¡Postal descargada en alta calidad!');
@@ -8384,17 +8413,33 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
 
         function scheduleWelcomeSplashRemoval(arrivingFromQr) {
-            let finished=false;
-            const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);window.__vlSplashLogoReady=null;forceRemoveSplash();};
-            let timer=setTimeout(finish,arrivingFromQr?100:2500);
-            window.__vlSplashLogoReady=arrivingFromQr?null:()=>{
+            let finished=false, timer;
+            const start=performance.now();
+            const finish=()=>{
+                if(finished)return;
+                finished=true;
+                clearTimeout(timer);
+                window.__vlSplashLogoReady=null;
+                forceRemoveSplash();
+            };
+            const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+            if(arrivingFromQr||reduce){
+                window.__vlSplashLogoReady=null;
+                timer=setTimeout(finish,arrivingFromQr?100:0);
+                return;
+            }
+            const deadline=start+1200;
+            const ready=()=>{
                 if(finished)return;
                 window.__vlSplashLogoReady=null;
                 clearTimeout(timer);
-                timer=setTimeout(finish,900);
+                const now=performance.now();
+                const visibleSince=window.__vlLogoVisibleSince??now;
+                timer=setTimeout(finish,Math.max(0,Math.min(deadline,visibleSince+600)-now));
             };
-            const logo=document.getElementById('splashLogoImg');
-            if(logo?.style.visibility==='visible')window.__vlSplashLogoReady?.();
+            timer=setTimeout(finish,1200);
+            window.__vlSplashLogoReady=ready;
+            if(document.getElementById('splashLogoImg')?.style.visibility==='visible')ready();
         }
 
         window.addEventListener('DOMContentLoaded', function() {
@@ -9029,7 +9074,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 ? (remaining>0?`⭐ Mission completed. ${remaining} left.`:'🏆 Loja Explorer badge unlocked!')
                 : (remaining>0?`⭐ Misión completada. Faltan ${remaining}.`:'🏆 ¡Insignia Explorador de Loja desbloqueada!'));
             try {
-                confetti({ particleCount: remaining > 0 ? 45 : 140, spread: remaining > 0 ? 55 : 90, origin: { y: 0.7 } });
+                celebrateVisit({ particleCount: remaining > 0 ? 45 : 140, spread: remaining > 0 ? 55 : 90, origin: { y: 0.7 } });
             } catch (_) {}
         }
 
@@ -9041,7 +9086,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(!chabaquitoMissionIds.every(id=>completedChabaquitoMissions.includes(id))){showToast('Completa las cinco misiones para desbloquear el certificado.');return;}
             if(explorerCertificateConfig.active===false){showToast('El certificado no está disponible en este momento.');return;}
             const input=document.getElementById('certificateVisitorName'),name=input?.value.trim();if(!name){showToast('Escribe tu nombre para crear el certificado.');input?.focus();return;}
-            const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1130;const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,1600,1130);gradient.addColorStop(0,'#0b0b12');gradient.addColorStop(.55,'#172033');gradient.addColorStop(1,'#31120a');ctx.fillStyle=gradient;ctx.fillRect(0,0,1600,1130);ctx.strokeStyle='#EA580C';ctx.lineWidth=18;ctx.strokeRect(38,38,1524,1054);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.strokeRect(65,65,1470,1000);ctx.textAlign='center';ctx.fillStyle='#EA580C';ctx.font='900 30px sans-serif';ctx.fillText('VISITA LOJA · MISIONES DE CHABAQUITO',800,170);ctx.fillStyle='#fff';ctx.font='900 72px sans-serif';ctx.fillText('CERTIFICADO',800,285);ctx.fillStyle='#f7b267';ctx.font='800 42px sans-serif';ctx.fillText(explorerCertificateConfig.title||'Explorador de Loja',800,360);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='500 25px sans-serif';ctx.fillText('Se otorga el presente reconocimiento a',800,455);ctx.fillStyle='#fff';ctx.font='italic 900 64px serif';ctx.fillText(name.slice(0,45),800,555);ctx.strokeStyle='#EA580C';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,585);ctx.lineTo(1250,585);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.86)';ctx.font='500 27px sans-serif';wrapCertificateText(ctx,explorerCertificateConfig.text,800,665,1120,42);ctx.fillStyle='#EA580C';ctx.font='800 28px sans-serif';ctx.fillText(explorerCertificateConfig.signature||'Visita Loja',800,900);ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='500 20px sans-serif';ctx.fillText(`Loja, Ecuador · ${new Intl.DateTimeFormat('es-EC',{dateStyle:'long'}).format(new Date())}`,800,950);ctx.fillStyle='#EA580C';ctx.beginPath();ctx.arc(800,1030,40,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.fillText('VL',800,1040);const link=document.createElement('a');link.download=`Certificado_Explorador_Loja_${name.replace(/[^a-z0-9]+/gi,'_')}.png`;link.href=canvas.toDataURL('image/png');link.click();showToast('🏆 ¡Certificado descargado!');try{confetti({particleCount:140,spread:90,origin:{y:.7}});}catch(_){}
+            const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1130;const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,1600,1130);gradient.addColorStop(0,'#0b0b12');gradient.addColorStop(.55,'#172033');gradient.addColorStop(1,'#31120a');ctx.fillStyle=gradient;ctx.fillRect(0,0,1600,1130);ctx.strokeStyle='#EA580C';ctx.lineWidth=18;ctx.strokeRect(38,38,1524,1054);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.strokeRect(65,65,1470,1000);ctx.textAlign='center';ctx.fillStyle='#EA580C';ctx.font='900 30px sans-serif';ctx.fillText('VISITA LOJA · MISIONES DE CHABAQUITO',800,170);ctx.fillStyle='#fff';ctx.font='900 72px sans-serif';ctx.fillText('CERTIFICADO',800,285);ctx.fillStyle='#f7b267';ctx.font='800 42px sans-serif';ctx.fillText(explorerCertificateConfig.title||'Explorador de Loja',800,360);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='500 25px sans-serif';ctx.fillText('Se otorga el presente reconocimiento a',800,455);ctx.fillStyle='#fff';ctx.font='italic 900 64px serif';ctx.fillText(name.slice(0,45),800,555);ctx.strokeStyle='#EA580C';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,585);ctx.lineTo(1250,585);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.86)';ctx.font='500 27px sans-serif';wrapCertificateText(ctx,explorerCertificateConfig.text,800,665,1120,42);ctx.fillStyle='#EA580C';ctx.font='800 28px sans-serif';ctx.fillText(explorerCertificateConfig.signature||'Visita Loja',800,900);ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='500 20px sans-serif';ctx.fillText(`Loja, Ecuador · ${new Intl.DateTimeFormat('es-EC',{dateStyle:'long'}).format(new Date())}`,800,950);ctx.fillStyle='#EA580C';ctx.beginPath();ctx.arc(800,1030,40,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.fillText('VL',800,1040);const link=document.createElement('a');link.download=`Certificado_Explorador_Loja_${name.replace(/[^a-z0-9]+/gi,'_')}.png`;link.href=canvas.toDataURL('image/png');link.click();showToast('🏆 ¡Certificado descargado!');try{celebrateVisit({particleCount:140,spread:90,origin:{y:.7}});}catch(_){}
         }
 
         function goToMission(id) {
@@ -9367,7 +9412,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
     </script>
     <script src="js/app-install.js?v=56"></script>
-    <audio id="welcomeMusic" preload="auto" aria-hidden="true"></audio>
+    <audio id="welcomeMusic" preload="none" aria-hidden="true"></audio>
     <button id="welcomeMusicToggle" type="button" class="hidden fixed right-3 top-24 sm:right-5 z-[68] w-10 h-10 rounded-full bg-black/70 hover:bg-black/85 text-white border border-white/20 shadow-lg backdrop-blur flex items-center justify-center transition" aria-label="Pausar música de bienvenida" title="Pausar música"><i class="fa-solid fa-volume-high"></i></button>
     <script src="js/audio-focus.js?v=289"></script>
     <script>
@@ -9431,10 +9476,11 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const sourceChanged = audio.dataset.url !== next.url;
                 settings = next;
                 audio.volume = next.volume;
-                if (sourceChanged) {
+                if (sourceChanged || !next.enabled) {
                     audio.pause();
-                    audio.src = next.url;
-                    audio.dataset.url = next.url;
+                    if(next.enabled && next.url) audio.src = next.url;
+                    else audio.removeAttribute('src');
+                    audio.dataset.url = next.enabled ? next.url : '';
                     audio.load();
                 }
                 if (!next.enabled || !next.url) {
