@@ -47,7 +47,20 @@ const firebaseConfig={apiKey:"AIzaSyAfPB59mntjuK7Yi8H-Bn9fUGdpJzTrRYE",authDomai
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();let merchant=null,places=[],statsPlaces=[],birthdayLoadedIds=[],programs=[],counters=[],visits=[],rewards=[],webEvents=[],birthdayOffers=[],subscriptionSettings={plans:[]};
 const el=id=>document.getElementById(id),safe=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])),millis=value=>value?.toMillis?.()||new Date(value||0).getTime()||0,dt=value=>millis(value)?new Date(millis(value)).toLocaleString('es-EC'):'Sin fecha';function maskEmail(value){const email=String(value||''),parts=email.split('@');if(parts.length!==2)return'';const name=parts[0],visible=name.slice(0,Math.min(2,name.length));return visible+'***@'+parts[1]}
 function show(id){['loading','login','pending','upgrade','app'].forEach(name=>el(name).classList.toggle('hidden',name!==id))}
-function subscriptionActive(place){const subscription=place?.subscription||{},status=String(subscription.status||'active').toLowerCase(),start=subscription.startAt||subscription.startDate,end=subscription.endAt||subscription.endDate,startMs=start?new Date(start).getTime():0,endMs=end?new Date(end).getTime():0,now=Date.now();return['active','trial'].includes(status)&&(!startMs||startMs<=now)&&(!endMs||endMs>=now)}
+function planTime(value,end=false){
+ if(value==null||value==='')return null;
+ if(typeof value.toMillis==='function')return value.toMillis();
+ if(Number.isFinite(value.seconds))return value.seconds*1000;
+ if(typeof value==='number'||value instanceof Date)return new Date(value).getTime();
+ let raw=String(value);
+ if(/^\d{4}-\d\d-\d\d$/.test(raw))raw+=end?'T23:59:59.999':'T00:00:00';
+ if(/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(raw))raw+='-05:00';
+ return Date.parse(raw);
+}
+function subscriptionActive(place){
+ const s=place?.subscription||{},now=Date.now(),start=planTime(s.startAt||s.startDate),end=planTime(s.endAt||s.endDate,true);
+ return ['active','trial'].includes(String(s.status||'active').toLowerCase())&&(start===null||start<=now)&&(end===null||end>=now);
+}
 function capabilities(place){return window.VisitaLojaSubscriptionPlans.capabilitiesForPlace(place,subscriptionSettings)}
 function paidStatsEnabled(place){return subscriptionActive(place)&&capabilities(place).analyticsEnabled}
 function analyticsMonths(placeId){const place=places.find(item=>item.id===placeId);return Math.max(0,Number(capabilities(place).analyticsPeriodMonths||0))}
