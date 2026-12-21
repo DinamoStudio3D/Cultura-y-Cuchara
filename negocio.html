@@ -65,7 +65,7 @@
 <script src="/js/plan-offer.js?v=1"></script>
 <script src="/js/podcast-media.js?v=80"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
-<script src="/js/place-digital-menu.js?v=1"></script>
+<script src="/js/business-metrics.js?v=1"></script><script src="/js/place-digital-menu.js?v=2"></script>
 <style id="stop-design">
 @layer vl-colors {
 body.place-detail-page #content #placeHero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;min-height:0!important;background:linear-gradient(125deg,#082748,#104678)!important;box-shadow:0 12px 32px #1139651a!important}
@@ -131,7 +131,14 @@ el('lightbox').addEventListener('close',()=>document.body.classList.remove('over
 el('lightbox').addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();changeLightbox(event.key==='ArrowRight'?1:-1)}});
 let galleryTouchStart=null;el('lightboxImage').addEventListener?.('touchstart',event=>{galleryTouchStart=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null},{passive:true});el('lightboxImage').addEventListener?.('touchend',event=>{if(!galleryTouchStart||!event.changedTouches[0])return;const dx=event.changedTouches[0].clientX-galleryTouchStart.x,dy=event.changedTouches[0].clientY-galleryTouchStart.y;galleryTouchStart=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)changeLightbox(dx<0?1:-1)},{passive:true});
 async function sharePage(){const data={title:document.title,url:location.href};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(location.href);alert(t('Enlace copiado','Link copied'))}catch(_){}}
-async function init(){const params=new URLSearchParams(location.search),pathMatch=location.pathname.match(/^\/parada\/([^/]+)\/?$/),ref=pathMatch?decodeURIComponent(pathMatch[1]):params.get('lugar')||params.get('place')||'';if(!ref)throw new Error('missing');if(!pathMatch)history.replaceState({},'',`/parada/${encodeURIComponent(slug(ref))}`);const s=await db.collection('locales').get({source:'server'});s.forEach(d=>{const x={...d.data(),id:d.id};if(x.active===false||(x.publicationStatus&&x.publicationStatus!=='published')||(x.status&&!['published','active'].includes(String(x.status).toLowerCase())))return;if([x.category,x.tag,x.title,x.type].join(' ').toLowerCase().includes('motel'))return;if(d.id===ref||slug(x.slug||x.title||d.id)===slug(ref))loc=x});if(!loc)throw new Error('missing');el('loading').classList.add('hidden');el('content').classList.remove('hidden');setLang(lang)}
+async function init(){const params=new URLSearchParams(location.search),pathMatch=location.pathname.match(/^\/parada\/([^/]+)\/?$/),ref=pathMatch?decodeURIComponent(pathMatch[1]):params.get('lugar')||params.get('place')||'';if(!ref)throw new Error('missing');if(!pathMatch)history.replaceState({},'',`/parada/${encodeURIComponent(slug(ref))}`);const s=await db.collection('locales').get({source:'server'});s.forEach(d=>{const x={...d.data(),id:d.id};if(x.active===false||(x.publicationStatus&&x.publicationStatus!=='published')||(x.status&&!['published','active'].includes(String(x.status).toLowerCase())))return;if([x.category,x.tag,x.title,x.type].join(' ').toLowerCase().includes('motel'))return;if(d.id===ref||slug(x.slug||x.title||d.id)===slug(ref))loc=x});if(!loc)throw new Error('missing');el('loading').classList.add('hidden');el('content').classList.remove('hidden');setLang(lang);
+ const record=type=>window.VisitaLojaMetrics?.record(db,loc,type);
+ record('view');
+ el('directions').addEventListener('click',()=>record('directions'));
+ el('whatsapp').addEventListener('click',event=>{
+  if(/^https:\/\/wa\.me\/\d+/.test(event.currentTarget.href))record('whatsapp');
+ });
+}
 setLang(lang);init().catch(()=>{el('loading').classList.add('hidden');el('error').textContent=t('No pudimos encontrar esta parada.','We could not find this stop.');el('error').classList.remove('hidden')});
 
 if(document.documentElement.classList.contains('low-data-mode')){const optimize=root=>{root.querySelectorAll?.('img').forEach(img=>{img.loading='lazy';img.decoding='async';try{const u=new URL(img.src,location.href);if(u.hostname.includes('images.unsplash.com')){u.searchParams.set('auto','format');u.searchParams.set('w','720');u.searchParams.set('q','55');img.src=u.href}}catch(_){}});root.querySelectorAll?.('video,audio').forEach(x=>x.preload='none');root.querySelectorAll?.('iframe').forEach(x=>x.loading='lazy')};addEventListener('DOMContentLoaded',()=>{optimize(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)optimize(n)}))).observe(document.body,{childList:true,subtree:true})})}
