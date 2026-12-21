@@ -867,6 +867,26 @@ service cloud.firestore {
       allow create, update, delete: if isViveLojaAdmin();
     }
 
+    match /subscriptionFollowups/{eventId} {
+      allow read: if isViveLojaAdmin();
+      allow create: if isViveLojaAdmin()
+        && request.resource.data.keys().hasOnly(['placeId','uid','state','note','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.state in ['waiting','answered','closed']
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 500
+        && request.resource.data.placeId is string
+        && request.resource.data.placeId.matches('^[^/]+ {
+      allow read, write: if false;
+    }
+  }
+}
+)
+        && exists(/databases/$(database)/documents/locales/$(request.resource.data.placeId));
+      allow update, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
