@@ -757,7 +757,49 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
  window.addEventListener('loja:today',ev=>{if(ev.detail==='events')readyEvents=true;requestAnimationFrame(()=>draw())});
  for(const name of ['DOMContentLoaded','languagechange','pageshow'])window.addEventListener(name,()=>requestAnimationFrame(()=>draw()));
  setInterval(()=>{if(!document.hidden)draw()},60000);
-})();</script></head>
+})();</script><style>
+@layer vl-colors {
+#vlPaidHome{grid-column:1/-1;min-width:0;width:100%;margin:14px auto;max-width:1120px;--vl-text:#fff;--vl-muted:#dfecff;--vl-accent:#ffce88}
+#vlPaidHome[hidden],#vlPaidHome img[hidden]{display:none!important}
+#lojaToday .todayAction>:is(a,button):first-child{--vl-text:white;--vl-accent:white;color:#fff!important;background:#103f76!important}
+#vlPaidHome article{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#07172f,#16497a)!important;box-shadow:0 8px 22px #0927481c}
+#vlPaidHome img{position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:center 50%;z-index:-2}
+#vlPaidHome article:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081b34 0%,#081b34 40%,rgba(8,27,52,.91) 48%,transparent 68%)}
+#vlPaidHome article>div{padding:clamp(22px,3vw,36px);box-sizing:border-box;width:54%;overflow-wrap:anywhere;text-align:left}
+#vlPaidHome img[hidden]+div{width:100%}
+#vlPaidHome article span{display:block;font:800 11px/1.45 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffd28a!important}
+#vlPaidHome article h3{font:900 clamp(24px,2.5vw,36px)/1.1 system-ui!important;letter-spacing:-.035em;margin:9px 0!important;color:white!important}
+#vlPaidHome article p{font:500 16px/1.45 system-ui!important;color:#e1eeff!important;max-width:46ch}
+#vlPaidHome a,#vlPaidHome button{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;min-width:44px;min-height:44px;font-weight:800;color:#102541!important;background:#ffbe70!important}
+#vlPaidHome a{padding:10px 18px;margin-top:16px;font-size:15px;box-sizing:border-box}
+#vlPaidHome>div{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+#vlPaidHome>div span{color:#102541!important;background:white;padding:4px 10px;border-radius:10px}
+#vlPaidHome button{font-size:22px;cursor:pointer}
+#vlPaidHome article.vlDemoTrophy{display:flex;align-items:center;background:#081b34!important}
+#vlPaidHome .vlDemoTrophy:before{display:none}
+#vlPaidHome .vlDemoTrophy picture{position:relative;display:block;overflow:hidden;width:46%;aspect-ratio:960/640;order:1;mask-image:linear-gradient(90deg,transparent,#000 11%)}
+#vlPaidHome .vlDemoTrophy picture img{width:100%;height:auto!important;top:0;z-index:0}
+#vlPaidHome .vlDemoTrophy:has(img[hidden]) picture{display:none}
+#vlPaidHome .vlDemoTrophy:has(img[hidden])>div{width:100%}
+@media(max-width:680px){#vlPaidHome article.vlDemoTrophy{flex-direction:column}#vlPaidHome .vlDemoTrophy picture{width:100%;order:0;mask-image:linear-gradient(#000 95%,transparent)}#vlPaidHome .vlDemoTrophy>div{padding:20px}}
+@media(max-width:680px){
+#vlPaidHome img{width:100%;height:210px;object-position:center 48%}
+#vlPaidHome article:before{background:linear-gradient(0deg,#081b34 0%,#081b34 calc(100% - 205px),transparent calc(100% - 128px))}
+#vlPaidHome article>div{width:100%;padding:195px 20px 20px}
+#vlPaidHome img[hidden]+div{padding-top:20px}
+#vlPaidHome a{width:100%}
+}
+#vlPaidHome article h3,#vlPaidHome article p{text-wrap:balance}
+#vlPaidHome .vlDemoTrophy p{max-width:32ch;margin:0;line-height:1.55}
+#vlPaidHome .vlDemoTrophy h3{margin:12px 0;font-size:clamp(23px,2.65vw,36px)!important}
+#vlPaidHome .vlDemoTrophy a{margin-top:21px}
+#vlPaidHome>a.vlAdContact{display:flex;width:fit-content;max-width:100%;margin:0 0 0 auto;padding:8px 10px;gap:6px;background:transparent!important;color:#354b64!important;font:500 13px/1.4 system-ui;text-decoration:none;flex-wrap:wrap;justify-content:center}
+#vlPaidHome>a.vlAdContact strong{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+#vlPaidHome>a.vlAdContact:hover{background:#edf4fc!important}
+@media(max-width:680px){#vlPaidHome>a.vlAdContact{margin:auto;font-size:12px;gap:3px;padding:8px 0}}
+}
+</style>
+</head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -4006,9 +4048,66 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         function customCampaignUrl(value,fallback='#'){try{const raw=String(value||fallback),url=new URL(raw,location.href);return raw.startsWith('#')||['http:','https:'].includes(url.protocol)?raw:fallback;}catch(_){return fallback;}}
         function customCampaignPhase(item,now=Date.now()){const start=new Date(item.startDate).getTime(),end=new Date(item.endDate).getTime();if(!Number.isFinite(start)||!Number.isFinite(end))return 'invalid';return now<start?'before':now<=end?'live':'after';}
         function customCampaignTime(distance){let remaining=Math.max(0,distance);const days=Math.floor(remaining/86400000);remaining%=86400000;const hours=Math.floor(remaining/3600000);remaining%=3600000;return[days,hours,Math.floor(remaining/60000),Math.floor((remaining%60000)/1000)].map(value=>String(value).padStart(2,'0'));}
+        function renderPaidHome(){
+            const slot=document.getElementById('vlPaidHome');
+            if(!slot)return;
+            const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
+            const en=document.documentElement.lang==='en';
+            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Hechos en Loja para tu evento. Enviamos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:
+                publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
+            const signature=JSON.stringify([en,ads]);
+            if(slot._key===signature)return;
+            slot._key=signature;
+            slot.replaceChildren();slot.hidden=!ads.length;
+            slot.style.setProperty('display',ads.length?'block':'none','important');
+            if(!ads.length)return;
+            let pos=0;
+            const card=document.createElement('article'),image=document.createElement('img'),copy=document.createElement('div');
+            if(demo)card.className='vlDemoTrophy';
+            image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+            image.onerror=()=>{image.hidden=true;};
+            const label=document.createElement('span'),title=document.createElement('h3'),description=document.createElement('p'),link=document.createElement('a');
+            label.textContent=demo?'DINAMO · Marca destacada':en?'Sponsored':'Patrocinado';
+            title.setAttribute('aria-live','polite');link.rel='sponsored noopener noreferrer';
+            copy.append(label,title,description,link);if(demo){
+                const photo=document.createElement('picture');
+                image.width=960;image.height=640;
+                image.alt='Trofeos de Amigos de Jipiro y Expo Tuning Cariamanga';
+                photo.append(image);card.append(photo,copy);
+            }else card.append(image,copy);
+            slot.append(card);
+            const promo=document.createElement('a'),action=document.createElement('strong');
+            promo.className='vlAdContact';
+            promo.href='mailto:contacto@visitaloja.com?subject='+encodeURIComponent(en?'Advertising on VisitaLoja':'Quiero contratar el espacio publicitario de la portada')+'&body='+encodeURIComponent(en?'Please send me rates and availability for the homepage ad.':'Hola, VisitaLoja. Quisiera conocer las tarifas y la disponibilidad de este espacio publicitario en la portada.');
+            action.textContent=en?'Book this advertising space →':'Contrata este espacio publicitario →';
+            promo.append(action);
+            slot.append(promo);
+            const counter=document.createElement('span');
+            function show(n){
+                pos=(n+ads.length)%ads.length;
+                const ad=ads[pos];
+                image.hidden=true;image.removeAttribute('src');
+                if(demo||(typeof ad.sponsorImage==='string'&&/^https:\/\//i.test(ad.sponsorImage))){
+                    image.hidden=false;image.src=ad.sponsorImage;
+                }
+                title.textContent=ad.title;description.textContent=ad.description||'';
+                link.textContent=ad.primaryButtonLabel+' →';link.href=customCampaignUrl(ad.primaryButtonUrl);
+                counter.textContent=(pos+1)+' / '+ads.length;
+            }
+            if(ads.length>1){
+                const controls=document.createElement('div');
+                function arrow(step,name){
+                    const button=document.createElement('button');button.type='button';button.textContent=step<0?'←':'→';
+                    button.setAttribute('aria-label',name);button.onclick=()=>show(pos+step);return button;
+                }
+                controls.append(arrow(-1,en?'Previous sponsor':'Patrocinio anterior'),counter,arrow(1,en?'Next sponsor':'Siguiente patrocinio'));slot.append(controls);
+            }
+            show(0);
+        }
         function renderCustomCampaignsPublic(){
+            renderPaidHome();
             const container=document.getElementById('customCampaignsPublic');if(!container)return;
-            const items=publicCustomCampaigns.filter(item=>item&&item.status==='published'&&item.active!==false).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+            const items=publicCustomCampaigns.filter(item=>item&&!item.sponsoredHome&&item.status==='published'&&item.active!==false).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
             container.innerHTML=items.map(item=>{
                 const phase=customCampaignPhase(item),primary=customCampaignColor(item.primaryColor,'#38bdf8'),secondary=customCampaignColor(item.secondaryColor,'#f97316'),background=customCampaignColor(item.backgroundColor,'#081b29'),icon=CUSTOM_CAMPAIGN_ICONS.has(item.icon)?item.icon:'fa-star',slug=String(item.slug||item.id||'campana').replace(/[^a-z0-9-]/gi,'-');
                 const after=phase==='after',title=after?(item.afterTitle||item.title):(item.title||item.name||'Campaña Visita Loja'),description=after?(item.afterDescription||item.description):(item.description||''),highlight=after?'':(item.highlight||''),status=phase==='live'?(item.badgeLive||'¡Estamos celebrando!'):after?(item.badgeAfter||'Revive esta celebración'):(item.badgeBefore||'Próximamente');
@@ -4024,7 +4123,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             document.querySelectorAll('[data-custom-campaign-id]').forEach(section=>{const item=publicCustomCampaigns.find(campaign=>campaign.id===section.dataset.customCampaignId);if(!item)return;const phase=customCampaignPhase(item,now);if(phase!==section.dataset.campaignPhase){phaseChanged=true;return;}if(phase==='after')return;const target=phase==='before'?new Date(item.startDate).getTime():new Date(item.endDate).getTime(),values=customCampaignTime(target-now);['days','hours','minutes','seconds'].forEach((unit,index)=>{const element=section.querySelector(`[data-unit="${unit}"]`);if(element)element.textContent=values[index];});});
             if(phaseChanged)renderCustomCampaignsPublic();
         }
-        function applyCustomCampaigns(data){publicCustomCampaigns=Array.isArray(data?.items)?data.items:[];renderCustomCampaignsPublic();if(customCampaignClockTimer)clearInterval(customCampaignClockTimer);customCampaignClockTimer=setInterval(updateCustomCampaignClocks,1000);}
+        function applyCustomCampaigns(data){publicCustomCampaigns=Array.isArray(data?.items)?data.items:[];renderCustomCampaignsPublic();if(customCampaignClockTimer)clearInterval(customCampaignClockTimer);customCampaignClockTimer=setInterval(()=>{updateCustomCampaignClocks();if(publicCustomCampaigns.some(c=>c?.sponsoredHome))renderPaidHome();},1000);}
         function shareCustomCampaign(id){const item=publicCustomCampaigns.find(campaign=>campaign.id===id);if(!item)return;const url=location.origin+location.pathname+'#campana-'+String(item.slug||item.id).replace(/[^a-z0-9-]/gi,'-'),text=item.shareText||item.description||item.title;if(navigator.share){navigator.share({title:item.publicName||item.name,text,url}).catch(()=>{});return;}window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');}
 
         const defaultFestivalConfig = {
@@ -9677,6 +9776,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     business.className = 'vl-mobile-business';
     business.innerHTML = '<span class="vl-mobile-business-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span><span><small>PARA NEGOCIOS</small><strong>Haz que más personas te descubran</strong><span>Conoce los planes de VisitaLoja</span></span><b aria-hidden="true">→</b>';
     hub.querySelector('details').before(business);
+    const paidSlot=document.createElement('aside');
+    paidSlot.id='vlPaidHome';paidSlot.hidden=true;paidSlot.setAttribute('aria-label','Publicidad');
+    business.before(paidSlot);
+    window.addEventListener('languagechange',()=>{if(typeof renderPaidHome==='function')renderPaidHome();});
     document.addEventListener('DOMContentLoaded', () => {
         const panel=hub.querySelector('details.vl-home-more');
         if(!panel)return;
@@ -9746,6 +9849,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         videoLink.hidden = videoGallery.hidden;
     }).observe(videoGallery, { attributes: true, attributeFilter: ['hidden'] });
     document.getElementById('inicio')?.after(hub);
+    if(typeof renderPaidHome==='function')renderPaidHome();
     const bar = document.createElement('nav');
     bar.className = 'vl-mobile-bottom';
     bar.setAttribute('aria-label', 'Navegación móvil');
