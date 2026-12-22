@@ -778,7 +778,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 #vlPaidHome article.vlDemoTrophy{display:flex;align-items:center;background:#081b34!important}
 #vlPaidHome .vlDemoTrophy:before{display:none}
 #vlPaidHome .vlDemoTrophy picture{position:relative;display:block;overflow:hidden;width:46%;aspect-ratio:960/640;order:1;mask-image:linear-gradient(90deg,transparent,#000 11%)}
-#vlPaidHome .vlDemoTrophy picture img{width:100%;height:auto!important;top:-57%;z-index:0}
+#vlPaidHome .vlDemoTrophy picture img{width:100%;height:auto!important;top:0;z-index:0}
 #vlPaidHome .vlDemoTrophy:has(img[hidden]) picture{display:none}
 #vlPaidHome .vlDemoTrophy:has(img[hidden])>div{width:100%}
 @media(max-width:680px){#vlPaidHome article.vlDemoTrophy{flex-direction:column}#vlPaidHome .vlDemoTrophy picture{width:100%;order:0;mask-image:linear-gradient(#000 95%,transparent)}#vlPaidHome .vlDemoTrophy>div{padding:20px}}
@@ -4045,7 +4045,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!slot)return;
             const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
             const en=document.documentElement.lang==='en';
-            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'https://dinamostudio3d.vercel.app/images/portada-jipiro-expo.webp'}]:
+            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:
                 publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
@@ -4063,7 +4063,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             title.setAttribute('aria-live','polite');link.rel='sponsored noopener noreferrer';
             copy.append(label,title,description,link);if(demo){
                 const photo=document.createElement('picture');
-                image.width=960;image.height=1200;
+                image.width=960;image.height=640;
                 image.alt='Trofeos de Amigos de Jipiro y Expo Tuning Cariamanga';
                 photo.append(image);card.append(photo,copy);
             }else card.append(image,copy);
