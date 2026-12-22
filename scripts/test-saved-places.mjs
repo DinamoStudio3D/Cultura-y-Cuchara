@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';import {createRequire} from 'node:module';const require=createRequire(import.meta.url),model=require('../js/place-discovery.js');
-const places=[{id:'c',title:'Café Jipiro',category:'cafe',openHour:8,closeHour:20},{id:'h',title:'Hotel',category:'hotel',cantonId:'saraguro'}];
+const places=[{id:'c',title:'Café Jipiro',category:'cafe',openHour:8,closeHour:20,hoursConfirmed:true},{id:'h',title:'Hotel',category:'hotel',cantonId:'saraguro'}];
 test('saved places compose with existing text, canton, category and hours filters',()=>{
  const savedIds=['c','unavailable'],before=[...savedIds];assert(model.matches(places[0],{savedOnly:true,savedIds}));assert(!model.matches(places[1],{savedOnly:true,savedIds}));
  assert(model.matches(places[0],{savedOnly:true,savedIds,query:'Jipiro',category:'cafe',cantonId:'loja',openOnly:true},()=>true));
