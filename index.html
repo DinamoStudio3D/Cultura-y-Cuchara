@@ -765,7 +765,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(234,88,12,.28),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,.22),transparent_45%)]"></div>
         <div class="relative min-h-full flex items-center justify-center p-6">
             <div class="max-w-2xl w-full text-center">
-                <div class="relative inline-block"><div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white border-4 border-brandGold overflow-hidden shadow-2xl p-2"><img id="maintenanceLogo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Visita Loja" class="w-full h-full object-contain" decoding="async" style="visibility:hidden"></div><img src="mascota-vive-loja.png" onerror="this.onerror=null;this.src='https://visitaloja.com/mascota-vive-loja.png'" alt="Chabaquito" width="1122" height="1402" class="absolute -right-20 -bottom-8 w-28 sm:w-36 h-auto drop-shadow-2xl" decoding="async"></div>
+                <div class="relative inline-block"><div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white border-4 border-brandGold overflow-hidden shadow-2xl p-2"><img id="maintenanceLogo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Visita Loja" class="w-full h-full object-contain" decoding="async" style="visibility:hidden"></div><img src="mascota-vive-loja.png" onerror="this.onerror=null;this.src='https://visitaloja.com/mascota-vive-loja.png'" alt="Chabaquito" loading="lazy" width="1122" height="1402" class="absolute -right-20 -bottom-8 w-28 sm:w-36 h-auto drop-shadow-2xl" decoding="async"></div>
                 <p id="maintenancePublicBadge" class="text-brandGold text-xs font-black tracking-[.22em] mt-10 uppercase">Estamos preparando algo especial</p>
                 <h1 id="maintenancePublicTitle" class="text-3xl sm:text-5xl font-black mt-4 leading-tight">Estamos trabajando en algo bonito</h1>
                 <p id="maintenancePublicText" class="text-gray-300 text-sm sm:text-lg leading-relaxed mt-5 max-w-xl mx-auto">Muy pronto descubrirás una nueva experiencia para conocer, saborear y vivir Loja.</p>
@@ -4795,7 +4795,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         function trackBusinessEvent(placeId,type){
             window.VisitaLojaMetrics?.record(db,locations.find(item=>item.id===placeId),type);
         }
-        function placePromotionIsVisible(loc){const subscription=loc?.subscription||{},promo=subscription.promotion||{},now=Date.now(),start=scheduleTime(promo.startAt||promo.startDate),end=scheduleTime(promo.endAt||promo.endDate,true);return paidPlaceBenefits(loc).promo===true&&promo.active===true&&(!start||now>=start)&&(!end||now<=end);}
+        function placePromotionIsVisible(loc){const subscription=loc?.subscription||{},promo=subscription.promotion||{},now=Date.now(),start=scheduleTime(promo.startAt||promo.startDate),end=scheduleTime(promo.endAt||promo.endDate,true);return paidPlaceBenefits(loc).promo===true&&promo.active===true&&(start===null||now>=start)&&(end===null||now<=end);}
         function scheduleSubscriptionRefresh(){if(subscriptionScheduleTimer)clearTimeout(subscriptionScheduleTimer);const now=Date.now(),moments=[];locations.forEach(loc=>{const subscription=loc.subscription||{},promo=subscription.promotion||{};[scheduleTime(subscription.startAt||subscription.startDate),scheduleTime(subscription.endAt||subscription.endDate,true),scheduleTime(promo.startAt||promo.startDate),scheduleTime(promo.endAt||promo.endDate,true)].forEach(time=>{if(time&&time>now)moments.push(time);});});if(!moments.length)return;const wait=Math.min(Math.min(...moments)-now+750,2147483000);subscriptionScheduleTimer=setTimeout(()=>{renderEverything();scheduleSubscriptionRefresh();},Math.max(1000,wait));}
         function maybeShowPlacePromotion(loc){
             const panel=document.getElementById('previewPromotion');
@@ -5464,6 +5464,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             }
         }
         setInterval(() => {
+            if (Date.now()>=nextAgendaRefresh) renderAgendaUI();
             checkLiveEventsBanner();
             renderGeneralEventMarkers();
             const modal = document.getElementById('upcomingEventsModal');
@@ -5515,7 +5516,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const value=promo.endAt||promo.endDate,en=language==='en';
             if(!value)return en?'Ask about validity':'Consulta la vigencia';
             const raw=String(value),dateOnly=/^\d{4}-\d{2}-\d{2}$/.test(raw);
-            const date=new Date(dateOnly?`${raw}T12:00:00-05:00`:raw);
+            const date=new Date(scheduleTime(value,true));
             if(!Number.isFinite(date.getTime()))return en?'Ask about validity':'Consulta la vigencia';
             const options={day:'numeric',month:'short',year:'numeric',timeZone:'America/Guayaquil'};
             if(!dateOnly){options.hour='2-digit';options.minute='2-digit';}
@@ -6307,13 +6308,20 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if (!/^\d{8}$/.test(cleanDate)) return showToast(currentLang==='en'?'This event does not have a valid date yet':'Este evento todavía no tiene una fecha válida');
             const title = (currentLang === 'en' && ev.titleEn) ? ev.titleEn : ev.title;
             const desc = (currentLang === 'en' && ev.descEn) ? ev.descEn : ev.desc;
-            const startDate = new Date(String(ev.date) + 'T12:00:00');
-            startDate.setDate(startDate.getDate() + 1);
-            const endDate = [
-                startDate.getFullYear(),
-                String(startDate.getMonth() + 1).padStart(2, '0'),
-                String(startDate.getDate()).padStart(2, '0')
-            ].join('');
+            const startDate = new Date(String(ev.date) + 'T12:00:00Z');
+            if (!Number.isFinite(startDate.getTime()) || startDate.toISOString().slice(0,10)!==ev.date)
+                return showToast(currentLang==='en'?'Invalid date':'Fecha no válida');
+            startDate.setUTCDate(startDate.getUTCDate()+1);
+            const endDate=startDate.toISOString().slice(0,10).replace(/-/g,'');
+            const utc=stamp=>new Date(stamp).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+            const timing=['DTSTART;VALUE=DATE:'+cleanDate,'DTEND;VALUE=DATE:'+endDate];
+            if (hasAgendaTime(ev)) {
+                const start=upcomingEventTimestamp(ev);
+                timing.splice(0,2,'DTSTART:'+utc(start));
+                const minutes=Number(ev.durationMinutes);
+                if(Number.isFinite(minutes)&&minutes>0&&Number.isFinite(new Date(start+minutes*60000).getTime()))
+                    timing.push('DTEND:'+utc(start+minutes*60000));
+            }
             const uid = encodeURIComponent(String(eventId)) + '@viveloja';
             const ics = [
                 'BEGIN:VCALENDAR',
@@ -6323,8 +6331,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 'BEGIN:VEVENT',
                 'UID:' + uid,
                 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'),
-                'DTSTART;VALUE=DATE:' + cleanDate,
-                'DTEND;VALUE=DATE:' + endDate,
+                ...timing,
                 'SUMMARY:' + escapeCalendarText(title),
                 'DESCRIPTION:' + escapeCalendarText(desc),
                 'LOCATION:' + escapeCalendarText(ev.location),
@@ -6345,6 +6352,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         document.addEventListener('visitaloja:mobile-agenda-refresh', () => renderAgendaUI());
 
+        function hasAgendaTime(event) {
+            return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(event.time || '');
+        }
+        let nextAgendaRefresh = Infinity;
         function renderAgendaUI() {
             const agendaContainer = document.getElementById('agendaGridContainer');
             if (!agendaContainer) return;
@@ -6356,7 +6367,16 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const savedFestival = safeReadJSON('cyc_saved_festival_events', []).map(String);
             const allGeneralItems = eventsList
                 .map((event, index) => ({ kind: 'general', event, eventId: agendaEventKey(event, index) }));
-            const upcomingGeneralItems = allGeneralItems.filter(item => !item.event.date || item.event.date >= todayStr);
+            const now=Date.now();
+            nextAgendaRefresh=Date.parse(todayStr+'T00:00:00-05:00')+86400000;
+            const upcomingGeneralItems = allGeneralItems.filter(({event}) => {
+                if (!event.date) return true;
+                if (!hasAgendaTime(event)) return event.date >= todayStr;
+                const cutoff=upcomingEventTimestamp(event)+3600000;
+                if (!Number.isFinite(cutoff)||cutoff<=now) return false;
+                nextAgendaRefresh=Math.min(nextAgendaRefresh,cutoff);
+                return true;
+            });
             const festivalItems = (festivalConfig?.events || [])
                 .map(event => ({ kind: 'festival', event, eventId: String(event.id || '') }))
                 .filter(item => item.eventId);
@@ -6388,7 +6408,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const text=[event.title,event.titleEn,event.desc,event.descEn,event.description,event.location,event.place,event.type,event.category].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
                 return matchesDate&&(!query||text.includes(query));
             })
-                .sort((a, b) => (agendaGroupOrder[itemGroup(a)] - agendaGroupOrder[itemGroup(b)]) || String(a.event.date || '9999-12-31').localeCompare(String(b.event.date || '9999-12-31')) || (fiavlPreviewEvents.length ? String(a.event.time || '').localeCompare(String(b.event.time || '')) : 0));
+                .sort((a, b) => (agendaGroupOrder[itemGroup(a)] - agendaGroupOrder[itemGroup(b)]) || String(a.event.date || '9999-12-31').localeCompare(String(b.event.date || '9999-12-31')) || String(a.event.time || '99:99').localeCompare(String(b.event.time || '99:99')));
 
             const mobileAgenda = window.VisitaLojaMobileAgenda;
             const mobileAgendaActive = mobileAgenda?.active() === true;
