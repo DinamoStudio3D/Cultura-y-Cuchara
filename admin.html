@@ -444,7 +444,10 @@
                     <div class="border-t border-gray-800 my-8"></div>
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
                         <div><p class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Campañas adicionales</p><h3 class="text-xl font-black mt-1">Crea tus propias campañas</h3><p class="text-sm text-gray-400 mt-1">Publica temporadas, fiestas, aniversarios o promociones sin modificar el código.</p></div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="openNewHomeSponsor()" style="color:#102541!important;background:#ffbe70!important;border-radius:12px;padding:12px 18px;font-weight:800">Nuevo patrocinio</button>
                         <button type="button" onclick="openNewCustomCampaign()" class="bg-cyan-500 hover:bg-cyan-400 text-black font-black rounded-xl px-5 py-3 text-sm whitespace-nowrap"><i class="fa-solid fa-plus mr-2"></i>Nueva campaña</button>
+                        </div>
                     </div>
                     <div id="customCampaignsEmpty" class="hidden border border-dashed border-gray-700 rounded-2xl p-7 text-center text-sm text-gray-400">Todavía no existen campañas adicionales. Presiona <strong class="text-white">Nueva campaña</strong> para crear la primera.</div>
 <div class="admin-campaign-filters"><label for="customCampaignSearch">Buscar campaña<input id="customCampaignSearch" type="search" class="field" placeholder="Nombre, título o identificador" oninput="renderCustomCampaignsAdmin()"></label><label for="customCampaignFilter">Estado<select id="customCampaignFilter" class="field" onchange="renderCustomCampaignsAdmin()"><option value="all">Todas</option><option value="published">Publicadas</option><option value="hidden">Ocultas</option><option value="draft">Borradores</option></select></label><p id="customCampaignCount" role="status" aria-live="polite"></p></div><div id="customCampaignsList" class="admin-campaign-gallery"></div>
@@ -455,7 +458,7 @@
                         <fieldset style="background:#102b49;color:white;border:1px solid #678bad;border-radius:16px;padding:16px">
                             <label style="display:flex;gap:10px;align-items:center;color:white;font-weight:800"><input type="checkbox" id="sponsoredHome" style="width:21px;height:21px">Patrocinado en portada</label>
                             <p style="color:#e6f1ff;font-size:14px;margin:8px 0">Muestra solo el título, la descripción, la imagen y el botón principal durante las fechas contratadas. Publica y activa la campaña para mostrarla. El orden define quién aparece primero. Esta opción no realiza cobros.</p>
-                            <label style="color:white" id="sponsorImageField" hidden>Imagen horizontal opcional (enlace HTTPS)<input type="url" id="sponsorImage" maxlength="1200" class="field" placeholder="https://…" disabled></label>
+                            <label style="color:white" id="sponsorImageField" hidden>Imagen horizontal opcional (enlace HTTPS). Centra el producto en la foto y evita texto en los bordes.<input type="url" id="sponsorImage" maxlength="1200" class="field" placeholder="https://…" disabled></label>
                         </fieldset>
                         <div class="grid md:grid-cols-3 gap-4">
                             <label><span class="text-sm font-semibold block mb-2">Estado</span><select id="customCampaignStatus" class="field"><option value="draft">Borrador</option><option value="published">Publicada</option></select></label>
@@ -2963,7 +2966,10 @@ function populateCustomCampaignForm(data){
     set('customCampaignName',item.name);set('customCampaignSlug',item.slug);set('customCampaignStart',String(item.startDate||'').slice(0,16));set('customCampaignEnd',String(item.endDate||'').slice(0,16));set('customCampaignDateLabel',item.dateLabel);set('customCampaignPublicName',item.publicName);set('customCampaignTitle',item.title);set('customCampaignHighlight',item.highlight);set('customCampaignDescription',item.description);set('customCampaignChabaquito',item.chabaquitoMessage);
     for(let index=1;index<=3;index++){const card=item.cards[index-1]||{};set(`customCard${index}Title`,card.title);set(`customCard${index}Text`,card.text);set(`customCard${index}Icon`,card.icon||['fa-star','fa-landmark','fa-store'][index-1]);}
     ['PrimaryButtonLabel','PrimaryButtonUrl','SecondaryButtonLabel','SecondaryButtonUrl','CampaignShareText','BadgeBefore','BadgeLive','BadgeAfter','AfterTitle','AfterDescription','CampaignIcon','PrimaryColor','SecondaryColor','BackgroundColor'].forEach(suffix=>{const key={CampaignShareText:'shareText',CampaignIcon:'icon'}[suffix]||suffix[0].toLowerCase()+suffix.slice(1);set('custom'+suffix,item[key]);});
-    document.getElementById('customCampaignEditorTitle').textContent=item.id?'Editar campaña':'Nueva campaña';document.getElementById('customCampaignForm').classList.remove('hidden');document.getElementById('customCampaignForm').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('customCampaignForm').classList.remove('hidden');document.getElementById('customCampaignForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openNewHomeSponsor(){
+    populateCustomCampaignForm({...newCustomCampaignData(),sponsoredHome:true,primaryButtonLabel:'Más información',primaryButtonUrl:''});
 }
 function openNewCustomCampaign(){populateCustomCampaignForm(newCustomCampaignData());}
 function editCustomCampaign(id){const item=customCampaigns.find(campaign=>campaign.id===id);if(item)populateCustomCampaignForm(item);}
@@ -3512,6 +3518,16 @@ function syncSponsorFields(){
     const on=document.getElementById('sponsoredHome').checked;
     document.getElementById('sponsorImageField').hidden=!on;
     document.getElementById('sponsorImage').disabled=!on;
+    const form=document.getElementById('customCampaignForm');
+    const actions=document.getElementById('customPrimaryButtonUrl').closest('details');
+    if(actions)actions.open=on;
+    form.querySelectorAll('details').forEach(group=>{group.hidden=on&&group!==actions;});
+    for(const id of ['customCampaignHighlight','customCampaignChabaquito','customCampaignDateLabel','customCampaignPublicName','customSecondaryButtonLabel','customSecondaryButtonUrl','customCampaignShareText']){
+        const label=document.getElementById(id)?.closest('label');
+        if(label)label.hidden=on;
+    }
+    const heading=document.getElementById('customCampaignEditorTitle');
+    if(heading)heading.textContent=(document.getElementById('customCampaignEditingId').value?'Editar ':on?'Nuevo ':'Nueva ')+(on?'patrocinio':'campaña');
 }
 document.getElementById('sponsoredHome').addEventListener('change',syncSponsorFields);
 document.getElementById('customCampaignForm').addEventListener('submit',async event=>{
@@ -3535,7 +3551,7 @@ document.getElementById('customCampaignForm').addEventListener('submit',async ev
             }
         }
         const existing=customCampaigns.findIndex(campaign=>campaign.id===id);if(existing>=0)customCampaigns[existing]=item;else customCampaigns.push(item);
-        customCampaigns.sort((x,y)=>(Number(x.order)||0)-(Number(y.order)||0));await persistCustomCampaigns('Campaña guardada correctamente.');document.getElementById('customCampaignEditingId').value=id;document.getElementById('customCampaignSlug').dataset.manual='1';document.getElementById('customCampaignEditorTitle').textContent='Editar campaña';setAdminUnsavedChanges(false);
+        customCampaigns.sort((x,y)=>(Number(x.order)||0)-(Number(y.order)||0));await persistCustomCampaigns('Campaña guardada correctamente.');document.getElementById('customCampaignEditingId').value=id;document.getElementById('customCampaignSlug').dataset.manual='1';syncSponsorFields();setAdminUnsavedChanges(false);
     }catch(error){message(notice,error.code==='permission-denied'?'Firebase no permitió guardar la campaña.':(error.message||'No se pudo guardar la campaña.'));}
     finally{button.disabled=false;}
 });
