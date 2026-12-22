@@ -4,6 +4,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class NativeLinkPolicyTest {
+    @Test fun printedQrUsesWebResolverWithoutClaimingVisitOrMenuLinks() {
+        for (host in listOf("visitaloja.com", "www.visitaloja.com")) {
+            val url = "https://$host/?qr=prueba-3-sport-burger"
+            assertEquals("https://www.visitaloja.com/qr.html?qr=prueba-3-sport-burger", NativeLinkPolicy.printedQrUrl(url))
+            assertNull(NativeLinkPolicy.parse(url))
+        }
+        for (invalid in listOf("http://visitaloja.com/?qr=a", "https://visitaloja.com.ejemplo.com/?qr=a",
+            "https://visitaloja.com/qr.html?qr=a", "https://visitaloja.com/?qr=a&qr=b", "https://visitaloja.com/?qr=a&checkin=b",
+            "https://visitaloja.com/?qr=a%2Fb", "https://visitaloja.com/?qr=", "https://visitaloja.com/?qr="+"x".repeat(101),
+            "https://visitaloja.com/menu-digital.html?id=test", "https://visitaloja.com/?checkin=test")) {
+            assertNull(invalid, NativeLinkPolicy.printedQrUrl(invalid))
+        }
+    }
     @Test fun cantonsPreserveDestinationAndRejectAmbiguousReferences() {
         CantonPolicy.catalogue.forEach { canton ->
             assertEquals(NativeLinkTarget("canton", cantonId = canton.id), NativeLinkPolicy.parse("https://www.visitaloja.com/canton/${canton.id}?utm_source=test"))
