@@ -9742,7 +9742,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     const paidSlot=document.createElement('aside');
     paidSlot.id='vlPaidHome';paidSlot.hidden=true;paidSlot.setAttribute('aria-label','Publicidad');
     business.before(paidSlot);
-    if(typeof renderPaidHome==='function')renderPaidHome();
     window.addEventListener('languagechange',()=>{if(typeof renderPaidHome==='function')renderPaidHome();});
     document.addEventListener('DOMContentLoaded', () => {
         const panel=hub.querySelector('details.vl-home-more');
@@ -9813,6 +9812,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         videoLink.hidden = videoGallery.hidden;
     }).observe(videoGallery, { attributes: true, attributeFilter: ['hidden'] });
     document.getElementById('inicio')?.after(hub);
+    if(typeof renderPaidHome==='function')renderPaidHome();
     const bar = document.createElement('nav');
     bar.className = 'vl-mobile-bottom';
     bar.setAttribute('aria-label', 'Navegación móvil');
