@@ -26,6 +26,19 @@ class MainActivity : ComponentActivity() {
             else { linkRequest = null; noticeRequest++ }
             return
         }
+        if (intent.action == Intent.ACTION_VIEW) {
+            val resolver = NativeLinkPolicy.printedQrUrl(intent.dataString.orEmpty())
+            if (resolver != null) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(resolver)).addCategory(Intent.CATEGORY_BROWSABLE))
+                    linkRequest = null
+                    setIntent(Intent(Intent.ACTION_MAIN))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    android.widget.Toast.makeText(this, "Abre el QR en un navegador web.", android.widget.Toast.LENGTH_LONG).show()
+                }
+                return
+            }
+        }
         val text = when {
             intent.action == Intent.ACTION_VIEW -> intent.dataString
             intent.action == Intent.ACTION_SEND && intent.type == "text/plain" -> intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
