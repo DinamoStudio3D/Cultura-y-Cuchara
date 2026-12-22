@@ -1,4 +1,5 @@
 """Publish or restore a reviewed Firestore ruleset. No writes by default."""
+import difflib
 import hashlib
 import json
 import os
@@ -46,6 +47,27 @@ def report(line):
             print(line, file=out)
             print(file=out)
 
+def numbered(source):
+    # Preserve internal whitespace, strings, comments and line order.
+    return [(n, s.strip(" \t")) for n, s in
+            enumerate(source.replace("\r\n", "\n").split("\n"), 1) if s.strip(" \t")]
+
+def compare_lines(live, reference):
+    a, b = numbered(live), numbered(reference)
+    matcher = difflib.SequenceMatcher(None, [s for _, s in a],
+                                      [s for _, s in b], autojunk=False)
+    changes = [op for op in matcher.get_opcodes() if op[0] != "equal"]
+    if not changes:
+        report("Coinciden las líneas sin contar sangría, saltos CRLF, espacios de borde y líneas vacías.")
+        return
+    report("Bloques con diferencias de texto: " + str(len(changes)))
+    def span(rows, start, end):
+        return "—" if start == end else f"{rows[start][0]}-{rows[end-1][0]}"
+    for _, i, j, k, l in changes[:40]:
+        report(f"Firebase líneas {span(a,i,j)} | GitHub líneas {span(b,k,l)}")
+    if len(changes) > 40:
+        report("Informe limitado a los primeros 40 bloques.")
+
 def run(mode, expected, target):
     current = api(RELEASE)
     previous = set_id(current["rulesetName"])
@@ -56,11 +78,18 @@ def run(mode, expected, target):
     report("SHA-256 en GitHub `" + digest(local) + "`")
     if mode == "comparar":
         report("Las reglas coinciden." if live == local else "Hay diferencias. No se publicó nada.")
+        if live != local:
+            compare_lines(live, local)
         marker = "    match /subscriptionFollowups/{eventId} {"
-        if local.count(marker) == 1:
+        if live != local and local.count(marker) == 1 and "    match /{document=**}" in local.split(marker)[1]:
             start = local.index(marker)
             stop = local.index("    match /{document=**}", start)
-            if live.strip() == (local[:start]+local[stop:]).strip():
+            baseline = local[:start] + local[stop:]
+            def trimmed(source):
+                return [s for _, s in numbered(source)]
+            if trimmed(live) == trimmed(baseline) and live.strip() != baseline.strip():
+                report("Sin el bloque de seguimiento comercial, solo varían sangrías, saltos CRLF, espacios de borde o líneas vacías.")
+            if live.strip() == baseline.strip():
                 report("La única diferencia es el bloque de seguimiento comercial.")
         return
     if mode not in ("publicar", "restaurar") or previous != checked(expected):
