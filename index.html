@@ -455,7 +455,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/place-discovery.js?v=3"></script>
+<script src="js/place-discovery.js?v=4"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -661,8 +661,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
   const items=events.map(e=>({e,id:'e'+(e.id||e.title+e.time)}));
   const open=[],other=[],later=[];
   for(const p of places){
-   const always=/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/i.test([p.hours,p.hoursEn].join(' '));
-   const known=always||[p.openHour,p.closeHour].every(v=>v!=null&&String(v).trim()!==''&&Number(v)>=0&&Number(v)<=24);
+   const known=window.VisitaLojaDiscovery.knownHours(p);
    if(known&&!isLocOpenNow(p,now)){
     const minute=Math.round(Number(p.openHour)*60)%1440;
     const start=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
@@ -2306,11 +2305,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Abre (Hora 24h)</label>
-                                    <input type="number" id="admOpenHour" min="0" max="23" value="8" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
+                                    <input type="number" id="admOpenHour" min="0" max="23" step="any" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Cierra (Hora 24h)</label>
-                                    <input type="number" id="admCloseHour" min="0" max="23" value="20" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
+                                    <input type="number" id="admCloseHour" min="0" max="24" step="any" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -4877,6 +4876,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         }
 
         function isLocOpenNow(loc,now=new Date()) {
+            if(!window.VisitaLojaDiscovery.knownHours(loc))return false;
             const schedule=[loc.hours,loc.hoursEn].join(' ').toLowerCase();
             if(/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/.test(schedule))return true;
             if(loc.openHour===undefined||loc.closeHour===undefined)return true;
@@ -7784,9 +7784,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const address = document.getElementById('admAddress').value;
             const desc = document.getElementById('admDesc').value;
             const descEn = document.getElementById('admDescEn').value;
-            const hours = document.getElementById('admHours').value || "Lun - Dom: 08:00 - 20:00";
-            const openHour = parseInt(document.getElementById('admOpenHour').value) || 8;
-            const closeHour = parseInt(document.getElementById('admCloseHour').value) || 20;
+            const hours = document.getElementById('admHours').value.trim();
+            const readHour=id=>document.getElementById(id).value===''?null:Number(document.getElementById(id).value);
+            const openHour=readHour('admOpenHour'),closeHour=readHour('admCloseHour');
+            if((openHour===null)!==(closeHour===null)||(openHour!==null&&openHour===closeHour)){showToast('Completa dos horas distintas o deja ambas vacías.');return;}
             const imgsListInput = document.getElementById('admImgsList').value;
             const youtubeUrl = document.getElementById('admYoutubeUrl').value.trim();
             const plusCodeInput = document.getElementById('admPlusCode').value;
@@ -7824,6 +7825,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             document.getElementById('admDish').value = loc.dish || '';
             document.getElementById('admDishEn').value = loc.dishEn || '';
             document.getElementById('admHours').value = loc.hours || '';
+            document.getElementById('admOpenHour').value=loc.openHour??'';
+            document.getElementById('admCloseHour').value=loc.closeHour??'';
             document.getElementById('admAddress').value = loc.address;
             document.getElementById('admDesc').value = loc.desc || '';
             document.getElementById('admDescEn').value = loc.descEn || '';
