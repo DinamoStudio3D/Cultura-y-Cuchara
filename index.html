@@ -789,6 +789,14 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 #vlPaidHome img[hidden]+div{padding-top:20px}
 #vlPaidHome a{width:100%}
 }
+#vlPaidHome article h3,#vlPaidHome article p{text-wrap:balance}
+#vlPaidHome .vlDemoTrophy p{max-width:32ch;margin:0;line-height:1.55}
+#vlPaidHome .vlDemoTrophy h3{margin:12px 0;font-size:clamp(23px,2.65vw,36px)!important}
+#vlPaidHome .vlDemoTrophy a{margin-top:21px}
+#vlPaidHome>a.vlAdContact{display:flex;width:fit-content;max-width:100%;margin:0 0 0 auto;padding:8px 10px;gap:6px;background:transparent!important;color:#354b64!important;font:500 13px/1.4 system-ui;text-decoration:none;flex-wrap:wrap;justify-content:center}
+#vlPaidHome>a.vlAdContact strong{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+#vlPaidHome>a.vlAdContact:hover{background:#edf4fc!important}
+@media(max-width:680px){#vlPaidHome>a.vlAdContact{margin:auto;font-size:12px;gap:3px;padding:8px 0}}
 }
 </style>
 </head>
@@ -4045,7 +4053,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!slot)return;
             const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
             const en=document.documentElement.lang==='en';
-            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:
+            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Hechos en Loja para tu evento. Enviamos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:
                 publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
@@ -4068,6 +4076,12 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 photo.append(image);card.append(photo,copy);
             }else card.append(image,copy);
             slot.append(card);
+            const promo=document.createElement('a'),action=document.createElement('strong');
+            promo.className='vlAdContact';
+            promo.href='mailto:contacto@visitaloja.com?subject='+encodeURIComponent(en?'Advertising on VisitaLoja':'Quiero contratar el espacio publicitario de la portada')+'&body='+encodeURIComponent(en?'Please send me rates and availability for the homepage ad.':'Hola, VisitaLoja. Quisiera conocer las tarifas y la disponibilidad de este espacio publicitario en la portada.');
+            action.textContent=en?'Book this advertising space →':'Contrata este espacio publicitario →';
+            promo.append(action);
+            slot.append(promo);
             const counter=document.createElement('span');
             function show(n){
                 pos=(n+ads.length)%ads.length;
