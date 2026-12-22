@@ -4051,10 +4051,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         function renderPaidHome(){
             const slot=document.getElementById('vlPaidHome');
             if(!slot)return;
-            const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
             const en=document.documentElement.lang==='en';
-            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Hechos en Loja para tu evento. Enviamos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:
-                publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
+            const campaigns=publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
+            const useDinamo=campaigns.length===0;
+            const ads=useDinamo?[{id:'dinamo-home',title:'Trofeos personalizados',description:'Hechos en Loja para tu evento. Enviamos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:campaigns;
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
             slot._key=signature;
@@ -4063,13 +4063,13 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!ads.length)return;
             let pos=0;
             const card=document.createElement('article'),image=document.createElement('img'),copy=document.createElement('div');
-            if(demo)card.className='vlDemoTrophy';
+            if(useDinamo)card.className='vlDemoTrophy';
             image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
             image.onerror=()=>{image.hidden=true;};
             const label=document.createElement('span'),title=document.createElement('h3'),description=document.createElement('p'),link=document.createElement('a');
-            label.textContent=demo?'DINAMO · Marca destacada':en?'Sponsored':'Patrocinado';
+            label.textContent=useDinamo?'DINAMO · Marca destacada':en?'Sponsored':'Patrocinado';
             title.setAttribute('aria-live','polite');link.rel='sponsored noopener noreferrer';
-            copy.append(label,title,description,link);if(demo){
+            copy.append(label,title,description,link);if(useDinamo){
                 const photo=document.createElement('picture');
                 image.width=960;image.height=640;
                 image.alt='Trofeos de Amigos de Jipiro y Expo Tuning Cariamanga';
@@ -4087,7 +4087,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 pos=(n+ads.length)%ads.length;
                 const ad=ads[pos];
                 image.hidden=true;image.removeAttribute('src');
-                if(demo||(typeof ad.sponsorImage==='string'&&/^https:\/\//i.test(ad.sponsorImage))){
+                if(useDinamo||(typeof ad.sponsorImage==='string'&&/^https:\/\//i.test(ad.sponsorImage))){
                     image.hidden=false;image.src=ad.sponsorImage;
                 }
                 title.textContent=ad.title;description.textContent=ad.description||'';
