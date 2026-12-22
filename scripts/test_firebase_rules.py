@@ -57,5 +57,20 @@ class RulesTest(unittest.TestCase):
             f.run("publicar","original",f.digest(self.local))
         self.assertNotIn("PATCH",self.calls)
 
+    def test_comparison_format_and_private_text(self):
+        f.compare_lines(" a\r\n\n b ", "a\nb")
+        self.assertIn("Coinciden", f.report.call_args.args[0])
+        f.compare_lines("a\nPRIVATE  VALUE", "a\nPRIVATE VALUE")
+        self.assertIn("2-2", f.report.call_args.args[0])
+        self.assertNotIn("PRIVATE", str(f.report.call_args_list))
+
+    def test_comparison_followups_read_only(self):
+        self.sets["original"] = "a\r\n match /{document=**} {"
+        with patch.object(f.Path, "read_text", return_value=
+                "a\n    match /subscriptionFollowups/{eventId} {\n    }\n    match /{document=**} {"):
+            f.run("comparar", "", "")
+        self.assertEqual(self.calls, ["GET", "GET"])
+        self.assertIn("Sin el bloque", f.report.call_args.args[0])
+
 if __name__=="__main__":
     unittest.main()
