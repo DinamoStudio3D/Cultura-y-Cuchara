@@ -141,7 +141,7 @@ assert(admin.includes("key:'menu'"), 'El menú visual permanece dentro del catá
 
 assert(admin.includes('function adminSubscriptionBadge'), 'La lista de paradas muestra alertas de vencimiento');
 const stateSource=admin.match(/function subscriptionCenterState\(place\)[^\n]+/)?.[0];
-const getState=stateSource && (await import('node:vm')).runInNewContext('('+stateSource+')',{planTime:v=>v??null,planDays:end=>end===null?null:end-Date.now(),Date:{now:()=>100}});
+const getState=stateSource && (await import('node:vm')).runInNewContext('('+stateSource+')',{planTime:v=>v??null,planDays:(end,now)=>end===null?null:end-now,Date:{now:()=>100}});
 assert(getState && [0,1,7,8].every((days,i)=>{
  const result=getState({subscription:{endAt:100+days}});
  return days===8?result.key==='active':result.key==='expiring'&&result.label===['Vence hoy','Vence en 1 día','Vence en 7 días'][i];
