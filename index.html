@@ -761,18 +761,28 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 @layer vl-colors {
 #vlPaidHome{grid-column:1/-1;min-width:0;width:100%;margin:14px auto;max-width:1120px;--vl-text:#fff;--vl-muted:#dfecff;--vl-accent:#ffce88}
 #vlPaidHome[hidden],#vlPaidHome img[hidden]{display:none!important}
-#vlPaidHome article{display:flex;background:linear-gradient(118deg,#082544,#10487e)!important;color:white!important;border-radius:20px;overflow:hidden;align-items:stretch}
-#vlPaidHome article>div{padding:clamp(18px,3vw,30px);min-width:0;overflow-wrap:anywhere;text-align:left}
-#vlPaidHome img{width:33%;object-fit:cover;min-height:100%;max-height:320px}
-#vlPaidHome article span{font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffd18a!important}
-#vlPaidHome h3{font-weight:900;font-size:clamp(21px,3vw,30px);line-height:1.2;margin:6px 0;color:white!important}
-#vlPaidHome p{font-size:15px;line-height:1.5;color:#e1eeff!important}
+#lojaToday .todayAction>:is(a,button):first-child{--vl-text:white;--vl-accent:white;color:#fff!important;background:#103f76!important}
+#vlPaidHome article{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#07172f,#16497a)!important;box-shadow:0 8px 22px #0927481c}
+#vlPaidHome img{position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:center 50%;z-index:-2}
+#vlPaidHome article:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081b34 0%,#081b34 40%,rgba(8,27,52,.91) 48%,transparent 68%)}
+#vlPaidHome article>div{padding:clamp(22px,3vw,36px);box-sizing:border-box;width:54%;overflow-wrap:anywhere;text-align:left}
+#vlPaidHome img[hidden]+div{width:100%}
+#vlPaidHome article span{display:block;font:800 11px/1.45 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#ffd28a!important}
+#vlPaidHome article h3{font:900 clamp(24px,2.5vw,36px)/1.1 system-ui!important;letter-spacing:-.035em;margin:9px 0!important;color:white!important}
+#vlPaidHome article p{font:500 16px/1.45 system-ui!important;color:#e1eeff!important;max-width:46ch}
 #vlPaidHome a,#vlPaidHome button{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;min-width:44px;min-height:44px;font-weight:800;color:#102541!important;background:#ffbe70!important}
-#vlPaidHome a{padding:10px 18px;margin-top:14px;font-size:15px}
+#vlPaidHome a{padding:10px 18px;margin-top:16px;font-size:15px;box-sizing:border-box}
 #vlPaidHome>div{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 #vlPaidHome>div span{color:#102541!important;background:white;padding:4px 10px;border-radius:10px}
 #vlPaidHome button{font-size:22px;cursor:pointer}
-@media(max-width:620px){#vlPaidHome article{flex-direction:column}#vlPaidHome img{width:100%;height:145px;min-height:0}#vlPaidHome a{width:100%;box-sizing:border-box}}
+@media(min-width:681px){#vlPaidHome .vlDemoTrophy img{object-fit:contain;background:#24252c;width:50%;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 85%,transparent)}}
+@media(max-width:680px){
+#vlPaidHome img{width:100%;height:210px;object-position:center 48%}
+#vlPaidHome article:before{background:linear-gradient(0deg,#081b34 0%,#081b34 calc(100% - 205px),transparent calc(100% - 128px))}
+#vlPaidHome article>div{width:100%;padding:195px 20px 20px}
+#vlPaidHome img[hidden]+div{padding-top:20px}
+#vlPaidHome a{width:100%}
+}
 }
 </style>
 </head>
@@ -4029,7 +4039,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!slot)return;
             const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
             const en=document.documentElement.lang==='en';
-            const ads=demo?[{id:'demo',title:'Tu negocio en VisitaLoja',description:'Presenta tu marca a quienes buscan dónde comer, comprar y disfrutar de Loja.',primaryButtonLabel:'Ver planes',primaryButtonUrl:'/planes.html#planes',sponsorImage:'/assets/photos/centro-loja-torre-reloj.webp'}]:
+            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'https://dinamostudio3d.vercel.app/images/trofeos-expo-tuning-estudio.webp'}]:
                 publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
@@ -4039,10 +4049,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!ads.length)return;
             let pos=0;
             const card=document.createElement('article'),image=document.createElement('img'),copy=document.createElement('div');
+            if(demo)card.className='vlDemoTrophy';
             image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
             image.onerror=()=>{image.hidden=true;};
             const label=document.createElement('span'),title=document.createElement('h3'),description=document.createElement('p'),link=document.createElement('a');
-            label.textContent=demo?'Ejemplo de patrocinio':en?'Sponsored':'Patrocinado';
+            label.textContent=demo?'DINAMO  ·  Ejemplo de patrocinio':en?'Sponsored':'Patrocinado';
             title.setAttribute('aria-live','polite');link.rel='sponsored noopener noreferrer';
             copy.append(label,title,description,link);card.append(image,copy);slot.append(card);
             const counter=document.createElement('span');
@@ -4054,7 +4065,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     image.hidden=false;image.src=ad.sponsorImage;
                 }
                 title.textContent=ad.title;description.textContent=ad.description||'';
-                link.textContent=ad.primaryButtonLabel+' ↗';link.href=customCampaignUrl(ad.primaryButtonUrl);
+                link.textContent=ad.primaryButtonLabel+' →';link.href=customCampaignUrl(ad.primaryButtonUrl);
                 counter.textContent=(pos+1)+' / '+ads.length;
             }
             if(ads.length>1){
