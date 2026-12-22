@@ -877,12 +877,7 @@ service cloud.firestore {
         && request.resource.data.note is string
         && request.resource.data.note.size() <= 500
         && request.resource.data.placeId is string
-        && request.resource.data.placeId.matches('^[^/]+ {
-      allow read, write: if false;
-    }
-  }
-}
-)
+        && request.resource.data.placeId.matches('^[^/]+$')
         && exists(/databases/$(database)/documents/locales/$(request.resource.data.placeId));
       allow update, delete: if false;
     }
