@@ -775,7 +775,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 #vlPaidHome>div{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 #vlPaidHome>div span{color:#102541!important;background:white;padding:4px 10px;border-radius:10px}
 #vlPaidHome button{font-size:22px;cursor:pointer}
-@media(min-width:681px){#vlPaidHome .vlDemoTrophy img{object-fit:contain;background:#24252c;width:50%;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 85%,transparent)}}
+#vlPaidHome .vlDemoTrophy img{object-position:center 36%}
+@media(min-width:681px){#vlPaidHome .vlDemoTrophy img{object-position:center 36%;height:100%!important;width:49%;mask-image:linear-gradient(90deg,transparent,#000 14%)}#vlPaidHome .vlDemoTrophy:before{background:linear-gradient(90deg,#081b34 50%,transparent 62%)}}
 @media(max-width:680px){
 #vlPaidHome img{width:100%;height:210px;object-position:center 48%}
 #vlPaidHome article:before{background:linear-gradient(0deg,#081b34 0%,#081b34 calc(100% - 205px),transparent calc(100% - 128px))}
@@ -4039,7 +4040,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!slot)return;
             const demo=location.hostname.endsWith('.vercel.app')&&new URLSearchParams(location.search).get('demoPatrocinio')==='1';
             const en=document.documentElement.lang==='en';
-            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'https://dinamostudio3d.vercel.app/images/trofeos-expo-tuning-estudio.webp'}]:
+            const ads=demo?[{id:'demo',title:'Trofeos personalizados',description:'Diseñamos y fabricamos en Loja para tu evento. Envíos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'https://dinamostudio3d.vercel.app/images/trofeos-jipiro-loja.webp'}]:
                 publicCustomCampaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&customCampaignPhase(c)==='live'&&c.title&&c.primaryButtonLabel&&customCampaignUrl(c.primaryButtonUrl,'')&&c.primaryButtonUrl!=='#').sort((a,b)=>Number(a.order)-Number(b.order));
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
