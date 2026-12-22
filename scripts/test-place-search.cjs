@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),M=require('../js/place-discovery.js');
-const cafe={id:'c',title:'Expreso al Sur',category:'cafe',cantonId:'loja',openHour:8,closeHour:20};
+const cafe={id:'c',title:'Expreso al Sur',category:'cafe',cantonId:'loja',openHour:8,closeHour:20,hoursConfirmed:true};
 test('search ignores accents, punctuation and articles without requiring an exact business phrase',()=>{assert(M.matches(cafe,{query:'el expreso del sur'}));assert(M.matches(cafe,{query:'cafés en Loja'}));assert(M.matches({title:'Hotel Carrión',category:'hotel'},{query:'hotel carrion'}));assert(M.matches({title:'Casa',category:'hostal'},{query:'alojamientos'}));});
 test('explicit canton requests do not match another canton just because its description mentions Loja',()=>{const other={...cafe,cantonId:'saraguro',desc:'Viaja desde Loja'};assert(!M.matches(other,{query:'cafeterías en Loja'}));assert(M.matches(other,{query:'cafetería en Saraguro'}));assert(!M.matches(other,{query:'café en Loja',cantonId:'saraguro'}));});
 test('business-name matches outrank incidental descriptions',()=>{assert(M.score(cafe,'Expreso al Sur')>M.score({title:'Otro lugar',desc:'Frente a Expreso al Sur'},'Expreso al Sur'));assert(M.score(cafe,'Expreso')>M.score({title:'Otro',desc:'Expreso'},'Expreso'));});

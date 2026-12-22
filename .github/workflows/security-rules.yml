@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Static role checks
         run: node --test scripts/test-security-role-boundaries.mjs scripts/test-admin-access-check.mjs scripts/test-admin-account-management-v224.mjs
       - name: Install Firebase emulator dependencies

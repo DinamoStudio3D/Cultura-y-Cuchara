@@ -455,11 +455,11 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/place-discovery.js?v=3"></script>
+<script src="js/place-discovery.js?v=4"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
-<script src="/js/place-digital-menu.js?v=1"></script>
+<script src="/js/business-metrics.js?v=1"></script><script src="/js/place-digital-menu.js?v=2"></script>
 <script src="/js/popup-schedule.js?v=2"></script>
 <link rel="stylesheet" href="/css/push-registration-invite.css?v=1">
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
@@ -635,7 +635,96 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] div:has(>
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] :is(#previewHours,#previewAddress,#previewDish){font-size:14px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] .vl-map-more summary{min-height:48px!important;white-space:normal!important}
 html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewTag{white-space:normal!important;overflow-wrap:anywhere!important}
-}</style></head>
+}</style><style>
+#mobileExploreHub #lojaToday{grid-column:1/-1;min-width:0;display:block!important;text-align:left;padding:18px 20px;border:1px solid #c3daef;border-radius:20px;background:radial-gradient(circle at 97% 0%,#ffdfa6 0 26px,transparent 27px),linear-gradient(105deg,#eff8ff,#fff8ec);color:#102f51}
+#lojaToday h2{font:800 clamp(18px,3vw,23px)/1.25 system-ui;margin:0 24px 13px 0;color:#102f51}
+#lojaToday .todayLine,#lojaToday .todayNav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#lojaToday .todayInfo{flex:1 1 225px;min-width:0;overflow-wrap:anywhere}
+#lojaToday strong,#lojaToday small{display:block;color:#133759;font:750 17px/1.4 system-ui}
+#lojaToday small,#lojaToday output{font:600 13px/1.5 system-ui;color:#305877}
+#lojaToday :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:14px;background:#103f76;color:white;font:700 14px system-ui;padding:0 14px;text-decoration:none;cursor:pointer}
+#lojaToday .todayNav button{background:white;border:1px solid #bdd3ea;color:#164572;font-size:20px;padding:0}
+#lojaToday .todayNav{gap:5px;margin-left:auto}
+#lojaToday .todayAction{display:flex;gap:6px;flex-wrap:wrap}
+#lojaToday .todayAction a[target]{background:white;color:#103f76;border:1px solid #b8cde4}
+@media(max-width:520px){#lojaToday .todayAction{width:100%}#lojaToday .todayAction>*{flex:1 0 auto}#lojaToday .todayNav{width:100%;justify-content:space-between}}
+#lojaToday .todayNav[hidden]{display:none}
+@media(max-width:520px){#mobileExploreHub #lojaToday{padding:14px}#lojaToday .todayInfo{flex-basis:100%}#lojaToday :is(button,a){padding:0 10px}}
+</style><script>(()=>{
+ let index=0,key='',last='',readyEvents=false;
+ const draw=(step=0)=>{
+  const hub=document.getElementById('mobileExploreHub');
+  if(!hub||document.readyState==='loading')return;
+  const en=currentLang==='en',now=new Date(),day=new Date(+now-18000000).toISOString().slice(0,10);
+  const events=readyEvents?upcomingSortedEvents().filter(e=>e.date===day&&e.title&&/^\d\d:\d\d$/.test(e.time)&&upcomingEventTimestamp(e)+3600000>+now):[];
+  const places=locations.filter(p=>p.id&&p.title&&p.category!=='aliado'&&getLocationSlug(p));
+  const items=events.map(e=>({e,id:'e'+(e.id||e.title+e.time)}));
+  const open=[],other=[],later=[];
+  for(const p of places){
+   const known=window.VisitaLojaDiscovery.knownHours(p);
+   if(known&&!isLocOpenNow(p,now)){
+    const minute=Math.round(Number(p.openHour)*60)%1440;
+    const start=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+    const label=Number(p.openHour)===Number(p.closeHour)?'':start;
+    later.push({p,start:label,id:'p'+p.id});
+    continue;
+   }
+   (known?open:other).push({p,known,id:'p'+p.id});
+  }
+  for(const group of [open,other]){
+   const start=Math.floor((+now-18000000)/86400000)%Math.max(1,group.length);
+   items.push(...group.slice(start),...group.slice(0,start));
+  }
+  items.push(...later);
+  let box=document.getElementById('lojaToday');
+  if(!items.length){box?.remove();last=key='';return;}
+  const prev=items.findIndex(i=>i.id===key);
+  index=((prev<0?0:prev)+items.length+step)%items.length;
+  const {e,p,id,known,start}=items[index];
+  key=index||step?id:'';
+  const title=(en&&(e||p).titleEn)||(e||p).title;
+  const meta=e?[e.time,e.location].filter(Boolean).join(' · '):start?(en?'Outside posted hours · Usual opening ':'Fuera de horario · Apertura habitual ')+start:known?(en?'Open according to posted hours':'Abierto según su horario'):(en?'Check hours before visiting':'Consulta el horario antes de ir');
+  const url=p?buildLocationShareUrl(p):'';
+  const dest=p||e;
+  const gps=[dest.lat,dest.lng].every(v=>v!=null&&String(v).trim()!==''&&Number.isFinite(Number(v)))&&Math.abs(+dest.lat)<=90&&Math.abs(+dest.lng)<=180&&(+dest.lat!==0||+dest.lng!==0);
+  const route=gps?itineraryDirectionsUrl(dest):'';
+  const signature=JSON.stringify([route,day,en,id,title,meta,index,items.length,url]);
+  if(box&&last===signature)return;
+  last=signature;
+  if(!box){
+   box=document.createElement('div');box.id='lojaToday';box.style.setProperty('display','block','important');box.setAttribute('role','region');box.setAttribute('aria-labelledby','todayHeading');
+   box.innerHTML='<h2 id="todayHeading"></h2><div class="todayLine"><div class="todayInfo" aria-live="polite" aria-atomic="true"><small></small><strong></strong></div><div class="todayAction"></div><div class="todayNav"><button type="button">←</button><output></output><button type="button">→</button></div></div>';
+   hub.prepend(box);
+  }
+  const get=q=>box.querySelector(q);
+  get('h2').textContent=en?'What’s on in Loja today?':'¿Qué hacer hoy en Loja?';
+  get('small').textContent=meta;get('strong').textContent=title;
+  const action=document.createElement(p?'a':'button');
+  if(p){action.href=url;action.textContent=en?'View place →':'Ver parada →'}
+  else{
+   action.type='button';action.textContent=en?'View event →':'Ver evento →';
+   action.onclick=()=>{
+    const n=upcomingSortedEvents().findIndex(v=>v===e||(e.id&&v.id===e.id)||(!e.id&&v.title===e.title&&e.date===v.date&&e.time===v.time));
+    if(n<0){draw();return;}
+    openUpcomingEventsModal();upcomingEventModalIndex=n;renderUpcomingEventModal();
+   };
+  }
+  get('.todayAction').replaceChildren(action);
+  if(route){
+   const link=document.createElement('a');
+   link.href=route;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=en?'Directions ↗':'Cómo llegar ↗';
+   if(p)link.addEventListener('click',()=>trackBusinessEvent(p.id,'directions'));
+   get('.todayAction').append(link);
+  }
+  get('.todayNav').hidden=items.length<2;
+  get('output').textContent=(index+1)+' / '+items.length;
+  box.querySelectorAll('.todayNav button').forEach((b,i)=>{b.setAttribute('aria-label',en?(i?'Next plan':'Previous plan'):(i?'Siguiente plan':'Plan anterior'));b.onclick=()=>draw(i?1:-1)});
+ };
+ window.addEventListener('loja:today',ev=>{if(ev.detail==='events')readyEvents=true;requestAnimationFrame(()=>draw())});
+ for(const name of ['DOMContentLoaded','languagechange','pageshow'])window.addEventListener(name,()=>requestAnimationFrame(()=>draw()));
+ setInterval(()=>{if(!document.hidden)draw()},60000);
+})();</script></head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -845,7 +934,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             
             <div class="bg-brandCream p-4 rounded-2xl border border-brandGold/40 mb-4 flex flex-col items-center">
                 <div class="w-24 h-24 bg-white p-2 rounded-xl border border-gray-300 shadow-inner flex items-center justify-center mb-2 overflow-hidden">
-                    <img id="qrLocalAvatarImg" src="https://i.imgur.com/mmWzHK4.png?visita-loja-v4" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
+                    <img id="qrLocalAvatarImg" loading="lazy" decoding="async" src="https://i.imgur.com/mmWzHK4.png?visita-loja-v4" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
                 </div>
                 <span id="qrLocalNameDisplay" class="text-xs font-bold text-brandDark">Local Aliado</span>
             </div>
@@ -2216,11 +2305,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Abre (Hora 24h)</label>
-                                    <input type="number" id="admOpenHour" min="0" max="23" value="8" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
+                                    <input type="number" id="admOpenHour" min="0" max="23" step="any" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Cierra (Hora 24h)</label>
-                                    <input type="number" id="admCloseHour" min="0" max="23" value="20" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
+                                    <input type="number" id="admCloseHour" min="0" max="24" step="any" class="w-full bg-[#121212] border border-brandGold/50 rounded-lg p-2 text-xs text-white outline-none">
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2672,7 +2761,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             </div>
             <div class="p-6">
                 <p id="passportCampaignIntro" class="text-xs text-gray-600 mb-2 text-center">Visita las paradas participantes, consigue seis sellos y desbloquea una recompensa especial.</p>
-                <p class="text-xs text-gray-700 mb-4 text-center font-black" id="passportRuleDesc">Meta: 1 Hotel + 5 Gastronomía</p><p id="passportUniqueStopHint" class="text-xs text-gray-700 mb-4 text-center">Cada parada aporta un solo sello al pasaporte. Las visitas repetidas pueden seguir sumando en la tarjeta de fidelidad del negocio.</p>
+                <p class="text-xs text-gray-700 mb-4 text-center font-black" id="passportRuleDesc">Meta: 1 Hotel + 5 Gastronomía</p><p id="passportUniqueStopHint" class="text-xs text-gray-700 mb-4 text-center">Cada parada aporta un sello al pasaporte por campaña. Si vuelves, puedes seguir sumando en la tarjeta del negocio según su límite diario.</p>
                 <div class="grid grid-cols-3 gap-3 mb-6 max-h-64 overflow-y-auto p-1" id="passportStampsGrid"></div>
                 <div class="bg-gray-100 rounded-xl p-4 text-center border border-gray-200">
                     <p class="text-sm font-bold text-brandDark mb-1"><i class="fa-solid fa-gift text-brandGold mr-1"></i> <span data-i18n="passRewardTitle">Progreso de Recompensa</span></p>
@@ -2703,7 +2792,20 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
     <!-- Bibliotecas funcionales: se ejecutan al terminar de construir la interfaz -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="js/map-tile-loading.js?v=1"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>let celebrationScript;
+        function celebrateVisit(options){
+            if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
+            if(!celebrationScript){
+                celebrationScript=new Promise(resolve=>{
+                    const script=document.createElement('script');
+                    script.src='https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js';
+                    script.onload=()=>resolve(window.confetti);
+                    script.onerror=()=>{script.remove();celebrationScript=null;resolve(null);};
+                    document.head.appendChild(script);
+                });
+            }
+            celebrationScript.then(play=>play?.(options)).catch(()=>{});
+        }</script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -4445,7 +4547,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             db.collection('siteContent').doc('events').onSnapshot(snapshot => {
                 const sourceEvents = snapshot.exists && Array.isArray(snapshot.data().events) ? snapshot.data().events : [];
                 const syncedEvents = sourceEvents.map(event => ({ ...event })).filter(isPublicContent);
-                eventsList = syncedEvents;
+                eventsList = syncedEvents;window.dispatchEvent(new CustomEvent('loja:today',{detail:'events'}));
                 localStorage.setItem('cyc_dynamic_events', JSON.stringify(eventsList));
                 renderEverything();
                 checkLiveEventsBanner();
@@ -4657,10 +4759,21 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         let handledLocationUrl = false;
         let handledCheckinUrl = false;
         let subscriptionScheduleTimer=null;
-        const businessAnalyticsSession=localStorage.getItem('cyc_analytics_session')||(`visit_${Date.now()}_${Math.random().toString(36).slice(2,9)}`);localStorage.setItem('cyc_analytics_session',businessAnalyticsSession);
-        function scheduleTime(value,endOfDay=false){if(!value)return null;const normalized=/^\d{4}-\d{2}-\d{2}$/.test(value)?`${value}T${endOfDay?'23:59:59':'00:00:00'}`:value,time=new Date(normalized).getTime();return Number.isFinite(time)?time:null;}
-        function paidPlaceBenefits(loc){const subscription=loc?.subscription||{};if(['paused','pending','expired','suspended'].includes(subscription.status)||subscription.plan==='free'||!subscription.plan)return{};const now=Date.now(),start=scheduleTime(subscription.startAt||subscription.startDate),end=scheduleTime(subscription.endAt||subscription.endDate,true);if((start&&now<start)||(end&&now>end))return{};return subscription.benefits||{};}
-        function trackBusinessEvent(placeId,type){if(!db||!placeId||!['view','directions','favorite','stamp','promo','whatsapp','product','benefit'].includes(type))return;const loc=locations.find(item=>item.id===placeId);if(!loc||paidPlaceBenefits(loc).stats!==true)return;const onceKey=`cyc_metric_${businessAnalyticsSession}_${placeId}_${type}`;if(type==='view'&&sessionStorage.getItem(onceKey))return;if(type==='view')sessionStorage.setItem(onceKey,'1');db.collection('businessEvents').add({placeId,type,sessionId:businessAnalyticsSession,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});}
+        
+        function scheduleTime(value,end=false){
+ if(value==null||value==='')return null;
+ if(typeof value.toMillis==='function')return value.toMillis();
+ if(Number.isFinite(value.seconds))return value.seconds*1000;
+ if(typeof value==='number'||value instanceof Date)return new Date(value).getTime();
+ let raw=String(value);
+ if(/^\d{4}-\d\d-\d\d$/.test(raw))raw+=end?'T23:59:59.999':'T00:00:00';
+ if(/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(raw))raw+='-05:00';
+ return Date.parse(raw);
+}
+        function paidPlaceBenefits(loc){const subscription=loc?.subscription||{};if(['paused','pending','expired','suspended'].includes(subscription.status)||subscription.plan==='free'||!subscription.plan)return{};const now=Date.now(),start=scheduleTime(subscription.startAt||subscription.startDate),end=scheduleTime(subscription.endAt||subscription.endDate,true);if((start!==null&&!(now>=start))||(end!==null&&!(now<=end)))return{};return subscription.benefits||{};}
+        function trackBusinessEvent(placeId,type){
+            window.VisitaLojaMetrics?.record(db,locations.find(item=>item.id===placeId),type);
+        }
         function placePromotionIsVisible(loc){const subscription=loc?.subscription||{},promo=subscription.promotion||{},now=Date.now(),start=scheduleTime(promo.startAt||promo.startDate),end=scheduleTime(promo.endAt||promo.endDate,true);return paidPlaceBenefits(loc).promo===true&&promo.active===true&&(!start||now>=start)&&(!end||now<=end);}
         function scheduleSubscriptionRefresh(){if(subscriptionScheduleTimer)clearTimeout(subscriptionScheduleTimer);const now=Date.now(),moments=[];locations.forEach(loc=>{const subscription=loc.subscription||{},promo=subscription.promotion||{};[scheduleTime(subscription.startAt||subscription.startDate),scheduleTime(subscription.endAt||subscription.endDate,true),scheduleTime(promo.startAt||promo.startDate),scheduleTime(promo.endAt||promo.endDate,true)].forEach(time=>{if(time&&time>now)moments.push(time);});});if(!moments.length)return;const wait=Math.min(Math.min(...moments)-now+750,2147483000);subscriptionScheduleTimer=setTimeout(()=>{renderEverything();scheduleSubscriptionRefresh();},Math.max(1000,wait));}
         function maybeShowPlacePromotion(loc){
@@ -4763,6 +4876,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         }
 
         function isLocOpenNow(loc,now=new Date()) {
+            if(!window.VisitaLojaDiscovery.knownHours(loc))return false;
             const schedule=[loc.hours,loc.hoursEn].join(' ').toLowerCase();
             if(/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/.test(schedule))return true;
             if(loc.openHour===undefined||loc.closeHour===undefined)return true;
@@ -4824,7 +4938,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     const searchable = [location.category, location.tag, location.title, location.type].join(' ').toLowerCase();
                     if (isPublicContent(location) && !searchable.includes('motel')) nextLocations.push(location);
                 });
-                locations = nextLocations; // Empty is authoritative, too.
+                locations = nextLocations;window.dispatchEvent(new Event('loja:today')); // Empty is authoritative, too.
                 window.VisitaLojaPlaceVideo?.sync(locations,paidPlaceBenefits);
                 const selectedId = currentLocationId;
                 if (selectedId) {
@@ -5016,7 +5130,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     const fallback=image.parentElement?.querySelector('[data-splash-brand-fallback]');
                     if(fallback)fallback.hidden=ready;
                     image.parentElement?.classList.toggle('vl-brand-ready',ready);
-                    if(ready)window.__vlSplashLogoReady?.();
+                    if(ready){
+                        window.__vlLogoVisibleSince??=performance.now();
+                        window.__vlSplashLogoReady?.();
+                    }else window.__vlLogoVisibleSince=undefined;
                 }
             };
             image.onload=reveal;
@@ -7286,7 +7403,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
             try {
-                confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                celebrateVisit({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
             } catch(e){}
             completeChabaquitoMission('postal');
             showToast(currentLang === 'en' ? '🎉 Postcard downloaded!' : '🎉 ¡Postal descargada en alta calidad!');
@@ -7667,9 +7784,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const address = document.getElementById('admAddress').value;
             const desc = document.getElementById('admDesc').value;
             const descEn = document.getElementById('admDescEn').value;
-            const hours = document.getElementById('admHours').value || "Lun - Dom: 08:00 - 20:00";
-            const openHour = parseInt(document.getElementById('admOpenHour').value) || 8;
-            const closeHour = parseInt(document.getElementById('admCloseHour').value) || 20;
+            const hours = document.getElementById('admHours').value.trim();
+            const readHour=id=>document.getElementById(id).value===''?null:Number(document.getElementById(id).value);
+            const openHour=readHour('admOpenHour'),closeHour=readHour('admCloseHour');
+            if((openHour===null)!==(closeHour===null)||(openHour!==null&&openHour===closeHour)){showToast('Completa dos horas distintas o deja ambas vacías.');return;}
             const imgsListInput = document.getElementById('admImgsList').value;
             const youtubeUrl = document.getElementById('admYoutubeUrl').value.trim();
             const plusCodeInput = document.getElementById('admPlusCode').value;
@@ -7707,6 +7825,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             document.getElementById('admDish').value = loc.dish || '';
             document.getElementById('admDishEn').value = loc.dishEn || '';
             document.getElementById('admHours').value = loc.hours || '';
+            document.getElementById('admOpenHour').value=loc.openHour??'';
+            document.getElementById('admCloseHour').value=loc.closeHour??'';
             document.getElementById('admAddress').value = loc.address;
             document.getElementById('admDesc').value = loc.desc || '';
             document.getElementById('admDescEn').value = loc.descEn || '';
@@ -7851,7 +7971,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
 
         function safeBusinessProfileUrl(value){const url=String(value||'').trim();return/^https?:\/\//i.test(url)?url:'';}
-        function renderBusinessProfile(loc){const container=document.getElementById('previewBusinessProfile');if(!container)return;const profile=loc?.businessProfile||{},amenities=profile.amenities||{},payments=Array.isArray(profile.paymentMethods)?profile.paymentMethods:[],en=currentLang==='en',features=[['wifi','fa-wifi',en?'Wi-Fi':'Wi‑Fi'],['parking','fa-square-parking',en?'Parking':'Estacionamiento'],['accessible','fa-wheelchair',en?'Accessible':'Accesibilidad'],['familyFriendly','fa-people-roof',en?'Family friendly':'Para familias'],['petFriendly','fa-paw',en?'Pet friendly':'Acepta mascotas'],['takeaway','fa-bag-shopping',en?'Takeaway':'Para llevar'],['delivery','fa-motorcycle',en?'Delivery':'Entrega'],['outdoorSeating','fa-umbrella-beach',en?'Outdoor seating':'Mesas exteriores']].filter(([key])=>amenities[key]===true),paymentLabels={cash:en?'Cash':'Efectivo',card:en?'Card':'Tarjeta',transfer:en?'Bank transfer':'Transferencia',qr:en?'QR payment':'Pago QR'},links=[['website','fa-globe','Web'],['instagram','fa-brands fa-instagram','Instagram'],['facebook','fa-brands fa-facebook-f','Facebook'],['tiktok','fa-brands fa-tiktok','TikTok']].map(([key,icon,label])=>({url:safeBusinessProfileUrl(profile[key]),icon,label})).filter(item=>item.url),phone=String(profile.phone||'').trim(),whatsapp=String(profile.whatsapp||'').replace(/\D/g,''),hasContent=features.length||payments.length||links.length||phone||whatsapp||profile.priceRange;if(!hasContent){container.classList.add('hidden');container.innerHTML='';return;}const chips=[...(profile.priceRange?[{icon:'fa-wallet',label:`${en?'Price':'Precio'} ${profile.priceRange}`}]:[]),...payments.map(key=>({icon:key==='cash'?'fa-money-bill-wave':key==='card'?'fa-credit-card':key==='transfer'?'fa-building-columns':'fa-qrcode',label:paymentLabels[key]||key})),...features.map(([,icon,label])=>({icon,label}))];container.innerHTML=`${chips.length?`<div class="vl-profile-section-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${en?'Services and payment options':'Servicios y formas de pago'}</div><div class="vl-profile-chip-list flex flex-wrap gap-1.5">${chips.map(item=>`<span class="bg-violet-50 text-violet-800 border border-violet-100 rounded-full px-2.5 py-1 text-[9px] font-bold"><i class="fa-solid ${item.icon} mr-1"></i>${escapeHTML(item.label)}</span>`).join('')}</div>`:''}${phone||whatsapp||links.length?`<div class="vl-profile-section-title vl-profile-contact-title"><i class="fa-solid fa-address-card" aria-hidden="true"></i> ${en?'Contact and social media':'Contacto y redes sociales'}</div><div class="vl-profile-links flex flex-wrap gap-2 mt-3">${phone?`<a href="tel:${escapeHTML(phone.replace(/[^\d+]/g,''))}" class="bg-gray-100 text-gray-700 rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-solid fa-phone mr-1"></i>${en?'Call':'Llamar'}</a>`:''}${whatsapp?`<a href="https://wa.me/${whatsapp}" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 text-white rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>`:''}${links.map(item=>`<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="bg-violet-50 text-violet-800 rounded-lg px-3 py-2 text-[10px] font-black"><i class="${item.icon} mr-1"></i>${item.label}</a>`).join('')}</div>`:''}`;container.classList.remove('hidden');}
+        function renderBusinessProfile(loc){const container=document.getElementById('previewBusinessProfile');if(!container)return;const profile=loc?.businessProfile||{},amenities=profile.amenities||{},payments=Array.isArray(profile.paymentMethods)?profile.paymentMethods:[],en=currentLang==='en',features=[['wifi','fa-wifi',en?'Wi-Fi':'Wi‑Fi'],['parking','fa-square-parking',en?'Parking':'Estacionamiento'],['accessible','fa-wheelchair',en?'Accessible':'Accesibilidad'],['familyFriendly','fa-people-roof',en?'Family friendly':'Para familias'],['petFriendly','fa-paw',en?'Pet friendly':'Acepta mascotas'],['takeaway','fa-bag-shopping',en?'Takeaway':'Para llevar'],['delivery','fa-motorcycle',en?'Delivery':'Entrega'],['outdoorSeating','fa-umbrella-beach',en?'Outdoor seating':'Mesas exteriores']].filter(([key])=>amenities[key]===true),paymentLabels={cash:en?'Cash':'Efectivo',card:en?'Card':'Tarjeta',transfer:en?'Bank transfer':'Transferencia',qr:en?'QR payment':'Pago QR'},links=[['website','fa-globe','Web'],['instagram','fa-brands fa-instagram','Instagram'],['facebook','fa-brands fa-facebook-f','Facebook'],['tiktok','fa-brands fa-tiktok','TikTok']].map(([key,icon,label])=>({url:safeBusinessProfileUrl(profile[key]),icon,label})).filter(item=>item.url),phone=String(profile.phone||'').trim(),whatsapp=String(profile.whatsapp||'').replace(/\D/g,''),hasContent=features.length||payments.length||links.length||phone||whatsapp||profile.priceRange;if(!hasContent){container.classList.add('hidden');container.innerHTML='';return;}const chips=[...(profile.priceRange?[{icon:'fa-wallet',label:`${en?'Price':'Precio'} ${profile.priceRange}`}]:[]),...payments.map(key=>({icon:key==='cash'?'fa-money-bill-wave':key==='card'?'fa-credit-card':key==='transfer'?'fa-building-columns':'fa-qrcode',label:paymentLabels[key]||key})),...features.map(([,icon,label])=>({icon,label}))];container.innerHTML=`${chips.length?`<div class="vl-profile-section-title"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${en?'Services and payment options':'Servicios y formas de pago'}</div><div class="vl-profile-chip-list flex flex-wrap gap-1.5">${chips.map(item=>`<span class="bg-violet-50 text-violet-800 border border-violet-100 rounded-full px-2.5 py-1 text-[9px] font-bold"><i class="fa-solid ${item.icon} mr-1"></i>${escapeHTML(item.label)}</span>`).join('')}</div>`:''}${phone||whatsapp||links.length?`<div class="vl-profile-section-title vl-profile-contact-title"><i class="fa-solid fa-address-card" aria-hidden="true"></i> ${en?'Contact and social media':'Contacto y redes sociales'}</div><div class="vl-profile-links flex flex-wrap gap-2 mt-3">${phone?`<a href="tel:${escapeHTML(phone.replace(/[^\d+]/g,''))}" class="bg-gray-100 text-gray-700 rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-solid fa-phone mr-1"></i>${en?'Call':'Llamar'}</a>`:''}${whatsapp?`<a data-business-contact href="https://wa.me/${whatsapp}" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 text-white rounded-lg px-3 py-2 text-[10px] font-black"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>`:''}${links.map(item=>`<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="bg-violet-50 text-violet-800 rounded-lg px-3 py-2 text-[10px] font-black"><i class="${item.icon} mr-1"></i>${item.label}</a>`).join('')}</div>`:''}`;container.classList.remove('hidden');}
 
         function showMobileMap() {
             document.getElementById('mapa').classList.remove('show-place','vl192-selected-stop');
@@ -8000,6 +8120,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             document.getElementById('previewHours').innerText = loc.hours || (currentLang==='en'?'Hours to be confirmed':'Horario por confirmar');
             document.getElementById('previewAddress').innerText = loc.address || (currentLang === 'en' ? 'Ask the business for its address' : 'Consulta la dirección con el negocio');
             renderBusinessProfile(loc);
+            const contact=document.querySelector('#previewBusinessProfile [data-business-contact]');
+            if(contact)contact.onclick=()=>trackBusinessEvent(loc.id,'whatsapp');
             
             const previewGpsUrl=publicPlaceDirectionsUrl(loc,userCoords);
             document.getElementById('previewGps').href = previewGpsUrl;document.getElementById('previewGps').onclick=()=>trackBusinessEvent(loc.id,'directions');
@@ -8009,7 +8131,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const locationShareUrl = buildLocationShareUrl(loc);
             const waText = currentLang === 'en' ? `Discover ${titleText} in Visita Loja: ${locationShareUrl}` : `Descubre ${titleText} en Visita Loja: ${locationShareUrl}`;
             waBtn.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-            waBtn.onclick = () => trackBusinessEvent(loc.id, 'whatsapp');
+            waBtn.onclick = null; // Compartir una ficha no es contactar al negocio.
             const shareLabel = document.getElementById('previewShareLinkLabel');
             if (shareLabel) shareLabel.textContent = currentLang === 'en' ? 'Share this place link' : 'Compartir enlace del lugar';
 
@@ -8095,7 +8217,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const categories=document.getElementById('restaurantMenuCategories');
             if(categories) categories.scrollIntoView({behavior:'smooth',block:'nearest'});
         }
-        function openRestaurantMenu(){const loc=getCurrentLocation();if(loc)trackBusinessEvent(loc.id,'product');currentRestaurantMenu=restaurantMenuFor(loc);if(!currentRestaurantMenu)return;renderRestaurantMenu();renderMenuCommerceActions(loc);openModal('restaurantMenuModal');}
+        function openRestaurantMenu(){const loc=getCurrentLocation();currentRestaurantMenu=restaurantMenuFor(loc);if(!currentRestaurantMenu)return;if(loc)trackBusinessEvent(loc.id,'product');renderRestaurantMenu();renderMenuCommerceActions(loc);openModal('restaurantMenuModal');}
 
         let immersiveGalleryImages = [];
         let immersiveGalleryIndex = 0;
@@ -8213,7 +8335,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const ruleDesc = document.getElementById('passportRuleDesc');
             if(ruleDesc) ruleDesc.innerText = currentLang==='en'?(passportMode==='turista'?'Your goal: 1 hotel + 5 food stops':'Your goal: 6 food stops'):(passportMode==='turista'?'Tu meta: 1 hotel + 5 paradas gastronómicas':'Tu meta: 6 paradas gastronómicas');
             const uniqueHint=document.getElementById('passportUniqueStopHint');
-            if(uniqueHint)uniqueHint.textContent=currentLang==='en'?'Each place adds only one passport stamp. Repeat visits may still count toward that business’s loyalty card.':'Cada parada aporta un solo sello al pasaporte. Las visitas repetidas pueden seguir sumando en la tarjeta de fidelidad del negocio.';
+            if(uniqueHint)uniqueHint.textContent=currentLang==='en'?'Each stop adds one passport stamp per campaign. Return visits can still count toward the business’s loyalty card, subject to its daily limit.':'Cada parada aporta un sello al pasaporte por campaña. Si vuelves, puedes seguir sumando en la tarjeta del negocio según su límite diario.';
             const gastronomicCategories=new Set(['hueca','cafe','urbana','heladeria','panaderia','bar']);
             const visited=passportVisitedPlaceIds(visitedLocations).map(id=>locations.find(location=>location.id===id)).filter(Boolean);
             const visitedHotels=visited.filter(location=>location.category==='hotel');
@@ -8301,17 +8423,33 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
 
         function scheduleWelcomeSplashRemoval(arrivingFromQr) {
-            let finished=false;
-            const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);window.__vlSplashLogoReady=null;forceRemoveSplash();};
-            let timer=setTimeout(finish,arrivingFromQr?100:2500);
-            window.__vlSplashLogoReady=arrivingFromQr?null:()=>{
+            let finished=false, timer;
+            const start=performance.now();
+            const finish=()=>{
+                if(finished)return;
+                finished=true;
+                clearTimeout(timer);
+                window.__vlSplashLogoReady=null;
+                forceRemoveSplash();
+            };
+            const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+            if(arrivingFromQr||reduce){
+                window.__vlSplashLogoReady=null;
+                timer=setTimeout(finish,arrivingFromQr?100:0);
+                return;
+            }
+            const deadline=start+1200;
+            const ready=()=>{
                 if(finished)return;
                 window.__vlSplashLogoReady=null;
                 clearTimeout(timer);
-                timer=setTimeout(finish,900);
+                const now=performance.now();
+                const visibleSince=window.__vlLogoVisibleSince??now;
+                timer=setTimeout(finish,Math.max(0,Math.min(deadline,visibleSince+600)-now));
             };
-            const logo=document.getElementById('splashLogoImg');
-            if(logo?.style.visibility==='visible')window.__vlSplashLogoReady?.();
+            timer=setTimeout(finish,1200);
+            window.__vlSplashLogoReady=ready;
+            if(document.getElementById('splashLogoImg')?.style.visibility==='visible')ready();
         }
 
         window.addEventListener('DOMContentLoaded', function() {
@@ -8946,7 +9084,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 ? (remaining>0?`⭐ Mission completed. ${remaining} left.`:'🏆 Loja Explorer badge unlocked!')
                 : (remaining>0?`⭐ Misión completada. Faltan ${remaining}.`:'🏆 ¡Insignia Explorador de Loja desbloqueada!'));
             try {
-                confetti({ particleCount: remaining > 0 ? 45 : 140, spread: remaining > 0 ? 55 : 90, origin: { y: 0.7 } });
+                celebrateVisit({ particleCount: remaining > 0 ? 45 : 140, spread: remaining > 0 ? 55 : 90, origin: { y: 0.7 } });
             } catch (_) {}
         }
 
@@ -8958,7 +9096,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(!chabaquitoMissionIds.every(id=>completedChabaquitoMissions.includes(id))){showToast('Completa las cinco misiones para desbloquear el certificado.');return;}
             if(explorerCertificateConfig.active===false){showToast('El certificado no está disponible en este momento.');return;}
             const input=document.getElementById('certificateVisitorName'),name=input?.value.trim();if(!name){showToast('Escribe tu nombre para crear el certificado.');input?.focus();return;}
-            const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1130;const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,1600,1130);gradient.addColorStop(0,'#0b0b12');gradient.addColorStop(.55,'#172033');gradient.addColorStop(1,'#31120a');ctx.fillStyle=gradient;ctx.fillRect(0,0,1600,1130);ctx.strokeStyle='#EA580C';ctx.lineWidth=18;ctx.strokeRect(38,38,1524,1054);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.strokeRect(65,65,1470,1000);ctx.textAlign='center';ctx.fillStyle='#EA580C';ctx.font='900 30px sans-serif';ctx.fillText('VISITA LOJA · MISIONES DE CHABAQUITO',800,170);ctx.fillStyle='#fff';ctx.font='900 72px sans-serif';ctx.fillText('CERTIFICADO',800,285);ctx.fillStyle='#f7b267';ctx.font='800 42px sans-serif';ctx.fillText(explorerCertificateConfig.title||'Explorador de Loja',800,360);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='500 25px sans-serif';ctx.fillText('Se otorga el presente reconocimiento a',800,455);ctx.fillStyle='#fff';ctx.font='italic 900 64px serif';ctx.fillText(name.slice(0,45),800,555);ctx.strokeStyle='#EA580C';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,585);ctx.lineTo(1250,585);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.86)';ctx.font='500 27px sans-serif';wrapCertificateText(ctx,explorerCertificateConfig.text,800,665,1120,42);ctx.fillStyle='#EA580C';ctx.font='800 28px sans-serif';ctx.fillText(explorerCertificateConfig.signature||'Visita Loja',800,900);ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='500 20px sans-serif';ctx.fillText(`Loja, Ecuador · ${new Intl.DateTimeFormat('es-EC',{dateStyle:'long'}).format(new Date())}`,800,950);ctx.fillStyle='#EA580C';ctx.beginPath();ctx.arc(800,1030,40,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.fillText('VL',800,1040);const link=document.createElement('a');link.download=`Certificado_Explorador_Loja_${name.replace(/[^a-z0-9]+/gi,'_')}.png`;link.href=canvas.toDataURL('image/png');link.click();showToast('🏆 ¡Certificado descargado!');try{confetti({particleCount:140,spread:90,origin:{y:.7}});}catch(_){}
+            const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1130;const ctx=canvas.getContext('2d');const gradient=ctx.createLinearGradient(0,0,1600,1130);gradient.addColorStop(0,'#0b0b12');gradient.addColorStop(.55,'#172033');gradient.addColorStop(1,'#31120a');ctx.fillStyle=gradient;ctx.fillRect(0,0,1600,1130);ctx.strokeStyle='#EA580C';ctx.lineWidth=18;ctx.strokeRect(38,38,1524,1054);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.strokeRect(65,65,1470,1000);ctx.textAlign='center';ctx.fillStyle='#EA580C';ctx.font='900 30px sans-serif';ctx.fillText('VISITA LOJA · MISIONES DE CHABAQUITO',800,170);ctx.fillStyle='#fff';ctx.font='900 72px sans-serif';ctx.fillText('CERTIFICADO',800,285);ctx.fillStyle='#f7b267';ctx.font='800 42px sans-serif';ctx.fillText(explorerCertificateConfig.title||'Explorador de Loja',800,360);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='500 25px sans-serif';ctx.fillText('Se otorga el presente reconocimiento a',800,455);ctx.fillStyle='#fff';ctx.font='italic 900 64px serif';ctx.fillText(name.slice(0,45),800,555);ctx.strokeStyle='#EA580C';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(350,585);ctx.lineTo(1250,585);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.86)';ctx.font='500 27px sans-serif';wrapCertificateText(ctx,explorerCertificateConfig.text,800,665,1120,42);ctx.fillStyle='#EA580C';ctx.font='800 28px sans-serif';ctx.fillText(explorerCertificateConfig.signature||'Visita Loja',800,900);ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='500 20px sans-serif';ctx.fillText(`Loja, Ecuador · ${new Intl.DateTimeFormat('es-EC',{dateStyle:'long'}).format(new Date())}`,800,950);ctx.fillStyle='#EA580C';ctx.beginPath();ctx.arc(800,1030,40,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.fillText('VL',800,1040);const link=document.createElement('a');link.download=`Certificado_Explorador_Loja_${name.replace(/[^a-z0-9]+/gi,'_')}.png`;link.href=canvas.toDataURL('image/png');link.click();showToast('🏆 ¡Certificado descargado!');try{celebrateVisit({particleCount:140,spread:90,origin:{y:.7}});}catch(_){}
         }
 
         function goToMission(id) {
@@ -9284,7 +9422,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
     </script>
     <script src="js/app-install.js?v=56"></script>
-    <audio id="welcomeMusic" preload="auto" aria-hidden="true"></audio>
+    <audio id="welcomeMusic" preload="none" aria-hidden="true"></audio>
     <button id="welcomeMusicToggle" type="button" class="hidden fixed right-3 top-24 sm:right-5 z-[68] w-10 h-10 rounded-full bg-black/70 hover:bg-black/85 text-white border border-white/20 shadow-lg backdrop-blur flex items-center justify-center transition" aria-label="Pausar música de bienvenida" title="Pausar música"><i class="fa-solid fa-volume-high"></i></button>
     <script src="js/audio-focus.js?v=289"></script>
     <script>
@@ -9348,10 +9486,11 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const sourceChanged = audio.dataset.url !== next.url;
                 settings = next;
                 audio.volume = next.volume;
-                if (sourceChanged) {
+                if (sourceChanged || !next.enabled) {
                     audio.pause();
-                    audio.src = next.url;
-                    audio.dataset.url = next.url;
+                    if(next.enabled && next.url) audio.src = next.url;
+                    else audio.removeAttribute('src');
+                    audio.dataset.url = next.enabled ? next.url : '';
                     audio.load();
                 }
                 if (!next.enabled || !next.url) {

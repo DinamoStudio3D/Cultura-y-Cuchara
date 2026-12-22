@@ -140,7 +140,12 @@ assert(admin.includes("key:'menu'"), 'El menú visual permanece dentro del catá
 
 
 assert(admin.includes('function adminSubscriptionBadge'), 'La lista de paradas muestra alertas de vencimiento');
-assert(admin.includes('Vence en ${Math.max(0,days)} días'), 'El panel avisa cuando faltan siete días o menos');
+const stateSource=admin.match(/function subscriptionCenterState\(place\)[^\n]+/)?.[0];
+const getState=stateSource && (await import('node:vm')).runInNewContext('('+stateSource+')',{planTime:v=>v??null,planDays:(end,now)=>end===null?null:end-now,Date:{now:()=>100}});
+assert(getState && [0,1,7,8].every((days,i)=>{
+ const result=getState({subscription:{endAt:100+days}});
+ return days===8?result.key==='active':result.key==='expiring'&&result.label===['Vence hoy','Vence en 1 día','Vence en 7 días'][i];
+}), 'El panel avisa cuando faltan siete días o menos');
 assert(admin.includes('id="placeSubscriptionAmount"'), 'El panel permite registrar el valor de la mensualidad');
 assert(admin.includes('id="placeSubscriptionPaymentMethod"'), 'El panel permite registrar el método de pago');
 assert(admin.includes('function renewPlaceSubscription'), 'El panel conserva las renovaciones rápidas');
@@ -159,7 +164,8 @@ assert(admin.includes('function renderSubscriptionCenter'), 'El centro comercial
 assert(admin.includes('function openSubscriptionReminder'), 'El panel prepara recordatorios por WhatsApp');
 assert(admin.includes('https://wa.me/'), 'Los recordatorios abren WhatsApp para revisión manual');
 assert(admin.includes('id="placeSubscriptionContactWhatsapp"'), 'Cada suscripción permite guardar su WhatsApp');
-assert(admin.includes("window.prompt('Este negocio no tiene WhatsApp registrado."), 'Los negocios sin número permiten copiar el mensaje');
+const reminderSource=admin.slice(admin.indexOf('function openSubscriptionReminder('),admin.indexOf("let financeSource="));
+assert(reminderSource.includes('copy.disabled=!body.value.trim()')&&reminderSource.includes('open.disabled=copy.disabled||!number')&&reminderSource.includes('navigator.clipboard.writeText(body.value)')&&reminderSource.includes('body.select()'), 'Los negocios sin número permiten copiar el mensaje');
 
 
 assert(index.includes('id="promociones"'), 'La portada conserva la sección de promociones');
