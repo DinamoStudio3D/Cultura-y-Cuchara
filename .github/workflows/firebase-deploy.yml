@@ -1,0 +1,46 @@
+name: Verificar conexión de Firebase
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/firebase-deploy.yml']
+
+permissions: {}
+
+jobs:
+  verificar:
+    if: github.repository_id == '1356330375' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Obtener acceso temporal a Google Cloud
+        id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: cultura-y-cuchara
+          workload_identity_provider: projects/974351327730/locations/global/workloadIdentityPools/visitaloja-github/providers/github-actions
+          service_account: visitaloja-github-deploy@cultura-y-cuchara.iam.gserviceaccount.com
+          create_credentials_file: false
+          export_environment_variables: false
+          token_format: access_token
+          access_token_lifetime: 300s
+      - name: Consultar la versión activa de las reglas sin modificarla
+        env:
+          FIREBASE_ACCESS: ${{ steps.google.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          name = "projects/cultura-y-cuchara/releases/cloud.firestore"
+          req = urllib.request.Request("https://firebaserules.googleapis.com/v1/" + name,
+              headers={"Authorization": "Bearer " + os.environ["FIREBASE_ACCESS"]})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  release = json.load(response)
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f"Firebase Rules respondió HTTP {exc.code}. Comprueba la API y el rol de la cuenta.")
+          if not release.get("rulesetName"):
+              raise SystemExit("Firebase no confirmó la versión activa.")
+          print("Conexión verificada. Última actualización:", release.get("updateTime", "sin fecha"))
+          PY
