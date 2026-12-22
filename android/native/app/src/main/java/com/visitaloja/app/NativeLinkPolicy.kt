@@ -10,6 +10,19 @@ internal object NativeLinkPolicy {
     private val sections = mapOf("" to "home", "inicio" to "home", "mapa" to "map", "agenda" to "agenda", "fiavl" to "festival", "misiones" to "missions", "pasaporte" to "passport", "promociones" to "promotions", "historias" to "stories", "emprendedores" to "enterprises", "loja-en-video" to "videos", "loja-tiempo" to "time", "loja-en-imagenes" to "photos", "podcast" to "podcast", "tienda" to "shop", "postales" to "postcards", "especias" to "shop", "establecimientos" to "explore", "categorias" to "explore", "registeredBrands" to "supporters", "contacto" to "contact", "planes" to "plans")
     private val categories = mapOf("/cafeterias-en-loja" to "cafe", "/hoteles-en-loja" to "hotel", "/restaurantes-en-loja" to "food", "/huecas-en-loja" to "hueca", "/panaderias-en-loja" to "panaderia", "/heladerias-en-loja" to "heladeria", "/bares-en-loja" to "bar", "/artesanias-en-loja" to "artesania", "/entretenimiento-en-loja" to "entretenimiento", "/que-hacer-en-loja" to "turismo")
     private fun id(value: String) = value.takeIf { it.length in 1..120 && Regex("[A-Za-z0-9_-]+").matches(it) }
+    // A printed QR may change destination. Let the official web resolver look it up.
+    // /qr.html is outside our intent filters, so Android cannot reopen this activity.
+    fun printedQrUrl(value: String): String? {
+        if (value.length !in 1..2048) return null
+        val uri = runCatching { URI(value) }.getOrNull() ?: return null
+        if (uri.scheme != "https" || uri.rawAuthority?.lowercase(Locale.ROOT) !in setOf("visitaloja.com", "www.visitaloja.com") ||
+            uri.rawPath !in setOf("", "/") || uri.rawFragment != null) return null
+        val raw = uri.rawQuery ?: return null
+        if (!raw.startsWith("qr=") || '&' in raw) return null
+        val token = runCatching { URLDecoder.decode(raw.substring(3), "UTF-8") }.getOrNull() ?: return null
+        if (!Regex("[a-zA-Z0-9_-]{1,100}").matches(token)) return null
+        return "https://www.visitaloja.com/qr.html?qr=$token"
+    }
     fun parse(value: String): NativeLinkTarget? = try {
         if (value.length !in 1..2048 || value.any { it.isWhitespace() || it.isISOControl() || it == '\\' }) null
         else {
