@@ -3565,7 +3565,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         function renderVisitorExperience() {
             if (!visitorAuth?.currentUser || !currentVisitorProfile?.profileComplete) return;
-            const stampCount=passportVisitedPlaceIds(visitedLocations).length,favoriteCount=favoriteLocations.length,routeCount=currentSmartRoute.length,total=6,percentage=Math.min(100,Math.round((stampCount/total)*100));
+            const {stampsCount:stampCount,eligible,needsHotel}=passportProgressForMode();
+            const favoriteCount=favoriteLocations.length,routeCount=currentSmartRoute.length,total=6,percentage=Math.min(100,Math.round((stampCount/total)*100));
             const setText=(id,value)=>{const element=document.getElementById(id);if(element)element.textContent=value;};
             const savedAgendaIds=(typeof getSavedAgendaEvents==='function'?getSavedAgendaEvents():[]);
             const savedFestivalIds=safeReadJSON('cyc_saved_festival_events',[]).map(String);
@@ -3574,13 +3575,13 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             const combinedAgenda=[...generalAgenda,...festivalAgenda].sort((a,b)=>String(a.event.date||'').localeCompare(String(b.event.date||'')));
             setText('experienceStampCount',stampCount);setText('experienceFavoriteCount',favoriteCount);setText('experienceRouteCount',routeCount);setText('experienceAgendaCount',combinedAgenda.length);
             setText('experienceProgressTitle',stampCount>=total?'¡Pasaporte completado!':stampCount?`${stampCount} de ${total} sellos`:'Comienza tu recorrido');
-            setText('experienceProgressText',stampCount>=total?'Ya puedes registrar y reclamar tu recompensa.':stampCount?`Te faltan ${total-stampCount} paradas para desbloquear tu premio.`:'Visita una parada y valida tu primer sello.');
+            setText('experienceProgressText',stampCount>=total?'Consulta los premios disponibles en tu pasaporte.':stampCount===5?(needsHotel?'Te falta una parada de hospedaje.':'Te falta una parada gastronómica.'):stampCount?`Te faltan ${total-stampCount} paradas para completar tu pasaporte.`:'Visita una parada y valida tu primer sello.');
             const bar=document.getElementById('experienceProgressBar');if(bar)bar.style.width=`${percentage}%`;
-            const nextIndex=locations.findIndex(location=>!visitedLocations.includes(location.id)&&isLocOpenNow(location));
-            const fallbackIndex=locations.findIndex(location=>!visitedLocations.includes(location.id));
+            const nextIndex=locations.findIndex(location=>eligible(location)&&isLocOpenNow(location));
+            const fallbackIndex=locations.findIndex(eligible);
             const selectedIndex=nextIndex>=0?nextIndex:fallbackIndex,next=locations[selectedIndex];
-            setText('experienceNextTitle',next?.title||'Ya conociste todas las paradas');
-            setText('experienceNextMeta',next?(isLocOpenNow(next)?'Abierto ahora · Nueva parada para tu pasaporte':'Descubre esta parada en tu próximo recorrido'):'Muy pronto agregaremos nuevos destinos.');
+            setText('experienceNextTitle',next?.title||(stampCount===total?'Meta cumplida':'Sin sugerencias disponibles'));
+            setText('experienceNextMeta',next?(isLocOpenNow(next)?'Abierto ahora · Nueva parada para tu pasaporte':'Descubre esta parada en tu próximo recorrido'):(stampCount===total?'Revisa tu pasaporte.':'No hay más paradas disponibles para esta meta.'));
             const nextButton=document.getElementById('experienceNextButton');if(nextButton){nextButton.disabled=!next;nextButton.onclick=()=>{if(!next)return;closeModal('accountModal');selectLocation(selectedIndex);window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa')?.scrollIntoView({behavior:'smooth'});};}
             const preview=document.getElementById('experienceFavoritePreview');if(preview){const favorites=favoriteLocations.map(id=>locations.find(location=>location.id===id)).filter(Boolean).slice(0,3);preview.innerHTML=favorites.length?favorites.map(location=>`<button type="button" onclick="openExperienceLocation('${String(location.id).replace(/'/g,"\\'")}')" class="w-full text-left bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-orange-50 text-brandGold grid place-items-center"><i class="fa-solid fa-location-dot"></i></span><span class="min-w-0"><b class="block text-xs truncate">${escapeHTML(location.title||'Parada Visita Loja')}</b><small class="text-[10px] text-gray-500 truncate block">${escapeHTML(location.tag||location.address||'Loja')}</small></span></button>`).join(''):'<p class="text-xs text-gray-500 bg-gray-50 rounded-xl p-3">Todavía no guardaste lugares. Toca la hoja en una parada para añadirla.</p>';}
             const agendaPreview=document.getElementById('experienceAgendaPreview');
@@ -8346,6 +8347,20 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             return [...new Set((Array.isArray(value)?value:[]).filter(id=>typeof id==='string'&&id.length>0))];
         }
 
+        function passportProgressForMode(){
+            const gastronomicCategories=new Set(['hueca','cafe','urbana','heladeria','panaderia','bar']);
+            const visited=passportVisitedPlaceIds(visitedLocations).map(id=>locations.find(location=>location.id===id)).filter(Boolean);
+            const visitedHotels=visited.filter(location=>location.category==='hotel');
+            const visitedFood=visited.filter(location=>gastronomicCategories.has(location.category));
+            const validStops=passportMode==='turista'?[visitedHotels[0],...Array.from({length:5},(_,index)=>visitedFood[index])]:Array.from({length:6},(_,index)=>visitedFood[index]);
+            const stampsCount=validStops.filter(Boolean).length;
+            const needsHotel=passportMode==='turista' && !visitedHotels.length;
+            const needsFood=visitedFood.length<(passportMode==='turista'?5:6);
+            const eligible=place=>!visitedLocations.includes(place.id) &&
+                (place.category==='hotel'?needsHotel:needsFood && gastronomicCategories.has(place.category));
+            return {validStops,visitedHotels,visitedFood,stampsCount,eligible,needsHotel};
+        }
+
         function updatePassportUI() {
             renderVisitorExperience();
             const grid = document.getElementById('passportStampsGrid');
@@ -8356,19 +8371,15 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(ruleDesc) ruleDesc.innerText = currentLang==='en'?(passportMode==='turista'?'Your goal: 1 hotel + 5 food stops':'Your goal: 6 food stops'):(passportMode==='turista'?'Tu meta: 1 hotel + 5 paradas gastronómicas':'Tu meta: 6 paradas gastronómicas');
             const uniqueHint=document.getElementById('passportUniqueStopHint');
             if(uniqueHint)uniqueHint.textContent=currentLang==='en'?'Each stop adds one passport stamp per campaign. Return visits can still count toward the business’s loyalty card, subject to its daily limit.':'Cada parada aporta un sello al pasaporte por campaña. Si vuelves, puedes seguir sumando en la tarjeta del negocio según su límite diario.';
-            const gastronomicCategories=new Set(['hueca','cafe','urbana','heladeria','panaderia','bar']);
-            const visited=passportVisitedPlaceIds(visitedLocations).map(id=>locations.find(location=>location.id===id)).filter(Boolean);
-            const visitedHotels=visited.filter(location=>location.category==='hotel');
-            const visitedFood=visited.filter(location=>gastronomicCategories.has(location.category));
-            const validStops=passportMode==='turista'?[visitedHotels[0],...Array.from({length:5},(_,index)=>visitedFood[index])]:Array.from({length:6},(_,index)=>visitedFood[index]);
+            const progress=passportProgressForMode();
+            const {validStops,visitedHotels,visitedFood,stampsCount}=progress;
             const english=currentLang==='en';
             const slotLabels=passportMode==='turista'?[english?'Hotel':'Hotel',...Array.from({length:5},(_,index)=>`${english?'Food stop':'Gastronomía'} ${index+1}`)]:Array.from({length:6},(_,index)=>`${english?'Stop':'Parada'} ${index+1}`);
             grid.innerHTML=slotLabels.map((label,index)=>{
                 const loc=validStops[index],locTitle=loc?escapeHTML(english&&loc.titleEn?loc.titleEn:loc.title):'';
                 return loc?`<div class="vl-passport-stamp vl-passport-stamped"><span class="vl-passport-stamp-number">${String(index+1).padStart(2,'0')}</span><i class="fa-solid fa-stamp" aria-hidden="true"></i><strong>${locTitle}</strong><span class="vl-passport-stamp-state"><i class="fa-solid fa-check" aria-hidden="true"></i> ${english?'Visit confirmed':'Visita confirmada'}</span></div>`:`<div class="vl-passport-stamp vl-passport-pending"><span class="vl-passport-stamp-number">${String(index+1).padStart(2,'0')}</span><i class="fa-solid ${index===0&&passportMode==='turista'?'fa-hotel':'fa-utensils'}" aria-hidden="true"></i><strong>${label}</strong><span class="vl-passport-stamp-state">${english?'Your next memory':'Tu próximo recuerdo'}</span></div>`;
             }).join('');
-            const stampsCount=passportMode==='turista'?Math.min(visitedHotels.length,1)+Math.min(visitedFood.length,5):Math.min(visitedFood.length,6);
-            const passportComplete=passportMode==='turista'?visitedHotels.length>=1&&visitedFood.length>=5:visitedFood.length>=6;
+            const passportComplete=stampsCount===totalToWin;
             const percentage = Math.min((stampsCount / totalToWin) * 100, 100);
             const progressBar = document.getElementById('passportProgressBar');
             if(progressBar) { progressBar.style.width = `${percentage}%`; progressBar.setAttribute('aria-valuenow',String(stampsCount)); progressBar.setAttribute('aria-label',english?'Passport stamps':'Sellos del pasaporte'); }
@@ -8382,7 +8393,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 }
             }
             renderPassportBenefit(passportComplete);
-            renderPassportNextStops(visitedHotels,visitedFood);
+            renderPassportNextStops(progress);
         }
 
         function passportCampaignIsActive(){if(passportCampaignConfig.active===false)return false;const now=Date.now(),start=passportCampaignConfig.startAt?new Date(passportCampaignConfig.startAt).getTime():null,end=passportCampaignConfig.endAt?new Date(passportCampaignConfig.endAt).getTime():null;return!(start&&Number.isFinite(start)&&now<start)&&!(end&&Number.isFinite(end)&&now>end);}
@@ -8424,7 +8435,12 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function renderPassportBenefit(passportComplete){const box=document.getElementById('passportBenefitReward'),scheduled=passportCampaignIsActive(),configured=passportCampaignLoaded?(passportMode==='turista'?passportCampaignConfig.tourist:passportCampaignConfig.local):explorerBenefitConfig,active=passportComplete&&scheduled&&configured.active!==false;if(!box)return;box.classList.toggle('hidden',!active);if(!active)return;const claimButton=document.getElementById('passportRewardClaimButton');if(claimButton)claimButton.disabled=false;renderPassportRewardChoices(configured);document.getElementById('passportBenefitTitle').textContent=configured.title||'Recompensa del Pasaporte';document.getElementById('passportBenefitDescription').textContent=configured.description||'';const image=document.getElementById('passportBenefitImage');image.classList.toggle('hidden',!configured.imageUrl);if(configured.imageUrl)image.src=configured.imageUrl;document.getElementById('passportBenefitCodeBox').classList.add('hidden');document.getElementById('passportRewardRegistration').classList.remove('hidden');const button=document.getElementById('passportRewardClaimButton');if(button)button.innerHTML=visitorAuth?.currentUser&&currentVisitorProfile?.profileComplete?'<i class="fa-solid fa-ticket mr-2"></i>Registrar y generar mi código':'<i class="fa-brands fa-google mr-2"></i>Registrarme y reclamar';const validity=[];if(passportCampaignConfig.startAt)validity.push(`Desde ${new Date(passportCampaignConfig.startAt).toLocaleString('es-EC')}`);if(passportCampaignConfig.endAt)validity.push(`hasta ${new Date(passportCampaignConfig.endAt).toLocaleString('es-EC')}`);document.getElementById('passportBenefitValidity').textContent=validity.join(' ');const link=document.getElementById('passportBenefitLink');link.classList.add('hidden');link.href=configured.url||'#';const label=link.querySelector('span');if(label)label.textContent=configured.buttonText||'Solicitar mi premio';}
 
-        function renderPassportNextStops(visitedHotels=[],visitedFood=[]){const container=document.getElementById('passportNextStops');if(!container)return;const gastronomicCategories=new Set(['hueca','cafe','urbana','heladeria','panaderia','bar']);let candidates=locations.map((location,index)=>({location,index})).filter(item=>!visitedLocations.includes(item.location.id)&&(passportMode==='turista'?(visitedHotels.length<1?item.location.category==='hotel':gastronomicCategories.has(item.location.category)):gastronomicCategories.has(item.location.category)));if(!candidates.length&&passportMode==='turista')candidates=locations.map((location,index)=>({location,index})).filter(item=>!visitedLocations.includes(item.location.id)&&gastronomicCategories.has(item.location.category));if(userCoords)candidates.sort((a,b)=>calcularDistanciaKm(userCoords.lat,userCoords.lng,Number(a.location.lat),Number(a.location.lng))-calcularDistanciaKm(userCoords.lat,userCoords.lng,Number(b.location.lat),Number(b.location.lng)));const next=candidates.slice(0,2);container.innerHTML=next.length?next.map(({location,index})=>`<button type="button" onclick="openPassportNextStop(${index})" class="w-full bg-white border border-brandGold/30 rounded-xl p-3 text-left flex items-center gap-3 hover:border-brandGold"><span class="w-9 h-9 rounded-full bg-brandGold/15 text-brandGold grid place-items-center"><i class="fa-solid ${escapeHTML(location.iconClass||'fa-location-dot')}"></i></span><span class="min-w-0 flex-grow"><b class="block text-xs truncate">${escapeHTML(location.title||'Parada Visita Loja')}</b><span class="text-[10px] text-gray-500">${location.category==='hotel'?'Parada de hospedaje':'Parada gastronómica'} · Ver ubicación</span></span><i class="fa-solid fa-chevron-right text-brandGold"></i></button>`).join(''):'<p class="text-xs text-gray-500 bg-gray-100 rounded-xl p-3">Ya visitaste todas las paradas disponibles para este modo.</p>';}
+        function renderPassportNextStops({eligible,needsHotel,stampsCount}){
+            const container=document.getElementById('passportNextStops');
+            if(!container)return;
+            let candidates=locations.map((location,index)=>({location,index})).filter(item=>eligible(item.location));
+            if(needsHotel&&candidates.some(item=>item.location.category==='hotel'))candidates=candidates.filter(item=>item.location.category==='hotel');
+            if(userCoords)candidates.sort((a,b)=>calcularDistanciaKm(userCoords.lat,userCoords.lng,Number(a.location.lat),Number(a.location.lng))-calcularDistanciaKm(userCoords.lat,userCoords.lng,Number(b.location.lat),Number(b.location.lng)));const next=candidates.slice(0,2);container.innerHTML=next.length?next.map(({location,index})=>`<button type="button" onclick="openPassportNextStop(${index})" class="w-full bg-white border border-brandGold/30 rounded-xl p-3 text-left flex items-center gap-3 hover:border-brandGold"><span class="w-9 h-9 rounded-full bg-brandGold/15 text-brandGold grid place-items-center"><i class="fa-solid ${escapeHTML(location.iconClass||'fa-location-dot')}"></i></span><span class="min-w-0 flex-grow"><b class="block text-xs truncate">${escapeHTML(location.title||'Parada Visita Loja')}</b><span class="text-[10px] text-gray-500">${location.category==='hotel'?'Parada de hospedaje':'Parada gastronómica'} · Ver ubicación</span></span><i class="fa-solid fa-chevron-right text-brandGold"></i></button>`).join(''):`<p class="text-xs text-gray-500 bg-gray-100 rounded-xl p-3">${stampsCount===6?'Meta cumplida.':'No hay más paradas disponibles para esta meta.'}</p>`;}
 
         function openPassportNextStop(index){closeModal('pasaporteModal');selectLocation(index);window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa')?.scrollIntoView({behavior:'smooth'});showToast('📍 Visita esta parada y escanea su QR para obtener el sello.');}
 
