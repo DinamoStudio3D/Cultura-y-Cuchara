@@ -476,6 +476,19 @@
 <p role="status" id="adMsg"></p>
 <div id="adData" hidden>
 <div id="adWarnings" aria-live="polite"></div>
+<details><summary>Cuenta para transferencias</summary>
+<p>Solo se comparte con anunciantes vinculados. Desactivar borra los datos configurados. Revisa primero las transferencias pendientes.</p>
+<form id="adBankForm">
+<div class="adRow"><label>Banco o cooperativa<input id="adBankName" maxlength="100" required></label>
+<label>Tipo de cuenta<input id="adBankType" maxlength="100" required></label>
+<label>Número de cuenta<input id="adBankNumber" maxlength="100" required></label></div>
+<div class="adRow"><label>Titular<input id="adBankHolder" maxlength="100" required></label>
+<label>Cédula o RUC<input id="adBankId" maxlength="100" required></label></div>
+<div class="adRow"><button>Guardar y habilitar</button><button id="adBankOff" type="button">Desactivar</button></div>
+</form></details>
+<h4 id="adPendingTitle">Transferencias por revisar</h4>
+<p>Confirma el abono en tu banco antes de aprobar. Al resolver la solicitud se elimina la imagen. Un borrador seguirá sin publicarse.</p>
+<div id="adTransfers"></div>
 <h4>Solicitudes de publicidad</h4>
 <label>Estado de la solicitud<select id="adFilter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="draft">Borradores creados</option></select></label>
 <p>Aprobar no publica el anuncio. Crea un borrador y revisa las fechas y el contenido antes de activarlo.</p>
