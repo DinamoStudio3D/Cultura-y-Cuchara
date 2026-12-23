@@ -111,6 +111,78 @@ async function canSee(db,uid,place,profile){
  const access=owner.data();
  return access.active===true&&access.role==='owner'&&access.uid===uid&&access.placeId===place;
 }
+const bankInfo=db=>db.doc('adPrivate/bank');
+const proofKey=r=>digest('bank|'+r.trim().toLowerCase());
+const transferRef=(db,key)=>db.doc('adTransfers/'+key);
+const validKey=k=>typeof k==='string'&&/^[a-f0-9]{32}$/.test(k);
+async function submitTransfer(db,b,uid,account){
+ check(process.env.VERCEL_ENV==='production',403);
+ check(validKey(b.key)&&clean(b.reference,80)&&validDate(b.date)&&b.date<=day()&&[1,2,3].includes(b.months));
+ check(typeof b.image==='string'&&b.image.length>=256&&b.image.length<=650000&&/^\/9j\/[A-Za-z0-9+/]+=*$/.test(b.image)&&b.image.length%4===0);
+ check(['initial','renew'].includes(b.kind)&&allowedTransfer(b));
+ const ref=transferRef(db,b.key),lock=db.doc('adPending/'+b.id),proof=db.doc('adProofs/'+b.key);
+ return db.runTransaction(async tx=>{
+  const existing=(await tx.get(ref)).data();
+  if(existing){check(existing.uid===uid&&existing.campaign===b.id,409);return {status:existing.status}}
+  const acc=(await tx.get(db.doc('adAccounts/'+b.id))).data();
+  check(acc?.viewerUid===uid&&acc.viewerPlace===account.viewerPlace,403);
+  const bank=(await tx.get(bankInfo(db))).data();
+  check(bank?.enabled&&bank.version===b.bankVersion,409);
+  const amount=((await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500)*b.months;
+  check(cents(amount)&&amount===b.amount,409);
+  const ad=(await tx.get(db.doc('siteContent/customCampaigns'))).data()?.items?.find(c=>c.id===b.id&&c.sponsoredHome);
+  check(ad&&(!acc.hasPayment||b.kind==='renew')&&(b.kind!=='renew'||ad.status==='published'&&ad.active),409);
+  check(!(await tx.get(lock)).exists,409);
+  check(!(await tx.get(db.doc('adBankReferences/'+proofKey(b.reference)))).exists,409);
+  check(!(await tx.get(db.doc('adPayments/'+digest(b.id+'|'+b.reference.trim().toLowerCase())))).exists,409);
+  tx.create(ref,{uid,campaign:b.id,reference:b.reference.trim(),date:b.date,amount,months:b.months,kind:b.kind,status:'pending',created:Date.now(),end:ad.endDate,start:ad.startDate,bankVersion:b.bankVersion});
+  tx.create(lock,{key:b.key});
+  tx.create(proof,{image:b.image});
+  return {status:'pending'};
+ });
+}
+function allowedTransfer(b){return !/[\x00-\x1f]/.test(b.reference)}
+async function decideTransfer(db,b,adminId){
+ check(validKey(b.key)&&['approve','reject'].includes(b.decision));
+ const ref=transferRef(db,b.key);
+ return db.runTransaction(async tx=>{
+  const t=(await tx.get(ref)).data();
+  check(t?.status==='pending',409);
+  const lock=db.doc('adPending/'+t.campaign);
+  check((await tx.get(lock)).data()?.key===b.key,409);
+  let items;
+  if(b.decision==='approve'){
+   const receipt=db.doc('adPayments/'+digest(t.campaign+'|'+t.reference.toLowerCase()));
+   const unique=db.doc('adBankReferences/'+proofKey(t.reference));
+   const account=db.doc('adAccounts/'+t.campaign), catalog=db.doc('siteContent/customCampaigns');
+   const client=(await tx.get(account)).data();
+   const bank=(await tx.get(bankInfo(db))).data();
+   check(bank?.version===t.bankVersion&&client?.viewerUid===t.uid,409);
+   check(!(await tx.get(receipt)).exists&&!(await tx.get(unique)).exists,409);
+   const ads=(await tx.get(catalog)).data()?.items||[];
+   const ad=ads.find(c=>c.id===t.campaign&&c.sponsoredHome);
+   check(ad&&ad.endDate===t.end&&ad.startDate===t.start,409);
+   const renewal=t.kind==='renew';
+   check(renewal?ad.active&&ad.status==='published':!client.hasPayment,409);
+   const end=ad.endDate.slice(0,10),start=ad.startDate.slice(0,10);
+   check(validDate(start)&&validDate(end));
+   const next=new Date(Date.parse(end)+86400000).toISOString().slice(0,10);
+   const base=renewal?(end>=day()?next:day()):(start>day()?start:day());
+   const dates=period(base,t.months);
+   check(validDate(dates.end)&&validDate(dates.renew));
+   const keepStart=renewal&&end>=day()||!renewal&&ad.active&&ad.status==='published'&&end>=day();
+   const newEnd=!renewal&&ad.status==='published'&&end>dates.end?end:dates.end;
+   items=ads.map(a=>a.id!==t.campaign?a:{...a,startDate:keepStart?a.startDate:base+'T00:00:00-05:00',endDate:newEnd+'T23:59:59-05:00'});
+   tx.set(catalog,{items,updatedAt:new Date()},{merge:true});
+   tx.set(account,{hasPayment:true,renew:new Date(Date.parse(newEnd)+86400000).toISOString().slice(0,10)},{merge:true});
+   tx.create(receipt,{campaign:t.campaign,amount:t.amount,reference:t.reference,date:t.date,by:adminId,created:new Date(),transfer:b.key});
+   tx.create(unique,{key:b.key});
+  }
+  tx.set(ref,{status:b.decision==='approve'?'approved':'rejected',reviewedAt:Date.now(),by:adminId},{merge:true});
+  tx.delete(lock);tx.delete(db.doc('adProofs/'+b.key));
+  return items?{items}:{};
+ });
+}
 async function advertiser(req,b){
  const {uid}=await authenticatedUser(req),db=firestore();
  const profile=(await db.doc('missionRewardMerchants/'+uid).get()).data();
@@ -126,11 +198,14 @@ async function advertiser(req,b){
   return {campaigns:visible};
  }
  check(id(b.id)&&b.id!=='dinamo-home');
- check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<366*86400000);
+
  const ref=accounts.doc(b.id);
  const account=(await ref.get()).data();
  check(account?.viewerUid===uid&&await canSee(db,uid,account.viewerPlace,profile),403);
- const [catalog,days,payments]=await Promise.all([
+ if(b.action==='transfer')return submitTransfer(db,b,uid,account);
+ check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<366*86400000);
+ const [bankDoc,rateDoc,transfers,catalog,days,payments]=await Promise.all([
+  bankInfo(db).get(),db.doc('settings/homeAdRate').get(),db.collection('adTransfers').where('campaign','==',b.id).get(),
   db.doc('siteContent/customCampaigns').get(),
   db.collection('adDaily').where('campaign','==',b.id).get(),
   db.collection('adPayments').where('campaign','==',b.id).get()
@@ -141,7 +216,9 @@ async function advertiser(req,b){
   .map(d=>[d.day,d.views||0,d.clicks||0,d.clickers||0,d.whatsapp||0]).sort((a,b)=>a[0].localeCompare(b[0]));
  const receipts=payments.docs.map(d=>d.data()).filter(d=>d.campaign===b.id)
   .map(d=>({date:d.date,amount:d.amount})).sort((a,b)=>b.date.localeCompare(a.date));
- return {title:ad?.title||account.name,state,start:ad?.startDate?.slice(0,10),end:ad?.endDate?.slice(0,10),renew:account.renew,rows,receipts};
+ const bank=bankDoc.data();
+ const history=transfers.docs.map(d=>d.data()).filter(t=>t.uid===uid).sort((a,b)=>b.created-a.created).map(t=>({amount:t.amount,date:t.date,status:t.status,kind:t.kind}));
+ return {bank:process.env.VERCEL_ENV==='production'&&bank?.enabled&&ad?bank:null,monthly:rateDoc.data()?.cents??2500,history,paid:!!account.hasPayment||receipts.length>0,title:ad?.title||account.name,state,start:ad?.startDate?.slice(0,10),end:ad?.endDate?.slice(0,10),renew:account.renew,rows,receipts};
 }
 async function admin(req,b){
  const u=await authenticatedUser(req), db=firestore();
@@ -151,6 +228,13 @@ async function admin(req,b){
  }
  const accounts=db.collection('adAccounts'), payments=db.collection('adPayments');
  const rate=db.doc('settings/homeAdRate');
+ if(b.action==='proof'){
+  check(process.env.VERCEL_ENV==='production',403);
+  check(validKey(b.key));
+  const doc=await db.doc('adProofs/'+b.key).get();
+  check(doc.exists,409);
+  return {image:doc.data().image};
+ }
  if(b.action==='alerts'){
   const until=new Date(Date.parse(day())+7*86400000).toISOString().slice(0,10);
   const [due,catalog]=await Promise.all([accounts.where('renew','>=',day()).where('renew','<=',until).get(),db.doc('siteContent/customCampaigns').get()]);
@@ -165,14 +249,25 @@ async function admin(req,b){
  if(b.action==='report'){
   check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<366*86400000);
   const year=b.to.slice(0,4);
-  const [stats,clients,receipts,price,requests]=await Promise.all([
+  const [stats,clients,receipts,price,requests,bank,pending]=await Promise.all([
    db.collection('adDaily').where('day','>=',b.from).where('day','<=',b.to).get(),
-   accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get(),db.collection('adRequests').get()
+   accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get(),db.collection('adRequests').get(),bankInfo(db).get(),db.collection('adTransfers').where('status','==','pending').get()
   ]);
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
-  return {requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
+  return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
  }
  check(process.env.VERCEL_ENV==='production',403);
+ if(b.action==='bank'){
+  check(typeof b.enabled==='boolean');
+  check(!b.enabled||[b.bank,b.holder,b.number,b.type,b.identification].every(v=>clean(v,100)));
+  const fields=b.enabled?{bank:b.bank.trim(),holder:b.holder.trim(),number:b.number.trim(),type:b.type.trim(),identification:b.identification.trim()}:{};
+  await db.runTransaction(async tx=>{
+   const waiting=await tx.get(db.collection('adTransfers').where('status','==','pending').limit(1));
+   check(waiting.empty,409);
+   tx.set(bankInfo(db),{...fields,enabled:b.enabled,version:Date.now()});
+  });return {};
+ }
+ if(b.action==='decideTransfer')return decideTransfer(db,b,u.uid);
  if(b.action==='review')return review(db,b,u);
  if(b.action==='rate'){
   check(cents(b.amount));await rate.set({cents:b.amount});return {};
@@ -200,6 +295,9 @@ async function admin(req,b){
  await db.runTransaction(async tx=>{
   check((await tx.get(accounts.doc(b.id))).exists);
   check(!(await tx.get(ref)).exists,409);
+  check(!(await tx.get(db.doc('adPending/'+b.id))).exists,409);
+  check(!(await tx.get(db.doc('adBankReferences/'+proofKey(b.reference)))).exists,409);
+  tx.set(accounts.doc(b.id),{hasPayment:true},{merge:true});
   tx.create(ref,{campaign:b.id,amount:b.amount,date:b.date,reference:b.reference.trim(),by:u.uid,created:new Date()});
  });
  return {};
@@ -208,9 +306,9 @@ module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
  try{
   check(req.method==='POST',405);
-  check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<1800);
+  check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<(req.body?.action==='transfer'?655000:1800));
   check(req.headers['sec-fetch-site']==='same-origin',403);
-  if(['myAds','myAdReport'].includes(req.body?.action))return res.status(200).json(await advertiser(req,req.body));
+  if(['myAds','myAdReport','transfer'].includes(req.body?.action))return res.status(200).json(await advertiser(req,req.body));
   if(req.body?.action==='apply')return res.status(200).json(await submitRequest(req,req.body));
   if(req.body?.action==='event'){
    if(process.env.VERCEL_ENV==='production')await record(req,req.body);
