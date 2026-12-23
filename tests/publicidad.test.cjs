@@ -19,8 +19,8 @@ function setup(){
  const process={env:{VERCEL_ENV:'preview'}};
  const module={};
  const mocks={'node:crypto':require('node:crypto'),'firebase-admin/firestore':{FieldValue:{increment:()=>'INC'}},
-  './_firebase-admin':{firestore:()=>db,authenticatedUser:async r=>({admin:r.admin,uid:'test'})}};
- vm.runInNewContext(fs.readFileSync(require.resolve('../api/publicidad.js'),'utf8'),{module,process,require:n=>mocks[n]});
+  '../api/_firebase-admin':{firestore:()=>db,authenticatedUser:async r=>({admin:r.admin,uid:'test'})}};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../server/publicidad.js'),'utf8'),{module,process,require:n=>mocks[n]});
  async function send(body,admin=true){
   let result;
   await module.exports({method:'POST',admin,body,headers:{'content-type':'application/json','sec-fetch-site':'same-origin'}},
