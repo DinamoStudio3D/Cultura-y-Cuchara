@@ -24,7 +24,7 @@
   for(let i=0;i<7 && Date.parse(to)-86400000*i>=Date.parse(from);i++){
    stats.push({campaign,day:new Date(Date.parse(to)-86400000*i).toISOString().slice(0,10),views:[95,115,68,91,106,72,88][i],clicks:10-i,clickers:9-i,whatsapp:7-i});
   }
-  return {stats,rate:2500,requests:[{id:'ejemplo-01',company:'Cafetería de muestra',phone:'Contacto ficticio',person:'Ejemplo',total:2500,start:date(),months:1,details:'Promoción de temporada',received:Date.now(),status:'pending'}],clients:[...[1,3,7].map(n=>({id:'example-'+n,name:'Ejemplo '+n,renew:new Date(Date.parse(date())+86400000*n).toISOString().slice(0,10)})),{id:'sample-shop',name:'Ejemplo · Cafetería',contact:'Simulado',renew:to}],payments:[{date:to,campaign:'sample-shop',amount:2500,reference:'Ejemplo'}]};
+  return {stats,rate:2500,pending:[{id:'test',campaign:'sample-shop',kind:'renew',amount:2500,date:to,months:1,reference:'Ejemplo'}],requests:[{id:'ejemplo-01',company:'Cafetería de muestra',phone:'Contacto ficticio',person:'Ejemplo',total:2500,start:date(),months:1,details:'Promoción de temporada',received:Date.now(),status:'pending'}],clients:[...[1,3,7].map(n=>({id:'example-'+n,name:'Ejemplo '+n,renew:new Date(Date.parse(date())+86400000*n).toISOString().slice(0,10)})),{id:'sample-shop',name:'Ejemplo · Cafetería',contact:'Simulado',renew:to}],payments:[{date:to,campaign:'sample-shop',amount:2500,reference:'Ejemplo'}]};
  }
  const current=()=>el('Pick').value;
  const campaigns=()=>customCampaigns.filter(c=>c.sponsoredHome===true);
@@ -190,7 +190,7 @@
   el('Edit').disabled=!ad||simulation;
   el('Period').textContent=ad?[ad.status==='published'&&ad.active?'Publicada':'Sin publicar',ad.startDate?.slice(0,10),ad.endDate?.slice(0,10)].join(' · '):'';
   if(!data)return;
-  drawAlerts();inbox();
+  drawAlerts();inbox();drawTransfers();
   const year=range.to.slice(0,4),month=range.to.slice(0,7);
   rows=data.stats.filter(r=>r.campaign===id).sort((a,b)=>a.day.localeCompare(b.day)).map(r=>[r.day,r.views||0,r.clicks||0,r.clickers||0,r.whatsapp||0]);
   tiles('Totals',Object.fromEntries(['Vistas','Clics','Sesiones con clic por día (suma)','Clics a WhatsApp'].map((k,i)=>[k,rows.reduce((a,r)=>a+r[i+1],0)])));
@@ -239,10 +239,60 @@
    if(preview||!data||!confirm(prompt()))return;
    const btn=e.target.querySelector('button');btn.disabled=true;
    try{await api({id:current(),...fields()});await load('Guardado correctamente.');checkDue()}
-   catch(err){say(err.message==='409'?'Ese comprobante ya está registrado.':'No se pudo confirmar el cambio. Actualiza antes de repetirlo.');btn.disabled=false}
+   catch(err){say(err.message==='409'?(form==='BankForm'?'Primero resuelve las transferencias pendientes.':'Revisa si la referencia ya existe o hay un pago pendiente.'):'No se pudo confirmar el cambio. Actualiza antes de repetirlo.');btn.disabled=false}
    el('Msg').scrollIntoView({block:'center'});
   };
  }
+ function drawTransfers(){
+  const bank=data.bank||{};
+  for(const [field,key] of Object.entries({BankName:'bank',BankType:'type',BankNumber:'number',BankHolder:'holder',BankId:'identification'}))el(field).value=bank[key]||'';
+  const list=el('Transfers');list.replaceChildren();
+  const items=data.pending||[];
+  el('PendingTitle').textContent='Transferencias por revisar · '+items.length;
+  for(const t of items){
+   const box=node('article','');box.className='adTile';box.style.margin='12px 0';
+   const name=data.clients.find(c=>c.id===t.campaign)?.name||t.campaign;
+   box.append(node('strong',name),node('p',(t.kind==='renew'?'Renovación':'Pago inicial')+' · '+money(t.amount)+' · '+t.months+' mes(es)'),
+    node('p',t.date+' · Referencia '+t.reference));
+   const actions=node('div','');actions.className='adRow';
+   const image=document.createElement('img');image.hidden=true;image.alt='Comprobante privado';image.style.cssText='max-width:100%;height:auto';
+   const view=node('button','Ver comprobante'),approve=node('button','Aprobar pago'),reject=node('button','Rechazar');
+   approve.disabled=true;reject.disabled=preview&&!simulation;
+   view.disabled=preview&&!simulation;
+   const notice=node('p','');
+   view.onclick=async()=>{
+    if(simulation){notice.textContent='Ejemplo sin comprobante real.';approve.disabled=false;return}
+    if(image.src){image.hidden=!image.hidden;return}
+    view.disabled=true;
+    try{
+     const result=await api({action:'proof',key:t.id});
+     if(!box.isConnected)return;
+     image.src='data:image/jpeg;base64,'+result.image;
+     await image.decode();image.hidden=false;approve.disabled=preview;
+    }catch{notice.textContent='No se pudo mostrar el comprobante. Actualiza la lista.'}
+    finally{view.disabled=false}
+   };
+   async function decide(decision){
+    const ok=decision==='approve';
+    if(!confirm(ok?'¿Verificaste en el banco el abono de '+money(t.amount)+' de '+name+'? Se registrará el pago y se ajustará la vigencia.':'¿Rechazar sin cambiar pagos ni fechas?'))return;
+    if(simulation){data.pending=[];drawTransfers();say('Simulación sin cambios reales.');return}
+    if(preview)return;
+    approve.disabled=reject.disabled=true;
+    try{
+     const result=await api({action:'decideTransfer',key:t.id,decision});
+     if(result.items)loadCustomCampaigns({items:result.items});
+     await load(ok?'Pago registrado. Revisa la vigencia de la campaña.':'Comprobante rechazado.');checkDue();
+    }catch{notice.textContent='No se confirmó el cambio. Actualiza y revisa la referencia, la cuenta y las fechas antes de repetir.';reject.disabled=false}
+   }
+   approve.onclick=()=>decide('approve');reject.onclick=()=>decide('reject');
+   actions.append(view,approve,reject);box.append(actions,image,notice);list.append(box);
+  }
+ }
+ bind('BankForm',()=>({action:'bank',enabled:true,bank:el('BankName').value,type:el('BankType').value,number:el('BankNumber').value,holder:el('BankHolder').value,identification:el('BankId').value}),()=>'¿Habilitar estos datos de cobro para los anunciantes vinculados?');
+ el('BankOff').onclick=async()=>{
+  if(preview||!confirm('¿Eliminar los datos de cobro y desactivar las transferencias?'))return;
+  try{await api({action:'bank',enabled:false});await load('Transferencias desactivadas.')}catch{say('Revisa si existen comprobantes pendientes antes de desactivar.')}
+ };
  const amount=k=>Math.round(Number(el(k).value)*100);
  bind('Price',()=>({action:'rate',amount:amount('Rate')}),()=>'¿Publicar una mensualidad de '+money(amount('Rate'))+'?');
  bind('Account',()=>({action:'account',name:el('Name').value,contact:el('Contact').value,renew:el('Renew').value}),()=>'¿Guardar el contacto y la renovación de esta campaña?');
@@ -258,5 +308,5 @@
  el('Filters').onsubmit=e=>{e.preventDefault();load()};
  desk.ontoggle=()=>{if(desk.open){options();render();load()}};
  window.refreshAdDesk=()=>{if(desk.open&&!simulation){drawAlerts();const before=current();options();if(current()!==before)render()}};
- auth.onAuthStateChanged(user=>{linkVersion++;el('ViewerChoice').replaceChildren();el('ViewerState').textContent='';alertGeneration++;lastDay='';if(el('Due'))el('Due').textContent='';if(user)checkDue();version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['Warnings','Leads','History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('Account').reset();el('Payment').reset()});
+ auth.onAuthStateChanged(user=>{linkVersion++;el('ViewerChoice').replaceChildren();el('ViewerState').textContent='';alertGeneration++;lastDay='';if(el('Due'))el('Due').textContent='';if(user)checkDue();version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['Warnings','Leads','History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('BankForm').reset();el('Transfers').replaceChildren();el('Account').reset();el('Payment').reset()});
 })();
