@@ -60,3 +60,36 @@ test('Only active advertisements count. Two clicks in the same session count onc
  const stat=[...data.values()].find(v=>v.campaign===b.id);
  assert.deepEqual([stat.views,stat.clicks,stat.clickers,stat.whatsapp],[1,2,1,2]);
 });
+const lead={action:'apply',key:'1'.repeat(32),months:2,total:5000,company:'Local',phone:'0991234567',person:'Cliente',start:'2030-01-31',details:'Oferta privada'};
+test('Preview never persists a request and the server verifies the total',async()=>{
+ const {send,process,data}=setup();
+ assert.equal(await send(lead,false),200);assert.equal(data.size,0);
+ process.env.VERCEL_ENV='production';
+ assert.equal(await send({...lead,total:5},false),409);
+ assert.equal(await send({...lead,phone:'invalid'},false),400);
+ assert.equal(await send(lead,false),200);assert.equal(await send(lead,false),200);
+ assert.equal(data.size,1);
+});
+test('Approval is private, conversion creates one inactive draft without private text',async()=>{
+ const {send,process,data}=setup();process.env.VERCEL_ENV='production';
+ await send(lead,false);
+ const review={action:'review',key:lead.key,status:'approved'};
+ assert.equal(await send(review,false),403);
+ assert.equal(await send({...review,status:'draft'}),409);
+ assert.equal(await send(review),200);
+ assert.equal(data.size,1);
+ assert.equal(await send({...review,status:'draft'}),200);
+ const draft=data.get('siteContent/customCampaigns').items[0];
+ assert.equal(draft.active,false);assert.equal(draft.status,'draft');
+ assert.equal(draft.endDate,'2030-03-30T23:59:59-05:00');
+ assert.equal(JSON.stringify(draft).includes(lead.phone),false);
+ assert.equal(JSON.stringify(draft).includes(lead.details),false);
+ assert.equal(await send({...review,status:'draft'}),409);
+});
+test('Rejected request cannot create a campaign',async()=>{
+ const {send,process,data}=setup();process.env.VERCEL_ENV='production';await send(lead,false);
+ const review={action:'review',key:lead.key,status:'rejected'};
+ assert.equal(await send(review),200);
+ assert.equal(await send({...review,status:'draft'}),409);
+ assert.equal(data.size,1);
+});
