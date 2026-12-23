@@ -3711,7 +3711,7 @@ function reviewHours(confirmed=false){
    if(!dialog.open||uid!==auth.currentUser?.uid)return;
    const saved=snapshot.data()?.plans;
    const plans=(Array.isArray(saved)?saved:['free','impulse','featured','premium'].map(id=>({id}))).filter(p=>p.active!==false).map(p=>window.VisitaLojaPlanOffer.upgrade(p));
-   const catalog=document.createElement('vl-catalog');catalog.setAttribute('internal','');host.replaceChildren(catalog);
+   const catalog=document.createElement('vl-catalog');catalog.estimates={bienvenida:'$40 al mes',alianza:'$15 al mes',premio:'$20 por campaña'};catalog.setAttribute('internal','');host.replaceChildren(catalog);
    if(main.data()?.showSubscriptions===false)host.prepend('Atención · La página pública de planes está cerrada.');
    await catalog.update(db,plans);
   }catch{host.textContent='No pudimos verificar las tarifas. Cierra y vuelve a intentar.'}
