@@ -180,7 +180,7 @@
 <button data-nav-item id="photosNavBtn" data-search-terms="fotografías fotos imágenes autores créditos portada galería" type="button" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-images w-6"></i>Fotografías y créditos</button>
 <button data-nav-item id="brandsNavBtn" type="button" onclick="showAdminModule('brands')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-images w-6"></i>Carrusel de marcas</button>
 <button data-nav-item id="eventsNavBtn" type="button" onclick="showAdminModule('events')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-calendar w-6"></i>Eventos y agenda</button>
-<button data-nav-item id="festivalNavBtn" type="button" onclick="showAdminModule('festival')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-bullhorn w-6"></i>Campañas y festivales</button>
+<button data-nav-item id="festivalNavBtn" type="button" onclick="showAdminModule('festival')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-bullhorn w-6"></i>Campañas y festivales<span id="adDue" aria-live="polite"></span></button>
 <button data-nav-item id="storiesNavBtn" type="button" onclick="showAdminModule('stories')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-book-open-reader w-6"></i>Historias de Loja</button>
 <button data-nav-item id="podcastNavBtn" type="button" onclick="showAdminModule('podcast')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-podcast w-6"></i>Audios y podcast</button>
 <button data-nav-item id="timeNavBtn" type="button" onclick="showAdminModule('time')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-clock-rotate-left w-6"></i>Loja en el Tiempo</button>
@@ -475,11 +475,16 @@
 <form id="adFilters" class="adRow"><label>Desde<input type="date" required id="adFrom"></label><label>Hasta<input type="date" required id="adTo"></label><button>Actualizar</button></form>
 <p role="status" id="adMsg"></p>
 <div id="adData" hidden>
+<div id="adWarnings" aria-live="polite"></div>
+<h4>Solicitudes de publicidad</h4>
+<label>Estado de la solicitud<select id="adFilter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="draft">Borradores creados</option></select></label>
+<p>Aprobar no publica el anuncio. Crea un borrador y revisa las fechas y el contenido antes de activarlo.</p>
+<div id="adLeads" class="adScroll"></div>
 <h4>Rendimiento de la campaña</h4>
 <div class="adRow" id="adTotals"></div>
 <p>Una vista por carga al ver al menos la mitad del anuncio durante un segundo. Las sesiones con clic se cuentan por día y pestaña. Abrir WhatsApp no equivale a enviar un mensaje.</p>
 <div id="adChart" class="adScroll"></div>
-<div class="adRow"><button id="adExport" type="button">Descargar informe CSV</button></div>
+<div class="adRow"><button id="adPdf" type="button">Descargar informe PDF</button><button id="adExport" type="button">Descargar informe CSV</button></div>
 <h4>Ingresos de todos los anunciantes</h4>
 <p>Pagos registrados durante el mes y el año de la fecha final. Valores en USD.</p>
 <div class="adRow" id="adIncome"></div>
@@ -3664,6 +3669,6 @@ function reviewHours(confirmed=false){
  document.getElementById('hoursCheckRow').style.display=visible?'block':'none';
  document.getElementById('hoursConfirmed').checked=visible&&confirmed;
 }
-</script><script src="/js/ad-center.js"></script></body>
+</script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script></body>
 </html>
 
