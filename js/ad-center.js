@@ -138,6 +138,53 @@
  const refreshDate=()=>{if(lastDay!==date())checkDue()};
  document.addEventListener('visibilitychange',refreshDate);
  setInterval(refreshDate,300000);
+ let linkVersion=0;
+ function viewerPanel(account){
+  const version=++linkVersion;
+  const box=el('Viewer'),list=el('ViewerChoice');
+  box.hidden=!account||simulation;
+  list.replaceChildren(new Option('Seleccionar cuenta y establecimiento',''));
+  el('ViewerSave').disabled=true;
+  el('ViewerRemove').hidden=!account?.viewerUid;
+  el('ViewerRemove').disabled=preview;
+  el('ViewerState').textContent=account?.viewerUid?'Acceso activo · '+account.viewerUid+' / '+account.viewerPlace:'Sin acceso asignado.';
+  if(box.hidden)return;
+  el('ViewerList').onclick=async()=>{
+   try{
+    const docs=await missionRewardMerchantsRef.where('active','==',true).get();
+    if(version!==linkVersion)return;
+    list.options.length=1;
+    for(const doc of docs.docs){
+     const profile=doc.data();
+     for(const place of profile.placeIds||[]){
+      const title=adminPlaces.find(p=>p.id===place)?.title||place;
+      const label=[profile.businessName,profile.email||doc.id,title].filter(Boolean).join(' · ');
+      list.add(new Option(label,JSON.stringify([doc.id,place])));
+      if(account.viewerUid===doc.id&&account.viewerPlace===place)el('ViewerState').textContent='Acceso asignado a '+label;
+     }
+    }
+    el('ViewerSave').disabled=true;
+    if(list.options.length===1)el('ViewerState').textContent='No hay cuentas activas con establecimientos.';
+   }catch{if(version===linkVersion)el('ViewerState').textContent='No se pudo consultar las cuentas.'}
+  };
+  list.onchange=()=>{el('ViewerSave').disabled=preview||!list.value};
+  async function change(revoke){
+   if(preview||simulation||version!==linkVersion||(!revoke&&!list.value))return;
+   const [uid,place]=revoke?[null,null]:JSON.parse(list.value);
+   if(!confirm(revoke?'¿Retirar el acceso a esta campaña?':'¿Compartir los pagos y estadísticas de '+account.name+' con '+list.selectedOptions[0].text+'? Esto sustituirá el acceso anterior.'))return;
+   el('ViewerSave').disabled=el('ViewerRemove').disabled=true;
+   try{
+    await api({action:'viewer',id:account.id,uid,place});
+    await load('Acceso actualizado.');
+   }catch{
+    if(version!==linkVersion)return;
+    el('ViewerState').textContent='No se pudo confirmar el acceso. Actualiza y comprueba la cuenta.';
+    el('ViewerRemove').disabled=preview;
+   }
+  }
+  el('ViewerSave').onclick=()=>change(false);
+  el('ViewerRemove').onclick=()=>change(true);
+ }
  function render(){
   const id=current(),ad=selected();
   el('Edit').disabled=!ad||simulation;
@@ -155,6 +202,7 @@
   el('Rate').value=data.rate/100;
   el('Client').hidden=id==='dinamo-home';
   const account=data.clients.find(c=>c.id===id);
+  viewerPanel(account);
   el('Name').value=account?.name||ad?.name||'';
   el('Contact').value=account?.contact||'';
   el('Renew').value=account?.renew||ad?.endDate?.slice(0,10)||'';
@@ -210,5 +258,5 @@
  el('Filters').onsubmit=e=>{e.preventDefault();load()};
  desk.ontoggle=()=>{if(desk.open){options();render();load()}};
  window.refreshAdDesk=()=>{if(desk.open&&!simulation){drawAlerts();const before=current();options();if(current()!==before)render()}};
- auth.onAuthStateChanged(user=>{alertGeneration++;lastDay='';if(el('Due'))el('Due').textContent='';if(user)checkDue();version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['Warnings','Leads','History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('Account').reset();el('Payment').reset()});
+ auth.onAuthStateChanged(user=>{linkVersion++;el('ViewerChoice').replaceChildren();el('ViewerState').textContent='';alertGeneration++;lastDay='';if(el('Due'))el('Due').textContent='';if(user)checkDue();version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['Warnings','Leads','History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('Account').reset();el('Payment').reset()});
 })();
