@@ -799,7 +799,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 @media(max-width:680px){#vlPaidHome>a.vlAdContact{margin:auto;font-size:12px;gap:3px;padding:8px 0}}
 }
 </style>
-</head>
+<script defer src="/js/home-sponsors.js"></script></head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -4057,7 +4057,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             const ads=useDinamo?[{id:'dinamo-home',title:'Trofeos personalizados',description:'Hechos en Loja para tu evento. Enviamos a todo Ecuador.',primaryButtonLabel:'Cotizar por WhatsApp',primaryButtonUrl:'https://wa.me/593963111180?text=Hola%20DINAMO%2C%20vi%20sus%20trofeos%20en%20VisitaLoja%20y%20quisiera%20una%20cotizaci%C3%B3n.',sponsorImage:'/images/dinamo-jipiro-expo.svg'}]:campaigns;
             const signature=JSON.stringify([en,ads]);
             if(slot._key===signature)return;
-            slot._key=signature;
+            slot._rotation?.stop();slot._rotation=null;slot._key=signature;
             slot.replaceChildren();slot.hidden=!ads.length;
             slot.style.setProperty('display',ads.length?'block':'none','important');
             if(!ads.length)return;
@@ -4098,11 +4098,18 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 const controls=document.createElement('div');
                 function arrow(step,name){
                     const button=document.createElement('button');button.type='button';button.textContent=step<0?'←':'→';
-                    button.setAttribute('aria-label',name);button.onclick=()=>show(pos+step);return button;
+                    button.setAttribute('aria-label',name);button.onclick=()=>slot._rotation?slot._rotation.select(pos+step):show(pos+step);return button;
                 }
                 controls.append(arrow(-1,en?'Previous sponsor':'Patrocinio anterior'),counter,arrow(1,en?'Next sponsor':'Siguiente patrocinio'));slot.append(controls);
             }
             show(0);
+            if(ads.length>1)slot.lastElementChild.style.flexWrap='wrap';
+            const rotate=()=>{
+                if(slot._key===signature&&!slot._rotation&&window.homeSponsorRotation&&window.IntersectionObserver)
+                    slot._rotation=window.homeSponsorRotation(slot,card,link,ads,show);
+            };
+            if(document.readyState==='loading'&&!window.homeSponsorRotation)document.addEventListener('DOMContentLoaded',rotate,{once:true});
+            else rotate();
         }
         function renderCustomCampaignsPublic(){
             renderPaidHome();
