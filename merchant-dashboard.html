@@ -42,6 +42,21 @@
 <div class="maRow" id="maTotals"></div>
 <p>Los clics de WhatsApp ya se incluyen en el total de clics. No confirman mensajes enviados ni ventas.</p>
 <button id="maPDF" type="button">Descargar informe PDF</button>
+<details id="maTransfer" style="margin-top:20px">
+<summary id="maPayTitle">Pago por transferencia</summary>
+<p id="maPayState" role="status"></p>
+<form id="maPay" hidden style="display:block">
+<div id="maBank"></div>
+<div class="maRow">
+<label>Meses<select id="maMonths"><option value="1">1 mes</option><option value="2">2 meses</option><option value="3">3 meses</option></select></label>
+<strong id="maCost"></strong></div>
+<label>Fecha del abono<input id="maPaid" required type="date"></label>
+<label>Referencia bancaria<input id="maRef" maxlength="80" required></label>
+<label>Imagen del comprobante<input id="maProof" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<p>JPG, PNG o WebP de hasta 8 MB. Oculta saldos y datos ajenos al pago. La imagen se elimina al aprobar o rechazar.</p>
+<button id="maSend">Enviar comprobante</button>
+<p id="maNotice" role="status"></p>
+</form></details>
 <h3>Historial de pagos</h3><p>Todos los pagos registrados para esta campaña, sin limitar por fechas del informe.</p>
 <div id="maPayments"></div>
 </div>
