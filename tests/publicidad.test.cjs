@@ -8,9 +8,11 @@ function setup(){
  const doc=path=>({
   path,collection:name=>({doc:k=>doc(path+'/'+name+'/'+k)}),
   get:async()=>({exists:data.has(path),data:()=>data.get(path)}),
-  set:async value=>data.set(path,value)
+  update:async value=>data.set(path,{...data.get(path),...value}),
+  set:async (value,opts)=>data.set(path,opts?.merge?{...data.get(path),...value}:value)
  });
- const db={doc,collection:name=>({doc:key=>doc(name+'/'+key)}),
+ const db={doc,collection:name=>({doc:key=>doc(name+'/'+key),
+  where:(field,op,value)=>({get:async()=>({docs:[...data].filter(([path,v])=>path.startsWith(name+'/')&&v[field]===value).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))})})}),
   runTransaction:fn=>fn({get:r=>r.get(),create:(r,v)=>r.set(v),set:(r,v)=>{
    const prev=data.get(r.path)||{};
    for(const k in v)prev[k]=v[k]==='INC'?(prev[k]||0)+1:v[k];
@@ -19,12 +21,12 @@ function setup(){
  const process={env:{VERCEL_ENV:'preview'}};
  const module={};
  const mocks={'node:crypto':require('node:crypto'),'firebase-admin/firestore':{FieldValue:{increment:()=>'INC'}},
-  '../api/_firebase-admin':{firestore:()=>db,authenticatedUser:async r=>({admin:r.admin,uid:'test'})}};
+  '../api/_firebase-admin':{firestore:()=>db,authenticatedUser:async r=>({admin:r.admin,uid:r.uid})}};
  vm.runInNewContext(fs.readFileSync(require.resolve('../server/publicidad.js'),'utf8'),{module,process,require:n=>mocks[n]});
- async function send(body,admin=true){
+ async function send(body,admin=true,uid='test'){
   let result;
-  await module.exports({method:'POST',admin,body,headers:{'content-type':'application/json','sec-fetch-site':'same-origin'}},
-   {setHeader(){},status(n){result=n;return this},end(){},json(){}});
+  await module.exports({method:'POST',admin,uid,body,headers:{'content-type':'application/json','sec-fetch-site':'same-origin'}},
+   {setHeader(){},status(n){result=n;return this},end(){},json(v){send.response=v}});
   return result;
  }
  return {send,data,process};
@@ -92,4 +94,34 @@ test('Rejected request cannot create a campaign',async()=>{
  assert.equal(await send(review),200);
  assert.equal(await send({...review,status:'draft'}),409);
  assert.equal(data.size,1);
+});
+test('Advertisers see only linked campaigns and never receive references, contact or staff IDs',async()=>{
+ const {send,data,process}=setup();process.env.VERCEL_ENV='production';
+ const grant={action:'viewer',id:'spot',uid:'alice',place:'shop'};
+ const report={action:'myAdReport',id:'spot',from:'2025-01-01',to:'2025-01-31'};
+ data.set('adAccounts/spot',{name:'Shop',contact:'SECRET'});
+ data.set('adAccounts/other',{name:'SECRET',viewerUid:'bob',viewerPlace:'shop'});
+ for(const uid of ['alice','bob'])data.set('missionRewardMerchants/'+uid,{active:true,placeIds:['shop']});
+ data.set('adPayments/r1',{campaign:'spot',date:'2025-01-03',amount:2500,reference:'SECRET',by:'SECRET'});
+ data.set('adPayments/r2',{campaign:'other',date:'2025-01-03',amount:9999});
+ data.set('adDaily/d',{campaign:'spot',day:'2025-01-04',views:24});
+ assert.equal(await send(grant,false,'alice'),403);
+ assert.equal(await send({...grant,place:'unrelated'}),403);
+ assert.equal(await send(grant),200);
+ assert.equal(await send({action:'myAds'},false,'alice'),200);
+ assert.equal(send.response.campaigns.length,1);
+ assert.equal(send.response.campaigns[0].id,'spot');
+ assert.equal(await send(report,false,'bob'),403);
+ assert.equal(await send(report,false,'alice'),200);
+ assert.equal(send.response.rows[0][1],24);
+ assert.equal(send.response.receipts.length,1);
+ assert.equal(JSON.stringify(send.response).includes('SECRET'),false);
+ data.set('businessAccess/alice_shop',{active:false});
+ assert.equal(await send(report,false,'alice'),403);
+ data.delete('businessAccess/alice_shop');
+ assert.equal(await send({...grant,uid:null}),200);
+ assert.equal(await send(report,false,'alice'),403);
+ assert.equal(await send(grant),200);
+ data.set('missionRewardMerchants/alice',{active:false,placeIds:['shop']});
+ assert.equal(await send(report,false,'alice'),403);
 });
