@@ -24,7 +24,7 @@
   for(let i=0;i<7 && Date.parse(to)-86400000*i>=Date.parse(from);i++){
    stats.push({campaign,day:new Date(Date.parse(to)-86400000*i).toISOString().slice(0,10),views:[95,115,68,91,106,72,88][i],clicks:10-i,clickers:9-i,whatsapp:7-i});
   }
-  return {stats,rate:2500,clients:[{id:'sample-shop',name:'Ejemplo · Cafetería',contact:'Simulado',renew:to}],payments:[{date:to,campaign:'sample-shop',amount:2500,reference:'Ejemplo'}]};
+  return {stats,rate:2500,requests:[{id:'ejemplo-01',company:'Cafetería de muestra',phone:'Contacto ficticio',person:'Ejemplo',total:2500,start:date(),months:1,details:'Promoción de temporada',received:Date.now(),status:'pending'}],clients:[...[1,3,7].map(n=>({id:'example-'+n,name:'Ejemplo '+n,renew:new Date(Date.parse(date())+86400000*n).toISOString().slice(0,10)})),{id:'sample-shop',name:'Ejemplo · Cafetería',contact:'Simulado',renew:to}],payments:[{date:to,campaign:'sample-shop',amount:2500,reference:'Ejemplo'}]};
  }
  const current=()=>el('Pick').value;
  const campaigns=()=>customCampaigns.filter(c=>c.sponsoredHome===true);
@@ -56,19 +56,102 @@
   el('Pick').replaceChildren(...[...names].map(([k,v])=>new Option(v,k)));
   el('Pick').value=names.has(last)?last:items[0]?.id||'dinamo-home';
  }
+ function daysLeft(iso){return Math.round((Date.parse(iso)-Date.parse(date()))/86400000)}
+ function reminder(iso){
+  const n=daysLeft(iso);
+  return n<0?'Vencida':n===0?'Vence hoy':n===1?'Vence mañana':n<=7?'Faltan '+n+' días':'Programada';
+ }
+ function drawAlerts(){
+  if(!data)return;
+  const list=el('Warnings');list.replaceChildren();
+  const ending=simulation?[]:campaigns().filter(c=>c.active&&c.status==='published'&&c.endDate&&daysLeft(c.endDate.slice(0,10))>=0&&daysLeft(c.endDate.slice(0,10))<=7);
+  if(ending.length)list.append(node('h4','Publicidad por vencer'));
+  for(const c of ending)list.append(node('p',c.title+' · '+c.endDate.slice(0,10)+' · '+reminder(c.endDate.slice(0,10))));
+  const due=data.clients.filter(c=>daysLeft(c.renew)<=7).sort((a,b)=>a.renew.localeCompare(b.renew));
+  if(due.length)list.append(node('h4','Renovaciones por revisar'));
+  for(const c of due)list.append(node('p',c.name+' · '+c.renew+' · '+reminder(c.renew)));
+ }
+ const labels={pending:'Pendiente',approved:'Aprobada',rejected:'Rechazada',draft:'Borrador creado'};
+ function inbox(){
+  const list=el('Leads');list.replaceChildren();
+  const filter=el('Filter').value;
+  const items=(data?.requests||[]).filter(r=>!filter||filter===r.status);
+  if(!items.length)list.append(node('p','Sin solicitudes en esta selección.'));
+  for(const r of items){
+   const box=node('article','');box.className='adTile';box.style.marginBottom='12px';
+   box.append(node('strong',r.company),node('p',labels[r.status]+' · '+r.id.slice(0,10).toUpperCase()+' · '+new Date(r.received).toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'})),
+    node('p',r.person+' · '+r.phone),node('p',money(r.total)+' · '+r.months+(r.months===1?' mes':' meses')+' · Inicio '+(r.start||'por acordar')),node('p',r.details));
+   const actions=node('div','');actions.className='adRow';
+   function action(label,next){
+    const btn=node('button',label);btn.type='button';btn.disabled=preview&&!simulation;
+    btn.onclick=async()=>{
+     if(!confirm(label+' · '+r.company+'?'+(next==='draft'?' Quedará sin publicar.':'')))return;
+     if(simulation){
+      r.status=next;inbox();say('Simulación · '+labels[next]+'. No se guardaron cambios.');return;
+     }
+     if(preview)return;
+     actions.querySelectorAll('button').forEach(n=>n.disabled=true);
+     try{
+      const result=await api({action:'review',key:r.id,status:next});
+      if(result.items)loadCustomCampaigns({items:result.items});
+      el('Filter').value=next;
+      await load(labels[next]+'.');
+      if(result.campaign&&data){
+       el('Pick').value=result.campaign;render();
+       say('Borrador creado. Revisa el título, las fechas, la imagen y el enlace antes de publicar.');
+      }
+     }catch{say('Actualiza la lista para verificar el estado de la solicitud.')}
+    };
+    actions.append(btn);
+   }
+   if(r.status==='pending'){action('Aprobar','approved');action('Rechazar','rejected')}
+   if(r.status==='approved')action('Crear borrador de campaña','draft');
+   if(r.campaign&&!simulation&&campaigns().some(c=>c.id===r.campaign)){
+    const open=node('button','Editar campaña');open.type='button';open.onclick=()=>editCustomCampaign(r.campaign);actions.append(open);
+   }
+   box.append(actions);list.append(box);
+  }
+ }
+ el('Filter').onchange=inbox;
+ el('Pdf').onclick=async()=>{
+  if(!rows.length||simulation||!data)return;
+  const id=current();
+  el('Pdf').disabled=true;
+  try{await window.downloadAdReport({title:selected()?.title||el('Pick').selectedOptions[0].text,id,rows,range})}
+  catch{say('No se pudo generar el PDF. Puedes descargar el CSV.')}
+  finally{el('Pdf').disabled=simulation||!rows.length}
+ };
+ const badge=document.getElementById('festivalNavBtn');
+ let lastDay='',alertGeneration=0;
+ async function checkDue(){
+  if(!badge||!auth.currentUser||document.hidden)return;
+  const generation=++alertGeneration;
+  try{
+   const result=await api({action:'alerts'});
+   if(generation!==alertGeneration||!auth.currentUser)return;
+   lastDay=date();
+   const count=result.dates.filter(d=>daysLeft(d)>=0&&daysLeft(d)<=7).length;
+   el('Due').textContent=count?' · '+count+' por renovar':'';
+   drawAlerts();
+  }catch{lastDay=''}
+ }
+ const refreshDate=()=>{if(lastDay!==date())checkDue()};
+ document.addEventListener('visibilitychange',refreshDate);
+ setInterval(refreshDate,300000);
  function render(){
   const id=current(),ad=selected();
   el('Edit').disabled=!ad||simulation;
   el('Period').textContent=ad?[ad.status==='published'&&ad.active?'Publicada':'Sin publicar',ad.startDate?.slice(0,10),ad.endDate?.slice(0,10)].join(' · '):'';
   if(!data)return;
+  drawAlerts();inbox();
   const year=range.to.slice(0,4),month=range.to.slice(0,7);
   rows=data.stats.filter(r=>r.campaign===id).sort((a,b)=>a.day.localeCompare(b.day)).map(r=>[r.day,r.views||0,r.clicks||0,r.clickers||0,r.whatsapp||0]);
   tiles('Totals',Object.fromEntries(['Vistas','Clics','Sesiones con clic por día (suma)','Clics a WhatsApp'].map((k,i)=>[k,rows.reduce((a,r)=>a+r[i+1],0)])));
   table('Chart',['Fecha','Vistas','Clics','Sesiones con clic','WhatsApp'],rows,true);
-  el('Export').disabled=!rows.length||simulation;
+  el('Pdf').disabled=el('Export').disabled=!rows.length||simulation;
   const sum=prefix=>money(data.payments.filter(p=>p.date.startsWith(prefix)).reduce((a,p)=>a+p.amount,0));
   tiles('Income',{[month]:sum(month),[year]:sum(year)});
-  table('Renewals',['Anunciante','Renovación','Seguimiento'],data.clients.slice().sort((a,b)=>a.renew.localeCompare(b.renew)).map(c=>[c.name,c.renew,c.renew<date()?'Pendiente':Date.parse(c.renew)-Date.parse(date())<=604800000?'En 7 días o menos':'Programada']));
+  table('Renewals',['Anunciante','Renovación','Seguimiento'],data.clients.slice().sort((a,b)=>a.renew.localeCompare(b.renew)).map(c=>[c.name,c.renew,reminder(c.renew)]));
   el('Rate').value=data.rate/100;
   el('Client').hidden=id==='dinamo-home';
   const account=data.clients.find(c=>c.id===id);
@@ -107,7 +190,7 @@
    e.preventDefault();
    if(preview||!data||!confirm(prompt()))return;
    const btn=e.target.querySelector('button');btn.disabled=true;
-   try{await api({id:current(),...fields()});await load('Guardado correctamente.')}
+   try{await api({id:current(),...fields()});await load('Guardado correctamente.');checkDue()}
    catch(err){say(err.message==='409'?'Ese comprobante ya está registrado.':'No se pudo confirmar el cambio. Actualiza antes de repetirlo.');btn.disabled=false}
    el('Msg').scrollIntoView({block:'center'});
   };
@@ -126,6 +209,6 @@
  el('To').value=date();el('From').value=date().slice(0,8)+'01';
  el('Filters').onsubmit=e=>{e.preventDefault();load()};
  desk.ontoggle=()=>{if(desk.open){options();render();load()}};
- window.refreshAdDesk=()=>{if(desk.open&&!simulation){const before=current();options();if(current()!==before)render()}};
- auth.onAuthStateChanged(()=>{version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('Account').reset();el('Payment').reset()});
+ window.refreshAdDesk=()=>{if(desk.open&&!simulation){drawAlerts();const before=current();options();if(current()!==before)render()}};
+ auth.onAuthStateChanged(user=>{alertGeneration++;lastDay='';if(el('Due'))el('Due').textContent='';if(user)checkDue();version++;data=null;desk.open=false;el('Data').hidden=true;el('Pick').replaceChildren();['Warnings','Leads','History','Renewals','Chart','Totals','Income'].forEach(k=>el(k).replaceChildren());el('Account').reset();el('Payment').reset()});
 })();
