@@ -2988,7 +2988,7 @@ function adminCampaignDateLabel(value){
     return date.toLocaleString('es-EC',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 function renderCustomCampaignsAdmin(){
-    window.refreshAdDesk?.();
+    globalThis.refreshAdDesk?.();
     const list=document.getElementById('customCampaignsList'),empty=document.getElementById('customCampaignsEmpty');if(!list||!empty)return;
     const stateOf=item=>item.status==='published'?(item.active===false?'hidden':'published'):'draft';
     const query=normalizeUserSearch(document.getElementById('customCampaignSearch')?.value||'').trim(),filter=document.getElementById('customCampaignFilter')?.value||'all';
