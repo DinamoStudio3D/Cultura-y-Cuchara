@@ -53,14 +53,16 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <form class="panel" id="request"><h2>Solicita tu espacio</h2><p>Te confirmaremos las fechas disponibles y los detalles de pago.</p>
 <label for="company">Nombre del negocio</label><input id="company" required maxlength="80" pattern=".*\S.*" autocomplete="organization">
 <label for="person">Persona de contacto</label><input id="person" required maxlength="70" pattern=".*\S.*" autocomplete="name">
+<label for="mobile">Teléfono o WhatsApp</label><input id="mobile" type="tel" required maxlength="24" autocomplete="tel" placeholder="Ej. 09 1234 5678">
+<input id="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="months">Duración</label><select id="months"><option value="1">1 mes · $25</option><option value="2">2 meses · $50</option><option value="3">3 meses · $75</option></select>
 <label for="start">Inicio deseado (opcional)</label><input type="date" id="start">
 <label for="details">¿Qué quieres promocionar? (opcional)</label><textarea id="details" rows="2" maxlength="350" placeholder="Por ejemplo, la apertura de mi cafetería"></textarea>
 <div class="total">Total estimado <output id="amount" for="months">$25 USD</output></div>
-<button id="send">Continuar por correo</button>
-<small id="hint">Revisa y envía el mensaje desde tu correo. Sin cobro ni reserva automática.</small>
+<button id="send">Enviar solicitud</button>
+<small id="hint">Usaremos tu contacto para gestionar esta solicitud. Sin cobro ni reserva automática.</small>
 <div id="status" role="status"></div>
-<small>Contacto directo · <a href="mailto:contacto@visitaloja.com">contacto@visitaloja.com</a></small>
+<small><a id="sales" hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp · </a> <a href="mailto:contacto@visitaloja.com">contacto@visitaloja.com</a></small>
 </form></div></main>
 <script>
 const el=id=>document.getElementById(id);
@@ -71,20 +73,40 @@ const price=cents=>'$'+(cents%100?(cents/100).toFixed(2):cents/100);
 const total=()=>price(monthly*Number(el('months').value))+' USD';
 el('months').onchange=()=>{el('amount').value=total()};
 let phone='';
-el('request').oninput=()=>el('status').replaceChildren();
-el('request').onsubmit=e=>{
- e.preventDefault();
+let requestKey='';
+const preview=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
+const caption=preview?'Probar solicitud sin enviarla':'Enviar solicitud';
+el('send').textContent=caption;
+if(preview)el('hint').textContent='Vista previa. Usa datos ficticios. La prueba no guarda ni envía información.';
+el('request').oninput=()=>{requestKey='';el('status').replaceChildren()};
+el('request').onsubmit=async event=>{
+ event.preventDefault();
  el('start').min=today();
- if(!e.target.reportValidity())return;
- const date=el('start').value.split('-').reverse().join('/');
- const text=['Hola, VisitaLoja. Quiero contratar publicidad en portada.', 'Negocio: '+el('company').value.trim(),'Contacto: '+el('person').value.trim(),'Duración: '+el('months').selectedOptions[0].text.split(' · ')[0], 'Total estimado: '+total(),date&&'Inicio deseado: '+date,el('details').value.trim(),'¿Me confirman disponibilidad y forma de pago?'].filter(Boolean).join('\n');
- const body=encodeURIComponent(text);
- const email='mailto:contacto@visitaloja.com?subject=Publicidad%20en%20portada&body='+body;
- const alternative=document.createElement('a');
- alternative.href=email;alternative.textContent='Abrir solicitud por correo';
- el('status').replaceChildren('Falta enviar el mensaje en '+(phone?'WhatsApp. ':'tu correo. '),alternative);
- if(phone)window.open('https://wa.me/'+phone+'?text='+body,'_blank','noopener,noreferrer');
- else location.href=email;
+ const form=event.target;
+ if(el('send').disabled||!form.reportValidity())return;
+ const mobile=el('mobile').value.replace(/[\s()-]/g,'');
+ const status=el('status');
+ if(!/^\+?\d{8,15}$/.test(mobile)){status.textContent='Revisa el teléfono de contacto.';el('mobile').focus();return}
+ requestKey ||= crypto.randomUUID().replaceAll('-','');
+ const body={action:'apply',key:requestKey,company:el('company').value.trim(),person:el('person').value.trim(),phone:mobile,
+  months:Number(el('months').value),start:el('start').value,details:el('details').value.trim(),total:monthly*Number(el('months').value),website:el('website').value};
+ const inputs=Array.from(form.elements).filter(n=>n.matches('button,input,select,textarea'));
+ const lock=state=>inputs.forEach(n=>n.disabled=state);
+ lock(true);status.textContent='Revisando solicitud…';
+ try{
+  const result=preview?{preview:true}:await (async()=>{
+   const response=await fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw new Error(String(response.status));
+   return response.json();
+  })();
+  if(result.preview){status.textContent='Prueba correcta. No se ha enviado ni guardado la solicitud.';lock(false);return}
+  if(!result.code)throw new Error();
+  status.textContent='Solicitud recibida · '+result.code+'. Te contactaremos para confirmar disponibilidad. No se ha realizado ningún cobro.';
+  el('send').textContent='Solicitud recibida';
+ }catch(err){
+  lock(false);
+  status.textContent=err.message==='409'?'La tarifa cambió. Actualiza la página y revisa el total.':err.message==='429'?'Demasiados intentos. Espera unos minutos.':'No pudimos confirmar la recepción. Reintenta sin modificar los datos o contáctanos por correo.';
+ }
 };
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -110,8 +132,8 @@ if(window.firebase&&firebase.firestore){
  if(/^https:\/\//.test(settings.logoUrl))el('logo').src=settings.logoUrl;
  phone=normalize(settings.subscriptionWhatsapp)||normalize(settings.popupWhatsapp);
  if(phone){
- el('send').textContent='Continuar por WhatsApp';
- el('hint').textContent='Revisa y envía el mensaje desde WhatsApp. Sin cobro ni reserva automática.';
+ el('sales').hidden=false;
+ el('sales').href='https://wa.me/'+phone+'?text='+encodeURIComponent('Hola, quisiera información sobre publicidad en VisitaLoja.');
  }
  }).catch(()=>{});
 }
