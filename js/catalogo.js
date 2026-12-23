@@ -67,11 +67,14 @@ const sample=(key,title)=>{
  const box=make('div','','preview');
  const img=(url,cls='')=>{const e=make('img','',cls);e.alt='';e.loading='lazy';e.src=url;box.append(e)};
  if(key==='portada')img('/images/dinamo-jipiro-expo.svg','trophy');
- else if(['galeria','productos','menu','promocion'].includes(key))img('/assets/photos/repe-lojano.webp');
+ else if(['bienvenida','premio','galeria','productos','menu','promocion'].includes(key))img('/assets/photos/repe-lojano.webp');
  else if(['ficha','logo','produccion','video','rutas','campanas'].includes(key))img('/assets/photos/responsive/centro-loja-torre-reloj-640.webp');
  box.append(make('small',key==='portada'?'DINAMO · MARCA DESTACADA':'MUESTRA ILUSTRATIVA'));
  const line=(left,right)=>{const r=make('div','','line');r.append(make('span',left),make('b',right));box.append(r)};
  if(key==='portada')box.append(make('h3','Trofeos personalizados'),make('p','Hechos en Loja para tu evento. Enviamos a todo Ecuador.'));
+ else if(key==='bienvenida'){line('Anuncio especial','×');box.append(make('h3','Dos cafés por el precio de uno'),make('p','Este viernes en Café del Centro'));line('Consultar por WhatsApp','↗')}
+ else if(key==='alianza'){box.append(make('h3','Marcas que impulsan Loja'));line('Tu marca','Loja · Ecuador')}
+ else if(key==='premio'){box.append(make('h3','Ruta del café'));line('Premio de Café del Centro','1 café')}
  else if(key==='fidelidad'||key==='pasaporte'){
   box.append(make('h3',key==='fidelidad'?'Café del Centro':'Mi pasaporte'));
   const row=make('div','','stamps');for(let i=0;i<5;i++)row.append(make('span',i<3?'✓':String(i+1)));
@@ -87,14 +90,14 @@ class Catalog extends HTMLElement{
   if(this.shadowRoot)return;
   this.admin=this.hasAttribute('internal');
   const root=this.attachShadow({mode:'open'});
-  root.innerHTML='<style>'+css+'</style><section><div class="kicker">Visita Loja · Para negocios</div><h2>Servicios, precios y muestras</h2><p>Elige un servicio para ver un ejemplo y los planes que lo incluyen.</p><div class="tools"><input type="search" placeholder="Buscar menú, video, plan…" aria-label="Buscar servicio o plan"><select aria-label="Filtrar servicios"><option value="">Todos los servicios</option></select><select aria-label="Periodo de los planes"><option value="monthly">Mensual</option><option value="annual">Anual</option></select></div><small role="status"></small><div class="stack"></div><div class="note"></div></section>';
+  root.innerHTML='<style>'+css+'</style><section><div class="kicker">Visita Loja · Para negocios</div><h2>Servicios, precios y muestras</h2><p>Abre cada espacio para ver una muestra y su precio. Los beneficios incluidos en un plan se indican por separado.</p><div class="tools"><input type="search" placeholder="Buscar menú, video, plan…" aria-label="Buscar servicio o plan"><select aria-label="Filtrar servicios"><option value="">Todos los servicios</option></select><select aria-label="Periodo de los planes"><option value="monthly">Mensual</option><option value="annual">Anual</option></select></div><small role="status"></small><div class="stack"></div><div class="note"></div></section>';
   this.search=root.querySelector('input');[this.category,this.billing]=root.querySelectorAll('select');
-  for(const c of ['Presencia','Contenido','Fidelización','Visibilidad','Resultados','Publicidad independiente',...(this.admin?['QR internos','En estudio']:[])])this.category.add(new Option(c,c));
+  for(const c of ['Espacios publicitarios','Presencia','Contenido','Fidelización','Visibilidad','Resultados',...(this.admin?['QR internos','En estudio']:[])])this.category.add(new Option(c,c));
   this.stack=root.querySelector('.stack');this.status=root.querySelector('[role=status]');
   this.search.oninput=this.category.onchange=()=>{this.opened='';this.render()};
   this.billing.onchange=()=>{if(!this.admin)window.setBilling(this.billing.value);this.render()};
   this.readHash=()=>{if(this.admin||!location.hash.startsWith('#catalogo'))return;
-   this.opened=location.hash.slice(10);this.more=!!this.opened;this.search.value=this.category.value='';this.render();
+   this.opened=location.hash.slice(10);this.more=!!this.opened;this.search.value='';this.category.value=this.opened==='publicidad'?'Espacios publicitarios':'';this.render();
    requestAnimationFrame(()=>{this.scrollIntoView({block:'start'});const item=this.stack.querySelector('.open');if(item&&item.getBoundingClientRect().top>innerHeight*0.55)item.scrollIntoView({block:'center'})});
   };
   if(!this.admin)window.addEventListener('hashchange',this.readHash);
@@ -119,22 +122,31 @@ class Catalog extends HTMLElement{
    if(!plans.length)continue;
    list.push({key,title,group,icon,desc,plans,lines:plans.map(p=>p.name+' · '+money(p[period])+suffix+' · '+p.benefits.find(t=>re.test(t))),cost:plans[0][period]===0?'Gratis':money(plans[0][period]),unit:plans[0][period]===0?'':suffix,where:'Desde '+plans[0].name});
   }
-  list.unshift({key:'portada',title:'Anuncio en portada',group:'Publicidad independiente',icon:'ad',where:'Contratación independiente',cost:money(this.rate),unit:Number.isFinite(this.rate)?' al mes':'',desc:'Promociona tu negocio en el inicio de VisitaLoja. El espacio se comparte con otras marcas.',lines:['Imagen, texto y enlace de contacto','Informe de vistas y clics en PDF','Si tienes Premium, confirma primero qué presencia en portada ya incluye tu plan.']});
+  const spaces=[
+   ['bienvenida','Anuncio de bienvenida',this.estimates?.bienvenida,'Ventana emergente al entrar a la web. El visitante puede cerrarla y seguir navegando.',['Imagen, título y mensaje breve','Botón opcional de WhatsApp','Fechas sujetas a programación y disponibilidad']],
+   ['alianza','Marcas que impulsan Loja',this.estimates?.alianza,'Presencia de tu logo en la sección de marcas aliadas de la página de inicio.',['Espacio compartido con otras marcas','Sujeto a revisión de la alianza y del logo']],
+   ['premio','Patrocinio de premios',this.estimates?.premio,'Tu negocio aporta un premio para una misión de Chabaquito.',['Nombre del patrocinador y enlace de contacto','Se acuerdan las condiciones, los cupos y la vigencia','El negocio cubre el costo de los premios']]
+  ].map(([key,title,estimate,desc,lines])=>({key,title,estimate,quote:true,desc,lines,icon:'ad',group:'Espacios publicitarios',where:'Previa consulta',cost:'A cotizar',unit:''}));
+  list.unshift(...spaces.slice(1));
+  list.unshift({key:'portada',title:'Anuncio en portada',group:'Espacios publicitarios',icon:'ad',where:'Contratación independiente',cost:money(this.rate),unit:Number.isFinite(this.rate)?' al mes':'',desc:'Promociona tu negocio en el inicio de VisitaLoja. El espacio se comparte con otras marcas.',lines:['Imagen, texto y enlace de contacto','Informe de vistas y clics en PDF','Si tienes Premium, confirma primero qué presencia en portada ya incluye tu plan.']});
+  list.unshift(spaces[0]);
+  const promoted=i=>['logo','productos','promocion','rutas','campanas'].includes(i.key);
+  list.sort((a,b)=>(a.group==='Espacios publicitarios'?0:promoted(a)?1:2)-(b.group==='Espacios publicitarios'?0:promoted(b)?1:2));
   if(this.admin){
    for(const q of this.qr||[])list.push({key:'qr-'+list.length,title:q.name,group:'QR internos',icon:'menu',where:'Tarifa interna de QR',cost:money(q.priceUSD),unit:({monthly:' al mes',quarterly:' trimestral',yearly:' anual',one_time:' pago único'})[q.period]||'',desc:'Verifica el acuerdo antes de ofrecer extras del menú.',lines:['WhatsApp','Instagram','Logo'].map(k=>k+(q.benefits?.[k.toLowerCase()]?' incluido':' sin incluir'))});
    for(const title of ['Pin patrocinado en mapa','Posicionamiento preferencial en búsquedas','Cupones patrocinados'])list.push({key:'idea-'+list.length,title,group:'En estudio',icon:'pin',where:'Sin tarifa aprobada',cost:'No disponible',unit:'',desc:'Propuesta interna. No ofrecer como servicio contratado.',lines:[]});
   }
-  const visible=list.filter(i=>(!this.category.value||this.category.value===i.group)&&norm([i.title,i.group,i.where,i.desc,...i.lines].join(' ')).includes(norm(this.search.value.trim()))).sort((a,b)=>Number(norm(b.title).includes(norm(this.search.value.trim())))-Number(norm(a.title).includes(norm(this.search.value.trim()))));
+  const visible=list.filter(i=>(!this.category.value||this.category.value===i.group||(this.category.value==="Espacios publicitarios"&&promoted(i)))&&norm([i.title,i.group,i.where,i.desc,...i.lines].join(' ')).includes(norm(this.search.value.trim()))).sort((a,b)=>Number(norm(b.title).includes(norm(this.search.value.trim())))-Number(norm(a.title).includes(norm(this.search.value.trim()))));
   const limited=!this.admin&&!this.more&&!this.search.value&&!this.category.value&&visible.length>6;
   this.status.textContent=visible.length?'Mostrando '+(limited?6:visible.length)+' de '+list.length+' servicios · Los precios de los planes incluyen sus beneficios.':'No hay resultados. Prueba con otra palabra o categoría.';
   if(this.admin&&!this.qr)this.status.textContent+=this.qr===false?' No se pudieron consultar las tarifas QR.':' Consultando tarifas QR…';
   this.stack.replaceChildren();
   for(const item of limited?visible.slice(0,6):visible){
-   const entry=make('article','',item.key==='portada'?'ad':'');
+   const entry=make('article','',item.group==='Espacios publicitarios'?'ad':'');
    const row=make('button','','row');row.type='button';
    const icon=make('span','','symbol');icon.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[item.icon]+'"/></svg>';
    const title=make('span');title.append(make('b',item.title),make('small',item.group));
-   const where=make('span',item.where,'where'),price=make('span',item.cost,'amount');price.append(make('small',item.unit));
+   const where=make('span',this.admin&&item.estimate?'Sugerencia interna · '+item.estimate:item.where,'where'),price=make('span',item.cost,'amount');price.append(make('small',item.unit));
    const fold=make('span','+','fold');row.append(icon,title,where,price,fold);entry.append(row);this.stack.append(entry);
    const toggle=open=>{
     row.setAttribute('aria-expanded',String(open));fold.textContent=open?'−':'+';
@@ -168,12 +180,13 @@ class Catalog extends HTMLElement{
   const internal=['QR internos','En estudio'].includes(item.group);
   if(!internal)box.append(sample(item.key,item.title));else box.style.gridTemplateColumns='1fr';
   info.append(make('p',item.desc));
+  if(this.admin&&item.estimate)info.append(make('b','Propuesta interna · '+item.estimate+' · Sin aprobar'));
   const ul=make('ul');for(const t of item.lines)ul.append(make('li',t));info.append(ul);
   if(!internal){
    const actions=make('div','','actions');
-   const ad=item.key==='portada';
-   const href=ad?'/publicidad.html':'/sumar-negocio.html?plan='+encodeURIComponent(item.plans[0].id)+'&billing='+period;
-   const cta=make('a',ad?'Solicitar publicidad':'Solicitar '+item.plans[0].name,'primary');
+   const ad=item.group==='Espacios publicitarios';
+   const href=item.quote?'mailto:contacto@visitaloja.com?subject='+encodeURIComponent('Cotización · '+item.title)+'&body='+encodeURIComponent('Hola, quisiera conocer el precio y las fechas disponibles para '+item.title+'. Mi negocio es '):ad?'/publicidad.html':'/sumar-negocio.html?plan='+encodeURIComponent(item.plans[0].id)+'&billing='+period;
+   const cta=make('a',item.quote?'Pedir cotización':ad?'Solicitar publicidad':'Solicitar '+item.plans[0].name,'primary');
    cta.href=href;if(this.admin){cta.target='_blank';cta.rel='noopener'}
    const copy=make('button','Copiar para compartir');copy.type='button';
    copy.onclick=async()=>{
