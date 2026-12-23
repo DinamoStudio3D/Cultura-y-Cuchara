@@ -68,7 +68,7 @@
  }
  async function api(body){
   const token=await auth.currentUser.getIdToken();
-  const r=await fetch('/api/publicidad',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const r=await fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok)throw new Error(String(r.status));
   return r.json();
  }
