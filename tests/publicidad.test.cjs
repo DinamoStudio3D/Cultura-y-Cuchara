@@ -13,7 +13,7 @@ function setup(){
  });
  const db={doc,collection:name=>({doc:key=>doc(name+'/'+key),
   where:(field,op,value)=>({get:async()=>({docs:[...data].filter(([path,v])=>path.startsWith(name+'/')&&v[field]===value).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))})})}),
-  runTransaction:fn=>fn({get:r=>r.get(),create:(r,v)=>r.set(v),set:(r,v)=>{
+  runTransaction:fn=>fn({delete:r=>data.delete(r.path),get:r=>r.get(),create:(r,v)=>r.set(v),set:(r,v)=>{
    const prev=data.get(r.path)||{};
    for(const k in v)prev[k]=v[k]==='INC'?(prev[k]||0)+1:v[k];
    data.set(r.path,prev);
@@ -124,4 +124,57 @@ test('Advertisers see only linked campaigns and never receive references, contac
  assert.equal(await send(grant),200);
  data.set('missionRewardMerchants/alice',{active:false,placeIds:['shop']});
  assert.equal(await send(report,false,'alice'),403);
+});
+function banking(){
+ const env=setup(),{data}=env;
+ data.set('missionRewardMerchants/alice',{active:true,placeIds:['shop']});
+ data.set('adAccounts/spot',{viewerUid:'alice',viewerPlace:'shop',name:'Ejemplo',renew:'2040-02-01'});
+ data.set('adPrivate/bank',{version:1,enabled:true,number:'private'});
+ data.set('siteContent/customCampaigns',{items:[{id:'spot',active:true,status:'published',sponsoredHome:true,startDate:'2040-01-01T00:00:00-05:00',endDate:'2040-01-31T23:59:59-05:00'}]});
+ env.request={action:'transfer',kind:'renew',key:'4'.repeat(32),id:'spot',months:1,amount:2500,reference:'ABC',date:'2025-01-01',bankVersion:1,image:'/9j/'+'a'.repeat(320)};
+ env.approval={action:'decideTransfer',key:env.request.key,decision:'approve'};
+ return env;
+}
+test('Proof is private, preview cannot write, renewal is idempotent and preserves campaign start',async()=>{
+ const {send,process,data,request,approval}=banking();
+ assert.equal(await send(request,false,'alice'),403);
+ process.env.VERCEL_ENV='production';
+ assert.equal(await send({...request,amount:5},false,'alice'),409);
+ assert.equal(await send({...request,bankVersion:2},false,'alice'),409);
+ assert.equal(await send({...request,image:'bad'},false,'alice'),400);
+ assert.equal(await send(request,false,'bob'),403);
+ assert.equal(await send(request,false,'alice'),200);
+ assert.equal(await send(request,false,'alice'),200);
+ assert.equal(await send({...request,key:'5'.repeat(32)},false,'alice'),409);
+ assert.equal(await send({action:'proof',key:request.key},false,'alice'),403);
+ assert.equal(await send({action:'proof',key:request.key}),200);
+ assert.equal(await send(approval,false,'alice'),403);
+ assert.equal(await send(approval),200);
+ assert.equal(await send(approval),409);
+ assert.equal(data.has('adProofs/'+request.key),false);
+ assert.equal(data.has('adPending/spot'),false);
+ const ad=data.get('siteContent/customCampaigns').items[0];
+ assert.equal(ad.startDate,'2040-01-01T00:00:00-05:00');
+ assert.equal(ad.endDate,'2040-02-29T23:59:59-05:00');
+ assert.equal(data.get('adAccounts/spot').renew,'2040-03-01');
+ assert.equal([...data.keys()].filter(k=>k.startsWith('adPayments/')).length,1);
+ assert.equal(await send({...request,key:'6'.repeat(32)},false,'alice'),409);
+});
+test('Rejecting a transfer never changes dates or income',async()=>{
+ const {send,process,data,request,approval}=banking();process.env.VERCEL_ENV='production';
+ assert.equal(await send(request,false,'alice'),200);
+ assert.equal(await send({...approval,decision:'reject'}),200);
+ assert.equal(await send(approval),409);
+ assert.equal(data.get('adAccounts/spot').renew,'2040-02-01');
+ assert.equal([...data.keys()].some(k=>k.startsWith('adPayments/')),false);
+ assert.equal(data.has('adProofs/'+request.key),false);
+});
+test('Payment on a draft does not publish it',async()=>{
+ const {send,process,data,request,approval}=banking();process.env.VERCEL_ENV='production';
+ const ad=data.get('siteContent/customCampaigns').items[0];
+ ad.active=false;ad.status='draft';
+ assert.equal(await send(request,false,'alice'),409);
+ assert.equal(await send({...request,kind:'initial'},false,'alice'),200);
+ assert.equal(await send(approval),200);
+ assert.equal(data.get('siteContent/customCampaigns').items[0].active,false);
 });
