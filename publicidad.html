@@ -44,7 +44,7 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <section class="panel"><h2>Marca destacada</h2>
 <div><b class="price">$25</b> USD al mes</div>
 <ul><li>Imagen, título y mensaje de tu negocio.</li><li>Botón directo a tu WhatsApp o página web.</li><li>Presencia en celulares y computadoras.</li></ul>
-<small>El espacio puede compartirse con otros anunciantes. Los visitantes pueden pasar de un anuncio a otro.</small>
+<small>El espacio puede compartirse con otros anunciantes. Los anuncios se alternan cada 8 segundos. Los visitantes pueden pausar la rotación.</small>
 </section>
 <figure><figcaption>Ejemplo en portada</figcaption>
 <div class="ad"><div><span class="tag">DINAMO · Marca destacada</span><h3>Trofeos personalizados</h3><p>Hechos en Loja para tu evento. Enviamos a todo Ecuador.</p><a href="#request">Solicitar espacio →</a></div>
@@ -66,7 +66,9 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 const el=id=>document.getElementById(id);
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
 el('start').min=today();
-const total=()=>'$'+25*Number(el('months').value)+' USD';
+let monthly=2500;
+const price=cents=>'$'+(cents%100?(cents/100).toFixed(2):cents/100);
+const total=()=>price(monthly*Number(el('months').value))+' USD';
 el('months').onchange=()=>{el('amount').value=total()};
 let phone='';
 el('request').oninput=()=>el('status').replaceChildren();
@@ -95,6 +97,14 @@ function normalize(value){
 }
 if(window.firebase&&firebase.firestore){
  firebase.initializeApp(firebaseConfig);
+ firebase.firestore().collection('settings').doc('homeAdRate').get().then(doc=>{
+  const cents=doc.data()?.cents;
+  if(!Number.isInteger(cents)||cents<=0||cents>10000000)return;
+  monthly=cents;
+  document.querySelector('.price').textContent=price(cents);
+  for(const option of el('months').options)option.textContent=option.value+(option.value==='1'?' mes':' meses')+' · '+price(cents*Number(option.value));
+  el('months').onchange();
+ }).catch(()=>{});
  firebase.firestore().collection('settings').doc('main').get().then(doc=>{
  const settings=doc.data()||{};
  if(/^https:\/\//.test(settings.logoUrl))el('logo').src=settings.logoUrl;
