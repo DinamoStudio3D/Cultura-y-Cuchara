@@ -494,6 +494,15 @@
 <h4>Anunciante de la campaña seleccionada</h4>
 <form id="adAccount"><div class="adRow"><label>Negocio<input required maxlength="90" id="adName"></label><label>Contacto privado<input required maxlength="120" id="adContact"></label><label>Próxima renovación<input type="date" required id="adRenew"></label></div><button>Guardar anunciante</button></form>
 <p>La renovación sirve de recordatorio. Usa «Editar vigencia» para cambiar las fechas de publicación.</p>
+<section id="adViewer" hidden>
+<h4>Acceso del anunciante</h4>
+<p>Solo la cuenta seleccionada podrá consultar los resultados, la vigencia y los importes pagados de esta campaña. No verá notas ni comprobantes internos.</p>
+<p id="adViewerState" role="status"></p>
+<button type="button" id="adViewerList">Consultar cuentas de negocios</button>
+<div class="adRow"><label>Cuenta y establecimiento<select id="adViewerChoice"></select></label>
+<button type="button" id="adViewerSave" disabled>Asignar acceso</button>
+<button type="button" id="adViewerRemove" hidden>Retirar acceso</button></div>
+</section>
 <h4>Historial de pagos del año seleccionado</h4><div class="adScroll" id="adHistory"></div>
 <form class="adRow" id="adPayment"><label>Pago en USD<input id="adAmount" type="number" min=".01" max="100000" required step=".01"></label><label>Fecha del pago<input type="date" id="adDate" required></label><label>Comprobante o referencia única<input id="adRef" required maxlength="80"></label><button>Registrar pago</button></form>
 <p>Registra únicamente pagos ya recibidos. El sistema no realiza cargos.</p>
