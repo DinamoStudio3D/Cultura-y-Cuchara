@@ -45,6 +45,64 @@ async function record(req,b){
   tx.set(seen,{[click?'clicks':'views']:inc,expiresAt:new Date(Date.now()+172800000)},{merge:true});
  });
 }
+const requestsPerIp=new Map();
+async function submitRequest(req,b){
+ check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
+ check(clean(b.company,80)&&clean(b.person,70)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
+ check([1,2,3].includes(b.months)&&typeof b.details==='string'&&b.details.length<=350);
+ check(b.start===''||(validDate(b.start)&&b.start>=day()&&b.start<'2099-01-01'));
+ if(process.env.VERCEL_ENV!=='production')return {preview:true};
+ const ip=digest(String(req.headers['x-real-ip']||req.socket?.remoteAddress||''));
+ const now=Date.now();
+ if(requestsPerIp.size>3000)requestsPerIp.clear();
+ let limit=requestsPerIp.get(ip);
+ if(!limit||limit.until<=now){limit={count:0,until:now+600000};requestsPerIp.set(ip,limit)}
+ check(++limit.count<=6,429);
+ const db=firestore(),ref=db.doc('adRequests/'+b.key);
+ await db.runTransaction(async tx=>{
+  const existing=await tx.get(ref);
+  if(existing.exists)return;
+  const rate=(await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500;
+  check(cents(rate)&&b.total===rate*b.months,409);
+  tx.create(ref,{company:b.company.trim(),person:b.person.trim(),phone:b.phone,months:b.months,
+   start:b.start,details:b.details.trim(),total:rate*b.months,status:'pending',received:now});
+ });
+ return {code:b.key.slice(0,10).toUpperCase()};
+}
+function period(start,months){
+ const first=new Date(start+'T00:00:00Z');
+ const next=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+months,1));
+ const last=new Date(Date.UTC(next.getUTCFullYear(),next.getUTCMonth()+1,0));
+ next.setUTCDate(Math.min(first.getUTCDate(),last.getUTCDate()));
+ return {renew:next.toISOString().slice(0,10),end:new Date(+next-86400000).toISOString().slice(0,10)};
+}
+async function review(db,b,user){
+ check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&['approved','rejected','draft'].includes(b.status));
+ const ref=db.doc('adRequests/'+b.key),catalog=db.doc('siteContent/customCampaigns');
+ return db.runTransaction(async tx=>{
+  const lead=(await tx.get(ref)).data();
+  check(lead&&lead.status===(b.status==='draft'?'approved':'pending'),409);
+  const patch={status:b.status,reviewedBy:user.uid,reviewedAt:Date.now()};
+  let items;
+  if(b.status==='draft'){
+   const start=lead.start&&lead.start>day()?lead.start:day();
+   const {renew,end}=period(start,lead.months);
+   const doc=await tx.get(catalog);
+   items=doc.exists?doc.data().items:[];
+   const key='sponsor-'+b.key;
+   check(Array.isArray(items)&&!items.some(i=>i.id===key||i.slug===key),409);
+   // No free-form applicant text or private contacts in the public document.
+   items=[...items,{id:key,slug:key,name:'Patrocinio '+b.key.slice(0,10).toUpperCase(),title:'Anuncio por revisar',
+    sponsoredHome:true,status:'draft',active:false,order:items.length+1,description:'',
+    startDate:start+'T00:00:00-05:00',endDate:end+'T23:59:59-05:00',primaryButtonLabel:'Más información',primaryButtonUrl:''}];
+   tx.set(catalog,{items,updatedAt:new Date()},{merge:true});
+   tx.create(db.doc('adAccounts/'+key),{name:lead.company,contact:lead.person+' · '+lead.phone,renew,by:user.uid});
+   patch.campaign=key;
+  }
+  tx.set(ref,patch,{merge:true});
+  return items?{items,campaign:patch.campaign}:{};
+ });
+}
 async function admin(req,b){
  const u=await authenticatedUser(req), db=firestore();
  if(u.admin!==true&&u.role!=='admin'&&!(u.email_verified&&u.email==='sukogames1996@gmail.com')){
@@ -53,17 +111,29 @@ async function admin(req,b){
  }
  const accounts=db.collection('adAccounts'), payments=db.collection('adPayments');
  const rate=db.doc('settings/homeAdRate');
+ if(b.action==='alerts'){
+  const until=new Date(Date.parse(day())+7*86400000).toISOString().slice(0,10);
+  const [due,catalog]=await Promise.all([accounts.where('renew','>=',day()).where('renew','<=',until).get(),db.doc('siteContent/customCampaigns').get()]);
+  const dates=new Map(due.docs.map(d=>[d.id,d.data().renew]));
+  for(const item of catalog.data()?.items||[]){
+   const end=item?.endDate?.slice(0,10);
+   if(item?.sponsoredHome&&item.active&&item.status==='published'&&end>=day()&&end<=until)
+    dates.set(item.id,end);
+  }
+  return {dates:[...dates.values()]};
+ }
  if(b.action==='report'){
   check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<366*86400000);
   const year=b.to.slice(0,4);
-  const [stats,clients,receipts,price]=await Promise.all([
+  const [stats,clients,receipts,price,requests]=await Promise.all([
    db.collection('adDaily').where('day','>=',b.from).where('day','<=',b.to).get(),
-   accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get()
+   accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get(),db.collection('adRequests').get()
   ]);
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
-  return {stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
+  return {requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
  }
  check(process.env.VERCEL_ENV==='production',403);
+ if(b.action==='review')return review(db,b,u);
  if(b.action==='rate'){
   check(cents(b.amount));await rate.set({cents:b.amount});return {};
  }
@@ -89,6 +159,7 @@ module.exports=async(req,res)=>{
   check(req.method==='POST',405);
   check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<1800);
   check(req.headers['sec-fetch-site']==='same-origin',403);
+  if(req.body?.action==='apply')return res.status(200).json(await submitRequest(req,req.body));
   if(req.body?.action==='event'){
    if(process.env.VERCEL_ENV==='production')await record(req,req.body);
    return res.status(204).end();
