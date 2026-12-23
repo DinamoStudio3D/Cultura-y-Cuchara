@@ -15,7 +15,7 @@
     if(seen.has(k))return;
     seen.add(k);
    }
-   fetch('/api/publicidad',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'event',kind,id,visitor:visitor.slice(11)})}).catch(()=>{});
+   fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'event',kind,id,visitor:visitor.slice(11)})}).catch(()=>{});
   }catch{}
  }
  window.homeSponsorRotation=(slot,card,link,ads,show)=>{
