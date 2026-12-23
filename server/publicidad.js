@@ -103,6 +103,46 @@ async function review(db,b,user){
   return items?{items,campaign:patch.campaign}:{};
  });
 }
+async function canSee(db,uid,place,profile){
+ if(!profile?.active||profile.active!==true||!Array.isArray(profile.placeIds)||!profile.placeIds.includes(place))return false;
+ if(!/^[\w-]{1,180}$/.test(place)||typeof place!=='string')return false;
+ const owner=await db.doc('businessAccess/'+uid+'_'+place).get();
+ if(!owner.exists)return true;
+ const access=owner.data();
+ return access.active===true&&access.role==='owner'&&access.uid===uid&&access.placeId===place;
+}
+async function advertiser(req,b){
+ const {uid}=await authenticatedUser(req),db=firestore();
+ const profile=(await db.doc('missionRewardMerchants/'+uid).get()).data();
+ check(profile?.active===true,403);
+ const accounts=db.collection('adAccounts');
+ if(b.action==='myAds'){
+  const linked=await accounts.where('viewerUid','==',uid).get();
+  const visible=[];
+  for(const entry of linked.docs){
+   const a=entry.data();
+   if(a.viewerUid===uid&&await canSee(db,uid,a.viewerPlace,profile))visible.push({id:entry.id,name:a.name});
+  }
+  return {campaigns:visible};
+ }
+ check(id(b.id)&&b.id!=='dinamo-home');
+ check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<366*86400000);
+ const ref=accounts.doc(b.id);
+ const account=(await ref.get()).data();
+ check(account?.viewerUid===uid&&await canSee(db,uid,account.viewerPlace,profile),403);
+ const [catalog,days,payments]=await Promise.all([
+  db.doc('siteContent/customCampaigns').get(),
+  db.collection('adDaily').where('campaign','==',b.id).get(),
+  db.collection('adPayments').where('campaign','==',b.id).get()
+ ]);
+ const ad=catalog.data()?.items?.find(c=>c.id===b.id&&c.sponsoredHome===true);
+ const state=!ad?'Archivada':!ad.active||ad.status!=='published'?'Sin publicar':Date.now()<Date.parse(ad.startDate)?'Programada':Date.now()>Date.parse(ad.endDate)?'Finalizada':'En portada';
+ const rows=days.docs.map(d=>d.data()).filter(d=>d.campaign===b.id&&d.day>=b.from&&d.day<=b.to)
+  .map(d=>[d.day,d.views||0,d.clicks||0,d.clickers||0,d.whatsapp||0]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const receipts=payments.docs.map(d=>d.data()).filter(d=>d.campaign===b.id)
+  .map(d=>({date:d.date,amount:d.amount})).sort((a,b)=>b.date.localeCompare(a.date));
+ return {title:ad?.title||account.name,state,start:ad?.startDate?.slice(0,10),end:ad?.endDate?.slice(0,10),renew:account.renew,rows,receipts};
+}
 async function admin(req,b){
  const u=await authenticatedUser(req), db=firestore();
  if(u.admin!==true&&u.role!=='admin'&&!(u.email_verified&&u.email==='sukogames1996@gmail.com')){
@@ -138,11 +178,22 @@ async function admin(req,b){
   check(cents(b.amount));await rate.set({cents:b.amount});return {};
  }
  check(id(b.id)&&b.id!=='dinamo-home');
+ if(b.action==='viewer'){
+  const ref=accounts.doc(b.id);
+  check((await ref.get()).exists);
+  if(b.uid!==null){
+   check(typeof b.uid==='string'&&/^[\w-]{1,128}$/.test(b.uid));
+   const merchant=(await db.doc('missionRewardMerchants/'+b.uid).get()).data();
+   check(await canSee(db,b.uid,b.place,merchant),403);
+  }
+  await ref.update({viewerUid:b.uid,viewerPlace:b.uid===null?null:b.place,viewerUpdatedBy:u.uid,viewerUpdatedAt:new Date()});
+  return {};
+ }
  if(b.action==='account'){
   check(clean(b.name,90)&&clean(b.contact,120)&&validDate(b.renew));
   const ads=(await db.doc('siteContent/customCampaigns').get()).data()?.items||[];
   check(ads.some(a=>a.id===b.id&&a.sponsoredHome===true));
-  await accounts.doc(b.id).set({name:b.name.trim(),contact:b.contact.trim(),renew:b.renew,by:u.uid});return {};
+  await accounts.doc(b.id).set({name:b.name.trim(),contact:b.contact.trim(),renew:b.renew,by:u.uid},{merge:true});return {};
  }
  check(b.action==='payment'&&cents(b.amount)&&validDate(b.date)&&b.date<=day()&&clean(b.reference,80));
  const ref=payments.doc(digest(b.id+'|'+b.reference.trim().toLowerCase()));
@@ -159,6 +210,7 @@ module.exports=async(req,res)=>{
   check(req.method==='POST',405);
   check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<1800);
   check(req.headers['sec-fetch-site']==='same-origin',403);
+  if(['myAds','myAdReport'].includes(req.body?.action))return res.status(200).json(await advertiser(req,req.body));
   if(req.body?.action==='apply')return res.status(200).json(await submitRequest(req,req.body));
   if(req.body?.action==='event'){
    if(process.env.VERCEL_ENV==='production')await record(req,req.body);
