@@ -3694,8 +3694,8 @@ function reviewHours(confirmed=false){
  document.getElementById('hoursCheckRow').style.display=visible?'block':'none';
  document.getElementById('hoursConfirmed').checked=visible&&confirmed;
 }
-</script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script><script src="/js/catalogo.js?v=reservas3"></script>
-<script src="/js/agenda-comercial.js?v=reservas3"></script>
+</script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script><script src="/js/catalogo.js?v=reservas4"></script>
+<script src="/js/agenda-comercial.js?v=reservas4"></script>
 <dialog id="serviceCatalogDialog" aria-label="Catálogo de servicios" style="width:min(1060px,96vw);max-width:96vw;max-height:91dvh;margin:auto;padding:0;background:#f3f6fb;border:none;border-radius:18px;overflow:auto">
  <div style="position:sticky;top:0;background:#09213e;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2"><strong>Guía comercial interna</strong><button type="button" style="background:white;color:#09213e;padding:10px 14px;border-radius:10px;font-weight:700" onclick="this.closest('dialog').close()">Cerrar</button></div>
  <div id="catalogContent" style="color:#112741"></div>
@@ -3715,7 +3715,7 @@ function reviewHours(confirmed=false){
    if(!dialog.open||uid!==auth.currentUser?.uid)return;
    const saved=snapshot.data()?.plans;
    const plans=(Array.isArray(saved)?saved:['free','impulse','featured','premium'].map(id=>({id}))).filter(p=>p.active!==false).map(p=>window.VisitaLojaPlanOffer.upgrade(p));
-   const catalog=document.createElement('vl-catalog');catalog.estimates={bienvenida:'$40 al mes',premio:'$20 por campaña'};catalog.setAttribute('internal','');host.replaceChildren(catalog);
+   const catalog=document.createElement('vl-catalog');catalog.estimates={bienvenida:'$40 al mes'};catalog.setAttribute('internal','');host.replaceChildren(catalog);
    if(customElements.get("vl-agenda")){const agenda=document.createElement("vl-agenda");agenda.db=db;agenda.catalog=catalog;agenda.token=()=>auth.currentUser.getIdToken();host.prepend(agenda)}
    else host.prepend('No se pudo cargar Reservas y tarifas. Recarga esta página para volver a intentarlo.')
    if(main.data()?.showSubscriptions===false)host.prepend('Atención · La página pública de planes está cerrada.');
