@@ -38,7 +38,7 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <h1>Tu negocio, a la vista de quienes exploran Loja</h1>
 <p>Destaca tu marca entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio» en la página de inicio.</p>
 <form id="request" class="grid">
-<div class="panel"><div class="choice"><label for="space">Espacio publicitario</label><select id="space"><option value="portada">Banner de portada</option><option value="bienvenida">Anuncio de bienvenida</option><option value="premio">Patrocinio de premios</option></select>
+<div class="panel"><div class="choice"><label for="space">Espacio publicitario</label><select id="space"><option value="portada">Banner de portada</option><option value="bienvenida">Anuncio flotante al entrar</option><option value="premio">Patrocinio de premios</option></select>
 
 <div class="rate"><b class="price">$25</b><span id="unit"> USD al mes</span></div></div>
 <vl-placement id="sample" space="portada" aria-live="polite"><a href="/planes.html#catalogo-publicidad">Consultar muestras en el catálogo</a></vl-placement>
@@ -59,7 +59,7 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <div id="status" role="status"></div>
 <small><a id="sales" hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp · </a> <a href="mailto:contacto@visitaloja.com">contacto@visitaloja.com</a></small>
 </div></form></main>
-<script src="/js/catalogo.js?v=muestras2"></script>
+<script src="/js/catalogo.js?v=muestras3"></script>
 <script>
 const el=id=>document.getElementById(id);
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
@@ -101,11 +101,14 @@ function recalc(){
 }
 slot.onchange=()=>{
  end.value='';recalc();
- const link=new URL(location.href);link.searchParams.set('espacio',slot.value);link.hash='request';
+ const link=new URL(location.href);link.searchParams.delete('demo');link.searchParams.set('espacio',slot.value);link.hash='request';
  history.replaceState(null,'',link);
 };
 months.onchange=start.onchange=recalc;
 recalc();
+if(slot.value==='bienvenida'&&new URLSearchParams(location.search).get('demo')==='1'){
+ el('sample').shadowRoot?.querySelector('.play')?.click();
+}
 let requestKey='';
 const preview=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
 const caption=preview?'Probar solicitud sin enviarla':'Enviar solicitud';
