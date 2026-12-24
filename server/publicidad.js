@@ -257,6 +257,49 @@ async function admin(req,b){
   return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
  }
  check(process.env.VERCEL_ENV==='production',403);
+ // La agenda privada nunca se escribe en settings (lectura pública).
+ const slots=['bienvenida','portada','alianza','premio'];
+ if(['bookingInfo','bookSlot','cancelSlot','slotPrice'].includes(b.action)){
+  const ledger=db.doc('adBookings/calendar'),prices=db.doc('settings/adSlotRates');
+  if(b.action==='slotPrice'){
+   check(slots.includes(b.slot)&&(cents(b.amount)||(b.slot!=='portada'&&b.amount===null)));
+   const banner=b.slot==='portada',ref=banner?rate:prices,key=banner?'cents':b.slot;
+   await db.runTransaction(async tx=>{
+    const prev=(await tx.get(ref)).data()?.[key]??(banner?2500:null);
+    check(prev===b.previous,409);
+    tx.set(ref,{[key]:b.amount},{merge:true});
+   });
+   return {};
+  }
+  if(b.action==='bookingInfo'){
+   const [calendar,publicRates,banner]=await Promise.all([ledger.get(),prices.get(),rate.get()]);
+   return {items:(calendar.data()?.items||[]).filter(x=>x.end>=day()),prices:{...publicRates.data(),portada:banner.data()?.cents??2500}};
+  }
+  check(typeof b.key==='string'&&/^[a-f0-9-]{36}$/.test(b.key));
+  return db.runTransaction(async tx=>{
+   const items=((await tx.get(ledger)).data()?.items||[]).filter(x=>x.end>=day());
+   const found=items.find(x=>x.key===b.key);
+   const record=db.doc('adBookingHistory/'+b.key);
+   if(b.action==='cancelSlot'){
+    check(found,409);
+    tx.set(record,{...found,cancelledBy:u.uid,cancelledAt:Date.now()});
+    tx.set(ledger,{items:items.filter(x=>x.key!==b.key)});
+    return {};
+   }
+   check(slots.includes(b.slot)&&clean(b.client,90)&&validDate(b.start)&&validDate(b.end)&&b.start>=day()&&b.end>=b.start);
+   check(items.length<500&&!(await tx.get(record)).exists,409);
+   check(!items.some(x=>x.slot===b.slot&&x.start<=b.end&&x.end>=b.start&&(b.slot==='bienvenida'||x.client.toLowerCase()===b.client.trim().toLowerCase())),409);
+   if(b.slot==='bienvenida'){
+    const doc=await tx.get(db.doc('settings/announcements'));
+    const list=doc.exists?doc.data()?.items:[(await tx.get(db.doc('settings/main'))).data()||{}];
+    const from=Date.parse(b.start+'T00:00:00-05:00'),until=Date.parse(b.end+'T00:00:00-05:00')+86400000;
+    check(Array.isArray(list)&&list.every(x=>!x.popupActive||(x.popupEndsAt&&Date.parse(x.popupEndsAt)<=from)||(x.popupStartsAt&&Date.parse(x.popupStartsAt)>=until)),409);
+   }
+   const entry={key:b.key,slot:b.slot,client:b.client.trim(),start:b.start,end:b.end,createdBy:u.uid,createdAt:Date.now()};
+   tx.set(record,entry);tx.set(ledger,{items:[...items,entry]});
+   return {};
+  });
+ }
  if(b.action==='bank'){
   check(typeof b.enabled==='boolean');
   check(!b.enabled||[b.bank,b.holder,b.number,b.type,b.identification].every(v=>clean(v,100)));
