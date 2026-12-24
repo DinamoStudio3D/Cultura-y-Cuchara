@@ -70,9 +70,6 @@ const visuals={
  bienvenida:['Anuncio de bienvenida','Al entrar al sitio · Ventana sobre la página de inicio.',
   '<div class="veil"><div class="pop"><header>VisitaLoja.com <b>×</b></header><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos personalizados de DINAMO"><div><em>Anuncio especial</em><h4>Trofeos personalizados</h4>Diseñados en Loja por DINAMO.<br><span>Consultar disponibilidad</span><footer>Continuar navegando</footer></div></div></div>',
   'El visitante puede consultar tu oferta o cerrar la ventana para seguir navegando.'],
- alianza:['Marcas aliadas','Inicio · Sección «Marcas que impulsan Loja».',
-  '<div class="partners"><h4>Marcas que impulsan Loja</h4><div class="logos"><div><img src="/banco-de-loja.png" alt="">Banco de Loja</div><div><img src="/ile.png" alt="">Grupo ILE</div><div><img src="/netplus.png" alt="">Nettplus</div><div class="example">Tu logo aquí</div></div></div>',
-  'La tarjeta resaltada indica dónde se verían tu logo y tu nombre. El orden puede variar.'],
  premio:['Patrocinio de premios','Propuesta visual · Al completar las misiones de Chabaquito.',
   '<div class="award"><em>Misiones completadas</em><div class="steps">✓　✓　✓　✓　✓</div><div class="reward"><em>Patrocina tu negocio</em><h4>Un café de cortesía</h4>Presenta tu código en el local para disfrutar el premio.<br><span>Registrar y generar mi código</span><footer>Conocer al patrocinador ↗</footer></div></div>',
   'Ejemplo ilustrativo sujeto a confirmación. Tu negocio aporta el premio y acuerda las condiciones.']
@@ -95,9 +92,9 @@ class PlacementSample extends HTMLElement{
   .context{background:white;color:#20456d;margin:12px;border-radius:9px;padding:10px 14px;font-weight:800}
   h4{font-size:clamp(18px,5cqw,27px);line-height:1.11;margin:6px 0 9px;letter-spacing:-.035em}
   em{font:800 10px system-ui;text-transform:uppercase;letter-spacing:.09em;color:#17568c}
-  .banner,.partners,.award{background:#0a1d37;color:white}
+  .banner,.award{background:#0a1d37;color:white}
   .banner{display:grid;grid-template-columns:1fr 45%;align-items:center;margin:12px;border-radius:12px;overflow:hidden}
-  .banner>div,.partners,.award{padding:18px}.banner em,.award>em{color:#ffca79}
+  .banner>div,.award{padding:18px}.banner em,.award>em{color:#ffca79}
   img{width:100%;display:block;object-fit:contain}
   .banner img,.pop img{background:#17141e;max-height:210px}
   span{display:inline-block;margin-top:12px;border-radius:9px;font-weight:800;background:#ffbf70;color:#09213e;padding:9px 12px;font-size:12px}
@@ -106,14 +103,10 @@ class PlacementSample extends HTMLElement{
   header{padding:9px 15px;font-weight:800}header b{font-size:20px}
   .pop img{height:clamp(125px,35cqw,200px)}.pop>div,.reward{padding:15px}.pop span,.reward span{background:#104680;color:white}
   footer{color:#254f76;margin-top:10px;font-weight:700}
-  .logos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .logos div{border-radius:12px;display:grid;align-content:center;text-align:center;background:white;color:#123458;font-weight:800;padding:10px;min-height:95px}
-  .logos img{height:48px;margin-bottom:6px}.logos .example{border:2px dashed #cc7613;background:#fff0d6;color:#633200}
   .steps{font-weight:900;color:#ffcc77;padding:12px 0}.reward{background:white;color:#102847;border-radius:13px}
   dialog{margin:auto;border:none;padding:20px;background:white;color:#102847;border-radius:20px;width:min(720px,95vw);max-width:95vw;max-height:92dvh;overflow:auto}
   dialog::backdrop{background:#031326cb}
-  @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.partners,.award,.veil{padding:12px}}
-  @container(min-width:570px){.logos{grid-template-columns:repeat(4,1fr)}}
+  @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.award,.veil{padding:12px}}
   </style><div class="top"><strong>Así se vería tu anuncio</strong><button type="button" aria-haspopup="dialog">Ampliar ↗</button></div>
   <p>${place}</p><div class="stage">${markup}</div><p>${caption}</p>
   <dialog aria-label="${title}"><div class="top"><strong>${title}</strong><button type="button">Cerrar ×</button></div><p>${place}</p><div class="stage"></div><p>${caption}</p></dialog>`;
@@ -186,7 +179,6 @@ class Catalog extends HTMLElement{
   }
   const spaces=[
    ['bienvenida','Anuncio de bienvenida',this.estimates?.bienvenida,'Ventana emergente al entrar a la web. El visitante puede cerrarla y seguir navegando.',['Imagen, título y mensaje breve','Botón opcional de WhatsApp','Fechas sujetas a programación y disponibilidad']],
-   ['alianza','Marcas que impulsan Loja',this.estimates?.alianza,'Presencia de tu logo en la sección de marcas aliadas de la página de inicio.',['Espacio compartido con otras marcas','Sujeto a revisión de la alianza y del logo']],
    ['premio','Patrocinio de premios',this.estimates?.premio,'Tu negocio aporta un premio para una misión de Chabaquito.',['Nombre del patrocinador y enlace de contacto','Se acuerdan las condiciones, los cupos y la vigencia','El negocio cubre el costo de los premios']]
   ].map(([key,title,estimate,desc,lines])=>({key,title,estimate,quote:true,desc,lines,icon:'ad',group:'Espacios publicitarios',where:'Previa consulta',cost:'A cotizar',unit:''}));
   for(const item of spaces){
