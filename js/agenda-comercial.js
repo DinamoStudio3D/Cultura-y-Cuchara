@@ -24,12 +24,12 @@ customElements.define('vl-agenda',class extends HTMLElement{
   #control .list{padding:10px 0}#control .list button{background:#862e26;margin-bottom:10px}
   [role=status]{color:#7d3206;font-weight:bold;margin-top:8px}
   </style>
-  <section><h2>Agenda de publicidad</h2>
+  <section><h2>Reservas y tarifas</h2>
   <p>Consulta las fechas antes de ofrecer un espacio. Horario de Loja, ambos días incluidos.</p>
   <div class="fields"><label>Desde<input type="date"></label><label>Hasta<input type="date"></label><button type="button">Actualizar</button></div>
-  <small id="stamp"></small><div class="cards" aria-live="polite"></div>
+  <small id="stamp"></small>
   <article id="control">
-  <h3>Reservas y tarifas</h3><p id="mode"></p>
+  <p id="mode"></p>
   <label>Espacio<select></select></label>
   <div class="fields"><label>Negocio<input id="client" maxlength="90" placeholder="Nombre comercial"></label><button data-action="bookSlot">Reservar fechas seleccionadas</button></div>
   <p role="status"></p><div class="list"></div>
@@ -37,6 +37,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   <div class="fields"><label><span id="unit"></span><input id="price" type="number" min="0.01" max="100000" step="0.01" required></label>
   <button data-action="price">Publicar precio</button><button id="quote" data-action="quote">Volver a «A cotizar»</button></div></details>
   </article>
+  <h3 style="margin-top:18px">Agenda de publicidad</h3><div class="cards" aria-live="polite"></div>
 </section>`;
   const [from,to]=root.querySelectorAll('input'),cards=root.querySelector('.cards'),reload=root.querySelector('button'),stamp=root.querySelector('#stamp');
   const api=window.VisitaLojaPopupSchedule;
