@@ -12,6 +12,7 @@ function setup(){
   set:async (value,opts)=>data.set(path,opts?.merge?{...data.get(path),...value}:value)
  });
  const db={doc,collection:name=>({doc:key=>doc(name+'/'+key),
+  get:async()=>({docs:[...data].filter(([path])=>path.startsWith(name+'/')).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))}),
   where:(field,op,value)=>({get:async()=>({docs:[...data].filter(([path,v])=>path.startsWith(name+'/')&&v[field]===value).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))})})}),
   runTransaction:fn=>fn({delete:r=>data.delete(r.path),get:r=>r.get(),create:(r,v)=>r.set(v),set:(r,v)=>{
    const prev=data.get(r.path)||{};
@@ -265,4 +266,25 @@ test('Las alianzas institucionales no son espacios comerciales',async()=>{
  assert.equal(await send({...entry,action:'bookSlot',client:'Ejemplo',key:'b'.repeat(36)}),400);
  assert.equal(await send({action:'slotPrice',slot:'alianza',previous:null,amount:1500}),400);
  assert.equal(data.size,0);
+});
+test('Resumen financiero privado sin teléfonos ni referencias de pago',async()=>{
+ const {data,send}=setup();
+ data.set('adAccounts/a',{name:'Local',contact:'Privado'});
+ data.set('adPayments/p',{date:'2026-05-01',amount:1000,campaign:'a',reference:'Privado'});
+ data.set('adRequests/1',{company:'Local',phone:'Privado',status:'draft',total:2500,campaign:'a',approvedAt:1000});
+ data.set('adRequests/2',{company:'Otro',status:'pending',total:9000});
+ const body={action:'commercialOverview'};
+ assert.equal(await send(body,false),403);
+ assert.equal(await send(body),200);
+ assert.equal(send.response.sales.length,1);
+ assert.equal(send.response.payments.length,1);
+ assert.equal(JSON.stringify(send.response).includes('Privado'),false);
+});
+test('Cortes de Loja, pago parcial y reservas sin valor',()=>{
+ const summary=require('../js/centro-comercial.js');
+ const now=Date.parse('2027-01-01T05:20:00Z');
+ const result=summary({accounts:[{id:'a',name:'Café',renew:'2027-01-06'}],payments:[{campaign:'a',date:'2026-12-31',amount:1000},{campaign:'a',date:'2027-01-01',amount:500}],sales:[{campaign:'a',total:2500,at:now-3600000},{total:null,at:now},{total:3000,at:now,campaign:null}],manual:[{name:'Local'}]},[{name:'Casa',history:[{at:now-3600000,amount:1200},{at:now,amount:700}]}],'2027-01',now);
+ assert.equal(result.annual,1200);assert.equal(result.balances[0].amount,1000);
+ assert.equal(result.rows.length,2);assert.equal(result.sales.length,1);
+ assert.equal(result.due.length,1);assert.equal(result.review.length,3);
 });
