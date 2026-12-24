@@ -111,6 +111,11 @@ class Catalog extends HTMLElement{
    try{this.qr=(await db.collection('qrSubscriptionPlans').get()).docs.map(d=>d.data())}catch{this.qr=false}
   }
   try{const doc=await db.collection('settings').doc('homeAdRate').get();if(this.ticket!==ticket)return;this.rate=doc.exists?doc.data().cents/100:25}catch{if(this.ticket!==ticket)return;this.rate=null}
+  try{
+   const d=await db.collection('settings').doc('adSlotRates').get();
+   if(this.ticket!==ticket)return;
+   this.prices=d.data()||{};
+  }catch{if(this.ticket!==ticket)return;this.prices={}}
   this.render();
  }
  render(){
@@ -127,6 +132,13 @@ class Catalog extends HTMLElement{
    ['alianza','Marcas que impulsan Loja',this.estimates?.alianza,'Presencia de tu logo en la sección de marcas aliadas de la página de inicio.',['Espacio compartido con otras marcas','Sujeto a revisión de la alianza y del logo']],
    ['premio','Patrocinio de premios',this.estimates?.premio,'Tu negocio aporta un premio para una misión de Chabaquito.',['Nombre del patrocinador y enlace de contacto','Se acuerdan las condiciones, los cupos y la vigencia','El negocio cubre el costo de los premios']]
   ].map(([key,title,estimate,desc,lines])=>({key,title,estimate,quote:true,desc,lines,icon:'ad',group:'Espacios publicitarios',where:'Previa consulta',cost:'A cotizar',unit:''}));
+  for(const item of spaces){
+   const cents=this.prices?.[item.key];
+   if(Number.isSafeInteger(cents)&&cents>0){
+    item.cost=money(cents/100);item.unit=item.key==='premio'?' por campaña':' al mes';
+    item.estimate=null;item.where='Sujeto a disponibilidad';
+   }
+  }
   list.unshift(...spaces.slice(1));
   list.unshift({key:'portada',title:'Anuncio en portada',group:'Espacios publicitarios',icon:'ad',where:'Contratación independiente',cost:money(this.rate),unit:Number.isFinite(this.rate)?' al mes':'',desc:'Promociona tu negocio en el inicio de VisitaLoja. El espacio se comparte con otras marcas.',lines:['Imagen, texto y enlace de contacto','Informe de vistas y clics en PDF','Si tienes Premium, confirma primero qué presencia en portada ya incluye tu plan.']});
   list.unshift(spaces[0]);
@@ -186,7 +198,7 @@ class Catalog extends HTMLElement{
    const actions=make('div','','actions');
    const ad=item.group==='Espacios publicitarios';
    const href=item.quote?'mailto:contacto@visitaloja.com?subject='+encodeURIComponent('Cotización · '+item.title)+'&body='+encodeURIComponent('Hola, quisiera conocer el precio y las fechas disponibles para '+item.title+'. Mi negocio es '):ad?'/publicidad.html':'/sumar-negocio.html?plan='+encodeURIComponent(item.plans[0].id)+'&billing='+period;
-   const cta=make('a',item.quote?'Pedir cotización':ad?'Solicitar publicidad':'Solicitar '+item.plans[0].name,'primary');
+   const cta=make('a',item.quote?(item.unit?'Consultar disponibilidad':'Pedir cotización'):ad?'Solicitar publicidad':'Solicitar '+item.plans[0].name,'primary');
    cta.href=href;if(this.admin){cta.target='_blank';cta.rel='noopener'}
    const copy=make('button','Copiar para compartir');copy.type='button';
    copy.onclick=async()=>{
