@@ -38,7 +38,7 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <h1>Tu negocio, a la vista de quienes exploran Loja</h1>
 <p>Destaca tu marca entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio» en la página de inicio.</p>
 <form id="request" class="grid">
-<div class="panel"><div class="choice"><label for="space">Espacio publicitario</label><select id="space"><option value="portada">Banner de portada</option><option value="bienvenida">Anuncio de bienvenida</option><option value="alianza">Marcas aliadas</option><option value="premio">Patrocinio de premios</option></select>
+<div class="panel"><div class="choice"><label for="space">Espacio publicitario</label><select id="space"><option value="portada">Banner de portada</option><option value="bienvenida">Anuncio de bienvenida</option><option value="premio">Patrocinio de premios</option></select>
 
 <div class="rate"><b class="price">$25</b><span id="unit"> USD al mes</span></div></div>
 <vl-placement id="sample" space="portada" aria-live="polite"><a href="/planes.html#catalogo-publicidad">Consultar muestras en el catálogo</a></vl-placement>
@@ -59,14 +59,18 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <div id="status" role="status"></div>
 <small><a id="sales" hidden target="_blank" rel="noopener noreferrer">Consultar por WhatsApp · </a> <a href="mailto:contacto@visitaloja.com">contacto@visitaloja.com</a></small>
 </div></form></main>
-<script src="/js/catalogo.js?v=muestras1"></script>
+<script src="/js/catalogo.js?v=muestras2"></script>
 <script>
 const el=id=>document.getElementById(id);
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
 el('start').min=today();
 const slot=el('space'),start=el('start'),end=el('end'),months=el('months');
 slot.value=new URLSearchParams(location.search).get('espacio')||'portada';
-if(!slot.value)slot.value='portada';
+if(!slot.value){
+ el('request').hidden=true;
+ location.replace('/planes.html#catalogo-publicidad');
+ slot.value='portada';
+}
 const price=cents=>'$'+(cents%100?(cents/100).toFixed(2):cents/100);
 const prices={portada:2500};
 let phone='',total=null;
@@ -89,7 +93,7 @@ function recalc(){
  el('amount').value=total?price(total)+' USD':'A cotizar';
  const title=slot.selectedOptions[0].text;
  document.querySelector('main>.tag').textContent=title;
- document.querySelector('main>p').textContent=({portada:'Tu anuncio aparece entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio».',bienvenida:'Una ventana de bienvenida presenta tu promoción al entrar a la web.',alianza:'Tu logo aparece en la sección Marcas que impulsan Loja.',premio:'Ofrece un premio para una misión de Chabaquito. El negocio aporta el premio.'})[slot.value];
+ document.querySelector('main>p').textContent=({portada:'Tu anuncio aparece entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio».',bienvenida:'Una ventana de bienvenida presenta tu promoción al entrar a la web.',premio:'Ofrece un premio para una misión de Chabaquito. El negocio aporta el premio.'})[slot.value];
  if(el('sample').getAttribute('space')!==slot.value)el('sample').setAttribute('space',slot.value);
  document.querySelector('.price').textContent=total?price(rate):'A cotizar';
  el('unit').textContent=total?(prize?' USD por campaña':' USD al mes'):'';
@@ -158,7 +162,7 @@ if(window.firebase&&firebase.firestore){
   prices.portada=cents;recalc();
  }).catch(()=>{});
  firebase.firestore().collection('settings').doc('adSlotRates').get().then(doc=>{
-  for(const k of ['alianza','bienvenida','premio'])prices[k]=doc.data()?.[k];
+  for(const k of ['bienvenida','premio'])prices[k]=doc.data()?.[k];
   recalc();
  }).catch(()=>{});
  firebase.firestore().collection('settings').doc('main').get().then(doc=>{
