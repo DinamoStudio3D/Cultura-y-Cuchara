@@ -46,7 +46,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   from.value=to.value=fmt(Date.now()).slice(0,10);
   const add=(parent,tag,text,cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
   const demo=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
-  const labels={bienvenida:'Anuncio de bienvenida',portada:'Banner de portada',alianza:'Marcas aliadas',premio:'Patrocinio de premios'};
+  const labels={bienvenida:'Anuncio de bienvenida',portada:'Banner de portada',premio:'Patrocinio de premios'};
   const area=root.querySelector('#control'),slot=area.querySelector('select'),price=area.querySelector('#price'),client=area.querySelector('#client'),msg=area.querySelector('[role=status]'),list=area.querySelector('.list');
   for(const [key,title] of Object.entries(labels))slot.add(new Option(title,key));
   const inbox=root.querySelector('#inbox'),demoKey='vl-demo-requests-v1';
@@ -239,7 +239,12 @@ customElements.define('vl-agenda',class extends HTMLElement{
     return Array.isArray(value.items)?api.normalizeQueue(value):null
    })(),get('siteContent','customCampaigns'),request({action:'bookingInfo'})]);
    if(!root.host.isConnected)return;
-   info=r.value||null;priceView();msg.textContent='';
+   info=r.value||null;
+   if(info){
+    info.inbox=(info.inbox||[]).filter(x=>Object.hasOwn(labels,x.slot));
+    info.items=info.items.filter(x=>Object.hasOwn(labels,x.slot));
+   }
+   priceView();msg.textContent='';
    queue=q.value;ads=Array.isArray(c.value?.items)?c.value:null;
    reload.disabled=false;stamp.textContent='Última consulta · '+fmt(Date.now());draw();
   };
