@@ -152,12 +152,105 @@ const sample=(key,title)=>{
  else {box.append(make('h3',({video:'▶  Conoce nuestra cafetería',produccion:'▶  Del grano a la taza',rutas:'Ruta del café · Centro histórico',campanas:'Sabores de temporada',galeria:'Cocina tradicional lojana'})[key]||'Café del Centro'),make('p','Loja, Ecuador'))}
  return box;
 };
+// El documento se construye exclusivamente desde la oferta pública.
+async function publicPDF(db){
+ const get=async key=>(await db.collection('settings').doc(key).get({source:'server'})).data()||{};
+ const [settings,ad,slots,main]=await Promise.all(['subscriptions','homeAdRate','adSlotRates','main'].map(get));
+ if(main.showSubscriptions===false)throw Error();
+ const plans=(Array.isArray(settings.plans)?settings.plans:['free','impulse','featured','premium'].map(id=>({id}))).map(p=>window.VisitaLojaPlanOffer.upgrade(p)).filter(p=>p.active!==false).sort((a,b)=>a.monthly-b.monthly);
+ const objects=['','',...['Helvetica','Helvetica-Bold'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>')],pages=[];
+ const put=o=>objects.push(o);
+ const stream=(data,props='')=>'<< '+props+' /Length '+data.length+' >>\nstream\n'+data+'\nendstream';
+ const photo=src=>new Promise(done=>{
+  const img=new Image();img.crossOrigin='anonymous';
+  const timer=setTimeout(()=>{img.onload=null;done(0)},4500);
+  img.onerror=()=>{clearTimeout(timer);done(0)};
+  img.onload=()=>{clearTimeout(timer);try{
+   const c=document.createElement('canvas');c.width=960;c.height=640;
+   const ctx=c.getContext('2d'),k=Math.max(960/img.naturalWidth,640/img.naturalHeight);
+   ctx.drawImage(img,(960-img.naturalWidth*k)/2,(640-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);
+   done(put(stream(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),'/Type /XObject /Subtype /Image /Width 960 /Height 640 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode')));
+  }catch{done(0)}};
+  img.src=src;
+ });
+ const pics=await Promise.all(['/assets/photos/responsive/atardecer-loja-640.webp','/assets/photos/repe-lojano.webp','/images/dinamo-jipiro-expo.svg'].map(photo));
+ const navy='0.035 0.14 0.26',blue='0.06 0.30 0.52',ice='0.93 0.96 0.99',gold='1 .77 .43',white='1 1 1';
+ const measure=document.createElement('canvas').getContext('2d');
+ let s='';
+ function rect(x,y,w,h,c){s+=c+' rg '+[x,842-y-h,w,h].join(' ')+' re f\n'}
+ function line(x,y,size,str,c=navy,b=false,width=510){
+  const val=String(str).replace(/[–—]/g,'-').replace(/[^ -ÿ]/g,' ');
+  measure.font=(b?'bold ':'')+'100px Arial';
+  const pt=Math.min(size,width*98/Math.max(1,measure.measureText(val).width));
+  s+='BT '+c+' rg /'+(b?'B':'R')+' '+pt.toFixed(2)+' Tf '+x+' '+(842-y)+' Td <'+Array.from(val,t=>t.charCodeAt(0).toString(16).padStart(2,'0')).join('')+'> Tj ET\n';
+ }
+ function image(i,x,y,w){if(pics[i])s+='q '+w+' 0 0 '+w*2/3+' '+x+' '+(842-y-w*2/3)+' cm /I'+i+' Do Q\n'}
+ const date=new Date().toLocaleDateString('es-EC',{timeZone:'America/Guayaquil'});
+ function header(title,sub,i){
+  rect(0,0,595,186,navy);image(i,351,17,225);
+  line(32,44,13,'VISITA LOJA    /    NEGOCIOS',gold,true);
+  line(32,97,27,title,white,true,306);line(32,128,13,sub,white,false,300);
+  line(32,158,10,'LOJA, ECUADOR    ·    '+date,gold,true);
+ }
+ function finish(){
+  rect(32,785,531,1,blue);line(32,810,11,'www.visitaloja.com/planes.html',blue,true);
+  line(246,810,11,'contacto@visitaloja.com');line(493,810,10,'USD   /   0'+(pages.length+1),blue,true);
+  const data=put(stream(s));
+  const images=pics.map((v,i)=>v?'/I'+i+' '+v+' 0 R':'').join(' ');
+  pages.push(put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R >> /XObject << '+images+' >> >> /Contents '+data+' 0 R >>'));s='';
+ }
+ for(let n=0;n<Math.max(1,plans.length);n+=5){
+  header('Planes para tu negocio','Elige cómo aparecer en VisitaLoja.',0);
+  line(34,224,13,'PLAN',blue,true);line(354,224,12,'MENSUAL',blue,true);line(470,224,12,'ANUAL',blue,true);
+  plans.slice(n,n+5).forEach((p,i)=>{
+   const y=242+i*91;rect(32,y,531,82,i%2?white:ice);
+   line(46,y+29,19,p.name,navy,true,285);
+   line(354,y+29,16,money(p.monthly),blue,true,98);line(470,y+29,16,money(p.annual),blue,true,85);
+   line(46,y+59,12,(p.benefits||[]).slice(0,2).join('   ·   '),navy,false,492);
+  });
+  line(34,727,14,'¿Qué incluye cada plan?',blue,true);
+  line(34,751,12,'En las siguientes páginas encontrarás los servicios y el plan inicial de cada uno.');finish();
+ }
+ const rows=offers.map(([key,title,group,icon,re,desc])=>({title,desc,p:plans.find(p=>p.benefits?.some(v=>re.test(v)))})).filter(r=>r.p);
+ for(let n=0;n<rows.length;n+=7){
+  header('Servicios incluidos','El precio corresponde al plan completo.',1);
+  rows.slice(n,n+7).forEach(({title,desc,p},i)=>{
+   const y=201+i*82;rect(32,y,531,77,i%2?white:ice);line(44,y+23,15,title,navy,true,318);line(368,y+23,11,'Desde '+p.name,blue,true,180);
+   const cut=desc.length>78?desc.lastIndexOf(' ',78):desc.length;
+   line(44,y+47,12,desc.slice(0,cut),navy,false,496);line(44,y+64,12,desc.slice(cut).trim(),navy,false,496);
+  });finish();
+ }
+ header('Espacios publicitarios','Campañas sujetas a disponibilidad.',2);
+ const amount=v=>Number.isSafeInteger(v)&&v>0?money(v/100)+' al mes':'A cotizar';
+ line(32,225,19,'Anuncio flotante al entrar',navy,true);line(407,225,16,amount(slots.bienvenida),blue,true,153);
+ rect(32,243,531,216,ice);rect(49,254,225,194,white);image(2,57,262,209);line(57,427,12,'Trofeos personalizados',navy,true);
+ line(296,292,14,'Ventana de bienvenida',blue,true);
+ ['Aparece al entrar al sitio.','Incluye imagen, título y mensaje.','El visitante puede consultar por','WhatsApp o seguir navegando.'].forEach((t,i)=>line(296,320+i*20,12,t));
+ line(32,503,19,'Banner de portada',navy,true);line(407,503,16,amount(ad.cents??2500),blue,true,153);
+ rect(32,525,531,150,navy);image(2,338,525,225);line(49,562,11,'DINAMO   ·   MARCA DESTACADA',gold,true);line(49,595,19,'Trofeos personalizados',white,true);line(49,626,12,'Hechos en Loja para tu evento.',white);line(49,653,11,'Cotizar por WhatsApp',gold,true);
+ line(32,703,12,'El banner se alterna con otros anunciantes en la página de inicio.');
+ line(32,735,13,'Solicita fechas en www.visitaloja.com/publicidad.html',blue,true);
+ line(32,759,10,'Muestras ilustrativas de DINAMO. Confirma precios y disponibilidad antes de contratar.');finish();
+ objects[0]='<< /Type /Catalog /Pages 2 0 R >>';objects[1]='<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map(v=>v+' 0 R').join(' ')+'] >>';
+ let pdf='%PDF-1.4\n',xref='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n';
+ objects.forEach((o,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ pdf+=xref+'trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF';
+ const a=document.createElement('a');a.download='VisitaLoja-catalogo.pdf';a.href=URL.createObjectURL(new Blob([Uint8Array.from(pdf,v=>v.charCodeAt(0))],{type:'application/pdf'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
 class Catalog extends HTMLElement{
  connectedCallback(){
   if(this.shadowRoot)return;
   this.admin=this.hasAttribute('internal');
   const root=this.attachShadow({mode:'open'});
   root.innerHTML='<style>'+css+'</style><section><div class="kicker">Visita Loja · Para negocios</div><h2>Servicios, precios y muestras</h2><p>Abre cada espacio para ver una muestra y su precio. Los beneficios incluidos en un plan se indican por separado.</p><div class="tools"><input type="search" placeholder="Buscar menú, video, plan…" aria-label="Buscar servicio o plan"><select aria-label="Filtrar servicios"><option value="">Todos los servicios</option></select><select aria-label="Periodo de los planes"><option value="monthly">Mensual</option><option value="annual">Anual</option></select></div><small role="status"></small><div class="stack"></div><div class="note"></div></section>';
+  const pdf=make('button','Descargar catálogo PDF','primary');pdf.type='button';
+  const notice=make('small');notice.setAttribute('role','alert');
+  root.querySelector('.tools').before(pdf,notice);
+  pdf.onclick=async()=>{
+   pdf.disabled=true;pdf.textContent='Preparando PDF…';notice.textContent='';
+   try{await publicPDF(this.db)}catch{notice.textContent=' No pudimos verificar los precios. Inténtalo de nuevo con conexión.'}
+   finally{pdf.disabled=false;pdf.textContent='Descargar catálogo PDF'}
+  };
   this.search=root.querySelector('input');[this.category,this.billing]=root.querySelectorAll('select');
   for(const c of ['Espacios publicitarios','Presencia','Contenido','Fidelización','Visibilidad','Resultados',...(this.admin?['QR internos','En estudio']:[])])this.category.add(new Option(c,c));
   this.stack=root.querySelector('.stack');this.status=root.querySelector('[role=status]');
@@ -170,7 +263,7 @@ class Catalog extends HTMLElement{
   if(!this.admin)window.addEventListener('hashchange',this.readHash);
  }
  async update(db,plans){
-  this.plans=plans;
+  this.db=db;this.plans=plans;
   const ticket=this.ticket=(this.ticket||0)+1;
   this.render();
   if(this.admin){
