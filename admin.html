@@ -162,6 +162,7 @@
 <button data-nav-item id="placesNavBtn" type="button" onclick="showAdminModule('places')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-location-dot w-6"></i>Paradas y negocios</button>
 <button data-nav-item id="merchantsNavBtn" type="button" onclick="showAdminModule('merchants')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-store w-6"></i>Cuentas de negocios</button>
 <button data-nav-item id="applicationsNavBtn" type="button" onclick="showAdminModule('applications')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-inbox w-6"></i>Solicitudes nuevas <span id="applicationsNavCount" class="hidden float-right bg-rose-500 text-white text-[10px] rounded-full min-w-5 h-5 px-1.5 items-center justify-center">0</span></button>
+<button type="button" id="openCommercial" data-nav-item data-search-terms="ingresos ventas cuentas cobros renovaciones" style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#164c83;color:white">Centro comercial y financiero</button>
 <button type="button" id="openReservations" data-nav-item style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#ffc16e;color:#102543">Reservas y tarifas</button>
 <button type="button" data-nav-item id="openServiceCatalog" style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#17385e;color:white"><i class="fa-solid fa-book-open w-6"></i>Catálogo de servicios</button>
 <button data-nav-item id="subscriptionsNavBtn" type="button" onclick="showAdminModule('subscriptions')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-handshake w-6"></i>Planes, pagos y vencimientos</button>
@@ -3133,6 +3134,7 @@ auth.onAuthStateChanged(async user => {
     if(sessionGeneration!==adminSessionGeneration||auth.currentUser?.uid!==user.uid)return;
     document.getElementById('sessionEmail').textContent = user.email || 'Usuario administrador';
     window.VisitaLojaBrandsAdmin?.start(db);
+    if(new URLSearchParams(location.search).get('module')==='finanzas')document.getElementById('openCommercial').click();
     if(new URLSearchParams(location.search).get('module')==='reservas')document.getElementById('openReservations').click();
     if(['events','brands'].includes(new URLSearchParams(location.search).get('module')))showAdminModule(new URLSearchParams(location.search).get('module'));
     try {
@@ -3695,6 +3697,7 @@ function reviewHours(confirmed=false){
  document.getElementById('hoursConfirmed').checked=visible&&confirmed;
 }
 </script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script><script src="/js/catalogo.js?v=reservas4"></script>
+<script src="/js/centro-comercial.js"></script>
 <script src="/js/agenda-comercial.js?v=reservas4"></script>
 <dialog id="serviceCatalogDialog" aria-label="Catálogo de servicios" style="width:min(1060px,96vw);max-width:96vw;max-height:91dvh;margin:auto;padding:0;background:#f3f6fb;border:none;border-radius:18px;overflow:auto">
  <div style="position:sticky;top:0;background:#09213e;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2"><strong>Guía comercial interna</strong><button type="button" style="background:white;color:#09213e;padding:10px 14px;border-radius:10px;font-weight:700" onclick="this.closest('dialog').close()">Cerrar</button></div>
