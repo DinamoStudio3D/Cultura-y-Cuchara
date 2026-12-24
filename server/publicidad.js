@@ -93,6 +93,8 @@ async function review(db,b,user){
   const lead=(await tx.get(ref)).data();
   check(lead&&(lead.flow!=='slots'||(lead.slot==='portada'&&b.status==='draft'))&&lead.status===(b.status==='draft'?'approved':'pending'),409);
   const patch={status:b.status,reviewedBy:user.uid,reviewedAt:Date.now()};
+  if(b.status==='approved')patch.approvedAt=patch.reviewedAt;
+  if(b.status==='draft'&&!lead.approvedAt&&lead.reviewedAt)patch.approvedAt=lead.reviewedAt;
   let items;
   if(b.status==='draft'){
    const start=lead.start&&lead.start>day()?lead.start:day();
@@ -238,6 +240,21 @@ async function admin(req,b){
  }
  const accounts=db.collection('adAccounts'), payments=db.collection('adPayments');
  const rate=db.doc('settings/homeAdRate');
+ if(b.action==='commercialOverview'){
+  // Solo datos de conciliación. No se devuelven contactos ni comprobantes.
+  const [ads,receipts,leads,calendar]=await Promise.all([
+   accounts.get(),payments.get(),db.collection('adRequests').get(),db.doc('adBookings/calendar').get()
+  ]);
+  return {
+   accounts:ads.docs.map(d=>{const x=d.data();return {id:d.id,name:x.name,renew:x.renew}}),
+   payments:receipts.docs.map(d=>{const x=d.data();return {campaign:x.campaign,date:x.date,amount:x.amount}}),
+   sales:leads.docs.filter(d=>['approved','draft'].includes(d.data().status)).map(d=>{
+    const x=d.data();
+    return {name:x.company,slot:x.slot||'portada',campaign:x.campaign||null,total:x.total??null,at:x.approvedAt||(!x.flow&&x.status==='draft'?null:x.status==='approved'?x.reviewedAt:null)};
+   }),
+   manual:(calendar.data()?.items||[]).filter(x=>!x.key.startsWith('req-')&&x.end>=day()&&adSlots.includes(x.slot)).map(x=>({name:x.client,end:x.end}))
+  };
+ }
  if(b.action==='proof'){
   check(process.env.VERCEL_ENV==='production',403);
   check(validKey(b.key));
@@ -293,6 +310,7 @@ async function admin(req,b){
   }else check(typeof b.key==='string'&&/^(?:req-[a-f0-9]{32}|[a-f0-9-]{36})$/.test(b.key));
   return db.runTransaction(async tx=>{
    const update={status:b.status,reviewedBy:u.uid,reviewedAt:Date.now()};
+   if(b.status==='approved')update.approvedAt=update.reviewedAt;
    let ref;
    if(decide){
     ref=db.doc('adRequests/'+b.id);
