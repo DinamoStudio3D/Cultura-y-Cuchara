@@ -46,7 +46,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   from.value=to.value=fmt(Date.now()).slice(0,10);
   const add=(parent,tag,text,cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
   const demo=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
-  const labels={bienvenida:'Anuncio flotante al entrar',portada:'Banner de portada',premio:'Patrocinio de premios'};
+  const labels={bienvenida:'Anuncio flotante al entrar',portada:'Banner de portada'};
   const area=root.querySelector('#control'),slot=area.querySelector('select'),price=area.querySelector('#price'),client=area.querySelector('#client'),msg=area.querySelector('[role=status]'),list=area.querySelector('.list');
   for(const [key,title] of Object.entries(labels))slot.add(new Option(title,key));
   const inbox=root.querySelector('#inbox'),demoKey='vl-demo-requests-v1';
@@ -120,7 +120,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   function priceView(){
    const amount=info?.prices[slot.value];
    price.value=amount?(amount/100).toFixed(2):'';
-   area.querySelector('#unit').textContent=slot.value==='premio'?'USD por campaña':'USD al mes';
+   area.querySelector('#unit').textContent='USD al mes';
    area.querySelector('#quote').hidden=slot.value==='portada';
   }
   slot.onchange=priceView;
@@ -157,7 +157,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
     const amount=action==='quote'?null:Math.round(price.valueAsNumber*100);
     if(amount!==null&&(!price.checkValidity()||!Number.isSafeInteger(amount)||amount<1)){msg.textContent='Ingresa un precio positivo con máximo dos decimales.';return}
     body={action:'slotPrice',slot:key,amount,previous:info.prices[key]??null};
-    question='¿Mostrar '+(amount?'$'+(amount/100).toFixed(2)+' '+(key==='premio'?'por campaña':'al mes'):'«A cotizar»')+' en '+labels[key]+'?';
+    question='¿Mostrar '+(amount?'$'+(amount/100).toFixed(2)+' '+'al mes':'«A cotizar»')+' en '+labels[key]+'?';
    }
    if(!confirm((demo?'Simulación · ':'')+question))return;
    busy=true;reload.disabled=true;bookings();msg.textContent='Guardando…';
