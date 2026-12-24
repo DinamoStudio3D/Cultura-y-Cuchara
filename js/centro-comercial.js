@@ -65,13 +65,13 @@ small{display:block;font-size:13px}p{color:#395473;margin:12px 0}#status{color:#
 <main><div class="controls"><label>Mes <input type="month" id="period"></label><button id="refresh">Actualizar</button></div>
 <p role="status" id="status"></p><div id="content" hidden><div class="grid"></div>
 <p>Los cobros incluyen pagos registrados de planes y publicidad. Las ventas corresponden a solicitudes publicitarias aprobadas con precio. El saldo actual descuenta pagos de la misma campaña, independientemente del mes.</p>
-<div id="clients"></div><input style="margin-top:12px" type="search" placeholder="Buscar negocio en las listas" aria-label="Buscar negocio en las listas" id="search">
+<div id="clients"></div><div id="welcome"></div><input style="margin-top:12px" type="search" placeholder="Buscar negocio en las listas" aria-label="Buscar negocio en las listas" id="search">
 <div id="lists"></div></div>
 <div class="controls actions"><button id="agenda">Disponibilidad y reservas</button><button id="plans">Planes y vencimientos</button><button id="ads">Cobros de publicidad</button></div></main></dialog>`;
 const by=id=>root.getElementById(id),dialog=root.querySelector('dialog'),period=by('period'),search=by('search');
 let snapshot,version=0;
 const demoNotes=new Map();
-const clear=()=>{by("clients").replaceChildren();version++;snapshot=null;by('content').hidden=true;by('lists').replaceChildren();root.querySelector('.grid').replaceChildren();search.value=''};
+const clear=()=>{by('welcome').replaceChildren();by("clients").replaceChildren();version++;snapshot=null;by('content').hidden=true;by('lists').replaceChildren();root.querySelector('.grid').replaceChildren();search.value=''};
 by('close').onclick=()=>dialog.close();
 dialog.onclose=clear;
 auth.onAuthStateChanged(()=>{dialog.close();demoNotes.clear();clear()});
@@ -150,6 +150,40 @@ function clients(d,add){
   }catch{status.textContent='Seguimiento no disponible. Vuelve a seleccionar la ficha.'}
  };
 }
+function welcome(){
+ const box=by('welcome');box.replaceChildren();
+ const panel=document.createElement('details');box.append(panel);
+ panel.innerHTML='<summary>Anuncio flotante · Estadísticas y PDF</summary><p>Selecciona el mes arriba. Cada vista requiere al menos un segundo con la mitad del anuncio visible. Un clic no confirma un mensaje.</p><button>Consultar mes</button><div role="status"></div>';
+ const btn=panel.querySelector('button'),output=panel.querySelector('div');
+ btn.onclick=async()=>{
+  const m=period.value,from=m+'-01',to=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).toISOString().slice(0,10);
+  const range={from,to:to>day(Date.now())?day(Date.now()):to};
+  btn.disabled=true;output.textContent='Consultando…';
+  try{
+   const {stats}=demo?{stats:[{day:from,title:'Ejemplo · Café de muestra',campaign:'demo',views:120,clicks:14,clickers:11,whatsapp:14}]}:await post({action:'welcomeReport',...range});
+   if(!panel.isConnected)return;
+   output.textContent=stats.length?'':'Sin eventos registrados en el período.';
+   for(const id of new Set(stats.map(x=>x.campaign))){
+    const records=stats.filter(x=>x.campaign===id);
+    const rows=records.map(x=>[x.day,x.views,x.clicks,x.clickers,x.whatsapp]);
+    const total=i=>rows.reduce((a,v)=>a+v[i],0),title=records[0].title;
+    const article=document.createElement('article');
+    article.innerHTML='<strong></strong><p></p><button>Descargar informe PDF</button>';
+    article.querySelector('strong').textContent=title;
+    article.querySelector('p').textContent=total(1)+' vistas · '+total(2)+' clics · '+total(4)+' a WhatsApp';
+    const save=article.querySelector('button');
+    save.onclick=async()=>{
+     save.disabled=true;
+     try{await window.downloadAdReport({title,range,rows,sample:demo,id:'flotante-'+id,welcome:true})}
+     catch{save.textContent='Reintentar descarga'}
+     finally{save.disabled=false}
+    };
+    output.append(article);
+   }
+  }catch{output.textContent='No pudimos verificar los datos. Vuelve a consultar.'}
+  finally{btn.disabled=false}
+ };
+}
 function draw(){
  if(!snapshot)return;
  const month=period.value;
@@ -211,10 +245,10 @@ async function load(){
    });
   }
   if(run!==version||uid!==auth.currentUser?.uid||!dialog.open)return;
-  snapshot={plans,data,time:Date.now()};draw();
+  snapshot={plans,data,time:Date.now()};welcome();draw();
  }catch{if(run===version)by('status').textContent='No se pudo verificar el resumen completo. Espera a que carguen los planes y pulsa Actualizar.'}
 }
-period.onchange=search.oninput=draw;by('refresh').onclick=load;
+period.onchange=()=>{welcome();draw()};search.oninput=draw;by('refresh').onclick=load;
 button.onclick=()=>{if(!auth.currentUser)return;period.max=period.value=day(Date.now()).slice(0,7);dialog.showModal();dialog.scrollTop=0;load()};
 by('agenda').onclick=()=>{dialog.close();document.getElementById('openReservations').click()};
 by('plans').onclick=()=>{dialog.close();financeGo('all')};
