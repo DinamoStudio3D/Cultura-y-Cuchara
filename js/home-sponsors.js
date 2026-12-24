@@ -1,6 +1,6 @@
 (()=>{
  const seen=new Set();
- function note(id,kind){
+ function note(id,kind,welcome=false){
   if(!id||!['www.visitaloja.com','visitaloja.com'].includes(location.hostname)||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
   try{
    const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
@@ -11,13 +11,34 @@
     sessionStorage.setItem(key,visitor);
    }
    if(kind==='view'){
-    const k=day+id;
+    const k=day+(welcome?'welcome:':'banner:')+id;
     if(seen.has(k))return;
     seen.add(k);
    }
-   fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'event',kind,id,visitor:visitor.slice(11)})}).catch(()=>{});
+   fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'event',kind,id,placement:welcome?'welcome':'banner',visitor:visitor.slice(11)})}).catch(()=>{});
   }catch{}
  }
+ let detach=()=>{};
+ window.observeWelcomeAd=settings=>{
+  detach();
+  const dialog=document.getElementById('promoPopupModal'),cta=document.getElementById('popupWhatsappBtn');
+  if(!dialog||!window.IntersectionObserver)return;
+  const id=settings.id||'legacy',ctrl=new AbortController();
+  let timer,visible=false;
+  const reset=()=>{
+   clearTimeout(timer);
+   if(visible&&!document.hidden&&dialog.open)timer=setTimeout(()=>{
+    if(visible&&!document.hidden&&dialog.open)note(id,'view',true);
+   },1000);
+  };
+  const observer=new IntersectionObserver(entries=>{visible=entries.at(-1).intersectionRatio>=.5;reset()},{threshold:[.5]});
+  detach=()=>{clearTimeout(timer);observer.disconnect();ctrl.abort()};
+  const opts={signal:ctrl.signal};
+  dialog.addEventListener('close',()=>{if(!dialog.open)detach()},opts);
+  document.addEventListener('visibilitychange',reset,opts);
+  cta?.addEventListener('click',()=>{if(dialog.open&&!document.hidden&&cta.getClientRects().length)note(id,'click',true)},opts);
+  observer.observe(dialog);
+ };
  window.homeSponsorRotation=(slot,card,link,ads,show)=>{
   const controller=new AbortController();
   const listen=(el,event,fn)=>el.addEventListener(event,fn,{signal:controller.signal});

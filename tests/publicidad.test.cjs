@@ -12,6 +12,7 @@ function setup(){
   set:async (value,opts)=>data.set(path,opts?.merge?{...data.get(path),...value}:value)
  });
  const db={doc,collection:name=>({doc:key=>doc(name+'/'+key),
+  get:async()=>({docs:[...data].filter(([path])=>path.startsWith(name+'/')).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))}),
   where:(field,op,value)=>({get:async()=>({docs:[...data].filter(([path,v])=>path.startsWith(name+'/')&&v[field]===value).map(([path,v])=>({id:path.split('/')[1],data:()=>v}))})})}),
   runTransaction:fn=>fn({delete:r=>data.delete(r.path),get:r=>r.get(),create:(r,v)=>r.set(v),set:(r,v)=>{
    const prev=data.get(r.path)||{};
@@ -177,4 +178,166 @@ test('Payment on a draft does not publish it',async()=>{
  assert.equal(await send({...request,kind:'initial'},false,'alice'),200);
  assert.equal(await send(approval),200);
  assert.equal(data.get('siteContent/customCampaigns').items[0].active,false);
+});
+test('Reservas privadas, exclusividad, cancelación y rotación',async()=>{
+ const {send,data,process}=setup();
+ const a={action:'bookSlot',key:'a'.repeat(36),client:'Café',slot:'bienvenida',start:'2098-01-01',end:'2098-01-05'};
+ const b={...a,key:'b'.repeat(36),client:'Hotel',start:a.end};
+ assert.equal(await send(a),403);
+ process.env.VERCEL_ENV='production';
+ assert.equal(await send({action:'bookingInfo'},false),403);
+ assert.equal(await send(a,false),403);
+ assert.equal(await send({...a,start:'2098-02-30'}),400);
+ data.set('settings/announcements',{active:true,items:[{popupActive:true,popupStartsAt:'2098-01-05T23:00:00-05:00'}]});
+ assert.equal(await send(a),409);
+ data.delete('settings/announcements');
+ assert.equal(await send(a),200);
+ assert.equal(await send(b),409);
+ assert.equal(await send({action:'cancelSlot',key:a.key}),200);
+ assert.equal(await send(b),200);
+ assert.equal(await send({...a,slot:'portada',key:'c'.repeat(36)}),200);
+ assert.equal(await send({...b,slot:'portada',key:'d'.repeat(36)}),200);
+ assert.equal(await send({...b,slot:'portada',key:'e'.repeat(36)}),409);
+ assert.equal(await send({action:'bookingInfo'}),200);
+ assert.equal(send.response.items.length,3);
+ assert.equal([...data.keys()].some(k=>k.startsWith('settings/')),false);
+});
+test('Tarifas sin sobrescrituras simultáneas ni datos privados',async()=>{
+ const {send,data,process}=setup();
+ process.env.VERCEL_ENV='production';
+ const rate={action:'slotPrice',slot:'bienvenida',amount:1000,previous:null,client:'Privado'};
+ assert.equal(await send(rate,false),403);
+ assert.equal(await send(rate),200);
+ assert.equal(await send({...rate,amount:2000}),409);
+ assert.equal(JSON.stringify(data.get('settings/adSlotRates')),'{"bienvenida":1000}');
+ assert.equal(await send({...rate,amount:null,previous:1000}),200);
+ assert.equal(await send({...rate,slot:'portada',previous:2500,amount:null}),400);
+ assert.equal(await send({...rate,slot:'portada',previous:2500}),200);
+ assert.equal(data.get('settings/homeAdRate').cents,1000);
+});
+test('Aprobar una solicitud crea una sola reserva y respeta la agenda de bienvenida',async()=>{
+ const {send,data,process}=setup();
+ process.env.VERCEL_ENV='production';
+ const a={...lead,slot:'bienvenida',start:'2098-03-01',months:1,end:'2098-03-31',total:null};
+ const b={...a,key:'2'.repeat(32),company:'Otro'};
+ const approve={action:'decideSlot',status:'approved',id:a.key};
+ assert.equal(await send({...a,total:20}),409);
+ assert.equal(await send({...a,end:'2098-04-01'}),400);
+ assert.equal(await send(a,false),200);
+ assert.equal(await send(b,false),200);
+ assert.equal(await send(approve,false),403);
+ assert.equal(await send({action:'review',key:a.key,status:'approved'}),409);
+ assert.equal(await send({...approve,status:'changes'}),200);
+ assert.equal(await send(approve),200);
+ assert.equal(await send(approve),409);
+ assert.equal(await send({...approve,id:b.key}),409);
+ assert.equal(data.get('adRequests/'+b.key).status,'pending');
+ assert.equal(data.get('adBookings/calendar').items.length,1);
+ assert.equal(await send({action:'cancelSlot',key:'req-'+a.key}),200);
+ assert.equal(data.get('adRequests/'+a.key).status,'cancelled');
+ assert.equal(await send({...approve,id:b.key,status:'rejected'}),200);
+ assert.equal(await send({...approve,id:b.key}),409);
+});
+test('Tarifas de bienvenida y portada se validan en el servidor',async()=>{
+ const {send,data,process}=setup();
+ process.env.VERCEL_ENV='production';
+ data.set('settings/adSlotRates',{premio:2000});
+ const prize={...lead,key:'3'.repeat(32),slot:'premio',months:1,start:'2098-03-01',end:'2098-03-15',total:2000};
+ assert.equal(await send({...prize,total:null}),400);
+ assert.equal(await send(prize,false),400);
+ assert.equal(await send({...prize,action:'bookSlot',key:'e'.repeat(36),client:'Local'}),400);
+ assert.equal(await send({action:'slotPrice',slot:'premio',previous:2000,amount:1000}),400);
+ assert.equal(await send({...prize,slot:'bienvenida',total:null,end:'2098-03-31'}),200);
+ const banner={...prize,key:'4'.repeat(32),slot:'portada',months:2,end:'2098-04-30',total:5000};
+ assert.equal(await send(banner,false),200);
+ assert.equal(await send({action:'decideSlot',status:'approved',id:banner.key}),200);
+ assert.equal(await send({action:'bookingInfo'}),200);
+ assert.equal(send.response.inbox.length,2);
+ assert.equal(send.response.items[0].client,lead.company);
+ assert.equal(data.has('siteContent/customCampaigns'),false);
+ assert.equal(await send({action:'review',key:banner.key,status:'draft'}),200);
+ assert.equal(data.get('siteContent/customCampaigns').items[0].active,false);
+});
+test('Las alianzas institucionales no son espacios comerciales',async()=>{
+ const {send,process,data}=setup();
+ process.env.VERCEL_ENV='production';
+ const entry={slot:'alianza',start:'2098-03-01',end:'2098-03-31'};
+ assert.equal(await send({...lead,...entry,months:1,total:null},false),400);
+ assert.equal(await send({...entry,action:'bookSlot',client:'Ejemplo',key:'b'.repeat(36)}),400);
+ assert.equal(await send({action:'slotPrice',slot:'alianza',previous:null,amount:1500}),400);
+ assert.equal(data.size,0);
+});
+test('Resumen financiero privado sin teléfonos ni referencias de pago',async()=>{
+ const {data,send}=setup();
+ data.set('adAccounts/a',{name:'Local',contact:'Privado'});
+ data.set('adPayments/p',{date:'2026-05-01',amount:1000,campaign:'a',reference:'Privado'});
+ data.set('adRequests/1',{company:'Local',phone:'Privado',status:'draft',total:2500,campaign:'a',approvedAt:1000});
+ data.set('adRequests/2',{company:'Otro',status:'pending',total:9000});
+ const body={action:'commercialOverview'};
+ assert.equal(await send(body,false),403);
+ assert.equal(await send(body),200);
+ assert.equal(send.response.sales.length,1);
+ assert.equal(send.response.payments.length,1);
+ assert.equal(JSON.stringify(send.response).includes('Privado'),false);
+});
+test('Cortes de Loja, pago parcial y reservas sin valor',()=>{
+ const summary=require('../js/centro-comercial.js');
+ const now=Date.parse('2027-01-01T05:20:00Z');
+ const result=summary({accounts:[{id:'a',name:'Café',renew:'2027-01-06'}],payments:[{campaign:'a',date:'2026-12-31',amount:1000},{campaign:'a',date:'2027-01-01',amount:500}],sales:[{campaign:'a',total:2500,at:now-3600000},{total:null,at:now},{total:3000,at:now,campaign:null}],manual:[{name:'Local'}]},[{name:'Casa',history:[{at:now-3600000,amount:1200},{at:now,amount:700}]}],'2027-01',now);
+ assert.equal(result.annual,1200);assert.equal(result.balances[0].amount,1000);
+ assert.equal(result.rows.length,2);assert.equal(result.sales.length,1);
+ assert.equal(result.due.length,1);assert.equal(result.review.length,3);
+});
+test('Notas privadas por contrato, sin duplicación al reintentar',async()=>{
+ const {send,data,process}=setup();
+ data.set('adAccounts/local',{contact:'0990000000'});
+ const req={action:'clientNote',kind:'advert',key:'local',text:'Confirmar fecha',nonce:'a'.repeat(36)};
+ assert.equal(await send(req),403);
+ process.env.VERCEL_ENV='production';
+ assert.equal(await send(req,false),403);
+ assert.equal(await send(req),200);assert.equal(await send(req),200);
+ assert.equal(send.response.items.length,1);
+ assert.equal(await send({...req,action:'clientHistory'},false),403);
+ assert.equal(await send({...req,key:'../local'}),400);
+ assert.equal(data.get('adAccounts/local').items,undefined);
+});
+test('El flotante cuenta solo anuncios habilitados y separa los clics del banner',async()=>{
+ const {send,data,process}=setup();
+ process.env.VERCEL_ENV='production';
+ const event={action:'event',id:'abc',placement:'welcome',kind:'view',visitor:'1'.repeat(32)};
+ const item={id:'abc',popupActive:true,popupTitle:'Ejemplo',popupWhatsapp:'https://wa.me/593000000000'};
+ data.set('settings/announcements',{active:false,items:[item]});
+ assert.equal(await send(event,false),204);
+ assert.equal(data.size,1);
+ data.set('settings/announcements',{active:true,items:[item]});
+ assert.equal(await send(event,false),204);
+ assert.equal(await send({...event,kind:'click'},false),204);
+ const daily=[...data.entries()].filter(([path])=>path.startsWith('welcomeDaily/')&&path.split('/').length===2);
+ assert.equal(daily.length,1);
+ assert.equal(daily[0][1].views,1);
+ assert.equal(daily[0][1].clicks,1);
+ assert.equal(daily[0][1].whatsapp,1);
+ assert.equal([...data.keys()].some(k=>k.startsWith('adDaily/')),false);
+ assert.equal(await send({action:'welcomeReport'},false),403);
+});
+test('Cortesías gratuitas privadas, con revisión manual sin generar reservas ni cobros',async()=>{
+ const {send,data,process}=setup();
+ const gift={action:'proposeGift',key:'d'.repeat(32),company:'Local',person:'Ejemplo',phone:'0991234567',gift:'Café',quantity:5,conditions:'De lunes a jueves',start:'2098-02-01',end:'2098-02-05',consent:true,amount:2000,status:'agreed'};
+ assert.equal(await send(gift,false),200);assert.equal(data.size,0);
+ process.env.VERCEL_ENV='production';
+ for(const bad of [{quantity:-1},{consent:false},{end:'2097-12-01'}])assert.equal(await send({...gift,...bad},false),400);
+ for(let i=0;i<2;i++)assert.equal(await send(gift,false),200);
+ assert.equal(data.size,1);
+ assert.equal(await send({action:'giftList'},false),403);
+ assert.equal(await send({action:'giftList'}),200);
+ assert.equal(send.response.items.length,1);
+ assert.equal(send.response.items[0].amount,undefined);assert.equal(send.response.items[0].status,'pending');
+ const next={action:'giftReview',key:gift.key,previous:'pending',status:'talking'};
+ assert.equal(await send(next,false),403);
+ assert.equal(await send({...next,status:'agreed'}),409);
+ assert.equal(await send(next),200);assert.equal(await send(next),409);
+ assert.equal(await send({...next,previous:'talking',status:'agreed'}),200);
+ assert.equal(data.size,1);
+ assert.equal(await send({action:'commercialOverview'}),200);
+ assert.equal(send.response.sales.length,0);
 });

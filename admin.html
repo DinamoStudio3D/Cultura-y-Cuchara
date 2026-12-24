@@ -162,7 +162,10 @@
 <button data-nav-item id="placesNavBtn" type="button" onclick="showAdminModule('places')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-location-dot w-6"></i>Paradas y negocios</button>
 <button data-nav-item id="merchantsNavBtn" type="button" onclick="showAdminModule('merchants')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-store w-6"></i>Cuentas de negocios</button>
 <button data-nav-item id="applicationsNavBtn" type="button" onclick="showAdminModule('applications')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-inbox w-6"></i>Solicitudes nuevas <span id="applicationsNavCount" class="hidden float-right bg-rose-500 text-white text-[10px] rounded-full min-w-5 h-5 px-1.5 items-center justify-center">0</span></button>
-<button type="button" id="openServiceCatalog" style="display:block;text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#17385e;color:white"><i class="fa-solid fa-book-open w-6"></i>Catálogo de servicios</button>
+<button type="button" id="openCommercial" data-nav-item data-search-terms="ingresos ventas cuentas cobros renovaciones" style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#164c83;color:white">Centro comercial y financiero</button>
+<button type="button" id="openGifts" data-nav-item style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#164c83;color:white">Premios y cortesías</button>
+<button type="button" id="openReservations" data-nav-item style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#ffc16e;color:#102543">Reservas y tarifas</button>
+<button type="button" data-nav-item id="openServiceCatalog" style="text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#17385e;color:white"><i class="fa-solid fa-book-open w-6"></i>Catálogo de servicios</button>
 <button data-nav-item id="subscriptionsNavBtn" type="button" onclick="showAdminModule('subscriptions')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-handshake w-6"></i>Planes, pagos y vencimientos</button>
 <button data-nav-item id="cantonsNavBtn" type="button" onclick="showAdminModule('cantons')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-map-location-dot w-6"></i>Cantones</button>
 <button data-nav-item id="entrepreneursNavBtn" type="button" onclick="showAdminModule('entrepreneurs')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-store w-6"></i>Emprendedores</button>
@@ -3132,6 +3135,9 @@ auth.onAuthStateChanged(async user => {
     if(sessionGeneration!==adminSessionGeneration||auth.currentUser?.uid!==user.uid)return;
     document.getElementById('sessionEmail').textContent = user.email || 'Usuario administrador';
     window.VisitaLojaBrandsAdmin?.start(db);
+    if(new URLSearchParams(location.search).get('module')==='finanzas')document.getElementById('openCommercial').click();
+    if(new URLSearchParams(location.search).get('module')==='cortesias')document.getElementById('openGifts').click();
+    if(new URLSearchParams(location.search).get('module')==='reservas')document.getElementById('openReservations').click();
     if(['events','brands'].includes(new URLSearchParams(location.search).get('module')))showAdminModule(new URLSearchParams(location.search).get('module'));
     try {
         await adminModuleLoader.load({podcast:podcastRef,festival:festivalRef,tourism:tourismDayRef,campaigns:customCampaignsRef,events:generalEventsRef,chabaquito:chabaquitoRef,passport:passportRef,settings:settingsRef,postcards:postcardsRef,frames:postcardFramesRef,entrepreneurs:entrepreneursRef,maintenance:maintenanceRef,subscriptions:subscriptionsRef,stories:storiesRef},[
@@ -3692,8 +3698,9 @@ function reviewHours(confirmed=false){
  document.getElementById('hoursCheckRow').style.display=visible?'block':'none';
  document.getElementById('hoursConfirmed').checked=visible&&confirmed;
 }
-</script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script><script src="/js/catalogo.js"></script>
-<script src="/js/agenda-comercial.js"></script>
+</script><script src="/js/ad-report.js"></script><script src="/js/ad-center.js"></script><script src="/js/catalogo.js?v=cortesias1"></script>
+<script src="/js/centro-comercial.js"></script>
+<script src="/js/agenda-comercial.js?v=reservas4"></script>
 <dialog id="serviceCatalogDialog" aria-label="Catálogo de servicios" style="width:min(1060px,96vw);max-width:96vw;max-height:91dvh;margin:auto;padding:0;background:#f3f6fb;border:none;border-radius:18px;overflow:auto">
  <div style="position:sticky;top:0;background:#09213e;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2"><strong>Guía comercial interna</strong><button type="button" style="background:white;color:#09213e;padding:10px 14px;border-radius:10px;font-weight:700" onclick="this.closest('dialog').close()">Cerrar</button></div>
  <div id="catalogContent" style="color:#112741"></div>
@@ -3703,6 +3710,13 @@ function reviewHours(confirmed=false){
  const dialog=document.getElementById('serviceCatalogDialog'),host=document.getElementById('catalogContent');
  dialog.addEventListener('close',()=>host.replaceChildren());
  auth.onAuthStateChanged(()=>{if(dialog.open)dialog.close()});
+ document.getElementById('openGifts').onclick=()=>{
+  if(!auth.currentUser)return;
+  const gifts=document.createElement('vl-gifts');
+  gifts.setAttribute('internal','');gifts.token=()=>auth.currentUser.getIdToken();
+  host.replaceChildren(gifts);dialog.showModal();dialog.scrollTop=0;
+ };
+ document.getElementById('openReservations').onclick=()=>document.getElementById('openServiceCatalog').click();
  document.getElementById('openServiceCatalog').onclick=async()=>{
   if(!auth.currentUser)return;
   const uid=auth.currentUser.uid;
@@ -3712,8 +3726,9 @@ function reviewHours(confirmed=false){
    if(!dialog.open||uid!==auth.currentUser?.uid)return;
    const saved=snapshot.data()?.plans;
    const plans=(Array.isArray(saved)?saved:['free','impulse','featured','premium'].map(id=>({id}))).filter(p=>p.active!==false).map(p=>window.VisitaLojaPlanOffer.upgrade(p));
-   const catalog=document.createElement('vl-catalog');catalog.estimates={bienvenida:'$40 al mes',alianza:'$15 al mes',premio:'$20 por campaña'};catalog.setAttribute('internal','');host.replaceChildren(catalog);
-   if(customElements.get("vl-agenda")){const agenda=document.createElement("vl-agenda");agenda.db=db;host.prepend(agenda)}
+   const catalog=document.createElement('vl-catalog');catalog.estimates={bienvenida:'$40 al mes'};catalog.setAttribute('internal','');host.replaceChildren(catalog);
+   if(customElements.get("vl-agenda")){const agenda=document.createElement("vl-agenda");agenda.db=db;agenda.catalog=catalog;agenda.token=()=>auth.currentUser.getIdToken();host.prepend(agenda)}
+   else host.prepend('No se pudo cargar Reservas y tarifas. Recarga esta página para volver a intentarlo.')
    if(main.data()?.showSubscriptions===false)host.prepend('Atención · La página pública de planes está cerrada.');
    await catalog.update(db,plans);
   }catch{host.textContent='No pudimos verificar las tarifas. Cierra y vuelve a intentar.'}

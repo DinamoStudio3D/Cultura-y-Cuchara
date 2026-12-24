@@ -20,20 +20,33 @@ async function record(req,b){
  check(id(b.id)&&['view','click'].includes(b.kind)&&typeof b.visitor==='string'&&/^[a-f0-9]{32}$/.test(b.visitor));
  check(allowed(req),429);
  const db=firestore(), today=day();
+ const welcome=b.placement==='welcome';
+ let ad,statKey;
+ if(welcome){
+  const q=await db.doc('settings/announcements').get();
+  const data=q.exists?q.data():{active:true,items:[{...(await db.doc('settings/main').get()).data(),id:'legacy'}]};
+  const now=Date.now();
+  const current=data?.active===true&&Array.isArray(data.items)&&data.items.find(a=>a?.popupActive===true&&(!a.popupStartsAt||Date.parse(a.popupStartsAt)<=now)&&(!a.popupEndsAt||Date.parse(a.popupEndsAt)>now));
+  if(!current||current.id!==b.id||(b.kind==='click'&&!current.popupWhatsapp))return;
+  ad={title:String(current.popupTitle||'Anuncio de bienvenida').slice(0,120),primaryButtonUrl:current.popupWhatsapp};
+  statKey=digest(JSON.stringify([current.id,ad.title,current.popupStartsAt,current.popupEndsAt])).slice(0,32);
+ }else{
  const campaigns=(await db.doc('siteContent/customCampaigns').get()).data()?.items||[];
  const live=campaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&c.title&&c.primaryButtonLabel&&c.primaryButtonUrl&&c.primaryButtonUrl!=='#'&&Date.parse(c.startDate)<=Date.now()&&Date.now()<=Date.parse(c.endDate));
- const ad=live.length?live.find(c=>c.id===b.id):b.id==='dinamo-home'?{primaryButtonUrl:'https://wa.me/'}:null;
+ ad=live.length?live.find(c=>c.id===b.id):b.id==='dinamo-home'?{primaryButtonUrl:'https://wa.me/'}:null;
+ statKey=b.id;
+ }
  if(!ad)return;
  const click=b.kind==='click';
  const wa=click&&/^https?:\/\/(?:wa\.me|(?:api\.|www\.|web\.)?whatsapp\.com)(?:[/?#]|$)/i.test(ad.primaryButtonUrl);
- const stat=db.doc('adDaily/'+today+'_'+b.id);
+ const stat=db.doc((welcome?'welcomeDaily/':'adDaily/')+today+'_'+statKey);
  // Only daily, campaign-specific pseudonyms. No contact or raw IP in the reports.
  const seen=stat.collection('browsers').doc(digest(today+'/'+b.id+'/'+b.visitor));
  const {FieldValue}=require('firebase-admin/firestore');
  await db.runTransaction(async tx=>{
   const old=(await tx.get(seen)).data()||{};
   const inc=FieldValue.increment(1);
-  const patch={day:today,campaign:b.id};
+  const patch={day:today,campaign:statKey,...(welcome?{title:ad.title}:{})};
   if(click){
    if((old.clicks||0)>=10)return;
    patch.clicks=inc;if(!old.clicks)patch.clickers=inc;if(wa)patch.whatsapp=inc;
@@ -46,26 +59,54 @@ async function record(req,b){
  });
 }
 const requestsPerIp=new Map();
-async function submitRequest(req,b){
- check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
- check(clean(b.company,80)&&clean(b.person,70)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
- check([1,2,3].includes(b.months)&&typeof b.details==='string'&&b.details.length<=350);
- check(b.start===''||(validDate(b.start)&&b.start>=day()&&b.start<'2099-01-01'));
- if(process.env.VERCEL_ENV!=='production')return {preview:true};
+const adSlots=['bienvenida','portada'];
+function limitSubmission(req){
  const ip=digest(String(req.headers['x-real-ip']||req.socket?.remoteAddress||''));
  const now=Date.now();
  if(requestsPerIp.size>3000)requestsPerIp.clear();
  let limit=requestsPerIp.get(ip);
  if(!limit||limit.until<=now){limit={count:0,until:now+600000};requestsPerIp.set(ip,limit)}
  check(++limit.count<=6,429);
+ return now;
+}
+async function proposeGift(req,b){
+ check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
+ check(clean(b.company,80)&&clean(b.person,70)&&clean(b.gift,140)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
+ check(Number.isInteger(b.quantity)&&b.quantity>=1&&b.quantity<=10000&&validDate(b.start)&&validDate(b.end)&&b.start>=day()&&b.end>=b.start);
+ check(typeof b.conditions==='string'&&b.conditions.length<=350&&b.consent===true);
+ if(process.env.VERCEL_ENV!=='production')return {preview:true};
+ limitSubmission(req);
+ const db=firestore(),ref=db.doc('giftProposals/'+b.key);
+ await db.runTransaction(async tx=>{
+  if((await tx.get(ref)).exists)return;
+  tx.create(ref,{company:b.company.trim(),person:b.person.trim(),phone:b.phone,gift:b.gift.trim(),quantity:b.quantity,start:b.start,end:b.end,conditions:b.conditions.trim(),received:Date.now(),status:'pending',consent:true});
+ });
+ return {code:b.key.slice(0,10).toUpperCase()};
+}
+async function submitRequest(req,b){
+ const modern=b.slot!==undefined;
+ check([1,2,3].includes(b.months));
+ if(modern){
+  check(adSlots.includes(b.slot)&&validDate(b.start)&&validDate(b.end)&&b.end>=b.start);
+  check(b.end===period(b.start,b.months).end);
+ }
+ check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
+ check(clean(b.company,80)&&clean(b.person,70)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
+ check([1,2,3].includes(b.months)&&typeof b.details==='string'&&b.details.length<=350);
+ check(b.start===''||(validDate(b.start)&&b.start>=day()&&b.start<'2099-01-01'));
+ if(process.env.VERCEL_ENV!=='production')return {preview:true};
+ const now=limitSubmission(req);
  const db=firestore(),ref=db.doc('adRequests/'+b.key);
  await db.runTransaction(async tx=>{
   const existing=await tx.get(ref);
   if(existing.exists)return;
-  const rate=(await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500;
-  check(cents(rate)&&b.total===rate*b.months,409);
+  const rate=!modern||b.slot==='portada'?(await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500:
+   (await tx.get(db.doc('settings/adSlotRates'))).data()?.[b.slot]??null;
+  const total=rate===null?null:rate*b.months;
+  check((rate===null||cents(rate))&&b.total===total,409);
   tx.create(ref,{company:b.company.trim(),person:b.person.trim(),phone:b.phone,months:b.months,
-   start:b.start,details:b.details.trim(),total:rate*b.months,status:'pending',received:now});
+   ...(modern?{flow:'slots',slot:b.slot,end:b.end}:{}),
+   start:b.start,details:b.details.trim(),total,status:'pending',received:now});
  });
  return {code:b.key.slice(0,10).toUpperCase()};
 }
@@ -81,8 +122,10 @@ async function review(db,b,user){
  const ref=db.doc('adRequests/'+b.key),catalog=db.doc('siteContent/customCampaigns');
  return db.runTransaction(async tx=>{
   const lead=(await tx.get(ref)).data();
-  check(lead&&lead.status===(b.status==='draft'?'approved':'pending'),409);
+  check(lead&&(lead.flow!=='slots'||(lead.slot==='portada'&&b.status==='draft'))&&lead.status===(b.status==='draft'?'approved':'pending'),409);
   const patch={status:b.status,reviewedBy:user.uid,reviewedAt:Date.now()};
+  if(b.status==='approved')patch.approvedAt=patch.reviewedAt;
+  if(b.status==='draft'&&!lead.approvedAt&&lead.reviewedAt)patch.approvedAt=lead.reviewedAt;
   let items;
   if(b.status==='draft'){
    const start=lead.start&&lead.start>day()?lead.start:day();
@@ -228,6 +271,63 @@ async function admin(req,b){
  }
  const accounts=db.collection('adAccounts'), payments=db.collection('adPayments');
  const rate=db.doc('settings/homeAdRate');
+ if(['clientHistory','clientNote'].includes(b.action)){
+  check(['plan','advert','request'].includes(b.kind)&&typeof b.key==='string'&&/^[A-Za-z0-9_-]{1,140}$/.test(b.key));
+  const path={plan:'locales',advert:'adAccounts',request:'adRequests'}[b.kind];
+  const customer=db.doc(path+'/'+b.key),notes=db.doc('commercialNotes/'+b.kind+'_'+b.key);
+  if(b.action==='clientNote'){
+   check(process.env.VERCEL_ENV==='production',403);
+   check(clean(b.text,450)&&typeof b.nonce==='string'&&/^[a-f0-9-]{36}$/.test(b.nonce));
+   await db.runTransaction(async tx=>{
+    check((await tx.get(customer)).exists,409);
+    const prev=(await tx.get(notes)).data()?.items||[];
+    if(prev.some(x=>x.nonce===b.nonce))return;
+    check(prev.length<300,409);
+    tx.set(notes,{items:[{nonce:b.nonce,at:Date.now(),by:u.uid,text:b.text.trim()},...prev]});
+   });
+  }
+  const [doc,history]=await Promise.all([customer.get(),notes.get()]);
+  check(doc.exists,409);
+  const x=doc.data(),contact=b.kind==='request'?x.phone:b.kind==='advert'?x.contact:'';
+  return {contact:contact||'',items:(history.data()?.items||[]).map(n=>({at:n.at,text:n.text}))};
+ }
+ if(b.action==='giftList'||b.action==='giftReview'){
+  check(process.env.VERCEL_ENV==='production',403);
+  if(b.action==='giftList'){
+   const snapshot=await db.collection('giftProposals').get();
+   return {items:snapshot.docs.map(d=>({...d.data(),key:d.id})).sort((a,b)=>b.received-a.received)};
+  }
+  check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key));
+  const ref=db.doc('giftProposals/'+b.key);
+  await db.runTransaction(async tx=>{
+   const current=(await tx.get(ref)).data();
+   check(current&&current.status===b.previous,409);
+   const moves={pending:['talking','declined'],talking:['agreed','declined'],agreed:['closed'],declined:['pending'],closed:[]};
+   check(moves[current.status]?.includes(b.status)&&!(b.status==='agreed'&&current.end<day()),409);
+   tx.set(ref,{status:b.status,reviewedBy:u.uid,reviewedAt:Date.now()},{merge:true});
+  });
+  return {ok:true};
+ }
+ if(b.action==='welcomeReport'){
+  check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<=30*86400000);
+  const docs=await db.collection('welcomeDaily').where('day','>=',b.from).where('day','<=',b.to).get();
+  return {stats:docs.docs.map(d=>{const x=d.data();return {campaign:x.campaign,title:x.title,day:x.day,views:x.views||0,clicks:x.clicks||0,clickers:x.clickers||0,whatsapp:x.whatsapp||0}})};
+ }
+ if(b.action==='commercialOverview'){
+  // Solo datos de conciliación. No se devuelven contactos ni comprobantes.
+  const [ads,receipts,leads,calendar]=await Promise.all([
+   accounts.get(),payments.get(),db.collection('adRequests').get(),db.doc('adBookings/calendar').get()
+  ]);
+  return {
+   accounts:ads.docs.map(d=>{const x=d.data();return {id:d.id,name:x.name,renew:x.renew}}),
+   payments:receipts.docs.map(d=>{const x=d.data();return {campaign:x.campaign,date:x.date,amount:x.amount}}),
+   sales:leads.docs.filter(d=>['approved','draft'].includes(d.data().status)).map(d=>{
+    const x=d.data();
+    return {key:d.id,end:x.end||null,name:x.company,slot:x.slot||'portada',campaign:x.campaign||null,total:x.total??null,at:x.approvedAt||(!x.flow&&x.status==='draft'?null:x.status==='approved'?x.reviewedAt:null)};
+   }),
+   manual:(calendar.data()?.items||[]).filter(x=>!x.key.startsWith('req-')&&x.end>=day()&&adSlots.includes(x.slot)).map(x=>({name:x.client,end:x.end}))
+  };
+ }
  if(b.action==='proof'){
   check(process.env.VERCEL_ENV==='production',403);
   check(validKey(b.key));
@@ -254,9 +354,69 @@ async function admin(req,b){
    accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get(),db.collection('adRequests').get(),bankInfo(db).get(),db.collection('adTransfers').where('status','==','pending').get()
   ]);
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
-  return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
+  return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).filter(x=>x.flow!=='slots'||(x.slot==='portada'&&['approved','draft'].includes(x.status))).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
  }
  check(process.env.VERCEL_ENV==='production',403);
+ // La agenda privada nunca se escribe en settings (lectura pública).
+ const slots=adSlots;
+ if(['bookingInfo','decideSlot','bookSlot','cancelSlot','slotPrice'].includes(b.action)){
+  const ledger=db.doc('adBookings/calendar'),prices=db.doc('settings/adSlotRates');
+  if(b.action==='slotPrice'){
+   check(slots.includes(b.slot)&&(cents(b.amount)||(b.slot!=='portada'&&b.amount===null)));
+   const banner=b.slot==='portada',ref=banner?rate:prices,key=banner?'cents':b.slot;
+   await db.runTransaction(async tx=>{
+    const prev=(await tx.get(ref)).data()?.[key]??(banner?2500:null);
+    check(prev===b.previous,409);
+    tx.set(ref,{[key]:b.amount},{merge:true});
+   });
+   return {};
+  }
+  if(b.action==='bookingInfo'){
+   const [calendar,publicRates,banner]=await Promise.all([ledger.get(),prices.get(),rate.get()]);
+   const inbox=await db.collection('adRequests').where('flow','==','slots').get();
+   return {inbox:inbox.docs.map(d=>({...d.data(),key:d.id})).sort((a,b)=>b.received-a.received),items:(calendar.data()?.items||[]).filter(x=>x.end>=day()),prices:{...publicRates.data(),portada:banner.data()?.cents??2500}};
+  }
+  const decide=b.action==='decideSlot';
+  if(decide){
+   check(typeof b.id==='string'&&/^[a-f0-9]{32}$/.test(b.id)&&['approved','changes','rejected'].includes(b.status));
+   b={action:b.action,id:b.id,status:b.status,key:'req-'+b.id};
+  }else check(typeof b.key==='string'&&/^(?:req-[a-f0-9]{32}|[a-f0-9-]{36})$/.test(b.key));
+  return db.runTransaction(async tx=>{
+   const update={status:b.status,reviewedBy:u.uid,reviewedAt:Date.now()};
+   if(b.status==='approved')update.approvedAt=update.reviewedAt;
+   let ref;
+   if(decide){
+    ref=db.doc('adRequests/'+b.id);
+    const lead=(await tx.get(ref)).data();
+    check(lead?.flow==='slots'&&['pending','changes'].includes(lead.status)&&lead.status!==b.status,409);
+    if(b.status!=='approved'){tx.set(ref,update,{merge:true});return {}}
+    b={...b,client:lead.company,slot:lead.slot,start:lead.start,end:lead.end};
+   }
+   const items=((await tx.get(ledger)).data()?.items||[]).filter(x=>x.end>=day());
+   const found=items.find(x=>x.key===b.key);
+   const record=db.doc('adBookingHistory/'+b.key);
+   if(b.action==='cancelSlot'){
+    check(found,409);
+    if(b.key.startsWith('req-'))tx.set(db.doc('adRequests/'+b.key.slice(4)),{status:'cancelled',cancelledAt:Date.now()},{merge:true});
+    tx.set(record,{...found,cancelledBy:u.uid,cancelledAt:Date.now()});
+    tx.set(ledger,{items:items.filter(x=>x.key!==b.key)});
+    return {};
+   }
+   check(slots.includes(b.slot)&&clean(b.client,90)&&validDate(b.start)&&validDate(b.end)&&b.start>=day()&&b.end>=b.start);
+   check(items.length<500&&!(await tx.get(record)).exists,409);
+   check(!items.some(x=>x.slot===b.slot&&x.start<=b.end&&x.end>=b.start&&(b.slot==='bienvenida'||x.client.toLowerCase()===b.client.trim().toLowerCase())),409);
+   if(b.slot==='bienvenida'){
+    const doc=await tx.get(db.doc('settings/announcements'));
+    const list=doc.exists?doc.data()?.items:[(await tx.get(db.doc('settings/main'))).data()||{}];
+    const from=Date.parse(b.start+'T00:00:00-05:00'),until=Date.parse(b.end+'T00:00:00-05:00')+86400000;
+    check(Array.isArray(list)&&list.every(x=>!x.popupActive||(x.popupEndsAt&&Date.parse(x.popupEndsAt)<=from)||(x.popupStartsAt&&Date.parse(x.popupStartsAt)>=until)),409);
+   }
+   const entry={key:b.key,slot:b.slot,client:b.client.trim(),start:b.start,end:b.end,createdBy:u.uid,createdAt:Date.now()};
+   if(decide)tx.set(ref,update,{merge:true});
+   tx.set(record,entry);tx.set(ledger,{items:[...items,entry]});
+   return {entry};
+  });
+ }
  if(b.action==='bank'){
   check(typeof b.enabled==='boolean');
   check(!b.enabled||[b.bank,b.holder,b.number,b.type,b.identification].every(v=>clean(v,100)));
@@ -309,6 +469,7 @@ module.exports=async(req,res)=>{
   check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<(req.body?.action==='transfer'?655000:1800));
   check(req.headers['sec-fetch-site']==='same-origin',403);
   if(['myAds','myAdReport','transfer'].includes(req.body?.action))return res.status(200).json(await advertiser(req,req.body));
+  if(req.body?.action==='proposeGift')return res.status(200).json(await proposeGift(req,req.body));
   if(req.body?.action==='apply')return res.status(200).json(await submitRequest(req,req.body));
   if(req.body?.action==='event'){
    if(process.env.VERCEL_ENV==='production')await record(req,req.body);
