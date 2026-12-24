@@ -46,13 +46,13 @@ async function record(req,b){
  });
 }
 const requestsPerIp=new Map();
-const adSlots=['bienvenida','portada','premio'];
+const adSlots=['bienvenida','portada'];
 async function submitRequest(req,b){
  const modern=b.slot!==undefined;
  check([1,2,3].includes(b.months));
  if(modern){
   check(adSlots.includes(b.slot)&&validDate(b.start)&&validDate(b.end)&&b.end>=b.start);
-  check(b.slot==='premio'?b.months===1:b.end===period(b.start,b.months).end);
+  check(b.end===period(b.start,b.months).end);
  }
  check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
  check(clean(b.company,80)&&clean(b.person,70)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
