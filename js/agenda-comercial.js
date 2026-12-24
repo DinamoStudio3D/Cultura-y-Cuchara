@@ -46,7 +46,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   from.value=to.value=fmt(Date.now()).slice(0,10);
   const add=(parent,tag,text,cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e};
   const demo=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
-  const labels={bienvenida:'Anuncio de bienvenida',portada:'Banner de portada',premio:'Patrocinio de premios'};
+  const labels={bienvenida:'Anuncio flotante al entrar',portada:'Banner de portada',premio:'Patrocinio de premios'};
   const area=root.querySelector('#control'),slot=area.querySelector('select'),price=area.querySelector('#price'),client=area.querySelector('#client'),msg=area.querySelector('[role=status]'),list=area.querySelector('.list');
   for(const [key,title] of Object.entries(labels))slot.add(new Option(title,key));
   const inbox=root.querySelector('#inbox'),demoKey='vl-demo-requests-v1';
@@ -191,7 +191,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
    const now=Date.now(),start=Date.parse(from.value+'T00:00:00-05:00'),end=Date.parse(to.value+'T00:00:00-05:00')+86400000;
    function card(popup,source){
     const el=add(cards,'article','');
-    add(el,'h3',popup?'Anuncio de bienvenida':'Banner de portada');
+    add(el,'h3',popup?'Anuncio flotante al entrar':'Banner de portada');
     const status=add(el,'strong','Sin verificar','warn');
     const list=add(el,'div','','list');
     add(el,'button',popup?'Gestionar bienvenida':'Gestionar portada y pagos').onclick=()=>{
