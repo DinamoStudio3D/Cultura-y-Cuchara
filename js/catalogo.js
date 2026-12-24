@@ -67,7 +67,7 @@ const visuals={
  portada:['Banner de portada','Inicio · Entre las recomendaciones y «Publica tu negocio».',
   '<div class="context">¿Qué hacer hoy en Loja?</div><div class="banner"><div><em>DINAMO · Marca destacada</em><h4>Trofeos personalizados</h4>Hechos en Loja para tu evento.<br><span>Cotizar por WhatsApp →</span></div><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos de DINAMO"></div><div class="context">Publica tu negocio</div>',
   'Tu anuncio comparte este espacio con otras marcas en rotación.'],
- bienvenida:['Anuncio de bienvenida','Al entrar al sitio · Ventana sobre la página de inicio.',
+ bienvenida:['Anuncio flotante al entrar','Al entrar al sitio · Ventana sobre la página de inicio.',
   '<div class="veil"><div class="pop"><header>VisitaLoja.com <b>×</b></header><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos personalizados de DINAMO"><div><em>Anuncio especial</em><h4>Trofeos personalizados</h4>Diseñados en Loja por DINAMO.<br><span>Consultar disponibilidad</span><footer>Continuar navegando</footer></div></div></div>',
   'El visitante puede consultar tu oferta o cerrar la ventana para seguir navegando.'],
  premio:['Patrocinio de premios','Propuesta visual · Al completar las misiones de Chabaquito.',
@@ -105,14 +105,35 @@ class PlacementSample extends HTMLElement{
   footer{color:#254f76;margin-top:10px;font-weight:700}
   .steps{font-weight:900;color:#ffcc77;padding:12px 0}.reward{background:white;color:#102847;border-radius:13px}
   dialog{margin:auto;border:none;padding:20px;background:white;color:#102847;border-radius:20px;width:min(720px,95vw);max-width:95vw;max-height:92dvh;overflow:auto}
-  dialog::backdrop{background:#031326cb}
+  dialog::backdrop{background:#031326bf}
+  dialog.floating{width:min(390px,94vw);padding:0;border-radius:18px;box-shadow:0 18px 70px #06182770}
+  dialog.floating .pop{max-width:none}dialog.floating .pop img{height:clamp(120px,30dvh,235px)}
+  .play{display:block;width:100%;background:#104680;color:white;border:0;margin:5px 0 12px}
+  .play:hover{background:#082e58}.floating header{background:#eef5fc}.floating header button{border:0;border-radius:50%;width:44px;font-size:20px}
+  .floating footer button{width:100%;border-color:#aec5dc}
+  
   @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.award,.veil{padding:12px}}
   </style><div class="top"><strong>Así se vería tu anuncio</strong><button type="button" aria-haspopup="dialog">Ampliar ↗</button></div>
   <p>${place}</p><div class="stage">${markup}</div><p>${caption}</p>
   <dialog aria-label="${title}"><div class="top"><strong>${title}</strong><button type="button">Cerrar ×</button></div><p>${place}</p><div class="stage"></div><p>${caption}</p></dialog>`;
   const dialog=root.querySelector('dialog');
+  if(this.getAttribute('space')==='bienvenida'){
+   const trigger=root.querySelector('button');
+   trigger.className='play';trigger.textContent='▶  Probar anuncio flotante';
+   root.querySelector('.stage').before(trigger);
+   dialog.className='floating';
+   dialog.innerHTML=root.querySelector('.pop').outerHTML;
+   dialog.querySelector('header').innerHTML='VisitaLoja.com · Muestra <button type="button" aria-label="Cerrar muestra">×</button>';
+   dialog.querySelector('footer').innerHTML='<button type="button">Continuar navegando</button>';
+   dialog.querySelector('em').textContent='Ejemplo de anuncio de bienvenida';
+   dialog.querySelector('span').textContent='Consultar disponibilidad · Ejemplo';
+   dialog.querySelectorAll('button').forEach(b=>b.onclick=()=>dialog.close());
+   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+   trigger.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+  }else{
   root.querySelector('button').onclick=()=>{dialog.querySelector('.stage').innerHTML=markup;dialog.showModal()};
   dialog.querySelector('button').onclick=()=>dialog.close();
+  }
   if(!this.handled){this.handled=true;root.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.display='none'},true)}
  }
 }
@@ -178,7 +199,7 @@ class Catalog extends HTMLElement{
    list.push({key,title,group,icon,desc,plans,lines:plans.map(p=>p.name+' · '+money(p[period])+suffix+' · '+p.benefits.find(t=>re.test(t))),cost:plans[0][period]===0?'Gratis':money(plans[0][period]),unit:plans[0][period]===0?'':suffix,where:'Desde '+plans[0].name});
   }
   const spaces=[
-   ['bienvenida','Anuncio de bienvenida',this.estimates?.bienvenida,'Ventana emergente al entrar a la web. El visitante puede cerrarla y seguir navegando.',['Imagen, título y mensaje breve','Botón opcional de WhatsApp','Fechas sujetas a programación y disponibilidad']],
+   ['bienvenida','Anuncio flotante al entrar',this.estimates?.bienvenida,'Anuncio de bienvenida en una ventana emergente sobre la página de inicio. El visitante puede cerrarla y seguir navegando.',['Imagen, título y mensaje breve','Botón opcional de WhatsApp','Fechas sujetas a programación y disponibilidad']],
    ['premio','Patrocinio de premios',this.estimates?.premio,'Tu negocio aporta un premio para una misión de Chabaquito.',['Nombre del patrocinador y enlace de contacto','Se acuerdan las condiciones, los cupos y la vigencia','El negocio cubre el costo de los premios']]
   ].map(([key,title,estimate,desc,lines])=>({key,title,estimate,quote:true,desc,lines,icon:'ad',group:'Espacios publicitarios',where:'Previa consulta',cost:'A cotizar',unit:''}));
   for(const item of spaces){
