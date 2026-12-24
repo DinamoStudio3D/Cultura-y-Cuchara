@@ -301,3 +301,22 @@ test('Notas privadas por contrato, sin duplicación al reintentar',async()=>{
  assert.equal(await send({...req,key:'../local'}),400);
  assert.equal(data.get('adAccounts/local').items,undefined);
 });
+test('El flotante cuenta solo anuncios habilitados y separa los clics del banner',async()=>{
+ const {send,data,process}=setup();
+ process.env.VERCEL_ENV='production';
+ const event={action:'event',id:'abc',placement:'welcome',kind:'view',visitor:'1'.repeat(32)};
+ const item={id:'abc',popupActive:true,popupTitle:'Ejemplo',popupWhatsapp:'https://wa.me/593000000000'};
+ data.set('settings/announcements',{active:false,items:[item]});
+ assert.equal(await send(event,false),204);
+ assert.equal(data.size,1);
+ data.set('settings/announcements',{active:true,items:[item]});
+ assert.equal(await send(event,false),204);
+ assert.equal(await send({...event,kind:'click'},false),204);
+ const daily=[...data.entries()].filter(([path])=>path.startsWith('welcomeDaily/')&&path.split('/').length===2);
+ assert.equal(daily.length,1);
+ assert.equal(daily[0][1].views,1);
+ assert.equal(daily[0][1].clicks,1);
+ assert.equal(daily[0][1].whatsapp,1);
+ assert.equal([...data.keys()].some(k=>k.startsWith('adDaily/')),false);
+ assert.equal(await send({action:'welcomeReport'},false),403);
+});
