@@ -6,6 +6,7 @@
 <title>Publicidad en portada | VisitaLoja</title>
 <meta name="description" content="Anuncia tu negocio en la portada de VisitaLoja. Consulta tarifas, mira un ejemplo y solicita disponibilidad.">
 <style>
+[hidden]{display:none!important}.grid>*{min-width:0}input,select{min-width:0}
 *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#102842;font:16px/1.5 system-ui,sans-serif}
 nav img{color:transparent}header,.ad{background:#081b34;color:white}nav,main{max-width:1110px;margin:auto;padding:0 24px}
 nav,.row,.total{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -40,9 +41,9 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <div class="tag">Publicidad en portada</div>
 <h1>Tu negocio, a la vista de quienes exploran Loja</h1>
 <p>Destaca tu marca entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio» en la página de inicio.</p>
-<p><a style="color:inherit;text-decoration:underline;font-weight:700" href="/planes.html#catalogo-bienvenida">¿Quieres aparecer al entrar a la web? Ver anuncio de bienvenida →</a></p><div class="grid"><div>
+<p><a id="example" style="color:inherit;text-decoration:underline;font-weight:700" href="/planes.html#catalogo-bienvenida">¿Quieres aparecer al entrar a la web? Ver anuncio de bienvenida →</a></p><div class="grid"><div>
 <section class="panel"><h2>Marca destacada</h2>
-<div><b class="price">$25</b> USD al mes</div>
+<div><b class="price">$25</b><span id="unit"> USD al mes</span></div>
 <ul><li>Imagen, título y mensaje de tu negocio.</li><li>Botón directo a tu WhatsApp o página web.</li><li>Presencia en celulares y computadoras.</li></ul>
 <small>El espacio puede compartirse con otros anunciantes. Los anuncios se alternan cada 8 segundos. Los visitantes pueden pausar la rotación.</small>
 </section>
@@ -51,12 +52,15 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 <img src="/images/dinamo-jipiro-expo.svg" width="960" height="640" alt="Trofeos de Amigos de Jipiro y Expo Tuning Cariamanga"></div></figure>
 </div>
 <form class="panel" id="request"><h2>Solicita tu espacio</h2><p>Te confirmaremos las fechas disponibles y los detalles de pago.</p>
+<label for="space">Espacio publicitario</label><select id="space"><option value="portada">Banner de portada</option><option value="bienvenida">Anuncio de bienvenida</option><option value="alianza">Marcas aliadas</option><option value="premio">Patrocinio de premios</option></select>
 <label for="company">Nombre del negocio</label><input id="company" required maxlength="80" pattern=".*\S.*" autocomplete="organization">
 <label for="person">Persona de contacto</label><input id="person" required maxlength="70" pattern=".*\S.*" autocomplete="name">
 <label for="mobile">Teléfono o WhatsApp</label><input id="mobile" type="tel" required maxlength="24" autocomplete="tel" placeholder="Ej. 09 1234 5678">
 <input id="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-<label for="months">Duración</label><select id="months"><option value="1">1 mes · $25</option><option value="2">2 meses · $50</option><option value="3">3 meses · $75</option></select>
-<label for="start">Inicio deseado (opcional)</label><input type="date" id="start">
+<label id="duration" for="months">Duración</label><select id="months"><option value="1">1 mes · $25</option><option value="2">2 meses · $50</option><option value="3">3 meses · $75</option></select>
+<label for="start">Inicio deseado</label><input type="date" id="start" required max="2098-12-31">
+<label for="end">Último día incluido</label><input type="date" id="end" required max="2099-12-31">
+<small>Las fechas quedan sujetas a confirmación. En los planes mensuales calculamos el último día según la duración.</small>
 <label for="details">¿Qué quieres promocionar? (opcional)</label><textarea id="details" rows="2" maxlength="350" placeholder="Por ejemplo, la apertura de mi cafetería"></textarea>
 <div class="total">Total estimado <output id="amount" for="months">$25 USD</output></div>
 <button id="send">Enviar solicitud</button>
@@ -68,28 +72,61 @@ small{margin-top:10px}#status{font-size:14px;margin-top:8px;overflow-wrap:anywhe
 const el=id=>document.getElementById(id);
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
 el('start').min=today();
-let monthly=2500;
+const slot=el('space'),start=el('start'),end=el('end'),months=el('months');
+slot.value=new URLSearchParams(location.search).get('espacio')||'portada';
+if(!slot.value)slot.value='portada';
 const price=cents=>'$'+(cents%100?(cents/100).toFixed(2):cents/100);
-const total=()=>price(monthly*Number(el('months').value))+' USD';
-el('months').onchange=()=>{el('amount').value=total()};
-let phone='';
+const prices={portada:2500};
+let phone='',total=null;
+const demoKey='vl-demo-requests-v1';
+function recalc(){
+ const prize=slot.value==='premio',banner=slot.value==='portada';
+ const rate=prices[slot.value];
+ if(prize)months.value='1';
+ months.hidden=el('duration').hidden=prize;
+ end.readOnly=!prize;end.min=start.value||today();
+ if(!prize){
+  end.value='';
+  if(start.value){
+   const a=new Date(start.value+'T00:00:00Z'),b=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+Number(months.value),1));
+   b.setUTCDate(Math.min(a.getUTCDate(),new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth()+1,0)).getUTCDate())-1);
+   end.value=b.toISOString().slice(0,10);
+  }
+ }
+ total=Number.isSafeInteger(rate)&&rate>0?rate*Number(months.value):null;
+ el('amount').value=total?price(total)+' USD':'A cotizar';
+ const title=slot.selectedOptions[0].text;
+ document.querySelector('main>.tag').textContent=title;
+ document.querySelector('main>p').textContent=({portada:'Tu anuncio aparece entre «¿Qué hacer hoy en Loja?» y «Publica tu negocio».',bienvenida:'Una ventana de bienvenida presenta tu promoción al entrar a la web.',alianza:'Tu logo aparece en la sección Marcas que impulsan Loja.',premio:'Ofrece un premio para una misión de Chabaquito. El negocio aporta el premio.'})[slot.value];
+ document.querySelector('section h2').textContent=title;
+ document.querySelector('.price').textContent=total?price(rate):'A cotizar';
+ el('unit').textContent=total?(prize?' USD por campaña':' USD al mes'):'';
+ for(const n of document.querySelectorAll('figure,section ul,section small'))n.hidden=!banner;
+ el('example').href='/planes.html#catalogo-'+slot.value;
+ el('example').textContent='Ver muestra de este espacio →';
+ for(const o of months.options)o.textContent=o.value+(o.value==='1'?' mes':' meses')+(total?' · '+price(rate*Number(o.value)):'');
+}
+slot.onchange=()=>{end.value='';recalc()};
+months.onchange=start.onchange=recalc;
+recalc();
 let requestKey='';
 const preview=!['visitaloja.com','www.visitaloja.com'].includes(location.hostname);
 const caption=preview?'Probar solicitud sin enviarla':'Enviar solicitud';
 el('send').textContent=caption;
-if(preview)el('hint').textContent='Vista previa. Usa datos ficticios. La prueba no guarda ni envía información.';
+if(preview)el('hint').textContent='Vista previa. Usa datos ficticios. La prueba queda solo en esta pestaña para revisarla en el panel.';
 el('request').oninput=()=>{requestKey='';el('status').replaceChildren()};
 el('request').onsubmit=async event=>{
  event.preventDefault();
  el('start').min=today();
  const form=event.target;
  if(el('send').disabled||!form.reportValidity())return;
+ recalc();if(!form.reportValidity())return;
  const mobile=el('mobile').value.replace(/[\s()-]/g,'');
  const status=el('status');
  if(!/^\+?\d{8,15}$/.test(mobile)){status.textContent='Revisa el teléfono de contacto.';el('mobile').focus();return}
  requestKey ||= crypto.randomUUID().replaceAll('-','');
  const body={action:'apply',key:requestKey,company:el('company').value.trim(),person:el('person').value.trim(),phone:mobile,
-  months:Number(el('months').value),start:el('start').value,details:el('details').value.trim(),total:monthly*Number(el('months').value),website:el('website').value};
+  months:Number(el('months').value),start:el('start').value,details:el('details').value.trim(),slot:slot.value,end:end.value,total,website:el('website').value};
  const inputs=Array.from(form.elements).filter(n=>n.matches('button,input,select,textarea'));
  const lock=state=>inputs.forEach(n=>n.disabled=state);
  lock(true);status.textContent='Revisando solicitud…';
@@ -99,7 +136,10 @@ el('request').onsubmit=async event=>{
    if(!response.ok)throw new Error(String(response.status));
    return response.json();
   })();
-  if(result.preview){status.textContent='Prueba correcta. No se ha enviado ni guardado la solicitud.';lock(false);return}
+  if(result.preview){const items=JSON.parse(sessionStorage.getItem(demoKey)||'[]');
+   if(!items.some(x=>x.key===body.key))sessionStorage.setItem(demoKey,JSON.stringify([{...body,status:'pending'},...items].slice(0,20)));
+   status.textContent='Prueba guardada solo en esta pestaña. ';
+   const link=document.createElement('a');link.href='/admin.html?module=reservas';link.textContent='Revisar en el panel →';status.append(link);lock(false);return}
   if(!result.code)throw new Error();
   status.textContent='Solicitud recibida · '+result.code+'. Te contactaremos para confirmar disponibilidad. No se ha realizado ningún cobro.';
   el('send').textContent='Solicitud recibida';
@@ -122,10 +162,11 @@ if(window.firebase&&firebase.firestore){
  firebase.firestore().collection('settings').doc('homeAdRate').get().then(doc=>{
   const cents=doc.data()?.cents;
   if(!Number.isInteger(cents)||cents<=0||cents>10000000)return;
-  monthly=cents;
-  document.querySelector('.price').textContent=price(cents);
-  for(const option of el('months').options)option.textContent=option.value+(option.value==='1'?' mes':' meses')+' · '+price(cents*Number(option.value));
-  el('months').onchange();
+  prices.portada=cents;recalc();
+ }).catch(()=>{});
+ firebase.firestore().collection('settings').doc('adSlotRates').get().then(doc=>{
+  for(const k of ['alianza','bienvenida','premio'])prices[k]=doc.data()?.[k];
+  recalc();
  }).catch(()=>{});
  firebase.firestore().collection('settings').doc('main').get().then(doc=>{
  const settings=doc.data()||{};
