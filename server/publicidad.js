@@ -60,6 +60,29 @@ async function record(req,b){
 }
 const requestsPerIp=new Map();
 const adSlots=['bienvenida','portada'];
+function limitSubmission(req){
+ const ip=digest(String(req.headers['x-real-ip']||req.socket?.remoteAddress||''));
+ const now=Date.now();
+ if(requestsPerIp.size>3000)requestsPerIp.clear();
+ let limit=requestsPerIp.get(ip);
+ if(!limit||limit.until<=now){limit={count:0,until:now+600000};requestsPerIp.set(ip,limit)}
+ check(++limit.count<=6,429);
+ return now;
+}
+async function proposeGift(req,b){
+ check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
+ check(clean(b.company,80)&&clean(b.person,70)&&clean(b.gift,140)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
+ check(Number.isInteger(b.quantity)&&b.quantity>=1&&b.quantity<=10000&&validDate(b.start)&&validDate(b.end)&&b.start>=day()&&b.end>=b.start);
+ check(typeof b.conditions==='string'&&b.conditions.length<=350&&b.consent===true);
+ if(process.env.VERCEL_ENV!=='production')return {preview:true};
+ limitSubmission(req);
+ const db=firestore(),ref=db.doc('giftProposals/'+b.key);
+ await db.runTransaction(async tx=>{
+  if((await tx.get(ref)).exists)return;
+  tx.create(ref,{company:b.company.trim(),person:b.person.trim(),phone:b.phone,gift:b.gift.trim(),quantity:b.quantity,start:b.start,end:b.end,conditions:b.conditions.trim(),received:Date.now(),status:'pending',consent:true});
+ });
+ return {code:b.key.slice(0,10).toUpperCase()};
+}
 async function submitRequest(req,b){
  const modern=b.slot!==undefined;
  check([1,2,3].includes(b.months));
@@ -72,12 +95,7 @@ async function submitRequest(req,b){
  check([1,2,3].includes(b.months)&&typeof b.details==='string'&&b.details.length<=350);
  check(b.start===''||(validDate(b.start)&&b.start>=day()&&b.start<'2099-01-01'));
  if(process.env.VERCEL_ENV!=='production')return {preview:true};
- const ip=digest(String(req.headers['x-real-ip']||req.socket?.remoteAddress||''));
- const now=Date.now();
- if(requestsPerIp.size>3000)requestsPerIp.clear();
- let limit=requestsPerIp.get(ip);
- if(!limit||limit.until<=now){limit={count:0,until:now+600000};requestsPerIp.set(ip,limit)}
- check(++limit.count<=6,429);
+ const now=limitSubmission(req);
  const db=firestore(),ref=db.doc('adRequests/'+b.key);
  await db.runTransaction(async tx=>{
   const existing=await tx.get(ref);
@@ -273,6 +291,23 @@ async function admin(req,b){
   const x=doc.data(),contact=b.kind==='request'?x.phone:b.kind==='advert'?x.contact:'';
   return {contact:contact||'',items:(history.data()?.items||[]).map(n=>({at:n.at,text:n.text}))};
  }
+ if(b.action==='giftList'||b.action==='giftReview'){
+  check(process.env.VERCEL_ENV==='production',403);
+  if(b.action==='giftList'){
+   const snapshot=await db.collection('giftProposals').get();
+   return {items:snapshot.docs.map(d=>({...d.data(),key:d.id})).sort((a,b)=>b.received-a.received)};
+  }
+  check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key));
+  const ref=db.doc('giftProposals/'+b.key);
+  await db.runTransaction(async tx=>{
+   const current=(await tx.get(ref)).data();
+   check(current&&current.status===b.previous,409);
+   const moves={pending:['talking','declined'],talking:['agreed','declined'],agreed:['closed'],declined:['pending'],closed:[]};
+   check(moves[current.status]?.includes(b.status)&&!(b.status==='agreed'&&current.end<day()),409);
+   tx.set(ref,{status:b.status,reviewedBy:u.uid,reviewedAt:Date.now()},{merge:true});
+  });
+  return {ok:true};
+ }
  if(b.action==='welcomeReport'){
   check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<=30*86400000);
   const docs=await db.collection('welcomeDaily').where('day','>=',b.from).where('day','<=',b.to).get();
@@ -434,6 +469,7 @@ module.exports=async(req,res)=>{
   check(req.headers['content-type']?.split(';')[0]==='application/json'&&JSON.stringify(req.body||{}).length<(req.body?.action==='transfer'?655000:1800));
   check(req.headers['sec-fetch-site']==='same-origin',403);
   if(['myAds','myAdReport','transfer'].includes(req.body?.action))return res.status(200).json(await advertiser(req,req.body));
+  if(req.body?.action==='proposeGift')return res.status(200).json(await proposeGift(req,req.body));
   if(req.body?.action==='apply')return res.status(200).json(await submitRequest(req,req.body));
   if(req.body?.action==='event'){
    if(process.env.VERCEL_ENV==='production')await record(req,req.body);
