@@ -70,9 +70,6 @@ const visuals={
  bienvenida:['Anuncio flotante al entrar','Al entrar al sitio · Ventana sobre la página de inicio.',
   '<div class="veil"><div class="pop"><header>VisitaLoja.com <b>×</b></header><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos personalizados de DINAMO"><div><em>Anuncio especial</em><h4>Trofeos personalizados</h4>Diseñados en Loja por DINAMO.<br><span>Consultar disponibilidad</span><footer>Continuar navegando</footer></div></div></div>',
   'El visitante puede consultar tu oferta o cerrar la ventana para seguir navegando.'],
- premio:['Patrocinio de premios','Propuesta visual · Al completar las misiones de Chabaquito.',
-  '<div class="award"><em>Misiones completadas</em><div class="steps">✓　✓　✓　✓　✓</div><div class="reward"><em>Patrocina tu negocio</em><h4>Un café de cortesía</h4>Presenta tu código en el local para disfrutar el premio.<br><span>Registrar y generar mi código</span><footer>Conocer al patrocinador ↗</footer></div></div>',
-  'Ejemplo ilustrativo sujeto a confirmación. Tu negocio aporta el premio y acuerda las condiciones.']
 };
 class PlacementSample extends HTMLElement{
  static get observedAttributes(){return ['space']}
@@ -92,18 +89,17 @@ class PlacementSample extends HTMLElement{
   .context{background:white;color:#20456d;margin:12px;border-radius:9px;padding:10px 14px;font-weight:800}
   h4{font-size:clamp(18px,5cqw,27px);line-height:1.11;margin:6px 0 9px;letter-spacing:-.035em}
   em{font:800 10px system-ui;text-transform:uppercase;letter-spacing:.09em;color:#17568c}
-  .banner,.award{background:#0a1d37;color:white}
+  .banner{background:#0a1d37;color:white}
   .banner{display:grid;grid-template-columns:1fr 45%;align-items:center;margin:12px;border-radius:12px;overflow:hidden}
-  .banner>div,.award{padding:18px}.banner em,.award>em{color:#ffca79}
+  .banner>div{padding:18px}.banner em{color:#ffca79}
   img{width:100%;display:block;object-fit:contain}
   .banner img,.pop img{background:#17141e;max-height:210px}
   span{display:inline-block;margin-top:12px;border-radius:9px;font-weight:800;background:#ffbf70;color:#09213e;padding:9px 12px;font-size:12px}
   .veil{padding:18px;background:linear-gradient(#041831ad,#041831c9),url('/assets/photos/responsive/atardecer-loja-640.webp') center/cover}
   .pop{max-width:315px;background:white;border-radius:16px;overflow:hidden;margin:auto;box-shadow:0 10px 26px #00153470}
   header{padding:9px 15px;font-weight:800}header b{font-size:20px}
-  .pop img{height:clamp(125px,35cqw,200px)}.pop>div,.reward{padding:15px}.pop span,.reward span{background:#104680;color:white}
+  .pop img{height:clamp(125px,35cqw,200px)}.pop>div{padding:15px}.pop span{background:#104680;color:white}
   footer{color:#254f76;margin-top:10px;font-weight:700}
-  .steps{font-weight:900;color:#ffcc77;padding:12px 0}.reward{background:white;color:#102847;border-radius:13px}
   dialog{margin:auto;border:none;padding:20px;background:white;color:#102847;border-radius:20px;width:min(720px,95vw);max-width:95vw;max-height:92dvh;overflow:auto}
   dialog::backdrop{background:#031326bf}
   dialog.floating{width:min(390px,94vw);padding:0;border-radius:18px;box-shadow:0 18px 70px #06182770}
@@ -112,7 +108,7 @@ class PlacementSample extends HTMLElement{
   .play:hover{background:#082e58}.floating header{background:#eef5fc}.floating header button{border:0;border-radius:50%;width:44px;font-size:20px}
   .floating footer button{width:100%;border-color:#aec5dc}
   
-  @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.award,.veil{padding:12px}}
+  @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.veil{padding:12px}}
   </style><div class="top"><strong>Así se vería tu anuncio</strong><button type="button" aria-haspopup="dialog">Ampliar ↗</button></div>
   <p>${place}</p><div class="stage">${markup}</div><p>${caption}</p>
   <dialog aria-label="${title}"><div class="top"><strong>${title}</strong><button type="button">Cerrar ×</button></div><p>${place}</p><div class="stage"></div><p>${caption}</p></dialog>`;
@@ -200,16 +196,14 @@ class Catalog extends HTMLElement{
   }
   const spaces=[
    ['bienvenida','Anuncio flotante al entrar',this.estimates?.bienvenida,'Anuncio de bienvenida en una ventana emergente sobre la página de inicio. El visitante puede cerrarla y seguir navegando.',['Imagen, título y mensaje breve','Botón opcional de WhatsApp','Fechas sujetas a programación y disponibilidad']],
-   ['premio','Patrocinio de premios',this.estimates?.premio,'Tu negocio aporta un premio para una misión de Chabaquito.',['Nombre del patrocinador y enlace de contacto','Se acuerdan las condiciones, los cupos y la vigencia','El negocio cubre el costo de los premios']]
   ].map(([key,title,estimate,desc,lines])=>({key,title,estimate,quote:true,desc,lines,icon:'ad',group:'Espacios publicitarios',where:'Previa consulta',cost:'A cotizar',unit:''}));
   for(const item of spaces){
    const cents=this.prices?.[item.key];
    if(Number.isSafeInteger(cents)&&cents>0){
-    item.cost=money(cents/100);item.unit=item.key==='premio'?' por campaña':' al mes';
+    item.cost=money(cents/100);item.unit=' al mes';
     item.estimate=null;item.where='Sujeto a disponibilidad';
    }
   }
-  list.unshift(...spaces.slice(1));
   list.unshift({key:'portada',title:'Anuncio en portada',group:'Espacios publicitarios',icon:'ad',where:'Contratación independiente',cost:money(this.rate),unit:Number.isFinite(this.rate)?' al mes':'',desc:'Promociona tu negocio en el inicio de VisitaLoja. El espacio se comparte con otras marcas.',lines:['Imagen, texto y enlace de contacto','Informe de vistas y clics en PDF','Si tienes Premium, confirma primero qué presencia en portada ya incluye tu plan.']});
   list.unshift(spaces[0]);
   const promoted=i=>['logo','productos','promocion','rutas','campanas'].includes(i.key);
@@ -246,7 +240,7 @@ class Catalog extends HTMLElement{
    };
    toggle(this.opened===item.key);
   }
-  const note=this.shadowRoot.querySelector('.note');note.replaceChildren();
+  const note=this.shadowRoot.querySelector('.note');note.replaceChildren();this.shadowRoot.querySelector('aside')?.remove();
   const link=make('a',this.admin?'Abrir catálogo público ↗':'Ver todos los planes y comparar →','primary');
   link.href=this.admin?'/planes.html#catalogo':'#planes';
   if(this.admin){link.target='_blank';link.rel='noopener'}
@@ -256,6 +250,15 @@ class Catalog extends HTMLElement{
    note.append(more);
   }
   note.append(link);
+  if(!this.category.value&&!this.search.value){
+   const aside=make('aside');
+   aside.style.cssText='margin-top:24px;border-top:1px solid #bfd0e2;padding-top:20px;color:#102847';
+   aside.append(make('h3','¿Quieres aportar un premio?'),make('p','Tu negocio puede ofrecer un consumo de cortesía sin pagar a VisitaLoja. Acordamos contigo la cantidad, la vigencia y las condiciones de canje.'));
+   const contact=make('a','Proponer una colaboración por correo ↗');
+   contact.href='mailto:contacto@visitaloja.com?subject='+encodeURIComponent('Colaboración voluntaria con premios')+'&body='+encodeURIComponent('Hola, me gustaría ofrecer un premio en VisitaLoja. Mi negocio es ');
+   contact.style.cssText='display:inline-block;margin-top:12px';
+   aside.append(contact);note.after(aside);
+  }
  }
  detail(entry,item,period){
   const box=make('div','','detail'),info=make('div');
