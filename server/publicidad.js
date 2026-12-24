@@ -46,7 +46,7 @@ async function record(req,b){
  });
 }
 const requestsPerIp=new Map();
-const adSlots=['bienvenida','portada','alianza','premio'];
+const adSlots=['bienvenida','portada','premio'];
 async function submitRequest(req,b){
  const modern=b.slot!==undefined;
  check([1,2,3].includes(b.months));
