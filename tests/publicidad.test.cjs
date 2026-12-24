@@ -288,3 +288,16 @@ test('Cortes de Loja, pago parcial y reservas sin valor',()=>{
  assert.equal(result.rows.length,2);assert.equal(result.sales.length,1);
  assert.equal(result.due.length,1);assert.equal(result.review.length,3);
 });
+test('Notas privadas por contrato, sin duplicación al reintentar',async()=>{
+ const {send,data,process}=setup();
+ data.set('adAccounts/local',{contact:'0990000000'});
+ const req={action:'clientNote',kind:'advert',key:'local',text:'Confirmar fecha',nonce:'a'.repeat(36)};
+ assert.equal(await send(req),403);
+ process.env.VERCEL_ENV='production';
+ assert.equal(await send(req,false),403);
+ assert.equal(await send(req),200);assert.equal(await send(req),200);
+ assert.equal(send.response.items.length,1);
+ assert.equal(await send({...req,action:'clientHistory'},false),403);
+ assert.equal(await send({...req,key:'../local'}),400);
+ assert.equal(data.get('adAccounts/local').items,undefined);
+});
