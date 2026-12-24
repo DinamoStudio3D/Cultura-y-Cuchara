@@ -237,6 +237,143 @@ async function publicPDF(db){
  pdf+=xref+'trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF';
  const a=document.createElement('a');a.download='VisitaLoja-catalogo.pdf';a.href=URL.createObjectURL(new Blob([Uint8Array.from(pdf,v=>v.charCodeAt(0))],{type:'application/pdf'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 }
+const giftDemo=!['www.visitaloja.com','visitaloja.com'].includes(location.hostname);
+const giftKey='vl-gift-proposals-v1';
+const localGifts=()=>JSON.parse(sessionStorage.getItem(giftKey)||'[]');
+const todayGift=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date());
+async function giftCall(body,token){
+ const headers={'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ const r=await fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(18000)});
+ if(!r.ok)throw Error(String(r.status));
+ return r.json();
+}
+class GiftProposals extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return;
+  const root=this.attachShadow({mode:'open'});
+  root.innerHTML=`<style>
+  :host([hidden]){display:none!important}:host{display:block;color:#102847;background:#f3f7fd;font:15px/1.5 system-ui;text-align:left;scroll-margin-top:90px}
+  *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+  main{padding:clamp(14px,3vw,28px)}h2,h3,p{margin:0 0 10px}h2{line-height:1.14}small{font-size:13px;color:#405473}
+  label{display:block;font-weight:700}button,input,textarea,select,a,summary{font:inherit;padding:10px 12px;border-radius:10px;color:#0b2850;background:white;border:1px solid #9aaec6;min-height:44px}
+  input,textarea{width:100%;display:block;margin-top:5px;font-weight:400}textarea{resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  .wide{grid-column:1/-1}button,summary,a{cursor:pointer;font-weight:700}
+  summary,.submit{background:#103f70;color:white;border:none}summary{width:fit-content}
+  .consent{display:flex;gap:10px;align-items:center;margin:14px 0;font-weight:500}
+  input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;margin:0}
+  .demo{padding:10px;background:#ffedcb;color:#673400;border-radius:10px}
+  [role=status]{font-weight:700;color:#184f86;margin:10px 0}
+  article{margin-top:14px;padding:16px;background:white;border:1px solid #cbdbe9;border-radius:15px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button:disabled{opacity:.6;cursor:wait}a{display:inline-block}
+  :focus-visible{outline:3px solid #cf6b06;outline-offset:3px}
+  @media(max-width:610px){.grid{grid-template-columns:1fr}button,select{max-width:100%}}
+  </style><main></main>`;
+  this.main=root.querySelector('main');
+  if(this.hasAttribute('internal'))this.manage();else this.propose();
+ }
+ propose(){
+  this.main.innerHTML=`<h2>¿Quieres aportar un premio?</h2>
+  <p>Tu negocio puede ofrecer consumos de cortesía sin pagar a VisitaLoja. Acordaremos contigo las condiciones antes de publicar la colaboración.</p>
+  <details><summary>Proponer una colaboración gratuita</summary>
+  <form><div class="grid">
+  <label>Negocio<input name="company" required maxlength="80" autocomplete="organization"></label>
+  <label>Persona de contacto<input name="person" required maxlength="70" autocomplete="name"></label>
+  <label>WhatsApp<input name="phone" required type="tel" autocomplete="tel" maxlength="24" placeholder="Ej. 09 1234 5678"></label>
+  <label>Cantidad de premios<input name="quantity" type="number" min="1" max="10000" value="1" required></label>
+  <label class="wide">¿Qué recibe cada persona?<input name="gift" maxlength="140" required placeholder="Ej. Un desayuno para dos personas"></label>
+  <label>Desde<input name="start" type="date" required></label><label>Hasta inclusive<input name="end" type="date" required></label>
+  <label class="wide">Condiciones de canje (opcional)<textarea name="conditions" rows="3" maxlength="350" placeholder="Horarios, sucursal y restricciones"></textarea></label></div>
+  <label class="consent"><input name="consent" type="checkbox" required>Autorizo a VisitaLoja a usar estos datos para gestionar la propuesta y contactarme.</label>
+  <div role="status"></div><button class="submit" type="submit"></button>
+  </form></details>`;
+  const form=this.main.querySelector('form'),button=form.querySelector('button'),status=form.querySelector('[role=status]'),fields=form.elements;
+  if(giftDemo)form.prepend(make('p','Prueba con datos ficticios. La propuesta quedará en esta pestaña.','demo'));
+  button.textContent=giftDemo?'Probar propuesta':'Enviar propuesta gratuita';
+  fields.start.min=fields.end.min=todayGift();
+  fields.start.onchange=()=>{fields.end.min=fields.start.value||todayGift()};
+  let key;
+  form.oninput=()=>{key='';status.textContent=''};
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   if(button.disabled)return;
+   const data=Object.fromEntries(new FormData(form));
+   data.phone=data.phone.replace(/[\s()-]/g,'');data.quantity=Number(data.quantity);data.consent=fields.consent.checked;
+   if(!/^\+?\d{8,15}$/.test(data.phone)||!data.gift.trim()||!data.person.trim()||!data.company.trim()){status.textContent='Revisa el nombre, el premio y el número de WhatsApp.';return}
+   if(data.start<todayGift()||data.end<data.start){status.textContent='Revisa las fechas.';return}
+   key||=crypto.randomUUID().replaceAll('-','');
+   const lock=v=>Array.from(fields).forEach(n=>n.disabled=v);
+   lock(true);status.textContent='Procesando…';
+   try{
+    if(giftDemo){
+     const items=localGifts();
+     if(!items.some(x=>x.key===key))sessionStorage.setItem(giftKey,JSON.stringify([{...data,key,status:'pending'},...items].slice(0,25)));
+     status.textContent='Muestra guardada en esta pestaña. ';
+     const link=make('a','Revisar en el panel →');link.href='/admin.html?module=cortesias';status.append(link);
+    }else{
+     const result=await giftCall({...data,key,action:'proposeGift'});
+     if(!result.code)throw Error();
+     status.textContent='Propuesta recibida · '+result.code+'. Te contactaremos antes de publicar el premio.';
+    }
+    button.hidden=true;
+   }catch(err){lock(false);status.textContent=err.message==='429'?'Espera unos minutos antes de reintentar.':'No pudimos confirmar la recepción. Reintenta sin modificar los datos.'}
+  };
+ }
+ manage(){
+  this.main.innerHTML=`<h2>Premios y cortesías</h2><p>Acuerdos voluntarios sin tarifa. Cambiar el estado no publica premios, genera códigos ni envía mensajes.</p>
+  <nav><select aria-label="Filtrar propuestas"></select><button>Actualizar</button></nav><div role="status"></div><div class="items"></div>`;
+  const labels={pending:'Pendiente',talking:'En conversación',agreed:'Acordada',declined:'Descartada',closed:'Finalizada'};
+  const moves={pending:{talking:'Iniciar seguimiento',declined:'Descartar'},talking:{agreed:'Confirmar acuerdo',declined:'Descartar'},declined:{pending:'Reabrir'},agreed:{closed:'Finalizar'},closed:{}};
+  const select=this.main.querySelector('select'),refresh=this.main.querySelector('button'),list=this.main.querySelector('.items'),status=this.main.querySelector('[role=status]');
+  select.add(new Option('Todas las propuestas',''));
+  for(const [k,v] of Object.entries(labels))select.add(new Option(v,k));
+  if(giftDemo)this.main.prepend(make('p','Simulación local · Datos de esta pestaña','demo'));
+  let items=[],busy=false;
+  const draw=()=>{
+   list.replaceChildren();
+   const visible=items.filter(x=>!select.value||x.status===select.value);
+   if(!visible.length)list.textContent='Sin propuestas en esta vista.';
+   for(const x of visible){
+    const card=make('article'),nav=make('nav');
+    card.append(make('small',labels[x.status]+' · '+x.key.slice(0,10).toUpperCase()),make('h3',x.company),make('p',x.quantity+' × '+x.gift),make('p',x.start+' → '+x.end),make('p',x.conditions||'Sin condiciones adicionales'),make('p',x.person+' · '+x.phone),nav);
+    if(!giftDemo){
+     const phone=reminderPhone(x.phone);
+     if(phone){
+      const link=make('a','Preparar WhatsApp');link.target='_blank';link.rel='noopener';link.href='https://wa.me/'+phone+'?text='+encodeURIComponent('Hola, '+x.person+'. Te escribimos desde VisitaLoja por la propuesta de '+x.company+'. ¿Podemos revisar las condiciones de la cortesía?');nav.append(link);
+     }
+    }
+    for(const [next,label] of Object.entries(moves[x.status]||{})){
+     const b=make('button',label);
+     if(next==='agreed'&&x.end<todayGift()){nav.append(make('small','Vigencia terminada'));continue}
+     b.onclick=()=>{if(!busy&&confirm('¿'+label+' · '+x.company+'?'))load(x,next)};nav.append(b);
+    }
+    list.append(card);
+   }
+  };
+  const load=async(x,next)=>{
+   if(busy)return;
+   busy=refresh.disabled=select.disabled=true;status.textContent='Consultando…';
+   try{
+    if(giftDemo){
+     items=localGifts();
+     if(x){const prev=items.find(v=>v.key===x.key);if(prev?.status!==x.status)throw Error();prev.status=next;sessionStorage.setItem(giftKey,JSON.stringify(items))}
+    }else{
+     const token=await this.token();
+     if(x)await giftCall({action:'giftReview',key:x.key,previous:x.status,status:next},token);
+     if(!this.isConnected)return;
+     items=(await giftCall({action:'giftList'},token)).items;
+    }
+    if(!this.isConnected)return;
+    status.textContent=items.filter(x=>x.status==='pending').length+' pendientes';draw();
+   }catch{items=[];list.replaceChildren();status.textContent='No se pudo verificar la lista. Pulsa Actualizar.'}
+   finally{busy=refresh.disabled=select.disabled=false}
+  };
+  select.onchange=draw;refresh.onclick=()=>load();load();
+ }
+}
+customElements.define('vl-gifts',GiftProposals);
 class Catalog extends HTMLElement{
  connectedCallback(){
   if(this.shadowRoot)return;
@@ -253,10 +390,19 @@ class Catalog extends HTMLElement{
   };
   this.search=root.querySelector('input');[this.category,this.billing]=root.querySelectorAll('select');
   for(const c of ['Espacios publicitarios','Presencia','Contenido','Fidelización','Visibilidad','Resultados',...(this.admin?['QR internos','En estudio']:[])])this.category.add(new Option(c,c));
+  if(!this.admin){
+   this.gifts=document.createElement('vl-gifts');
+   root.querySelector('section').append(this.gifts);
+  }
   this.stack=root.querySelector('.stack');this.status=root.querySelector('[role=status]');
   this.search.oninput=this.category.onchange=()=>{this.opened='';this.render()};
   this.billing.onchange=()=>{if(!this.admin)window.setBilling(this.billing.value);this.render()};
   this.readHash=()=>{if(this.admin||!location.hash.startsWith('#catalogo'))return;
+   if(location.hash==='#catalogo-cortesias'||location.hash==='#catalogo-premio'){
+    this.search.value=this.category.value='';this.render();
+    this.gifts.main.querySelector('details').open=true;
+    requestAnimationFrame(()=>this.gifts.scrollIntoView({block:'start'}));return;
+   }
    this.opened=location.hash.slice(10);this.more=!!this.opened;this.search.value='';this.category.value=this.opened==='publicidad'?'Espacios publicitarios':'';this.render();
    requestAnimationFrame(()=>{this.scrollIntoView({block:'start'});const item=this.stack.querySelector('.open');if(item&&item.getBoundingClientRect().top>innerHeight*0.55)item.scrollIntoView({block:'center'})});
   };
@@ -333,7 +479,7 @@ class Catalog extends HTMLElement{
    };
    toggle(this.opened===item.key);
   }
-  const note=this.shadowRoot.querySelector('.note');note.replaceChildren();this.shadowRoot.querySelector('aside')?.remove();
+  const note=this.shadowRoot.querySelector('.note');note.replaceChildren();
   const link=make('a',this.admin?'Abrir catálogo público ↗':'Ver todos los planes y comparar →','primary');
   link.href=this.admin?'/planes.html#catalogo':'#planes';
   if(this.admin){link.target='_blank';link.rel='noopener'}
@@ -343,15 +489,8 @@ class Catalog extends HTMLElement{
    note.append(more);
   }
   note.append(link);
-  if(!this.category.value&&!this.search.value){
-   const aside=make('aside');
-   aside.style.cssText='margin-top:24px;border-top:1px solid #bfd0e2;padding-top:20px;color:#102847';
-   aside.append(make('h3','¿Quieres aportar un premio?'),make('p','Tu negocio puede ofrecer un consumo de cortesía sin pagar a VisitaLoja. Acordamos contigo la cantidad, la vigencia y las condiciones de canje.'));
-   const contact=make('a','Proponer una colaboración por correo ↗');
-   contact.href='mailto:contacto@visitaloja.com?subject='+encodeURIComponent('Colaboración voluntaria con premios')+'&body='+encodeURIComponent('Hola, me gustaría ofrecer un premio en VisitaLoja. Mi negocio es ');
-   contact.style.cssText='display:inline-block;margin-top:12px';
-   aside.append(contact);note.after(aside);
-  }
+  if(this.gifts)this.gifts.hidden=!!(this.category.value||this.search.value);
+
  }
  detail(entry,item,period){
   const box=make('div','','detail'),info=make('div');
