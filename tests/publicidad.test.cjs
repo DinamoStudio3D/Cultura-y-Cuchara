@@ -254,3 +254,12 @@ test('Tarifa por campaña y precio de portada se validan en el servidor',async()
  assert.equal(await send({action:'review',key:banner.key,status:'draft'}),200);
  assert.equal(data.get('siteContent/customCampaigns').items[0].active,false);
 });
+test('Las alianzas institucionales no son espacios comerciales',async()=>{
+ const {send,process,data}=setup();
+ process.env.VERCEL_ENV='production';
+ const entry={slot:'alianza',start:'2098-03-01',end:'2098-03-31'};
+ assert.equal(await send({...lead,...entry,months:1,total:null},false),400);
+ assert.equal(await send({...entry,action:'bookSlot',client:'Ejemplo',key:'b'.repeat(36)}),400);
+ assert.equal(await send({action:'slotPrice',slot:'alianza',previous:null,amount:1500}),400);
+ assert.equal(data.size,0);
+});
