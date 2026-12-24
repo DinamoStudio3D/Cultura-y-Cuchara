@@ -28,6 +28,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   <p>Consulta las fechas antes de ofrecer un espacio. Horario de Loja, ambos días incluidos.</p>
   <div class="fields"><label>Desde<input type="date"></label><label>Hasta<input type="date"></label><button type="button">Actualizar</button></div>
   <small id="stamp"></small>
+  <details open id="inbox" style="max-height:360px;overflow:auto;margin-bottom:12px"><summary>Solicitudes de publicidad</summary><small>Las solicitudes se revisan independientemente del filtro de fechas. Los mensajes se envían manualmente.</small></details>
   <article id="control">
   <p id="mode"></p>
   <label>Espacio<select></select></label>
@@ -48,9 +49,70 @@ customElements.define('vl-agenda',class extends HTMLElement{
   const labels={bienvenida:'Anuncio de bienvenida',portada:'Banner de portada',alianza:'Marcas aliadas',premio:'Patrocinio de premios'};
   const area=root.querySelector('#control'),slot=area.querySelector('select'),price=area.querySelector('#price'),client=area.querySelector('#client'),msg=area.querySelector('[role=status]'),list=area.querySelector('.list');
   for(const [key,title] of Object.entries(labels))slot.add(new Option(title,key));
+  const inbox=root.querySelector('#inbox'),demoKey='vl-demo-requests-v1';
+  function readDemo(k){
+   try{return JSON.parse(sessionStorage.getItem(k)||'[]')}catch{return []}
+  }
+  function persistDemo(){
+   if(!demo)return;
+   try{
+    sessionStorage.setItem(demoKey,JSON.stringify(info.inbox||[]));
+    sessionStorage.setItem(demoKey+'-items',JSON.stringify(info.items));
+   }catch{}
+  }
+  const response=add(inbox,'p','');
+  response.setAttribute('role','status');
+  const rows=add(inbox,'div','');
+  function showInbox(){
+   rows.replaceChildren();
+   if(!info){rows.textContent='Solicitudes sin verificar.';return}
+   const pending=(info.inbox||[]).filter(x=>['pending','changes'].includes(x.status));
+   inbox.querySelector('summary').textContent='Solicitudes de publicidad · '+pending.length+' por resolver';
+   if(!info.inbox?.length){rows.textContent='Sin solicitudes.';return}
+   for(const x of [...pending,...info.inbox.filter(x=>!pending.includes(x))]){
+    const panel=add(rows,'article','');
+    add(panel,'b',x.company+' · '+labels[x.slot]);
+    add(panel,'small',x.start+' → '+x.end+' · '+(x.total?'$'+(x.total/100).toFixed(2):'A cotizar'));
+    add(panel,'p',x.person+' · '+x.phone);
+    if(x.details)add(panel,'p',x.details);
+    add(panel,'strong',({pending:'Pendiente',approved:'Aprobada',draft:'Borrador creado',changes:'Pendiente de ajustes',rejected:'Rechazada',cancelled:'Reserva cancelada'})[x.status]||x.status);
+    if(!pending.includes(x))continue;
+    const actions=add(panel,'div','','fields');
+    for(const [status,label] of [['approved','Aprobar y reservar'],['changes','Pedir cambios'],['rejected','Rechazar']]){
+     if(status===x.status)continue;
+     const btn=add(actions,'button',label);
+     btn.disabled=busy||reload.disabled;
+     btn.onclick=async()=>{
+      if(busy||reload.disabled)return;
+      const approve=status==='approved';
+      if(approve&&x.start<fmt(Date.now()).slice(0,10)){response.textContent='El inicio ya pasó. Solicita nuevas fechas.';return}
+      if(approve&&demo&&((x.slot==='bienvenida'&&(!queue||queue.items.some(c=>c.popupActive&&!(c.popupEndsAt&&Date.parse(c.popupEndsAt)<=Date.parse(x.start+'T00:00:00-05:00'))&&!(c.popupStartsAt&&Date.parse(c.popupStartsAt)>=Date.parse(x.end+'T00:00:00-05:00')+86400000))))||info.items.some(c=>c.slot===x.slot&&c.start<=x.end&&c.end>=x.start&&(x.slot==='bienvenida'||c.client.toLowerCase()===x.company.toLowerCase())))){response.textContent='Fechas ocupadas o sin verificar.';return}
+      if(!confirm((demo?'Simulación · ':'')+label+' · '+x.company+' ('+x.start+' → '+x.end+'). '+(approve&&!x.total?'Confirma que acordaste el valor con el negocio. ':'')+'No se enviarán mensajes ni se realizarán cobros.'))return;
+      busy=true;reload.disabled=true;bookings();response.textContent='Guardando…';
+      try{
+       const result=await request({action:'decideSlot',id:x.key,status});
+       if(!root.host.isConnected)return;
+       x.status=status;
+       if(approve){
+        info.items.push(demo?{key:'req-'+x.key,client:x.company,slot:x.slot,start:x.start,end:x.end}:result.entry);
+        from.value=x.start;to.value=x.end;
+       }
+       persistDemo();
+       response.textContent=approve?'Reserva creada. Programa el anuncio por separado.':status==='changes'?'Contacta al cliente para que envíe la solicitud corregida.':'Solicitud rechazada.';
+      }catch(e){response.textContent=e.message;info=null}
+      finally{busy=false;reload.disabled=false;draw()}
+     };
+    }
+    if(x.status==='changes'&&!demo){
+     const link=add(panel,'a','Preparar mensaje de WhatsApp');
+     link.href='https://wa.me/'+x.phone.replace(/^0/,'593').replace(/^\+/,'')+'?text='+encodeURIComponent('Hola, '+x.person+'. Necesitamos ajustar tu solicitud de '+labels[x.slot]+'. Puedes reenviarla en '+location.origin+'/publicidad.html?espacio='+x.slot+'#request');
+     link.style.color='#104680';link.target='_blank';link.rel='noopener';
+    }
+   }
+  }
   let info=null,busy=false;
   const request=async body=>{
-   if(demo)return info||{items:[],prices:{portada:2500}};
+   if(demo)return info||{items:readDemo(demoKey+'-items'),inbox:readDemo(demoKey),prices:{portada:2500}};
    const res=await fetch('/api/chabaquito-ranking?action=publicidad',{method:'POST',headers:{Authorization:'Bearer '+await this.token(),'Content-Type':'application/json'},body:JSON.stringify(body)});
    if(!res.ok)throw new Error(res.status===409?'Hay un conflicto de fechas, reserva o tarifa. Actualiza y revisa los datos.':'No se pudo confirmar la operación. Actualiza antes de volver a intentar.');
    return res.json();
@@ -63,6 +125,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
   }
   slot.onchange=priceView;
   function bookings(){
+   showInbox();
    list.replaceChildren();
    for(const el of area.querySelectorAll('input,select,button'))el.disabled=!info||busy||reload.disabled;
    if(from.value>to.value||!from.value||!to.value){list.textContent='Fechas inválidas';return}
@@ -100,7 +163,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
    busy=true;reload.disabled=true;bookings();msg.textContent='Guardando…';
    try{
     await request(body);
-    if(!this.isConnected)return;
+    if(!root.host.isConnected)return;
     if(body.action==='bookSlot'){info.items.push(body);client.value=''}
     if(body.action==='cancelSlot')info.items=info.items.filter(x=>x.key!==body.key);
     if(body.action==='slotPrice'){
@@ -109,6 +172,11 @@ customElements.define('vl-agenda',class extends HTMLElement{
       this.catalog.rate=info.prices.portada/100;this.catalog.prices=info.prices;this.catalog.render();
      }
     }
+    if(body.action==='cancelSlot'){
+     const lead=info.inbox?.find(x=>'req-'+x.key===body.key);
+     if(lead)lead.status='cancelled';
+    }
+    persistDemo();
     msg.textContent=demo?'Simulación realizada. No se guardaron cambios reales.':body.action==='slotPrice'?'Tarifa actualizada.':'Agenda actualizada.';
    }catch(e){msg.textContent=e.message;info=null}
    finally{busy=false;reload.disabled=false;draw()}
@@ -170,7 +238,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
     if(value===null){const old=await get('settings','main');return old?api.normalizeQueue({active:true,items:[old]}):null}
     return Array.isArray(value.items)?api.normalizeQueue(value):null
    })(),get('siteContent','customCampaigns'),request({action:'bookingInfo'})]);
-   if(!this.isConnected)return;
+   if(!root.host.isConnected)return;
    info=r.value||null;priceView();msg.textContent='';
    queue=q.value;ads=Array.isArray(c.value?.items)?c.value:null;
    reload.disabled=false;stamp.textContent='Última consulta · '+fmt(Date.now());draw();
