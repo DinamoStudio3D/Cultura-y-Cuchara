@@ -1,5 +1,5 @@
 // Single-page A4 report, built locally. Only the selected campaign's figures are exported.
-window.downloadAdReport=async({title,range,rows,sample,id})=>{
+window.downloadAdReport=async({title,range,rows,sample,id,welcome=false})=>{
  const logo=await new Promise(resolve=>{
   const img=new Image();img.crossOrigin='anonymous';
   const timeout=setTimeout(()=>resolve(null),3500);
@@ -28,7 +28,7 @@ window.downloadAdReport=async({title,range,rows,sample,id})=>{
  const sums=[1,2,3,4].map(i=>rows.reduce((n,r)=>n+r[i],0));
  rect(0,0,595,104,ink);rect(0,104,595,4,gold);
  if(logo)stream+='q 64 0 0 64 38 758 cm /Logo Do Q\n';
- text(logo?118:38,43,13,'VISITA LOJA   /   PUBLICIDAD EN PORTADA',gold,true);
+ text(logo?118:38,43,13,welcome?'VISITA LOJA   /   ANUNCIO FLOTANTE':'VISITA LOJA   /   PUBLICIDAD EN PORTADA',gold,true);
  text(logo?118:38,76,23,sample?'EJEMPLO · DATOS FICTICIOS':'Informe de rendimiento',white,true);
  const heading=String(title).slice(0,90);
  const lines=heading.match(/.{1,30}(?:\s+|$)|.{1,30}/g)||[];
