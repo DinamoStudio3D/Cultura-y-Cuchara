@@ -63,19 +63,76 @@ const offers=[
 const money=v=>Number.isFinite(v)&&v>=0?'$'+v.toFixed(2).replace(/\.00$/,''):'Consultar';
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const make=(tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e};
+const visuals={
+ portada:['Banner de portada','Inicio · Entre las recomendaciones y «Publica tu negocio».',
+  '<div class="context">¿Qué hacer hoy en Loja?</div><div class="banner"><div><em>DINAMO · Marca destacada</em><h4>Trofeos personalizados</h4>Hechos en Loja para tu evento.<br><span>Cotizar por WhatsApp →</span></div><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos de DINAMO"></div><div class="context">Publica tu negocio</div>',
+  'Tu anuncio comparte este espacio con otras marcas en rotación.'],
+ bienvenida:['Anuncio de bienvenida','Al entrar al sitio · Ventana sobre la página de inicio.',
+  '<div class="veil"><div class="pop"><header>VisitaLoja.com <b>×</b></header><img src="/images/dinamo-jipiro-expo.svg" alt="Trofeos personalizados de DINAMO"><div><em>Anuncio especial</em><h4>Trofeos personalizados</h4>Diseñados en Loja por DINAMO.<br><span>Consultar disponibilidad</span><footer>Continuar navegando</footer></div></div></div>',
+  'El visitante puede consultar tu oferta o cerrar la ventana para seguir navegando.'],
+ alianza:['Marcas aliadas','Inicio · Sección «Marcas que impulsan Loja».',
+  '<div class="partners"><h4>Marcas que impulsan Loja</h4><div class="logos"><div><img src="/banco-de-loja.png" alt="">Banco de Loja</div><div><img src="/ile.png" alt="">Grupo ILE</div><div><img src="/netplus.png" alt="">Nettplus</div><div class="example">Tu logo aquí</div></div></div>',
+  'La tarjeta resaltada indica dónde se verían tu logo y tu nombre. El orden puede variar.'],
+ premio:['Patrocinio de premios','Propuesta visual · Al completar las misiones de Chabaquito.',
+  '<div class="award"><em>Misiones completadas</em><div class="steps">✓　✓　✓　✓　✓</div><div class="reward"><em>Patrocina tu negocio</em><h4>Un café de cortesía</h4>Presenta tu código en el local para disfrutar el premio.<br><span>Registrar y generar mi código</span><footer>Conocer al patrocinador ↗</footer></div></div>',
+  'Ejemplo ilustrativo sujeto a confirmación. Tu negocio aporta el premio y acuerda las condiciones.']
+};
+class PlacementSample extends HTMLElement{
+ static get observedAttributes(){return ['space']}
+ connectedCallback(){this.render()}
+ attributeChangedCallback(){if(this.isConnected)this.render()}
+ render(){
+  const root=this.shadowRoot||this.attachShadow({mode:'open'});
+  const [title,place,markup,caption]=visuals[this.getAttribute('space')]||visuals.portada;
+  root.innerHTML=`<style>
+  :host{display:block;min-width:0;color:#102847;text-align:left;font:15px/1.45 system-ui,sans-serif}
+  *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+  .top,header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  button{background:#fff;color:#103f73;border:1px solid #9cb5ca;font:bold 13px system-ui;padding:9px 12px;border-radius:12px;min-height:44px;cursor:pointer;flex:none}
+  button:hover{background:#ecf5ff}button:focus-visible{outline:3px solid #bd5600}
+  p{font-size:14px;color:#374e68;margin:7px 0 12px}
+  .stage{container-type:inline-size;border:1px solid #c4d5e6;border-radius:16px;overflow:hidden;background:#eaf1f9;font-size:13px}
+  .context{background:white;color:#20456d;margin:12px;border-radius:9px;padding:10px 14px;font-weight:800}
+  h4{font-size:clamp(18px,5cqw,27px);line-height:1.11;margin:6px 0 9px;letter-spacing:-.035em}
+  em{font:800 10px system-ui;text-transform:uppercase;letter-spacing:.09em;color:#17568c}
+  .banner,.partners,.award{background:#0a1d37;color:white}
+  .banner{display:grid;grid-template-columns:1fr 45%;align-items:center;margin:12px;border-radius:12px;overflow:hidden}
+  .banner>div,.partners,.award{padding:18px}.banner em,.award>em{color:#ffca79}
+  img{width:100%;display:block;object-fit:contain}
+  .banner img,.pop img{background:#17141e;max-height:210px}
+  span{display:inline-block;margin-top:12px;border-radius:9px;font-weight:800;background:#ffbf70;color:#09213e;padding:9px 12px;font-size:12px}
+  .veil{padding:18px;background:linear-gradient(#041831ad,#041831c9),url('/assets/photos/responsive/atardecer-loja-640.webp') center/cover}
+  .pop{max-width:315px;background:white;border-radius:16px;overflow:hidden;margin:auto;box-shadow:0 10px 26px #00153470}
+  header{padding:9px 15px;font-weight:800}header b{font-size:20px}
+  .pop img{height:clamp(125px,35cqw,200px)}.pop>div,.reward{padding:15px}.pop span,.reward span{background:#104680;color:white}
+  footer{color:#254f76;margin-top:10px;font-weight:700}
+  .logos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .logos div{border-radius:12px;display:grid;align-content:center;text-align:center;background:white;color:#123458;font-weight:800;padding:10px;min-height:95px}
+  .logos img{height:48px;margin-bottom:6px}.logos .example{border:2px dashed #cc7613;background:#fff0d6;color:#633200}
+  .steps{font-weight:900;color:#ffcc77;padding:12px 0}.reward{background:white;color:#102847;border-radius:13px}
+  dialog{margin:auto;border:none;padding:20px;background:white;color:#102847;border-radius:20px;width:min(720px,95vw);max-width:95vw;max-height:92dvh;overflow:auto}
+  dialog::backdrop{background:#031326cb}
+  @container(max-width:470px){.banner{grid-template-columns:1fr}.banner img{grid-row:1;height:150px}.banner>div{padding:14px}.partners,.award,.veil{padding:12px}}
+  @container(min-width:570px){.logos{grid-template-columns:repeat(4,1fr)}}
+  </style><div class="top"><strong>Así se vería tu anuncio</strong><button type="button" aria-haspopup="dialog">Ampliar ↗</button></div>
+  <p>${place}</p><div class="stage">${markup}</div><p>${caption}</p>
+  <dialog aria-label="${title}"><div class="top"><strong>${title}</strong><button type="button">Cerrar ×</button></div><p>${place}</p><div class="stage"></div><p>${caption}</p></dialog>`;
+  const dialog=root.querySelector('dialog');
+  root.querySelector('button').onclick=()=>{dialog.querySelector('.stage').innerHTML=markup;dialog.showModal()};
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  if(!this.handled){this.handled=true;root.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.display='none'},true)}
+ }
+}
+customElements.define('vl-placement',PlacementSample);
 const sample=(key,title)=>{
+ if(visuals[key]){const v=document.createElement('vl-placement');v.setAttribute('space',key);return v}
  const box=make('div','','preview');
  const img=(url,cls='')=>{const e=make('img','',cls);e.alt='';e.loading='lazy';e.src=url;box.append(e)};
- if(key==='portada')img('/images/dinamo-jipiro-expo.svg','trophy');
- else if(['bienvenida','premio','galeria','productos','menu','promocion'].includes(key))img('/assets/photos/repe-lojano.webp');
+ if(['galeria','productos','menu','promocion'].includes(key))img('/assets/photos/repe-lojano.webp');
  else if(['ficha','logo','produccion','video','rutas','campanas'].includes(key))img('/assets/photos/responsive/centro-loja-torre-reloj-640.webp');
- box.append(make('small',key==='portada'?'DINAMO · MARCA DESTACADA':'MUESTRA ILUSTRATIVA'));
+ box.append(make('small','MUESTRA ILUSTRATIVA'));
  const line=(left,right)=>{const r=make('div','','line');r.append(make('span',left),make('b',right));box.append(r)};
- if(key==='portada')box.append(make('h3','Trofeos personalizados'),make('p','Hechos en Loja para tu evento. Enviamos a todo Ecuador.'));
- else if(key==='bienvenida'){line('Anuncio especial','×');box.append(make('h3','Dos cafés por el precio de uno'),make('p','Este viernes en Café del Centro'));line('Consultar por WhatsApp','↗')}
- else if(key==='alianza'){box.append(make('h3','Marcas que impulsan Loja'));line('Tu marca','Loja · Ecuador')}
- else if(key==='premio'){box.append(make('h3','Ruta del café'));line('Premio de Café del Centro','1 café')}
- else if(key==='fidelidad'||key==='pasaporte'){
+ if(key==='fidelidad'||key==='pasaporte'){
   box.append(make('h3',key==='fidelidad'?'Café del Centro':'Mi pasaporte'));
   const row=make('div','','stamps');for(let i=0;i<5;i++)row.append(make('span',i<3?'✓':String(i+1)));
   box.append(row,make('p',key==='fidelidad'?'Ejemplo de premio al quinto sello: un café.':'3 de 5 paradas visitadas'));
