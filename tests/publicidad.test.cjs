@@ -320,3 +320,24 @@ test('El flotante cuenta solo anuncios habilitados y separa los clics del banner
  assert.equal([...data.keys()].some(k=>k.startsWith('adDaily/')),false);
  assert.equal(await send({action:'welcomeReport'},false),403);
 });
+test('Cortesías gratuitas privadas, con revisión manual sin generar reservas ni cobros',async()=>{
+ const {send,data,process}=setup();
+ const gift={action:'proposeGift',key:'d'.repeat(32),company:'Local',person:'Ejemplo',phone:'0991234567',gift:'Café',quantity:5,conditions:'De lunes a jueves',start:'2098-02-01',end:'2098-02-05',consent:true,amount:2000,status:'agreed'};
+ assert.equal(await send(gift,false),200);assert.equal(data.size,0);
+ process.env.VERCEL_ENV='production';
+ for(const bad of [{quantity:-1},{consent:false},{end:'2097-12-01'}])assert.equal(await send({...gift,...bad},false),400);
+ for(let i=0;i<2;i++)assert.equal(await send(gift,false),200);
+ assert.equal(data.size,1);
+ assert.equal(await send({action:'giftList'},false),403);
+ assert.equal(await send({action:'giftList'}),200);
+ assert.equal(send.response.items.length,1);
+ assert.equal(send.response.items[0].amount,undefined);assert.equal(send.response.items[0].status,'pending');
+ const next={action:'giftReview',key:gift.key,previous:'pending',status:'talking'};
+ assert.equal(await send(next,false),403);
+ assert.equal(await send({...next,status:'agreed'}),409);
+ assert.equal(await send(next),200);assert.equal(await send(next),409);
+ assert.equal(await send({...next,previous:'talking',status:'agreed'}),200);
+ assert.equal(data.size,1);
+ assert.equal(await send({action:'commercialOverview'}),200);
+ assert.equal(send.response.sales.length,0);
+});
