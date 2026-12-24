@@ -204,11 +204,11 @@ test('Reservas privadas, exclusividad, cancelación y rotación',async()=>{
 test('Tarifas sin sobrescrituras simultáneas ni datos privados',async()=>{
  const {send,data,process}=setup();
  process.env.VERCEL_ENV='production';
- const rate={action:'slotPrice',slot:'premio',amount:1000,previous:null,client:'Privado'};
+ const rate={action:'slotPrice',slot:'bienvenida',amount:1000,previous:null,client:'Privado'};
  assert.equal(await send(rate,false),403);
  assert.equal(await send(rate),200);
  assert.equal(await send({...rate,amount:2000}),409);
- assert.equal(JSON.stringify(data.get('settings/adSlotRates')),'{"premio":1000}');
+ assert.equal(JSON.stringify(data.get('settings/adSlotRates')),'{"bienvenida":1000}');
  assert.equal(await send({...rate,amount:null,previous:1000}),200);
  assert.equal(await send({...rate,slot:'portada',previous:2500,amount:null}),400);
  assert.equal(await send({...rate,slot:'portada',previous:2500}),200);
@@ -237,13 +237,16 @@ test('Aprobar una solicitud crea una sola reserva y respeta la agenda de bienven
  assert.equal(await send({...approve,id:b.key,status:'rejected'}),200);
  assert.equal(await send({...approve,id:b.key}),409);
 });
-test('Tarifa por campaña y precio de portada se validan en el servidor',async()=>{
+test('Tarifas de bienvenida y portada se validan en el servidor',async()=>{
  const {send,data,process}=setup();
  process.env.VERCEL_ENV='production';
  data.set('settings/adSlotRates',{premio:2000});
  const prize={...lead,key:'3'.repeat(32),slot:'premio',months:1,start:'2098-03-01',end:'2098-03-15',total:2000};
- assert.equal(await send({...prize,total:null}),409);
- assert.equal(await send(prize,false),200);
+ assert.equal(await send({...prize,total:null}),400);
+ assert.equal(await send(prize,false),400);
+ assert.equal(await send({...prize,action:'bookSlot',key:'e'.repeat(36),client:'Local'}),400);
+ assert.equal(await send({action:'slotPrice',slot:'premio',previous:2000,amount:1000}),400);
+ assert.equal(await send({...prize,slot:'bienvenida',total:null,end:'2098-03-31'}),200);
  const banner={...prize,key:'4'.repeat(32),slot:'portada',months:2,end:'2098-04-30',total:5000};
  assert.equal(await send(banner,false),200);
  assert.equal(await send({action:'decideSlot',status:'approved',id:banner.key}),200);
