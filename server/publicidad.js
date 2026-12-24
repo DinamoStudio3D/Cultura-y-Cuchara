@@ -46,7 +46,14 @@ async function record(req,b){
  });
 }
 const requestsPerIp=new Map();
+const adSlots=['bienvenida','portada','alianza','premio'];
 async function submitRequest(req,b){
+ const modern=b.slot!==undefined;
+ check([1,2,3].includes(b.months));
+ if(modern){
+  check(adSlots.includes(b.slot)&&validDate(b.start)&&validDate(b.end)&&b.end>=b.start);
+  check(b.slot==='premio'?b.months===1:b.end===period(b.start,b.months).end);
+ }
  check(typeof b.key==='string'&&/^[a-f0-9]{32}$/.test(b.key)&&!b.website);
  check(clean(b.company,80)&&clean(b.person,70)&&typeof b.phone==='string'&&/^\+?[0-9]{8,15}$/.test(b.phone));
  check([1,2,3].includes(b.months)&&typeof b.details==='string'&&b.details.length<=350);
@@ -62,10 +69,13 @@ async function submitRequest(req,b){
  await db.runTransaction(async tx=>{
   const existing=await tx.get(ref);
   if(existing.exists)return;
-  const rate=(await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500;
-  check(cents(rate)&&b.total===rate*b.months,409);
+  const rate=!modern||b.slot==='portada'?(await tx.get(db.doc('settings/homeAdRate'))).data()?.cents??2500:
+   (await tx.get(db.doc('settings/adSlotRates'))).data()?.[b.slot]??null;
+  const total=rate===null?null:rate*b.months;
+  check((rate===null||cents(rate))&&b.total===total,409);
   tx.create(ref,{company:b.company.trim(),person:b.person.trim(),phone:b.phone,months:b.months,
-   start:b.start,details:b.details.trim(),total:rate*b.months,status:'pending',received:now});
+   ...(modern?{flow:'slots',slot:b.slot,end:b.end}:{}),
+   start:b.start,details:b.details.trim(),total,status:'pending',received:now});
  });
  return {code:b.key.slice(0,10).toUpperCase()};
 }
@@ -81,7 +91,7 @@ async function review(db,b,user){
  const ref=db.doc('adRequests/'+b.key),catalog=db.doc('siteContent/customCampaigns');
  return db.runTransaction(async tx=>{
   const lead=(await tx.get(ref)).data();
-  check(lead&&lead.status===(b.status==='draft'?'approved':'pending'),409);
+  check(lead&&(lead.flow!=='slots'||(lead.slot==='portada'&&b.status==='draft'))&&lead.status===(b.status==='draft'?'approved':'pending'),409);
   const patch={status:b.status,reviewedBy:user.uid,reviewedAt:Date.now()};
   let items;
   if(b.status==='draft'){
@@ -254,12 +264,12 @@ async function admin(req,b){
    accounts.get(),payments.where('date','>=',year+'-01-01').where('date','<=',year+'-12-31').get(),rate.get(),db.collection('adRequests').get(),bankInfo(db).get(),db.collection('adTransfers').where('status','==','pending').get()
   ]);
   const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
-  return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
+  return {bank:process.env.VERCEL_ENV==='production'?bank.data()||null:null,pending:process.env.VERCEL_ENV==='production'?rows(pending):[],requests:rows(requests).filter(x=>x.flow!=='slots'||(x.slot==='portada'&&['approved','draft'].includes(x.status))).sort((a,b)=>b.received-a.received),stats:rows(stats),clients:rows(clients),payments:rows(receipts),rate:price.data()?.cents||2500};
  }
  check(process.env.VERCEL_ENV==='production',403);
  // La agenda privada nunca se escribe en settings (lectura pública).
- const slots=['bienvenida','portada','alianza','premio'];
- if(['bookingInfo','bookSlot','cancelSlot','slotPrice'].includes(b.action)){
+ const slots=adSlots;
+ if(['bookingInfo','decideSlot','bookSlot','cancelSlot','slotPrice'].includes(b.action)){
   const ledger=db.doc('adBookings/calendar'),prices=db.doc('settings/adSlotRates');
   if(b.action==='slotPrice'){
    check(slots.includes(b.slot)&&(cents(b.amount)||(b.slot!=='portada'&&b.amount===null)));
@@ -273,15 +283,30 @@ async function admin(req,b){
   }
   if(b.action==='bookingInfo'){
    const [calendar,publicRates,banner]=await Promise.all([ledger.get(),prices.get(),rate.get()]);
-   return {items:(calendar.data()?.items||[]).filter(x=>x.end>=day()),prices:{...publicRates.data(),portada:banner.data()?.cents??2500}};
+   const inbox=await db.collection('adRequests').where('flow','==','slots').get();
+   return {inbox:inbox.docs.map(d=>({...d.data(),key:d.id})).sort((a,b)=>b.received-a.received),items:(calendar.data()?.items||[]).filter(x=>x.end>=day()),prices:{...publicRates.data(),portada:banner.data()?.cents??2500}};
   }
-  check(typeof b.key==='string'&&/^[a-f0-9-]{36}$/.test(b.key));
+  const decide=b.action==='decideSlot';
+  if(decide){
+   check(typeof b.id==='string'&&/^[a-f0-9]{32}$/.test(b.id)&&['approved','changes','rejected'].includes(b.status));
+   b={action:b.action,id:b.id,status:b.status,key:'req-'+b.id};
+  }else check(typeof b.key==='string'&&/^(?:req-[a-f0-9]{32}|[a-f0-9-]{36})$/.test(b.key));
   return db.runTransaction(async tx=>{
+   const update={status:b.status,reviewedBy:u.uid,reviewedAt:Date.now()};
+   let ref;
+   if(decide){
+    ref=db.doc('adRequests/'+b.id);
+    const lead=(await tx.get(ref)).data();
+    check(lead?.flow==='slots'&&['pending','changes'].includes(lead.status)&&lead.status!==b.status,409);
+    if(b.status!=='approved'){tx.set(ref,update,{merge:true});return {}}
+    b={...b,client:lead.company,slot:lead.slot,start:lead.start,end:lead.end};
+   }
    const items=((await tx.get(ledger)).data()?.items||[]).filter(x=>x.end>=day());
    const found=items.find(x=>x.key===b.key);
    const record=db.doc('adBookingHistory/'+b.key);
    if(b.action==='cancelSlot'){
     check(found,409);
+    if(b.key.startsWith('req-'))tx.set(db.doc('adRequests/'+b.key.slice(4)),{status:'cancelled',cancelledAt:Date.now()},{merge:true});
     tx.set(record,{...found,cancelledBy:u.uid,cancelledAt:Date.now()});
     tx.set(ledger,{items:items.filter(x=>x.key!==b.key)});
     return {};
@@ -296,8 +321,9 @@ async function admin(req,b){
     check(Array.isArray(list)&&list.every(x=>!x.popupActive||(x.popupEndsAt&&Date.parse(x.popupEndsAt)<=from)||(x.popupStartsAt&&Date.parse(x.popupStartsAt)>=until)),409);
    }
    const entry={key:b.key,slot:b.slot,client:b.client.trim(),start:b.start,end:b.end,createdBy:u.uid,createdAt:Date.now()};
+   if(decide)tx.set(ref,update,{merge:true});
    tx.set(record,entry);tx.set(ledger,{items:[...items,entry]});
-   return {};
+   return {entry};
   });
  }
  if(b.action==='bank'){
