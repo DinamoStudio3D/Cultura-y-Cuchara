@@ -240,6 +240,26 @@ async function admin(req,b){
  }
  const accounts=db.collection('adAccounts'), payments=db.collection('adPayments');
  const rate=db.doc('settings/homeAdRate');
+ if(['clientHistory','clientNote'].includes(b.action)){
+  check(['plan','advert','request'].includes(b.kind)&&typeof b.key==='string'&&/^[A-Za-z0-9_-]{1,140}$/.test(b.key));
+  const path={plan:'locales',advert:'adAccounts',request:'adRequests'}[b.kind];
+  const customer=db.doc(path+'/'+b.key),notes=db.doc('commercialNotes/'+b.kind+'_'+b.key);
+  if(b.action==='clientNote'){
+   check(process.env.VERCEL_ENV==='production',403);
+   check(clean(b.text,450)&&typeof b.nonce==='string'&&/^[a-f0-9-]{36}$/.test(b.nonce));
+   await db.runTransaction(async tx=>{
+    check((await tx.get(customer)).exists,409);
+    const prev=(await tx.get(notes)).data()?.items||[];
+    if(prev.some(x=>x.nonce===b.nonce))return;
+    check(prev.length<300,409);
+    tx.set(notes,{items:[{nonce:b.nonce,at:Date.now(),by:u.uid,text:b.text.trim()},...prev]});
+   });
+  }
+  const [doc,history]=await Promise.all([customer.get(),notes.get()]);
+  check(doc.exists,409);
+  const x=doc.data(),contact=b.kind==='request'?x.phone:b.kind==='advert'?x.contact:'';
+  return {contact:contact||'',items:(history.data()?.items||[]).map(n=>({at:n.at,text:n.text}))};
+ }
  if(b.action==='commercialOverview'){
   // Solo datos de conciliación. No se devuelven contactos ni comprobantes.
   const [ads,receipts,leads,calendar]=await Promise.all([
@@ -250,7 +270,7 @@ async function admin(req,b){
    payments:receipts.docs.map(d=>{const x=d.data();return {campaign:x.campaign,date:x.date,amount:x.amount}}),
    sales:leads.docs.filter(d=>['approved','draft'].includes(d.data().status)).map(d=>{
     const x=d.data();
-    return {name:x.company,slot:x.slot||'portada',campaign:x.campaign||null,total:x.total??null,at:x.approvedAt||(!x.flow&&x.status==='draft'?null:x.status==='approved'?x.reviewedAt:null)};
+    return {key:d.id,end:x.end||null,name:x.company,slot:x.slot||'portada',campaign:x.campaign||null,total:x.total??null,at:x.approvedAt||(!x.flow&&x.status==='draft'?null:x.status==='approved'?x.reviewedAt:null)};
    }),
    manual:(calendar.data()?.items||[]).filter(x=>!x.key.startsWith('req-')&&x.end>=day()&&adSlots.includes(x.slot)).map(x=>({name:x.client,end:x.end}))
   };
