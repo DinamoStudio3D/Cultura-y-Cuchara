@@ -197,7 +197,7 @@ class Catalog extends HTMLElement{
   if(!internal){
    const actions=make('div','','actions');
    const ad=item.group==='Espacios publicitarios';
-   const href=item.quote?'mailto:contacto@visitaloja.com?subject='+encodeURIComponent('Cotización · '+item.title)+'&body='+encodeURIComponent('Hola, quisiera conocer el precio y las fechas disponibles para '+item.title+'. Mi negocio es '):ad?'/publicidad.html':'/sumar-negocio.html?plan='+encodeURIComponent(item.plans[0].id)+'&billing='+period;
+   const href=ad?'/publicidad.html?espacio='+item.key+'#request':'/sumar-negocio.html?plan='+encodeURIComponent(item.plans[0].id)+'&billing='+period;
    const cta=make('a',item.quote?(item.unit?'Consultar disponibilidad':'Pedir cotización'):ad?'Solicitar publicidad':'Solicitar '+item.plans[0].name,'primary');
    cta.href=href;if(this.admin){cta.target='_blank';cta.rel='noopener'}
    const copy=make('button','Copiar para compartir');copy.type='button';
