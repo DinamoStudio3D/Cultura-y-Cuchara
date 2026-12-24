@@ -20,20 +20,33 @@ async function record(req,b){
  check(id(b.id)&&['view','click'].includes(b.kind)&&typeof b.visitor==='string'&&/^[a-f0-9]{32}$/.test(b.visitor));
  check(allowed(req),429);
  const db=firestore(), today=day();
+ const welcome=b.placement==='welcome';
+ let ad,statKey;
+ if(welcome){
+  const q=await db.doc('settings/announcements').get();
+  const data=q.exists?q.data():{active:true,items:[{...(await db.doc('settings/main').get()).data(),id:'legacy'}]};
+  const now=Date.now();
+  const current=data?.active===true&&Array.isArray(data.items)&&data.items.find(a=>a?.popupActive===true&&(!a.popupStartsAt||Date.parse(a.popupStartsAt)<=now)&&(!a.popupEndsAt||Date.parse(a.popupEndsAt)>now));
+  if(!current||current.id!==b.id||(b.kind==='click'&&!current.popupWhatsapp))return;
+  ad={title:String(current.popupTitle||'Anuncio de bienvenida').slice(0,120),primaryButtonUrl:current.popupWhatsapp};
+  statKey=digest(JSON.stringify([current.id,ad.title,current.popupStartsAt,current.popupEndsAt])).slice(0,32);
+ }else{
  const campaigns=(await db.doc('siteContent/customCampaigns').get()).data()?.items||[];
  const live=campaigns.filter(c=>c?.sponsoredHome===true&&c.active===true&&c.status==='published'&&c.title&&c.primaryButtonLabel&&c.primaryButtonUrl&&c.primaryButtonUrl!=='#'&&Date.parse(c.startDate)<=Date.now()&&Date.now()<=Date.parse(c.endDate));
- const ad=live.length?live.find(c=>c.id===b.id):b.id==='dinamo-home'?{primaryButtonUrl:'https://wa.me/'}:null;
+ ad=live.length?live.find(c=>c.id===b.id):b.id==='dinamo-home'?{primaryButtonUrl:'https://wa.me/'}:null;
+ statKey=b.id;
+ }
  if(!ad)return;
  const click=b.kind==='click';
  const wa=click&&/^https?:\/\/(?:wa\.me|(?:api\.|www\.|web\.)?whatsapp\.com)(?:[/?#]|$)/i.test(ad.primaryButtonUrl);
- const stat=db.doc('adDaily/'+today+'_'+b.id);
+ const stat=db.doc((welcome?'welcomeDaily/':'adDaily/')+today+'_'+statKey);
  // Only daily, campaign-specific pseudonyms. No contact or raw IP in the reports.
  const seen=stat.collection('browsers').doc(digest(today+'/'+b.id+'/'+b.visitor));
  const {FieldValue}=require('firebase-admin/firestore');
  await db.runTransaction(async tx=>{
   const old=(await tx.get(seen)).data()||{};
   const inc=FieldValue.increment(1);
-  const patch={day:today,campaign:b.id};
+  const patch={day:today,campaign:statKey,...(welcome?{title:ad.title}:{})};
   if(click){
    if((old.clicks||0)>=10)return;
    patch.clicks=inc;if(!old.clicks)patch.clickers=inc;if(wa)patch.whatsapp=inc;
@@ -259,6 +272,11 @@ async function admin(req,b){
   check(doc.exists,409);
   const x=doc.data(),contact=b.kind==='request'?x.phone:b.kind==='advert'?x.contact:'';
   return {contact:contact||'',items:(history.data()?.items||[]).map(n=>({at:n.at,text:n.text}))};
+ }
+ if(b.action==='welcomeReport'){
+  check(validDate(b.from)&&validDate(b.to)&&b.from<=b.to&&Date.parse(b.to)-Date.parse(b.from)<=30*86400000);
+  const docs=await db.collection('welcomeDaily').where('day','>=',b.from).where('day','<=',b.to).get();
+  return {stats:docs.docs.map(d=>{const x=d.data();return {campaign:x.campaign,title:x.title,day:x.day,views:x.views||0,clicks:x.clicks||0,clickers:x.clickers||0,whatsapp:x.whatsapp||0}})};
  }
  if(b.action==='commercialOverview'){
   // Solo datos de conciliación. No se devuelven contactos ni comprobantes.
