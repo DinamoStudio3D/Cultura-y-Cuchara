@@ -250,7 +250,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
           ],
           "logo": {
             "@type": "ImageObject",
-            "url": "https://i.imgur.com/mmWzHK4.png?visita-loja-v4"
+            "url": "https://www.visitaloja.com/assets/brand/visitaloja-official-384.webp"
           },
           "areaServed": {
             "@type": "City",
@@ -488,7 +488,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/place-discovery.js?v=5"></script>
+<script src="js/local-media.js?v=1"></script><script src="js/place-discovery.js?v=5"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -1010,7 +1010,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             
             <div class="bg-brandCream p-4 rounded-2xl border border-brandGold/40 mb-4 flex flex-col items-center">
                 <div class="w-24 h-24 bg-white p-2 rounded-xl border border-gray-300 shadow-inner flex items-center justify-center mb-2 overflow-hidden">
-                    <img id="qrLocalAvatarImg" loading="lazy" decoding="async" src="https://i.imgur.com/mmWzHK4.png?visita-loja-v4" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
+                    <img id="qrLocalAvatarImg" loading="lazy" decoding="async" src="assets/brand/visitaloja-official-384.webp" class="w-full h-full object-cover rounded-lg" alt="Local" decoding="async">
                 </div>
                 <span id="qrLocalNameDisplay" class="text-xs font-bold text-brandDark">Local Aliado</span>
             </div>
@@ -1465,7 +1465,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             <li><a href="/banco-de-loja.html"><img src="/banco-de-loja.png" alt="" width="256" height="213" loading="lazy"><strong>Banco de Loja</strong><span>Sector financiero <span aria-hidden="true">↗</span></span></a></li>
             <li><section class="sponsor-static"><img src="/ile.png" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Grupo ILE</strong></section></li>
             <li><section class="sponsor-static"><img src="/netplus.png" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Nettplus</strong></section></li>
-            <li><section class="sponsor-static"><img src="https://i.imgur.com/QflCUU9.jpeg" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Racing Moto</strong></section></li>
+            <li><section class="sponsor-static"><img src="assets/photos/negocios/QflCUU9.webp" referrerpolicy="no-referrer" alt="" loading="lazy"><strong>Racing Moto</strong></section></li>
         </ul>
         <article class="vl-bank-spotlight__card" aria-labelledby="vl-bank-spotlight-title">
             <picture class="vl-bank-spotlight__visual">
@@ -4976,7 +4976,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 badge: "Loja se conoce, se saborea y se hospeda",
                 title: "Sabores, Historias y Destinos",
                 subtitle: "Descubre las huecas tradicionales, cafeterías de especialidad, hoteles y rincones turísticos imperdibles a través de nuestra ruta interactiva.",
-                logoUrl: "https://i.imgur.com/mmWzHK4.png?visita-loja-v4",
+                logoUrl: "assets/brand/visitaloja-official-384.webp",
                 trendingMode: "auto", trendingManualIds: [], trendingWeekly: [],
                 heroBgUrls: ["assets/photos/centro-loja-torre-reloj.webp","assets/photos/jipiro-laguna.webp","assets/photos/eolicas-atardecer-panoramica.webp","assets/photos/atardecer-loja.webp","assets/photos/jipiro-pagoda-laguna.webp"],
                 heroBgPosition: "50% 50%",
@@ -5016,7 +5016,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 }
                 const nextLocations = [];
                 snapshot.forEach((doc) => {
-                    const location = { ...doc.data(), id: doc.id };
+                    const location = { ...window.VisitaLojaLocalMedia.map(doc.data()), id: doc.id };
                     const normalizedLocationName = String(location.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
                     if (!location.audioUrl && (doc.id === 'dinamo_studio' || normalizedLocationName.includes('dinamo'))) location.audioUrl = 'audios/dinamo-the-weight-of-one-note.mp3';
                     const searchable = [location.category, location.tag, location.title, location.type].join(' ').toLowerCase();
@@ -5227,6 +5227,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         }
 
         function applySettings(s) {
+            s = window.VisitaLojaLocalMedia.map(s);
             window.__vlHeroCarouselSettings = { interval: Math.max(2, Math.min(60, Number(s.heroIntervalSeconds) || 6)), position: s.heroBgPosition || '50% 50%', mobilePosition: s.heroMobilePosition || 'same' };
             window.dispatchEvent(new Event('vl-hero-settings-updated'));
             window.VisitaLojaHomepage?.apply(s);
@@ -5927,7 +5928,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             } else if (loc.gallery && loc.gallery[0]) {
                 avatarImg.src = loc.gallery[0].img;
             } else {
-                avatarImg.src = "https://i.imgur.com/mmWzHK4.png?visita-loja-v4";
+                avatarImg.src = "assets/brand/visitaloja-official-384.webp";
             }
 
             openModal('qrClaimModal');
@@ -7779,7 +7780,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 document.getElementById('setLatestYoutubeUrl').value = settings.latestYoutubeUrl || 'https://www.youtube.com/watch?v=n0BJGAkU9cg';
                 document.getElementById('setLatestYoutubeTitle').value = settings.latestYoutubeTitle || 'La Virgen del Cisne en Loja - Tradición y Fe';
                 document.getElementById('setLatestVideoThumbUrl').value = settings.latestVideoThumbUrl || 'assets/photos/photo-unavailable.svg';
-                document.getElementById('setBrandLogoUrl').value = settings.logoUrl || 'https://i.imgur.com/mmWzHK4.png?visita-loja-v4';
+                document.getElementById('setBrandLogoUrl').value = settings.logoUrl || 'assets/brand/visitaloja-official-384.webp';
             } else if(tab === 'popup') {
                 document.getElementById('adminTabPopup').classList.remove('hidden');
                 document.getElementById('tabBtnPopup').className = "px-3 py-2.5 rounded-lg text-brandGold bg-brandGold/10 border border-brandGold/30 transition whitespace-nowrap";
@@ -8338,7 +8339,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const locTitle = (currentLang === 'en' && loc.titleEn) ? loc.titleEn : loc.title;
             document.getElementById('galleryTitle').textContent = locTitle;
             immersiveGalleryImages = (Array.isArray(loc.gallery) ? loc.gallery : []).filter(item => item?.img).map(item => ({ img: item.img, title: item.title || locTitle }));
-            if (loc.category === 'aliado' && /codeproim/i.test(String(loc.title || locTitle || ''))) immersiveGalleryImages = [{ img: 'https://i.imgur.com/qt6cyZR.png', title: 'Logo de Codeproim' }];
+            if (loc.category === 'aliado' && /codeproim/i.test(String(loc.title || locTitle || ''))) immersiveGalleryImages = [{ img: 'assets/photos/negocios/qt6cyZR.webp', title: 'Logo de Codeproim' }];
             else if (loc.category === 'aliado' && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }, ...immersiveGalleryImages.filter(item => item.img !== loc.customLogoUrl)];
             else if (!immersiveGalleryImages.length && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }];
             const video = document.getElementById('youtubeVideoContainer'), direct = document.getElementById('directVideoLinkBtn');
@@ -9710,7 +9711,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
 </script>
 <script src="js/events-spotlight.js?v=2"></script>
 <script src="js/events-billboard.js?v=5"></script>
-<script src="js/brands-config.js?v=4"></script>
+<script src="js/brands-config.js?v=5"></script>
 <script src="js/registered-brands.js?v=9"></script>
 <script src="js/mobile-photo-layout-preview.js?v=1"></script>
 <script src="js/promo-dialog.js?v=1"></script>

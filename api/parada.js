@@ -1,5 +1,6 @@
 "use strict";
 const PROJECT_ID="cultura-y-cuchara",BASE="https://www.visitaloja.com";
+const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'utf8');
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -35,7 +36,7 @@ function metadata(x){
  let image=BASE+"/visita-loja-compartir.png";
  for(const src of [x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover]){
   if(!clean(src))continue;
-  try{const u=new URL(src,BASE);if(["https:","http:"].includes(u.protocol)){image=u.href;break}}catch{}
+  try{const u=new URL(require('../js/local-media.js').url(src),BASE);if(["https:","http:"].includes(u.protocol)){image=u.href;break}}catch{}
  }
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
@@ -51,7 +52,7 @@ function metadata(x){
 module.exports=async function handler(req,res){
  try{
   const x=await findPlace(String(req.query.slug||""));
-  if(!x)return res.status(404).send("Parada no encontrada");
+  if(!x){res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.status(404).send(notFound);}
   res.setHeader("Content-Type","text/html; charset=utf-8");
   res.setHeader("Cache-Control","no-store");
   res.status(200).send(metadata(x));

@@ -1,5 +1,6 @@
 'use strict';
 const fs = require('node:fs');
+const localMedia = require('./local-media.js');
 const css = fs.readFileSync(require.resolve('../css/category-guides.css'), 'utf8');
 const guideCSS = fs.readFileSync(require.resolve('../css/loja-city-guide.css'), 'utf8');
 const BASE = 'https://www.visitaloja.com';
@@ -9,7 +10,7 @@ const excerpt = value => { const text = plain(value); if (text.length <= 230) re
 const slug = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function imageURL(value) {
   if (!value || typeof value !== 'string') return '';
-  try { const url = new URL(value, BASE); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : ''; } catch (_) { return ''; }
+  try { const url = new URL(localMedia.url(value), BASE); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : ''; } catch (_) { return ''; }
 }
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
