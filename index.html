@@ -4861,7 +4861,14 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 scrollWheelZoom: true
             }).setView([-3.9931, -79.2042], 14);
 
-            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            // Arriba a la derecha: abajo lo tapa el botón de la música.
+            L.control.zoom({ position: 'topright' }).addTo(map);
+            // Leaflet centra el cuadro con su ancho al abrirlo; si la sección aún está oculta mide 0 y queda a un lado.
+            if (window.ResizeObserver) {
+                const popupSizeObserver = new ResizeObserver(() => map._popup?.update());
+                map.on('popupopen', ({ popup }) => popupSizeObserver.observe(popup.getElement()));
+                map.on('popupclose', ({ popup }) => popup.getElement() && popupSizeObserver.unobserve(popup.getElement()));
+            }
             const baseMapTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 18,
                 attribution: '© OpenStreetMap contributors'
@@ -8164,6 +8171,22 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(trackSelection && (shouldCenterMap || showDetails)) window.VisitaLojaMobileBrowse?.saveMapEntry();
         }
 
+        // El mapa cambia de tamaño al mostrarse la sección: vuelve a centrar la parada hasta que se asiente.
+        let stopCenteringMap = () => {};
+        function keepStopCentered(coordinates) {
+            stopCenteringMap();
+            if (!window.ResizeObserver) return;
+            const observer = new ResizeObserver(() => {
+                if (!map.getContainer().offsetWidth) return;
+                map.invalidateSize({ pan: false });
+                map.setView(coordinates, map.getZoom(), { animate: false });
+            });
+            const timer = setTimeout(() => stopCenteringMap(), 1500);
+            stopCenteringMap = () => { observer.disconnect(); clearTimeout(timer); map.off('dragstart', stopCenteringMap); stopCenteringMap = () => {}; };
+            map.on('dragstart', stopCenteringMap);
+            observer.observe(map.getContainer());
+        }
+
         function simulateMapClick(index) {
             const loc = locations[index];
             if (!loc) return;
@@ -8178,6 +8201,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     map.invalidateSize({ pan: false });
                     map.setView(coordinates, Math.min(18, map.getMaxZoom()), { animate: false });
                     markersMap[loc.id]?.openPopup();
+                    keepStopCentered(coordinates);
                 } else map.closePopup?.();
             }
             completeChabaquitoMission('mapa');
