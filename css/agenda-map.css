@@ -1,0 +1,197 @@
+/* Agenda y Mapa con los colores y la letra de la portada.
+   Solo presentación; el contenido sale de index.html. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest {
+    grid-column: 1/-1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: hidden !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 20px !important;
+    background: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16/10 !important;
+    object-fit: cover !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest > div {
+    padding: 22px 20px 24px !important;
+    align-self: center !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest h3 {
+    margin: 0 0 8px !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.025em !important;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest p {
+    margin: 0 0 20px !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    color: #48627a !important;
+    max-width: 40em !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest .vl-agenda-rest-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest a {
+    flex: 1 1 130px !important;
+    max-width: 220px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+    border-radius: 13px !important;
+    border: 1px solid #0b3f72 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    background: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest a + a {
+    background: #fff !important;
+    --vl-text:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda[data-no-events] > div > :not(#agendaGridContainer) {
+    display: none !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda #agendaAllButton[aria-pressed=true],
+  html.vl-alive-preview body#body-content #agenda#agenda #agendaSavedButton[aria-pressed=true] {
+    background: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #agenda#agenda div:has(> div > #agendaAllButton) {
+    background: #eef5fc !important;
+    border-color: #cfe0ef !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa h2 {
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    line-height: 1.1 !important;
+    font-size: clamp(28px, 3.4vw, 44px) !important;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option {
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    --vl-text:#10375b;
+    --vl-muted:#10375b;
+    --vl-accent:#10375b;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option > span:first-child,
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option > span:first-child * {
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option > span:first-child {
+    background: #e3effb !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option > b {
+    background: #e3effb !important;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option[aria-pressed=true] {
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    --vl-text:#fff;
+    --vl-muted:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option[aria-pressed=true] > span:first-child {
+    background: #ffffff24 !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option[aria-pressed=true] > span:first-child * {
+    --vl-text:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option[aria-pressed=true] > span {
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapLegendPanel .map-legend-option[aria-pressed=true] > b {
+    background: #ffffff24 !important;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa .vl-map-controls > button {
+    border-radius: 13px !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa .vl-map-controls > button:first-child {
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    --vl-text:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa .vl-map-controls > button:first-child * {
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa .vl-map-controls > button i {
+    animation: none !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa .vl-map-controls > button[hidden] {
+    display: none !important;
+  }
+  html.vl-alive-preview body#body-content #mapa#mapa #lojaMap .leaflet-marker-icon > .bg-brandDark {
+    background: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back:not([hidden]) {
+    align-items: center !important;
+    padding: 6px 16px !important;
+    gap: 12px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back:not([hidden]) > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-height: 44px !important;
+    line-height: 1.2 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back:not([hidden]) > span {
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+  }
+  @media (min-width:768px) {
+    html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+    html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest > img {
+      aspect-ratio: auto !important;
+      min-height: 340px !important;
+    }
+    html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest > div {
+      padding: 40px !important;
+    }
+    html.vl-alive-preview body#body-content #agenda#agenda .vl-agenda-rest h3 {
+      font-size: 36px !important;
+    }
+  }
+}
