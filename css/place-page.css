@@ -1,0 +1,144 @@
+/* Ficha de cada negocio: foto real primero, datos compactos y acciones a mano.
+   Solo presentación; los datos salen de negocio.html. */
+@layer vl-colors {
+  body.place-detail-page #content#content #placeHero #heroImage:not([hidden]) {
+    object-fit: cover !important;
+    object-position: center !important;
+    max-height: none !important;
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 420px !important;
+    contain: size;
+  }
+  body.place-detail-page #content#content #placeHero.place-hero-logo #heroImage:not([hidden]) {
+    object-fit: contain !important;
+    padding: 0 !important;
+  }
+  body.place-detail-page #content#content #placeHero > div.relative > div {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  body.place-detail-page #content#content #placeHero #title {
+    text-shadow: none !important;
+  }
+  body.place-detail-page #content#content #placeHero #logo:not(.hidden) {
+    box-shadow: none !important;
+  }
+  body.place-detail-page #content#content #placeHero:has(#whatsapp:not(.hidden)):has(#placeDigitalMenuBtn[hidden]) #visit,
+  body.place-detail-page #content#content #placeHero:has(#whatsapp.hidden):has(#placeDigitalMenuBtn:not([hidden])) #visit {
+    grid-column: 1/-1 !important;
+  }
+  body.place-detail-page #content#content #placeInfo {
+    border: 1px solid #d3e1ed !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 20px !important;
+  }
+  body.place-detail-page #content#content #placeInfo h3 {
+    font-size: 20px !important;
+    margin: 0 0 6px !important;
+  }
+  body.place-detail-page #content#content #placeInfo > div {
+    margin: 0 !important;
+    display: block !important;
+  }
+  body.place-detail-page #content#content #placeInfo > div > div {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: baseline !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    min-height: 0 !important;
+    border-top: 1px solid #e3ebf2 !important;
+  }
+  body.place-detail-page #content#content #placeInfo > div > div.hidden {
+    display: none !important;
+  }
+  body.place-detail-page #content#content #placeInfo > div > div:first-child {
+    border-top: 0 !important;
+  }
+  body.place-detail-page #content#content #placeInfo > div > div:last-child {
+    padding-bottom: 0 !important;
+  }
+  body.place-detail-page #content#content #placeInfo span {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  body.place-detail-page #content#content #placeInfo b {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+  body.place-detail-page #content#content #reviews #reviewAverage:empty {
+    display: none !important;
+  }
+  body.place-detail-page #content#content #reviews > div {
+    margin-top: 4px !important;
+    min-height: 0 !important;
+  }
+  body.place-detail-page #content#content #gallery:has(> button:first-child:nth-last-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.place-detail-page #content#content #gallery > button:only-child {
+    grid-column: 1/-1 !important;
+    aspect-ratio: 16/10 !important;
+  }
+  body.place-detail-page #content#content #gallery > button:first-child:nth-last-child(2),
+  body.place-detail-page #content#content #gallery > button:first-child:nth-last-child(2) + button {
+    aspect-ratio: 1 !important;
+  }
+  body.place-detail-page #placeQuick {
+    display: none !important;
+  }
+  @media (max-width:800px) {
+    body.place-detail-page #content#content #placeHero #heroImage:not([hidden]) {
+      contain: none;
+      min-height: 0 !important;
+      height: auto !important;
+      aspect-ratio: 4/3 !important;
+    }
+    body.place-detail-page #content#content #placeHero.place-hero-logo #heroImage:not([hidden]) {
+      aspect-ratio: 2/1 !important;
+    }
+    body.place-detail-page #placeQuick:not([hidden]) {
+      position: fixed !important;
+      z-index: 40 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      display: flex !important;
+      gap: 10px !important;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+      background: #fff !important;
+      border-top: 1px solid #cfdeea !important;
+    }
+    body.place-detail-page #placeQuick:not([hidden]) button {
+      flex: 1 !important;
+      min-height: 48px !important;
+      border-radius: 13px !important;
+      border: 1px solid #0b3f72 !important;
+      font: 800 15px/1.2 inherit;
+      font-family: inherit !important;
+      font-weight: 800 !important;
+      font-size: 15px !important;
+      cursor: pointer;
+      background: #0b3f72 !important;
+      --vl-text:#fff;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+    body.place-detail-page #placeQuick:not([hidden]) button + button {
+      background: #fff !important;
+      --vl-text:#0b3f72;
+      color: #0b3f72 !important;
+      -webkit-text-fill-color: #0b3f72 !important;
+    }
+    body.place-detail-page #placeQuick:not([hidden]) button[hidden] {
+      display: none !important;
+    }
+    body.place-detail-page .place-detail-footer {
+      padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+}
