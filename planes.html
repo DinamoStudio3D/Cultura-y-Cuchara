@@ -1,20 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-icon-colors>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Servicios, precios y planes para negocios | Visita Loja</title>
     <meta name="description" content="Convierte tu negocio en una Parada Oficial de Visita Loja y conecta con turistas mediante rutas, QR, promociones y contenido.">
     <meta name="theme-color" content="#0b0b0f">
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
-    <script>tailwind.config={theme:{extend:{colors:{ink:'#0b0b0f',brand:'#EA580C',gold:'#f59e0b',cream:'#fff8ed',teal:'#14b8a6'},boxShadow:{glow:'0 0 40px rgba(234,88,12,.22)'}}}}</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}.mesh{background:radial-gradient(circle at 15% 15%,rgba(234,88,12,.28),transparent 28%),radial-gradient(circle at 88% 28%,rgba(20,184,166,.2),transparent 30%),#0b0b0f}.grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px}.shine{position:relative;overflow:hidden}.shine:after{content:'';position:absolute;inset:-100% -40%;background:linear-gradient(105deg,transparent 43%,rgba(255,255,255,.2) 50%,transparent 57%);transform:translateX(-70%);animation:shine 5s infinite}@keyframes shine{55%,100%{transform:translateX(70%)}}.reveal{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.plan-card{transition:.25s}.plan-card:hover{transform:translateY(-6px)}
     </style>
-<link rel="stylesheet" href="css/public-colors.css?v=58"><script src="/js/plan-offer.js?v=1"></script>
+<link rel="stylesheet" href="css/public-colors.css?v=66"><script src="/js/plan-offer.js?v=1"></script>
 <style>
 @layer vl-colors {
 #plansGrid .plan-card{--vl-text:#fff;--vl-muted:#dbe7f5;--vl-accent:#9bdcff;background:linear-gradient(155deg,#20364e,#101f31)!important;color:#fff!important;border:1px solid #456078!important;box-shadow:0 16px 36px #0003}
@@ -40,7 +38,7 @@
 #commercialExample a{display:inline-flex;align-items:center;min-height:44px;color:#075dab!important;font-weight:800;text-decoration:underline}
 @media(max-width:430px){#commercialExample{padding:14px;gap:12px}#commercialExample img{width:64px;height:76px}}
 }
-</style></head>
+</style><link rel="stylesheet" href="/css/pages/planes.css?v=1"></head>
 <body data-vl-surface="light" class="bg-cream text-slate-900">
     <div id="closedState" class="hidden fixed inset-0 z-[100] bg-ink text-white p-6 items-center justify-center text-center">
         <div class="max-w-lg"><img src="https://i.imgur.com/mmWzHK4.png" class="w-28 h-28 object-contain bg-white rounded-full p-2 mx-auto border-4 border-brand" alt="Visita Loja"><p class="text-brand font-black uppercase tracking-[.25em] text-xs mt-6">Planes para Paradas</p><h1 class="text-3xl sm:text-5xl font-black mt-3">Nuevas inscripciones muy pronto</h1><p class="text-gray-400 mt-4">Estamos preparando una experiencia especial para los negocios que quieran formar parte de Visita Loja.</p><a href="index.html" class="inline-flex mt-7 bg-brand rounded-xl px-6 py-3 font-black"><i class="fa-solid fa-arrow-left mr-2"></i>Volver a Visita Loja</a></div>
