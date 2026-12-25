@@ -30,8 +30,9 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'owner';
     }
 
+    // Un perfil activo en adminUsers administra la web, pero no a otros administradores.
     function canManageAdminUsers() {
-      return isViveLojaAdmin();
+      return hasAdminClaim() || isLegacyAdmin();
     }
 
     function isProfileOwner(userId) {
