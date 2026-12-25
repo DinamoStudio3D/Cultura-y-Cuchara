@@ -39,6 +39,15 @@
       ]
     },
     {
+      "source": "/assets/home/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/programacion-fiavl-2026",
       "headers": [
         {
@@ -136,6 +145,6 @@
       "destination": "/api/categoria-seo?categoria=marcas-aliadas-en-loja"
     }
   ],
-  "buildCommand": "npm run build:css && node scripts/prepare-share-metadata.mjs",
+  "buildCommand": "npm run build:css && node scripts/prepare-share-metadata.mjs && node scripts/build-home.mjs",
   "outputDirectory": "."
 }

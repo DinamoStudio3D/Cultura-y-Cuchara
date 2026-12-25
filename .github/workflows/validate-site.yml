@@ -33,6 +33,7 @@ jobs:
       - name: Comprobar navegación de administración, negocios y carga del mapa
         run: >-
           node --test
+          scripts/test-build-home.mjs
           scripts/test-admin-business-journey.cjs
           scripts/test-admin-business-workflow-v222.mjs
           scripts/test-merchant-quick-actions.cjs
