@@ -1,0 +1,192 @@
+/* Portada debajo de la primera pantalla: plan de hoy, experiencias y marcas.
+   Solo presentación; los datos y enlaces salen de index.html. */
+@layer vl-layout {
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) {
+    gap: 22px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday {
+    padding: 0 0 16px !important;
+    margin: 0 !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 20px !important;
+    background: #fff !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday > .todayPhoto {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16/9 !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    margin: 0 0 16px !important;
+    background: #e3edf6 !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday > .todayPhoto[hidden] {
+    display: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:not(:has(> .todayPhoto:not([hidden]))) {
+    padding-top: 18px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday > h2 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.02em !important;
+    margin: 0 16px 12px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday > .todayLine {
+    margin: 0 16px !important;
+    gap: 12px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday .todayInfo strong {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #vlPaidHome {
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more {
+    overflow: visible !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > h3 {
+    grid-column: 1/-1 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 4px 0 4px !important;
+    font-size: 22px !important;
+    letter-spacing: -.02em !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) {
+    display: contents !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is(a, button),
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > a:only-child {
+    grid-column: auto !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    text-wrap: wrap !important;
+    min-height: 62px !important;
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) {
+    min-height: 112px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    padding: 14px !important;
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-size: 16px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]):is(:hover, :focus-visible) {
+    background: #0866b4 !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview {
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview > section {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview > #registeredBrands:not([hidden]) {
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: 0 !important;
+    padding-bottom: 4px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview > #banco-de-loja-destacado {
+    border-radius: 0 0 20px 20px !important;
+    border-top: 0 !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview > #registeredBrands:is([hidden], .hidden) + #banco-de-loja-destacado {
+    border-radius: 20px !important;
+    border-top: 1px solid #cfe0ef !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview .vl-sponsor-showcase__heading,
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview h2 {
+    background: transparent !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview h2 {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin: 0 0 12px !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview .vl-sponsor-showcase__slots {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  @media (min-width:768px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:has(> .todayPhoto:not([hidden])) {
+      box-sizing: border-box !important;
+      position: relative !important;
+      padding: 32px 32px 32px calc(40% + 32px) !important;
+      min-height: 270px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:has(> .todayPhoto:not([hidden])) > .todayPhoto {
+      position: absolute !important;
+      inset: 0 auto 0 0 !important;
+      width: 40% !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:has(> .todayPhoto:not([hidden])) > h2 {
+      margin: 0 0 22px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:has(> .todayPhoto:not([hidden])) > .todayLine {
+      margin: 0 !important;
+      row-gap: 22px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday:has(> .todayPhoto:not([hidden])) .todayInfo {
+      flex-basis: 100% !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday > h2 {
+      font-size: 28px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday .todayInfo strong {
+      font-size: 22px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > h3 {
+      font-size: 26px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > .vl-mobile-more > :is([data-mobile-route], [data-mobile-guide]) {
+      grid-column: span 2 !important;
+      font-size: 19px !important;
+      padding: 18px 20px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview > section {
+      padding: 26px 28px !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview h2 {
+      font-size: 22px !important;
+    }
+  }
+  @media (max-width:767px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub .vl-home-more > .vl-mobile-more:has(> :nth-child(even):last-child) ~ .vl-mobile-secondary-links > a:only-child {
+      grid-column: 1/-1 !important;
+    }
+  }
+}
