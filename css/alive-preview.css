@@ -298,10 +298,13 @@
 }
 /* Welcome screen: brand, photograph and primary destinations form one composition. */
 @layer vl-layout {
- html.vl-alive-preview.vl-screen-portal body>header{display:none!important}
- html.vl-alive-preview.vl-screen-portal body>nav.glass-nav{min-height:64px!important;height:auto!important;padding:10px 24px!important;box-sizing:border-box!important;border:0!important;position:sticky!important;top:0!important}
- html.vl-alive-preview.vl-screen-portal body>nav.glass-nav>div:first-child{min-height:44px!important;gap:14px!important}
- html.vl-alive-preview.vl-screen-portal body>nav .vl29-nav-group,html.vl-alive-preview.vl-screen-portal body>nav .vl28-route-button,html.vl-alive-preview.vl-screen-portal body>nav #mobileQuickRouteButton,html.vl-alive-preview.vl-screen-portal body>nav [data-i18n="navSub"],html.vl-alive-preview.vl-screen-portal body>nav>div:first-child>div.hidden{display:none!important}
+ /* Oculta desde el primer pintado: esperar a JavaScript desplazaba toda la portada. */
+ html.vl-alive-preview body>header{display:none!important}
+ /* La navegación por secciones la oculta en el inicio; no reservar su altura mientras carga. */
+ html.vl-alive-preview #main-content>.vl-highlights[data-mobile-away]{display:none!important}
+ html.vl-alive-preview.vl-alive-preview body>nav.glass-nav{min-height:64px!important;height:auto!important;padding:10px 24px!important;box-sizing:border-box!important;border:0!important;position:sticky!important;top:0!important}
+ html.vl-alive-preview.vl-alive-preview body>nav.glass-nav>div:first-child{min-height:44px!important;gap:14px!important}
+ html.vl-alive-preview.vl-alive-preview body>nav .vl29-nav-group,html.vl-alive-preview.vl-alive-preview body>nav .vl28-route-button,html.vl-alive-preview.vl-alive-preview body>nav #mobileQuickRouteButton,html.vl-alive-preview.vl-alive-preview body>nav [data-i18n="navSub"],html.vl-alive-preview.vl-alive-preview body>nav>div:first-child>div.hidden{display:none!important}
  html.vl-alive-preview.vl-screen-portal body #mobileMenuButton{display:flex!important;align-items:center;justify-content:center;min-width:44px!important;min-height:44px!important;padding:8px!important}
  html.vl-alive-preview.vl-screen-portal body #mobileMenu:not(.hidden){display:block!important;max-height:calc(100svh - 90px);overflow-y:auto}
  html.vl-alive-preview.vl-screen-portal .vl28-nav-actions{margin-left:auto!important}
@@ -333,7 +336,7 @@
  html.vl-alive-preview.vl-screen-portal .vl-screen-menu-tools{display:grid;gap:8px;margin-top:12px}
  html.vl-alive-preview.vl-screen-portal .vl-screen-menu-tools button{padding:12px;text-align:left;border:1px solid #ffffff40;border-radius:10px;font-size:14px;min-height:44px}
  @media(max-width:767px){
-  html.vl-alive-preview.vl-screen-portal body>nav.glass-nav{padding:8px 16px!important}
+  html.vl-alive-preview.vl-alive-preview body>nav.glass-nav{padding:8px 16px!important}
   html.vl-alive-preview.vl-screen-portal body #inicio.vl-welcome>.vl-welcome-shell{min-height:max(530px,calc(100svh - 64px))!important;padding:22px 18px 36px!important}
   html.vl-alive-preview.vl-screen-portal body #inicio #heroTitle{font-size:clamp(28px,7.5vw,36px)!important;max-width:20ch!important;text-wrap:balance!important}
   html.vl-alive-preview.vl-screen-portal body #inicio .vl-welcome-eyebrow{font-size:10px!important;margin-bottom:10px!important}
