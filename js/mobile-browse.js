@@ -93,6 +93,9 @@
     back.className = 'vl-mobile-section-back';
     back.innerHTML = '<a href="#inicio"><span aria-hidden="true">‹</span> Volver al inicio</a><span></span>';
     main.prepend(back);
+    // La invitación vive en esta franja para no tapar el contenido; el título sigue siendo el último hijo.
+    const invite = document.getElementById('accountFloatingInvite');
+    if (invite) back.lastElementChild.before(invite);
     const controls = document.querySelector('#establecimientos .discovery-controls');
     let filters;
     if (controls) {

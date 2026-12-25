@@ -1,0 +1,445 @@
+/* Paradas con el estilo de la portada e invitación fuera del contenido.
+   Solo presentación; el contenido sale de index.html. */
+@layer vl-layout {
+  html.vl-alive-preview:not(.vl-mobile-overlay-open) body#body-content .vl-mobile-section-back > #accountFloatingInvite {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back > #accountFloatingInvite#accountFloatingInvite {
+    position: static !important;
+    inset: auto !important;
+    order: 3 !important;
+    margin: 0 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 0 14px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    background: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back > #accountFloatingInvite#accountFloatingInvite[style*=block]:not(.hidden) {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back > #accountFloatingInvite#accountFloatingInvite > i {
+    background: none !important;
+    color: #ffd374 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back > #accountFloatingInvite#accountFloatingInvite > span {
+    display: inline !important;
+    color: #fff !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > div:first-child {
+    background: #0b3f72 !important;
+    box-shadow: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos h2 {
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    line-height: 1.1 !important;
+    font-size: clamp(28px, 3.4vw, 44px) !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #searchInput {
+    font-size: 16px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .relative > .fa-magnifying-glass {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .vl-mobile-filter-chips button {
+    background: #fff !important;
+    --vl-text:#0b3f72;
+    color: #0b3f72 !important;
+    -webkit-text-fill-color: #0b3f72 !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #smartSearchStatus {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn {
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+    --vl-text:#10375b;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn > * {
+    color: #10375b !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn > span:last-child {
+    background: #e3effb !important;
+    font-size: 12px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn > span:nth-last-child(2) {
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn[aria-pressed=true] {
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn[aria-pressed=true] > * {
+    color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #categoryScroll .filter-btn[aria-pressed=true] > span:last-child {
+    background: #ffffff24 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .vl39-map-link {
+    --vl-text:#0b3f72;
+    color: #0b3f72 !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .place-quick-actions > button {
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid #cfe0ef !important;
+    background: #eef5fc !important;
+    --vl-text:#10375b;
+    color: #10375b !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .place-quick-actions > button * {
+    color: inherit !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .place-quick-actions > button[aria-pressed=true] {
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid > .local-item:not(.hidden-item) {
+    border: 1px solid #cfe0ef !important;
+    box-shadow: 0 6px 20px #10375b12 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl-card-labels {
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-content: center !important;
+    background: #fff !important;
+    gap: 6px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl-card-labels > span {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    padding: 4px 8px !important;
+    white-space: nowrap !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl-card-labels > span:first-child {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    white-space: normal !important;
+    font-size: 13px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl17-media {
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item .vl-card-kicker,
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item .vl-card-explore,
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item .vl18-quicklinks > a {
+    display: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-desc {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    max-height: 3em !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-hours {
+    background: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-hours span {
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-quicklinks > button {
+    width: 100% !important;
+    background: #eef5fc !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-quicklinks > button * {
+    color: #0b3f72 !important;
+    -webkit-text-fill-color: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-quicklinks > button span {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-tools {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-tools-links {
+    flex: 1 1 auto !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-content:not(:has(.vl18-quicklinks > button)) {
+    position: relative !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-content:not(:has(.vl18-quicklinks > button)) .vl18-tools {
+    position: absolute !important;
+    top: 12px !important;
+    right: 14px !important;
+    width: auto !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-content:not(:has(.vl18-quicklinks > button)) .vl18-tools-links {
+    display: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-content:not(:has(.vl18-quicklinks > button)) > div:has(> .local-title) {
+    padding-right: 56px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-favorite {
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    flex: 0 0 46px !important;
+    margin-left: auto !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-favorite i {
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-favorite[aria-pressed=true] {
+    background: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl18-favorite[aria-pressed=true] i {
+    color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-video-highlight {
+    margin: 0 !important;
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: none !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+    -webkit-text-fill-color: #0b3f72 !important;
+    font-size: 14px !important;
+    min-height: 44px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-video-highlight * {
+    color: #0b3f72 !important;
+    -webkit-text-fill-color: #0b3f72 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .discovery-card-links > a {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+    min-height: 46px !important;
+    padding: 0 8px !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .discovery-card-links > a:first-child {
+    background: #0b3f72 !important;
+    border: 1px solid #0b3f72 !important;
+    --vl-text:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .discovery-card-links > a:last-child {
+    background: #fff !important;
+    border: 1px solid #0b3f72 !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  @media (max-width:1023px) {
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl-card-labels:has(> span:nth-child(3)) {
+      flex-wrap: wrap !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl-card-labels:has(> span:nth-child(3)) > span:first-child {
+      flex: 1 0 100% !important;
+    }
+  }
+  @media (min-width:768px) {
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div {
+      display: grid !important;
+      grid-template-columns: auto auto minmax(0, 1fr) !important;
+      column-gap: 12px !important;
+      align-items: center !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > * {
+      grid-column: 1/-1 !important;
+      min-width: 0 !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl-places-back {
+      grid-column: 1 !important;
+      grid-row: 2 !important;
+      min-height: 50px !important;
+      box-sizing: border-box !important;
+      border-radius: 14px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .saved-places-access {
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl39-results-toolbar {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+      margin: 0 0 18px !important;
+    }
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #categorias#categorias h2 {
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item {
+    border: 1px solid #cfe0ef !important;
+    box-shadow: 0 6px 20px #10375b12 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-explore {
+    background: #0b3f72 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    justify-content: center !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    --vl-text:#fff;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-explore * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-explore .vl-card-explore-icon {
+    display: none !important;
+  }
+  @media (max-width:767px) {
+    html.vl-alive-preview.vl-section-portal body#body-content .vl-mobile-section-back:has(> #accountFloatingInvite[style*=block]:not(.hidden)) > span:last-child {
+      display: none !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos {
+      padding-top: 16px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      column-gap: 8px !important;
+      align-items: start !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > * {
+      grid-column: 1/-1 !important;
+      min-width: 0 !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > div:first-child {
+      padding: 18px !important;
+      margin-bottom: 12px !important;
+      gap: 12px !important;
+      border-radius: 20px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl-places-back,
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl39-results-toolbar {
+      display: none !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .saved-places-access {
+      grid-column: auto !important;
+      margin: 0 0 12px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl-mobile-search-filters {
+      grid-column: auto !important;
+      margin: 0 0 12px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > .vl-mobile-search-filters[open] {
+      grid-column: 1/-1 !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .saved-places-toggle {
+      width: 100% !important;
+      min-height: 48px !important;
+      padding: 0 10px !important;
+      gap: 6px !important;
+      box-sizing: border-box !important;
+      font-size: 14px !important;
+      white-space: nowrap !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .saved-places-toggle > span:first-of-type {
+      display: none !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .saved-places-toggle > strong {
+      margin-left: auto !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .vl-mobile-search-filters > summary {
+      min-height: 48px !important;
+      box-sizing: border-box !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .place-quick-actions {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos .place-quick-actions > button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      white-space: nowrap !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos > div > div:has(> #categoryScroll) {
+      margin-bottom: 12px !important;
+      padding-bottom: 0 !important;
+      border: 0 !important;
+      gap: 8px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid {
+      gap: 16px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .local-item > .vl17-media {
+      height: 180px !important;
+      min-height: 180px !important;
+      max-height: 180px !important;
+    }
+    html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos #localesGrid .vl-card-content {
+      padding: 16px !important;
+      gap: 10px !important;
+    }
+  }
+}

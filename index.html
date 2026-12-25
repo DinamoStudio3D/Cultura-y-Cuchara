@@ -506,6 +506,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-hero.css?v=1">
 <link rel="stylesheet" href="css/home-sections.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=1">
+<link rel="stylesheet" href="css/places.css?v=1">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -3293,7 +3294,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             "Recompensa desbloqueada":"Reward unlocked","Para proteger tu premio y evitar reclamos duplicados, identifica tu cuenta antes de generar el código.":"To protect your reward and prevent duplicate claims, sign in before generating the code.",
             "Código de canje":"Redemption code","Solicitar beneficio":"Claim benefit","Fidelidad de negocios":"Business loyalty","Mis fichas por cada parada":"My loyalty cards by stop",
             "Consulta cuántas visitas llevas, cuánto te falta y los beneficios ganados en cada negocio.":"See how many visits you have, how many remain and the benefits earned at each business.",
-            "Ver mis fichas de fidelidad":"View my loyalty cards","Continúa la aventura":"Continue the adventure","Tu siguiente parada":"Your next stop",
+            "Ver mis fichas de fidelidad":"View my loyalty cards","Únete gratis":"Join free","Continúa la aventura":"Continue the adventure","Tu siguiente parada":"Your next stop",
             "Guarda tu aventura":"Save your adventure","Mueve el control para comparar el ayer y el hoy":"Move the control to compare yesterday and today","Ajusta tu fotografía":"Adjust your photo","EL AYER":"YESTERDAY","El ayer":"Yesterday","HOY":"TODAY","Ver todas las paradas":"See all places","Instala Visita Loja":"Install Visita Loja","Accede más rápido desde tu pantalla principal.":"Access it faster from your home screen."
         };
 
@@ -9761,6 +9762,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     back.className = 'vl-mobile-section-back';
     back.innerHTML = '<a href="#inicio"><span aria-hidden="true">‹</span> Volver al inicio</a><span></span>';
     main.prepend(back);
+    // La invitación vive en esta franja para no tapar el contenido; el título sigue siendo el último hijo.
+    const invite = document.getElementById('accountFloatingInvite');
+    if (invite) back.lastElementChild.before(invite);
     const controls = document.querySelector('#establecimientos .discovery-controls');
     let filters;
     if (controls) {
