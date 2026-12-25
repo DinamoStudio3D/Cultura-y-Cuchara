@@ -16,7 +16,7 @@ test('offline shell includes the shipped utility CSS and current mobile resource
  const source=read('service-worker.js'),list=JSON.parse(source.match(/const LOCAL_SHELL = (\[[^;]+\]);/)[1].replace(/'/g,'"'));
  assert(list.includes('./css/site-utilities.css?v=1'));
  for(const path of list){const local=path.split('?')[0];assert(existsSync(new URL('../'+(local==='./'?'index.html':local),import.meta.url)),path)}
- const html=read('index.html');for(const resource of ['css/public-layout.css','css/mobile-ui.css','js/mobile-ui.js','js/homepage-content.js']){
+ const html=read('index.html');for(const resource of ['css/preview-core.css','css/mobile-ui.css','js/mobile-ui.js','js/homepage-content.js']){
   const url=html.match(new RegExp('(?:href|src)="('+resource.replaceAll('.','\\.')+'\\?v=\\d+)"'))?.[1];assert(list.includes('./'+url),resource+' must match the page version');
  }
 });

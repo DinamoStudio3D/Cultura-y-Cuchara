@@ -53,7 +53,8 @@ module.exports=async function handler(req,res){
   const x=await findPlace(String(req.query.slug||""));
   if(!x)return res.status(404).send("Parada no encontrada");
   res.setHeader("Content-Type","text/html; charset=utf-8");
-  res.setHeader("Cache-Control","no-store");
+  // Cada visita leía toda la colección de paradas; la CDN reutiliza la respuesta un minuto.
+  res.setHeader("Cache-Control","public, s-maxage=60, stale-while-revalidate=600");
   res.status(200).send(metadata(x));
  }catch(e){console.error("business page",e);res.status(500).send("No se pudo cargar la parada.")}
 };

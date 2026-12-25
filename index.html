@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth vl-alive-preview">
+<html lang="es" class="scroll-smooth vl-alive-preview vl-section-portal vl-screen-portal">
 <head>
     <meta name="google-site-verification" content="_LduSu1kIJq6vx_CBaNcBBa93jtlFsUqhSZKMdrnNmw" />
     <meta charset="UTF-8"><style id="sponsor-grid">@layer sponsor-layout {
@@ -182,8 +182,8 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
                     const dest=new URL(target,location.origin);
                     if(!['https:','http:'].includes(dest.protocol))throw Error('Destino no permitido');
                     const ownMenu=dest.pathname==='/menu-digital.html'&&dest.searchParams.get('id')===id&&
-                        (dest.hostname===location.hostname||['visitaloja.com','www.visitaloja.com'].includes(dest.hostname)||/\\.vercel\\.app$/i.test(dest.hostname));
-                    if(/\\.vercel\\.app$/i.test(location.hostname)&&ownMenu){
+                        (dest.hostname===location.hostname||['visitaloja.com','www.visitaloja.com'].includes(dest.hostname)||/\.vercel\.app$/i.test(dest.hostname));
+                    if(/\.vercel\.app$/i.test(location.hostname)&&ownMenu){
                         dest.protocol=location.protocol;dest.host=location.host;
                     }
                     location.replace(dest.href);
@@ -288,8 +288,8 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
     <link rel="preload" as="image" href="assets/photos/centro-loja-torre-reloj.webp" imagesrcset="/assets/photos/responsive/centro-loja-torre-reloj-640.webp 640w, /assets/photos/responsive/centro-loja-torre-reloj-1280.webp 1280w, /assets/photos/centro-loja-torre-reloj.webp 1440w" imagesizes="100vw" fetchpriority="high">
 
-    <link rel="icon" href="https://i.imgur.com/CUsJl0A.png?visita-loja-v5" type="image/png">
-    <link rel="apple-touch-icon" href="https://i.imgur.com/CUsJl0A.png?visita-loja-v5">
+    <link rel="icon" href="/visita-loja-icon-512.png" type="image/png">
+    <link rel="apple-touch-icon" href="/visita-loja-maskable-512.png">
     <link rel="manifest" href="./manifest.webmanifest?v=6">
     <meta name="apple-mobile-web-app-title" content="Visita Loja">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -370,7 +370,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 
 
 
-<link rel="stylesheet" href="css/preview-core.css?v=1">
+<link rel="stylesheet" href="css/preview-core.css?v=2">
 <script src="js/public-color-contract.js?v=55"></script>
 <link rel="stylesheet" href="css/site-spacing-v105.css?v=105"><link rel="stylesheet" href="/css/public-brand-blue-v202.css">
 <link rel="stylesheet" href="css/photo-credits.css?v=4"><link rel="stylesheet" href="css/mobile-welcome.css?v=2">
@@ -501,7 +501,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <script defer src="js/mobile-place-experience.js?v=3"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
-<link rel="stylesheet" href="css/alive-preview.css?v=31">
+<link rel="stylesheet" href="css/alive-preview.css?v=32">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -1022,7 +1022,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
     </div>
 
     <!-- Avisos destacados: eventos y contenido audiovisual -->
-    <div class="vl-highlights bg-[#0e1018] border-b border-white/10 px-3 sm:px-6 py-3 relative z-30">
+    <div data-mobile-away class="vl-highlights bg-[#0e1018] border-b border-white/10 px-3 sm:px-6 py-3 relative z-30">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-2.5">
             <div id="liveEventBanner" class="flex relative overflow-hidden rounded-2xl border border-orange-400/25 bg-gradient-to-r from-[#392015] via-[#28202a] to-[#171b2c] text-white p-3 sm:p-4 items-center gap-3 shadow-lg">
                 <div class="shrink-0 w-11 h-11 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-300 text-xl"><i class="fa-solid fa-calendar-days"></i></div>
@@ -1140,7 +1140,9 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 </style>
 <style id="vl-hero-photo-visibility-fix">
 /* Rescate visual de la portada: fotografía siempre visible, contenido dentro del primer pantallazo. */
-#inicio.vl-welcome{background:#071b24 url('assets/photos/centro-loja-torre-reloj.webp') center 42%/cover no-repeat!important}
+:root{--vl-hero-photo:url('/assets/photos/responsive/centro-loja-torre-reloj-1280.webp')}
+@media(max-width:800px){:root{--vl-hero-photo:url('/assets/photos/responsive/centro-loja-torre-reloj-640.webp')}}
+#inicio.vl-welcome{background:#071b24 var(--vl-hero-photo) center 42%/cover no-repeat!important}
 #inicio .vl-welcome-shell{min-height:clamp(590px,75svh,730px)!important;padding-top:clamp(70px,8vh,100px)!important;padding-bottom:clamp(35px,5vh,65px)!important}
 #inicio .vl-welcome-visual{opacity:1!important;visibility:visible!important}
 #inicio #heroBgWrapper,#inicio #heroSlidesContainer{opacity:1!important;visibility:visible!important;z-index:0!important}
@@ -1155,7 +1157,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 <style id="vl-hero-image-layer-repair">
 /* Imagen visible en una capa propia, independiente del carrusel y de los fondos opacos heredados. */
 #inicio.vl-welcome{position:relative!important;isolation:isolate!important;background:#071b24!important}
-#inicio.vl-welcome::before{content:"";position:absolute!important;inset:0!important;display:block!important;background-image:url('/assets/photos/centro-loja-torre-reloj.webp')!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;visibility:visible!important;z-index:0!important;pointer-events:none!important}
+#inicio.vl-welcome::before{content:"";position:absolute!important;inset:0!important;display:block!important;background-image:var(--vl-hero-photo)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;visibility:visible!important;z-index:0!important;pointer-events:none!important}
 #inicio.vl-welcome::after{content:"";position:absolute!important;inset:0!important;display:block!important;background:linear-gradient(90deg,rgba(4,17,24,.88) 0%,rgba(4,17,24,.65) 40%,rgba(4,17,24,.06) 85%),linear-gradient(0deg,rgba(4,17,24,.30),transparent 55%)!important;z-index:1!important;pointer-events:none!important}
 #inicio .vl-welcome-shell{position:relative!important;z-index:2!important;background:transparent!important}
 #inicio .vl-welcome-visual{z-index:0!important;opacity:0!important;pointer-events:none!important}
@@ -1193,8 +1195,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 @media(max-width:800px){#inicio .vl-visible-photo-carousel::after{background:linear-gradient(90deg,rgba(3,21,43,.94),rgba(4,31,57,.75) 65%,rgba(6,41,69,.60))!important}}
 </style>
 <style id="vl-hero-image-failsafe-v3">
-#inicio.vl-welcome{background:#08243c url('/assets/photos/centro-loja-torre-reloj.webp') center/cover no-repeat!important}
-#inicio.vl-welcome::before{display:block!important;background:url('/assets/photos/centro-loja-torre-reloj.webp') center/cover no-repeat!important}
+#inicio.vl-welcome{background:#08243c var(--vl-hero-photo) center/cover no-repeat!important}
+#inicio.vl-welcome::before{display:block!important;background:var(--vl-hero-photo) center/cover no-repeat!important}
 #inicio .vl-visible-photo-carousel{z-index:1!important}
 #inicio .vl-visible-photo-carousel img{background:transparent!important}
 #inicio .vl-visible-photo-carousel img.is-current{opacity:1!important}
@@ -2019,7 +2021,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         .vl-gallery-story{max-width:690px;color:#536471;font-size:1rem;line-height:1.65;margin:0 0 28px}.vl-photo-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}.vl-photo-gallery-item{aspect-ratio:4/3!important;box-shadow:0 14px 32px rgba(16,37,45,.12);border:1px solid #d9e0e2}.vl-photo-gallery-item:first-child,.vl-photo-gallery-item:nth-child(6){grid-column:span 1!important;aspect-ratio:4/3!important}.vl-photo-gallery-item figcaption{display:flex;justify-content:space-between;align-items:end;gap:8px;font-weight:700}.vl-photo-gallery-item figcaption small{font-size:11px;white-space:nowrap;font-weight:500;color:#e8e8e8}.vl-photo-gallery-item:hover{box-shadow:0 18px 42px rgba(16,37,45,.22)}@media(max-width:850px){.vl-photo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:530px){.vl-photo-gallery-grid{grid-template-columns:1fr!important}.vl-photo-gallery-item,.vl-photo-gallery-item:first-child,.vl-photo-gallery-item:nth-child(6){aspect-ratio:4/3!important}}
         /* Fotografías reales de Geovanny Muñoz: vista completa y portada de carga */
-        #splash-screen .vl-geovanny-splash{background-image:linear-gradient(115deg,rgba(5,16,29,.7),rgba(5,16,29,.16)),url("assets/photos/atardecer-loja.webp")!important;background-size:cover!important;background-position:center!important;opacity:1!important}
+        #splash-screen .vl-geovanny-splash{background-image:linear-gradient(115deg,rgba(5,16,29,.7),rgba(5,16,29,.16)),url("/assets/photos/responsive/atardecer-loja-1280.webp")!important;background-size:cover!important;background-position:center!important;opacity:1!important}
         .vl-photo-gallery{background:#f6f5f1!important;color:#14232b!important}.vl-photo-gallery-head h2{color:#14232b!important}.vl-photo-gallery-head .vl-photo-gallery-intro{color:#465560!important}.vl-photo-gallery-credit{color:#596a75!important}
         .vl-photo-gallery-item{cursor:zoom-in;aspect-ratio:4/3!important;background:#e2e5e5!important}.vl-photo-gallery-item:first-child,.vl-photo-gallery-item:nth-child(6){aspect-ratio:16/10!important}.vl-photo-gallery-item img{object-fit:contain!important;background:#18252d}.vl-photo-gallery-item figcaption{color:#fff!important;pointer-events:none}.vl-photo-gallery-item:focus-visible{outline:3px solid #b27b2e;outline-offset:3px}
         .vl-gallery-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:clamp(12px,3vw,28px);background:#07131cf5;color:#fff;overflow:auto}.vl-gallery-dialog::backdrop{background:#07131cf5}.vl-gallery-dialog-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.vl-gallery-dialog img{display:block;max-width:100%;max-height:calc(100dvh - 110px);object-fit:contain}.vl-gallery-dialog button{position:absolute;right:20px;top:14px;border:1px solid #ffffff70;border-radius:999px;background:#172833;color:#fff;font-size:25px;min-width:46px;min-height:46px;cursor:pointer}.vl-gallery-dialog p{color:#fff;text-align:center;margin:0}
@@ -3963,9 +3965,9 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                         }
                         // En Preview, conserva el menú en el mismo despliegue para revisar el diseño
                         // sin modificar la dirección persistida ni el QR ya impreso.
-                        const isPreviewHost = /\\.vercel\\.app$/i.test(window.location.hostname);
+                        const isPreviewHost = /\.vercel\.app$/i.test(window.location.hostname);
                         const isOwnMenu = destination.pathname === '/menu-digital.html' && destination.searchParams.get('id') === editableQrId &&
-                            (destination.hostname === window.location.hostname || destination.hostname === 'visitaloja.com' || destination.hostname === 'www.visitaloja.com' || /\\.vercel\\.app$/i.test(destination.hostname));
+                            (destination.hostname === window.location.hostname || destination.hostname === 'visitaloja.com' || destination.hostname === 'www.visitaloja.com' || /\.vercel\.app$/i.test(destination.hostname));
                         if (isPreviewHost && isOwnMenu) {
                             destination.protocol = window.location.protocol;
                             destination.host = window.location.host;
@@ -5244,7 +5246,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         function applyConfirmedHomepageLogo(image,url) {
             if (!image) return;
-            if(url==='https://i.imgur.com/CUsJl0A.png')url='assets/brand/visitaloja-official.webp';
+            if(url==='https://i.imgur.com/CUsJl0A.png')url='assets/brand/visitaloja-official-384.webp';
             if(image.id==='splashLogoImg'&&window.__vlSplashBootstrapLogoUrl&&window.__vlBrandLogoServerConfirmed!==true)return;
             if((image.src===url||String(image.src||'').endsWith('/'+url))&&image.style.visibility==='visible'&&image.complete&&image.naturalWidth>0)return;
             image.style.visibility='hidden';
