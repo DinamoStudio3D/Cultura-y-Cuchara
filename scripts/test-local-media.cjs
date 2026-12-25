@@ -1,0 +1,20 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const M=require('../js/local-media.js'),root=path.join(__dirname,'..');
+test('every mirrored photo exists and stays light',()=>{
+ for(const id of M.PHOTOS){const file=path.join(root,'assets/photos/negocios',id+'.webp');assert.ok(fs.statSync(file).size<420000,id);}
+ for(const file of Object.values(M.OFFICIAL))assert.ok(fs.existsSync(path.join(root,file)),file);
+});
+test('only known photos change and stored data is never mutated',()=>{
+ const date=new Date(),data={customLogoUrl:'https://i.imgur.com/8vlckpu.png',video:'https://i.imgur.com/bBB11Jg.mp4',other:'https://i.imgur.com/nuevaFoto.png',gallery:[{img:'https://i.imgur.com/hY6PInw.jpeg?x=1'}],date,n:3,empty:null},copy=structuredClone(data),out=M.map(data);
+ assert.deepEqual(data,copy);
+ assert.equal(out.customLogoUrl,'https://www.visitaloja.com/assets/photos/negocios/8vlckpu.webp');
+ assert.equal(out.gallery[0].img,'https://www.visitaloja.com/assets/photos/negocios/hY6PInw.webp');
+ assert.equal(out.video,data.video);assert.equal(out.other,data.other);assert.equal(out.date,date);assert.equal(out.n,3);assert.equal(out.empty,null);
+});
+test('unknown stops answer with the branded page and a 404 status',async()=>{
+ const original=globalThis.fetch;globalThis.fetch=async()=>({ok:true,json:async()=>({documents:[]})});
+ try{let code,body;const res={setHeader(){},status(c){code=c;return this},send(b){body=b}};await require('../api/parada.js')({query:{slug:'no-existe'}},res);assert.equal(code,404);assert.match(body,/No encontramos esta página/);}finally{globalThis.fetch=original;}
+});
+test('retired logo is not requested by any page',()=>{
+ for(const file of fs.readdirSync(root).filter(name=>name.endsWith('.html')&&!name.includes('preview')))assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/imgur\.com\/mmWzHK4/,file);
+});

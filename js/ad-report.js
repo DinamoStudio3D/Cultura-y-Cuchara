@@ -13,7 +13,7 @@ window.downloadAdReport=async({title,range,rows,sample,id})=>{
     resolve(atob(canvas.toDataURL('image/jpeg',0.94).split(',')[1]));
    }catch{resolve(null)}
   };
-  img.src='https://i.imgur.com/mmWzHK4.png';
+  img.src='/assets/brand/visitaloja-official-384.webp';
  });
  const ink='0.04 0.13 0.24',blue='0.06 0.32 0.58',light='0.93 0.96 1',white='1 1 1',gold='1 0.79 0.47';
  let stream='';

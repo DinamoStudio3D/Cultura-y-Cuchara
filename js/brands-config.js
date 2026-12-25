@@ -1,6 +1,6 @@
 (function(root){'use strict';
-const initialPartners=[{name:'Prefectura de Loja',image:'https://i.imgur.com/5AUlBxH.png',href:''},
- {name:"Cámara de Emprendedores de Loja",image:'https://i.imgur.com/0hPDERn.png',href:''}];
+const initialPartners=[{name:'Prefectura de Loja',image:'https://www.visitaloja.com/assets/photos/negocios/5AUlBxH.webp',href:''},
+ {name:"Cámara de Emprendedores de Loja",image:'https://www.visitaloja.com/assets/photos/negocios/0hPDERn.webp',href:''}];
 function https(value){
  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
 }
