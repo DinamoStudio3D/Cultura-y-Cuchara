@@ -19,7 +19,7 @@
   if(notice)notice.hidden=!(gated.has(current)&&analytics?.classList.contains('hidden'));
  }
  function select(view,focus=false){
-  if(!views[view])return false;
+  if(!views[view]||root.VisitaLojaPendingServices?.hides('merchant',view))return false;
   current=view;
   document.querySelectorAll('[data-merchant-pane]').forEach(pane=>{pane.hidden=pane.dataset.merchantPane!==view;});
   nav.querySelectorAll('[data-merchant-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.merchantView===view)));

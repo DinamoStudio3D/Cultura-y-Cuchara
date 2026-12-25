@@ -16,7 +16,7 @@
   if(!notice.hidden){const signedIn=typeof auth!=='undefined'&&Boolean(auth.currentUser);notice.textContent=!signedIn?(english()?'Sign in to view your information.':'Ingresa para consultar tu información.'):(current==='history'?(english()?'No recorded visits are available yet.':'Todavía no hay visitas registradas disponibles.'):(english()?'No birthday offers are available for your account at this time.':'No hay ofertas de cumpleaños disponibles para tu cuenta en este momento.'));}
  }
  function select(view,focus=false){
-  if(!views.es[view])return false;current=view;
+  if(!views.es[view]||root.VisitaLojaPendingServices?.hides('customer',view))return false;current=view;
   document.querySelectorAll('[data-customer-pane]').forEach(pane=>pane.hidden=pane.dataset.customerPane!==view);
   nav.querySelectorAll('[data-customer-view]').forEach(button=>{button.setAttribute('aria-pressed',String(button.dataset.customerView===view));const key=button.dataset.customerView,label=english()?labels.en[key]:[views.es[key][0],key==='cards'?'Mi progreso':key==='history'?'Historial':key==='birthdays'?'Ofertas disponibles':'En preparación'];button.querySelector('strong').textContent=label[0];button.querySelector('small').textContent=label[1];});
   const [title,state,description]=views[english()?'en':'es'][view];
