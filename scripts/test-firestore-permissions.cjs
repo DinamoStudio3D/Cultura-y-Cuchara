@@ -32,7 +32,9 @@ test('owner cannot create admin users',async()=>{
 });
 test('admin profile can read private business access',async()=>{
  await assertSucceeds(getDoc(doc(auth('admin1'),'businessAccess','owner1_placeA')));
- const manager=auth('boss',{admin:true}),legacy=auth('main',{email:'sukogames1996@gmail.com'});
+ const manager=auth('boss',{admin:true}),legacy=auth('main',{email:'sukogames1996@gmail.com',email_verified:true}),unverified=auth('main',{email:'sukogames1996@gmail.com',email_verified:false});
+ await assertFails(getDoc(doc(unverified,'businessAccess','owner1_placeA')));
+ await assertSucceeds(getDoc(doc(legacy,'businessAccess','owner1_placeA')));
  await assertFails(setDoc(doc(auth('admin1'),'adminUsers','newAdmin'),{email:'admin@example.com',displayName:'Admin',role:'admin',active:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:'admin1'}));
  await assertSucceeds(setDoc(doc(manager,'adminUsers','newAdmin'),{email:'admin@example.com',displayName:'Admin',role:'admin',active:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:'boss'}));
  await assertSucceeds(setDoc(doc(legacy,'adminUsers','otherAdmin'),{email:'admin@example.com',displayName:'Admin',role:'admin',active:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:'main'}));

@@ -72,6 +72,6 @@ test('deletion is restricted to authorized place and purpose; a saved or unreada
 });
 test('historical photo signing fixes its own folder and keeps existing image preset',async()=>{
  const {createHandler}=require('../api/sign-time-image.js');let code,body;
- await createHandler({folder:'override',env:{CLOUDINARY_CLOUD_NAME:'fixture',CLOUDINARY_API_KEY:'123',CLOUDINARY_API_SECRET:'secret',CLOUDINARY_UPLOAD_PRESET:'images'},fetchImpl:async()=>({ok:true,json:async()=>({users:[{localId:'test',email:'sukogames1996@gmail.com'}]})})})({method:'POST',headers:{authorization:'Bearer test'},body:{folder:'override'}},{setHeader(){},status(n){code=n;return this},json(v){body=v}});
+ await createHandler({folder:'override',env:{CLOUDINARY_CLOUD_NAME:'fixture',CLOUDINARY_API_KEY:'123',CLOUDINARY_API_SECRET:'secret',CLOUDINARY_UPLOAD_PRESET:'images'},fetchImpl:async()=>({ok:true,json:async()=>({users:[{localId:'test',email:'sukogames1996@gmail.com',emailVerified:true}]})})})({method:'POST',headers:{authorization:'Bearer test'},body:{folder:'override'}},{setHeader(){},status(n){code=n;return this},json(v){body=v}});
  assert.equal(code,200);assert.equal(body.params.folder,'visitaloja/time/images');assert.equal(body.params.upload_preset,'images');assert(!JSON.stringify(body).includes('secret'));
 });

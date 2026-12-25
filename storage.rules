@@ -6,7 +6,8 @@ service firebase.storage {
       return request.auth != null
         && (request.auth.token.admin == true
           || request.auth.token.role == 'admin'
-          || request.auth.token.email == 'sukogames1996@gmail.com');
+          || (request.auth.token.email == 'sukogames1996@gmail.com'
+            && request.auth.token.email_verified == true));
     }
 
     function isAssignedMerchant(placeId) {

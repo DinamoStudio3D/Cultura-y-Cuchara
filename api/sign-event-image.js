@@ -64,7 +64,8 @@ function createHandler({
         claims = JSON.parse(user.customAttributes || "{}");
       } catch (_) {}
       let authorized =
-        String(user.email || "").toLowerCase() === LEGACY_ADMIN_EMAIL ||
+        (user.emailVerified === true &&
+          String(user.email || "").toLowerCase() === LEGACY_ADMIN_EMAIL) ||
         claims.admin === true ||
         claims.role === "admin";
       if (!authorized) {
