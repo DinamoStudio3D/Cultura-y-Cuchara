@@ -14,7 +14,7 @@
   notices:['Avisos y autorización','EN PREPARACIÓN','Supervisa permisos y estado del servicio. Guardar, publicar y entregar son acciones distintas; la entrega requiere consentimiento y un servicio habilitado.']
  };
  function select(view,focus=false){
-  if(!views[view])return false;
+  if(!views[view]||root.VisitaLojaPendingServices?.hides('fidelity',view))return false;
   document.querySelectorAll('[data-fidelity-pane]').forEach(pane=>{pane.hidden=pane.dataset.fidelityPane!==view;});
   nav.querySelectorAll('[data-fidelity-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fidelityView===view)));
   const [title,state,description]=views[view];
