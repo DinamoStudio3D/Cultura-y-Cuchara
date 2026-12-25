@@ -8,7 +8,7 @@
     "firebase-admin": "^13.4.0"
   },
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.cjs -i styles/site-utilities.css -o css/site-utilities.css --minify"
+    "build:css": "tailwindcss -c tailwind.config.cjs -i styles/site-utilities.css -o css/site-utilities.css --minify && node scripts/build-page-css.cjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"

@@ -2040,10 +2040,11 @@ footer .vl-photo-credits{max-width:1280px;margin:20px auto 0;border-top:1px soli
   [data-vl-surface="dark"] {
     --vl-text: var(--vl-ink-dark); --vl-muted: var(--vl-muted-dark); --vl-accent: var(--vl-accent-dark);
   }
-  /* Apply once to every text-bearing element, including injected cards and dialogs. */
+  /* Apply once to every text-bearing element, including injected cards and dialogs.
+     Pages with data-icon-colors keep the color chosen for each icon. */
   body :where(div, section, article, aside, header, footer, nav, main, h1, h2, h3, h4, h5, h6,
     p, span, small, strong, em, b, a, button, label, input, select, textarea, option,
-    summary, li, ul, ol, dl, dt, dd, legend, time, figcaption, i) {
+    summary, li, ul, ol, dl, dt, dd, legend, time, figcaption, i:not(html[data-icon-colors] *)) {
     color: var(--vl-text) !important;
   }
   body :where([class*="text-gray-"], [class*="text-slate-"], [class*="text-white/"], small) {
