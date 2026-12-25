@@ -1,13 +1,12 @@
 /* Account provisioning stays isolated; Firestore remains the authority for grants. */
 (function(root){
  'use strict';
- async function canManage(user,{legacyEmail,adminUsers}){
+ // Igual que canManageAdminUsers() en firestore.rules: un perfil de adminUsers no basta.
+ async function canManage(user,{legacyEmail}){
   if(!user?.uid)return false;
   try{
    const token=await user.getIdTokenResult(),claims=token.claims||{};
-   if(claims.admin===true||claims.role==='admin'||claims.email===legacyEmail)return true;
-   const doc=await adminUsers.doc(user.uid).get(),data=doc.exists?doc.data():null;
-   return data?.active===true&&data.role==='admin';
+   return claims.admin===true||claims.role==='admin'||claims.email===legacyEmail;
   }catch(_){return false;}
  }
  function createController(deps){
