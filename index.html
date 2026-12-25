@@ -505,6 +505,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/alive-preview.css?v=33">
 <link rel="stylesheet" href="css/home-hero.css?v=1">
 <link rel="stylesheet" href="css/home-sections.css?v=3">
+<link rel="stylesheet" href="css/agenda-map.css?v=1">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -4539,12 +4540,14 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         // Wait for a confirmed Firestore snapshot.
 
+        let agendaSynced = false; // La agenda vacía solo se anuncia cuando el servidor lo confirma.
         let eventsList = safeReadJSON('cyc_dynamic_events', []).filter(isPublicContent).filter(event => !String(event.id || '').startsWith('sample_') && event.id !== 'ev_1');
         if (db) {
             db.collection('siteContent').doc('events').onSnapshot(snapshot => {
                 const sourceEvents = snapshot.exists && Array.isArray(snapshot.data().events) ? snapshot.data().events : [];
                 const syncedEvents = sourceEvents.map(event => ({ ...event })).filter(isPublicContent);
                 eventsList = syncedEvents;
+                agendaSynced = true;
                 localStorage.setItem('cyc_dynamic_events', JSON.stringify(eventsList));
                 renderEverything();
                 checkLiveEventsBanner();
@@ -6388,6 +6391,18 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 ? (totalSaved === 1 ? '1 saved event' : totalSaved + ' saved events')
                 : (totalSaved === 1 ? '1 evento guardado' : totalSaved + ' eventos guardados');
 
+            const noEvents = typeof agendaSynced !== 'undefined' && agendaSynced && agendaViewMode === 'all' && !baseItems.length && !savedItems.length;
+            document.getElementById('agenda')?.toggleAttribute('data-no-events', noEvents);
+            const mapEventsToggle = document.getElementById('generalEventsMapToggle');
+            if (mapEventsToggle) mapEventsToggle.hidden = noEvents;
+            if (noEvents) {
+                const en = currentLang === 'en';
+                const label = document.querySelector('#agenda:not([data-mobile-away])') && document.querySelector('.vl-mobile-section-back > span:last-child');
+                if (label) label.textContent = 'Agenda';
+                agendaContainer.innerHTML = `<div class="vl-agenda-rest"><img src="assets/photos/loja-centro.webp" alt="" loading="lazy" decoding="async"><div><h3>${en ? 'New plans are on their way' : 'Pronto habrá nuevos planes'}</h3><p>${en ? 'There are no events scheduled right now. Meanwhile, Loja is always worth a visit.' : 'Por ahora no hay eventos programados. Mientras tanto, Loja siempre tiene un lugar por descubrir.'}</p><div class="vl-agenda-rest-links"><a href="#establecimientos">${en ? 'See places to visit' : 'Ver paradas'}</a><a href="#mapa">${en ? 'Open the map' : 'Abrir el mapa'}</a></div></div></div>`;
+                renderAdminEventsList();
+                return;
+            }
             if (!visibleItems.length && baseItems.length) {
                 agendaContainer.innerHTML=mobileAgenda?.empty() || `<p class="vl-agenda-filter-empty">${currentLang==='en'?'No events match these filters. Try another date or search.':'No hay eventos con estos filtros. Prueba otra fecha o búsqueda.'}</p>`;
                 renderAdminEventsList();return;
