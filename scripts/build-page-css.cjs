@@ -17,7 +17,7 @@ const PAGES={
  visita:{}
 };
 // Los paneles cargan módulos bajo demanda: se revisan todos los scripts para no perder clases.
-const PANELS=['admin','confirmar-visitas','fidelidad','gestion-fidelidad','gestion-mesa-turistica','gestion-opiniones','gestion-tienda','merchant-dashboard','merchant-profile','merchant-rewards','mi-negocio/index'];
+const PANELS=['admin','confirmar-visitas','fidelidad','gestion-fidelidad','gestion-mesa-turistica','gestion-opiniones','gestion-tienda','merchant-dashboard','merchant-profile','merchant-rewards'];
 for(const panel of PANELS)PAGES[panel]={};
 const panelScripts=()=>fs.readdirSync(path.join(root,'js')).filter(name=>name.endsWith('.js')).map(name=>path.join(root,'js',name));
 // La página y los scripts propios que carga: ambos pueden escribir clases.
@@ -29,7 +29,6 @@ function sources(page){
 function config(page){return {content:sources(page),theme:{extend:PAGES[page]},plugins:[]}}
 function build(){
  const {execFileSync}=require('node:child_process'),cli=require.resolve('tailwindcss/lib/cli.js');
- fs.mkdirSync(path.join(root,'css/pages/mi-negocio'),{recursive:true});
  for(const page of Object.keys(PAGES)){
   execFileSync(process.execPath,[cli,'-c',__filename,'-i','styles/page-utilities.css','-o','css/pages/'+page+'.css','--minify'],{cwd:root,stdio:'inherit',env:{...process.env,TAILWIND_PAGE:page}});
  }
