@@ -166,14 +166,10 @@
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) #lojaToday .todayInfo strong {
       font-size: 22px !important;
     }
-    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    }
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > h3 {
       font-size: 26px !important;
     }
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > .vl-mobile-more > :is([data-mobile-route], [data-mobile-guide]) {
-      grid-column: span 2 !important;
       font-size: 19px !important;
       padding: 18px 20px !important;
     }
@@ -184,9 +180,17 @@
       font-size: 22px !important;
     }
   }
-  @media (max-width:767px) {
+  @media (max-width:959px) {
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub .vl-home-more > .vl-mobile-more:has(> :nth-child(even):last-child) ~ .vl-mobile-secondary-links > a:only-child {
       grid-column: 1/-1 !important;
+    }
+  }
+  @media (min-width:960px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > .vl-mobile-more > :is([data-mobile-route], [data-mobile-guide]) {
+      grid-column: span 2 !important;
     }
   }
 }
