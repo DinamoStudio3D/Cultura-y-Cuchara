@@ -14,7 +14,35 @@
  const published=p=>p&&p.active!==false&&(!p.publicationStatus||p.publicationStatus==='published')&&!['hidden','draft','archived','inactive','deleted'].includes(p.status);
  const text=p=>normalize([p.title,p.titleEn,p.tag,p.tagEn,p.desc,p.descEn,p.dish,p.dishEn,p.category,p.address,p.services,p.keywords,canton(p)].flat().join(' '));
  const canton=p=>normalize(p.cantonId||'loja');
- function knownHours(p){if(/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/i.test([p.hours,p.hoursEn].join(' ')))return true;if(Number(p.openHour)===8&&Number(p.closeHour)===20&&p.hoursConfirmed!==true)return false;if(Number(p.openHour)>=24||Number(p.openHour)===Number(p.closeHour))return false;return ['openHour','closeHour'].every(k=>p[k]!==undefined&&p[k]!==null&&String(p[k]).trim()!==''&&Number.isFinite(Number(p[k]))&&Number(p[k])>=0&&Number(p[k])<=24);}
+ const DAYS={dom:0,domingo:0,domingos:0,sun:0,sunday:0,lun:1,lunes:1,mon:1,monday:1,mar:2,martes:2,tue:2,tuesday:2,mie:3,miercoles:3,wed:3,wednesday:3,jue:4,jueves:4,thu:4,thursday:4,vie:5,viernes:5,fri:5,friday:5,sab:6,sabado:6,sabados:6,sat:6,saturday:6};
+ const DAY='(?:'+Object.keys(DAYS).sort((a,b)=>b.length-a.length).join('|')+')\\b\\.?',TIME='\\d{1,2}(?:[:h.]\\d{2})?\\s*(?:am|pm)?(?:\\s*h(?:rs?)?\\b)?';
+ const SEGMENT=new RegExp('^(?:(todos los dias|every day|daily|'+DAY+'(?:\\s*(?:-|a|al|to|y|and|,)\\s*'+DAY+')*)\\s*:?\\s*)?(?:de\\s+)?('+TIME+')\\s*(?:-|a|to)\\s*('+TIME+')\\s*[,;/|.]?\\s*');
+ function clock(value){const m=/^(\d{1,2})(?:[:h.](\d{2}))?\s*(am|pm)?/.exec(value);let hour=Number(m[1]);const minute=Number(m[2]||0);if(minute>59||hour>24||m[3]&&(hour<1||hour>12))return null;if(m[3])hour=hour%12+(m[3]==='pm'?12:0);return hour+minute/60;}
+ function dayList(value){
+  if(!value||/^(todos|every|daily)/.test(value))return [0,1,2,3,4,5,6];
+  const tokens=value.match(/[a-z]+|-|,/g).filter(token=>token in DAYS||['-','a','al','to','y','and',','].includes(token)),days=new Set([DAYS[tokens[0]]]);
+  for(let i=1;i<tokens.length;i+=2){const from=DAYS[tokens[i-1]],to=DAYS[tokens[i+1]];if(['-','a','al','to'].includes(tokens[i]))for(let d=from;d!==to;d=(d+1)%7)days.add(d);days.add(to);}
+  return [...days];
+ }
+ // Horario escrito por el negocio. Devuelve null si no se entiende completo: nunca se adivina.
+ function writtenHours(p){
+  let rest=String(p?.hours||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—]/g,'-').replace(/([ap])\.\s?m\.?/g,'$1m').trim();if(!rest)return null;
+  const result=[];
+  while(rest){const m=SEGMENT.exec(rest);if(!m)return null;let start=clock(m[2]);const end=clock(m[3]);if(start===null||end===null||start===end)return null;if(!/[ap]m/.test(m[2])&&/[ap]m/.test(m[3]))return null;result.push({days:!m[1]&&result.length?result[result.length-1].days:dayList(m[1]),start,end});rest=rest.slice(m[0].length).replace(/^(?:y|and)\s+/,'');}
+  return result;
+ }
+ // Devuelve true/false según la hora de Ecuador (UTC-5), o null si no hay horario escrito legible.
+ function openByWrittenHours(p,now=new Date()){
+  const list=writtenHours(p);if(!list)return null;
+  const local=new Date(+now-18000000),day=local.getUTCDay(),hour=local.getUTCHours()+local.getUTCMinutes()/60;
+  return list.some(({days,start,end})=>end>start?days.includes(day)&&hour>=start&&hour<end:days.includes(day)&&hour>=start||days.includes((day+6)%7)&&hour<end);
+ }
+ // Próxima apertura de hoy en horas decimales, o null si hoy ya no abre.
+ function nextOpening(p,now=new Date()){
+  const list=writtenHours(p);if(!list)return null;const local=new Date(+now-18000000),hour=local.getUTCHours()+local.getUTCMinutes()/60;
+  const starts=list.filter(x=>x.days.includes(local.getUTCDay())&&x.start>hour).map(x=>x.start);return starts.length?Math.min(...starts):null;
+ }
+ function knownHours(p){if(writtenHours(p))return true;if(/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/i.test([p.hours,p.hoursEn].join(' ')))return true;if(Number(p.openHour)===8&&Number(p.closeHour)===20&&p.hoursConfirmed!==true)return false;if(Number(p.openHour)>=24||Number(p.openHour)===Number(p.closeHour))return false;return ['openHour','closeHour'].every(k=>p[k]!==undefined&&p[k]!==null&&String(p[k]).trim()!==''&&Number.isFinite(Number(p[k]))&&Number(p[k])>=0&&Number(p[k])<=24);}
  function matches(p,{query='',category='all',cantonId='',openOnly=false,savedOnly=false,savedIds=[]}={},isOpen=()=>false){
   if(!published(p))return false;
   if(savedOnly&&(!Array.isArray(savedIds)||!savedIds.map(String).includes(String(p.id))))return false;
@@ -48,5 +76,5 @@
   }
   return candidates.filter(item=>item.title).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'es')).slice(0,3);
  }
- const api={normalize,canton,knownHours,matches,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
+ const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
 })(typeof window==='object'?window:globalThis);

@@ -488,7 +488,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/place-discovery.js?v=4"></script>
+<script src="js/place-discovery.js?v=5"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -696,9 +696,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
   for(const p of places){
    const known=window.VisitaLojaDiscovery.knownHours(p);
    if(known&&!isLocOpenNow(p,now)){
-    const minute=Math.round(Number(p.openHour)*60)%1440;
+    const written=window.VisitaLojaDiscovery.writtenHours(p),next=written?window.VisitaLojaDiscovery.nextOpening(p,now):Number(p.openHour);
+    const minute=Math.round(next*60)%1440;
     const start=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
-    const label=Number(p.openHour)===Number(p.closeHour)?'':start;
+    const label=next===null||!written&&Number(p.openHour)===Number(p.closeHour)?'':start;
     later.push({p,start:label,id:'p'+p.id});
     continue;
    }
@@ -2067,7 +2068,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             <nav class="vl-footer-navigation" aria-label="Navegación al pie de página"><strong data-i18n="footerExplore">Sigue explorando</strong><a href="/que-hacer-en-loja"><span>Qué hacer en Loja</span><span aria-hidden="true"> →</span></a><a href="cantones.html"><span data-i18n="footerCantons">Cantones de Loja</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="/hoteles-en-loja"><span>Hoteles en Loja</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="/restaurantes-en-loja"><span>Restaurantes en Loja</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="/cafeterias-en-loja"><span>Cafeterías en Loja</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#categorias"><span data-i18n="secAlliesTitle">Paradas de Visita Loja</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#mapa"><span data-i18n="footerMap">Mapa interactivo</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#agenda"><span data-i18n="footerAgenda">Agenda turística</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#loja-en-video" data-video-gallery-link hidden><span>Loja en video</span><span aria-hidden="true"> →</span></a><a href="sumar-negocio.html"><span data-i18n="footerJoinBusiness">Sumar mi negocio</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></nav>
             <div class="text-[11px] text-gray-500 text-center md:text-right"><button id="installAppBtn" type="button" onclick="requestVisitaLojaInstall()" class="hidden mb-3 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-white font-bold hover:bg-white/20"><i class="fa-solid fa-mobile-screen-button mr-2"></i>Instalar Visita Loja</button>
                 <span data-i18n="footerText">Loja se conoce, se saborea y se hospeda. Con el respaldo de la Mesa Turística de Loja. © 2026.</span>
-                <div class="mt-3"><p class="text-[10px] uppercase tracking-[0.18em] font-black text-gray-400 mb-2">Síguenos</p><div class="flex flex-wrap justify-center md:justify-end gap-2" aria-label="Redes sociales oficiales de Visita Loja"><a id="footerWhatsapp" href="https://wa.me/593999999999?text=Hola%2C%20vengo%20desde%20la%20web%20Visita%20Loja%20y%20deseo%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp" title="WhatsApp" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-green-600 hover:text-white transition flex items-center justify-center text-base"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a id="footerYoutube" href="https://www.youtube.com/@VisitaLoja" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en YouTube" title="YouTube" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-red-600 hover:text-white hover:border-red-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a id="footerTiktok" href="https://www.tiktok.com/@visitaloja.com" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en TikTok" title="TikTok" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white hover:text-black hover:border-white transition flex items-center justify-center text-base"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a id="footerInstagram" href="https://www.instagram.com/visitaloja.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en Instagram" title="Instagram" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-pink-600 hover:text-white hover:border-pink-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a id="footerFacebook" href="https://www.facebook.com/visitalojaoficial/" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en Facebook" title="Facebook" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div><div class="mt-3 flex flex-wrap justify-center md:justify-end gap-3"><a href="/privacidad.html" class="hover:text-brandGold underline">Privacidad</a><a href="/terminos.html" class="hover:text-brandGold underline">Términos de uso</a></div>
+                <div class="mt-3"><p class="text-[10px] uppercase tracking-[0.18em] font-black text-gray-400 mb-2">Síguenos</p><div class="flex flex-wrap justify-center md:justify-end gap-2" aria-label="Redes sociales oficiales de Visita Loja"><a id="footerWhatsapp" href="https://wa.me/593963111180?text=Hola%2C%20vengo%20desde%20la%20web%20Visita%20Loja%20y%20deseo%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp" title="WhatsApp" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-green-600 hover:text-white transition flex items-center justify-center text-base"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><a id="footerYoutube" href="https://www.youtube.com/@VisitaLoja" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en YouTube" title="YouTube" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-red-600 hover:text-white hover:border-red-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a id="footerTiktok" href="https://www.tiktok.com/@visitaloja.com" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en TikTok" title="TikTok" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white hover:text-black hover:border-white transition flex items-center justify-center text-base"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a id="footerInstagram" href="https://www.instagram.com/visitaloja.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en Instagram" title="Instagram" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-pink-600 hover:text-white hover:border-pink-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a id="footerFacebook" href="https://www.facebook.com/visitalojaoficial/" target="_blank" rel="noopener noreferrer" aria-label="Visita Loja en Facebook" title="Facebook" class="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition flex items-center justify-center text-base"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div><div class="mt-3 flex flex-wrap justify-center md:justify-end gap-3"><a href="/privacidad.html" class="hover:text-brandGold underline">Privacidad</a><a href="/terminos.html" class="hover:text-brandGold underline">Términos de uso</a></div>
             </div>
         </div>
         <div id="contacto" class="vl-footer-contact">
@@ -2756,7 +2757,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                             </div>
                             <div>
                                 <label class="block text-[10px] text-brandGold mb-1 uppercase font-bold">Título del Anuncio</label>
-                                <input type="text" id="setPopupTitle" required placeholder="Ej. ¡Especial del Día de las Madres!" class="w-full bg-[#121212] border border-brandGold/50 rounded-xl p-2.5 text-xs text-white outline-none">
+                                <input type="text" id="setPopupTitle" required placeholder="Ej. Promoción de fin de semana" class="w-full bg-[#121212] border border-brandGold/50 rounded-xl p-2.5 text-xs text-white outline-none">
                             </div>
                             <div>
                                 <label class="block text-[10px] text-gray-400 mb-1 uppercase font-semibold">Mensaje / Descuento</label>
@@ -3380,7 +3381,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             "Código de canje":"Redemption code","Solicitar beneficio":"Claim benefit","Fidelidad de negocios":"Business loyalty","Mis fichas por cada parada":"My loyalty cards by stop",
             "Consulta cuántas visitas llevas, cuánto te falta y los beneficios ganados en cada negocio.":"See how many visits you have, how many remain and the benefits earned at each business.",
             "Ver mis fichas de fidelidad":"View my loyalty cards","Continúa la aventura":"Continue the adventure","Tu siguiente parada":"Your next stop",
-            "Guarda tu aventura":"Save your adventure","Instala Visita Loja":"Install Visita Loja","Accede más rápido desde tu pantalla principal.":"Access it faster from your home screen."
+            "Guarda tu aventura":"Save your adventure","Mueve el control para comparar el ayer y el hoy":"Move the control to compare yesterday and today","Ajusta tu fotografía":"Adjust your photo","EL AYER":"YESTERDAY","El ayer":"Yesterday","HOY":"TODAY","Ver todas las paradas":"See all places","Instala Visita Loja":"Install Visita Loja","Accede más rápido desde tu pantalla principal.":"Access it faster from your home screen."
         };
 
         const automaticEnglishAttributes = {
@@ -3998,7 +3999,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     returnText.classList.toggle('hidden', !data.returnText);
                     const button = document.getElementById('maintenancePublicButton');
                     button.querySelector('span').textContent = data.buttonText || 'Contáctanos';
-                    button.href = data.buttonUrl || 'https://wa.me/593999999999';
+                    button.href = data.buttonUrl || 'https://wa.me/593963111180';
                     button.classList.toggle('hidden', !data.buttonUrl);
                     overlay.classList.remove('hidden');
                     document.body.classList.add('overflow-hidden');
@@ -4626,52 +4627,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         // Wait for a confirmed Firestore snapshot.
 
-        let eventsList = safeReadJSON('cyc_dynamic_events', [
-            { 
-                id: 'ev_1', 
-                title: 'Feria de Altura Loja', 
-                titleEn: 'Loja High-Altitude Coffee Fair', 
-                date: '2026-09-20', 
-                type: 'Festival', 
-                location: 'Plaza de las Flores', 
-                desc: 'Catas abiertas al público y barismo profesional en vivo.', 
-                descEn: 'Open tastings for the public and barista shows.', 
-                img: 'assets/photos/photo-unavailable.svg',
-                lat: -3.9910, 
-                lng: -79.2030 
-            }
-        ]).filter(isPublicContent);
-                if (!eventsList.some(event => !event.date || event.date >= new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString().split('T')[0])) eventsList = [
-            {
-                id: 'sample_flavors_2026',
-                title: 'Ruta de Sabores Lojanos — Evento de muestra',
-                titleEn: 'Loja Flavors Route — Sample Event',
-                date: '2026-10-04',
-                time: '15:00',
-                type: 'Muestra',
-                location: 'Plaza de San Sebastián',
-                desc: 'Evento demostrativo para visualizar la agenda. Recorrido de gastronomía, café y tradiciones lojanas.',
-                descEn: 'Sample event used to preview the agenda with Loja cuisine, coffee and traditions.',
-                img: 'assets/photos/photo-unavailable.svg',
-                lat: -4.0007,
-                lng: -79.2019
-            },
-            {
-                id: 'sample_culture_2026',
-                title: 'Tarde Cultural en Jipiro — Evento de muestra',
-                titleEn: 'Cultural Afternoon at Jipiro — Sample Event',
-                date: '2026-10-11',
-                time: '11:00',
-                type: 'Muestra',
-                location: 'Parque Recreacional Jipiro',
-                desc: 'Evento demostrativo con música, artesanías y actividades familiares para mostrar el diseño de la agenda.',
-                descEn: 'Sample event with music, crafts and family activities to preview the agenda design.',
-                img: 'assets/photos/photo-unavailable.svg',
-                lat: -3.9744,
-                lng: -79.2043
-            }
-        ];
-
+        let eventsList = safeReadJSON('cyc_dynamic_events', []).filter(isPublicContent).filter(event => !String(event.id || '').startsWith('sample_') && event.id !== 'ev_1');
         if (db) {
             db.collection('siteContent').doc('events').onSnapshot(snapshot => {
                 const sourceEvents = snapshot.exists && Array.isArray(snapshot.data().events) ? snapshot.data().events : [];
@@ -4684,9 +4640,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             }, error => console.warn('No se pudo sincronizar la agenda pública:', error));
         }
 
-        let emprendedoresList = safeReadJSON('cyc_dynamic_emprendedores', [
-            { id: 'emp_1', name: 'Café de Altura Olmedo', category: 'Café de Autor', phone: '593999999999', img: 'assets/photos/photo-unavailable.svg', desc: 'Granos selectos cultivados a 1600 msnm con notas florales y chocolate.' }
-        ]);
+        let emprendedoresList = safeReadJSON('cyc_dynamic_emprendedores', []);
         if (db) {
             db.collection('siteContent').doc('entrepreneurs').onSnapshot(snapshot => {
                 if (!snapshot.exists || !Array.isArray(snapshot.data().items)) return;
@@ -5008,6 +4962,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if(!window.VisitaLojaDiscovery.knownHours(loc))return false;
             const schedule=[loc.hours,loc.hoursEn].join(' ').toLowerCase();
             if(/\b24\s*(?:\/\s*7|horas?|hours?|h)\b/.test(schedule))return true;
+            const written=window.VisitaLojaDiscovery.openByWrittenHours?.(loc,now);if(typeof written==='boolean')return written;
             if(loc.openHour===undefined||loc.closeHour===undefined)return true;
             const start=Number(loc.openHour),end=Number(loc.closeHour);
             if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||start>24||end<0||end>24)return true;
@@ -5030,11 +4985,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 latestYoutubeUrl: "https://www.youtube.com/watch?v=n0BJGAkU9cg",
                 latestYoutubeTitle: "La Virgen del Cisne en Loja - Tradición y Fe",
                 latestVideoThumbUrl: "assets/photos/photo-unavailable.svg",
-                popupActive: true,
-                popupTitle: "¡Especial del Día de las Madres!",
-                popupDesc: "Hoy en Mamá Lola tenemos un plato especial y si presentas esta publicación en el local obtienes un 10% de descuento directo.",
+                popupActive: false,
+                popupTitle: "",
+                popupDesc: "",
                 popupImg: "assets/photos/photo-unavailable.svg",
-                popupWhatsapp: "https://wa.me/593999999999"
+                popupWhatsapp: ""
             });
             window.__initialSettings = saved;
             applySettings(saved);
@@ -5895,8 +5850,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const gpsUrl=publicPlaceDirectionsUrl(loc,userCoords);
 
                 const openBadge = !window.VisitaLojaDiscovery.knownHours(loc) ? `<span class="text-[10px] text-gray-500">${currentLang==='en'?'Hours to confirm':'Horario por confirmar'}</span>` : isOpen
-                    ? `<span class="bg-green-100 text-green-800 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-green-600"></i> Abierto</span>`
-                    : `<span class="bg-gray-100 text-gray-500 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-gray-400"></i> Cerrado</span>`;
+                    ? `<span class="bg-green-100 text-green-800 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-green-600"></i> ${currentLang==='en'?'Open':'Abierto'}</span>`
+                    : `<span class="bg-gray-100 text-gray-500 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-gray-400"></i> ${currentLang==='en'?'Closed':'Cerrado'}</span>`;
 
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
@@ -7831,10 +7786,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 
                 let settings = safeReadJSON('cyc_settings', {});
                 document.getElementById('setPopupActive').checked = settings.popupActive !== undefined ? settings.popupActive : true;
-                document.getElementById('setPopupTitle').value = settings.popupTitle || '¡Especial del Día de las Madres!';
-                document.getElementById('setPopupDesc').value = settings.popupDesc || 'Hoy en Mamá Lola tenemos un plato especial...';
+                document.getElementById('setPopupTitle').value = settings.popupTitle || '';
+                document.getElementById('setPopupDesc').value = settings.popupDesc || '';
                 document.getElementById('setPopupImg').value = settings.popupImg || 'assets/photos/photo-unavailable.svg';
-                document.getElementById('setPopupWhatsapp').value = settings.popupWhatsapp || 'https://wa.me/593999999999';
+                document.getElementById('setPopupWhatsapp').value = settings.popupWhatsapp || '';
             }
         }
 
@@ -9744,7 +9699,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
     <script src="js/chabaquito-guide.js?v=1" defer></script>
     <script src="js/welcome-settings.js?v=78" defer></script>
-    <script src="js/homepage-content.js?v=85" defer></script>
+    <script src="js/homepage-content.js?v=86" defer></script>
 <script src="js/mobile-ui.js?v=66" defer></script>
 
 <script id="visitaloja-dropdown-navigation-js-v29">
