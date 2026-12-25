@@ -9,7 +9,8 @@ service cloud.firestore {
     }
 
     function isLegacyAdmin() {
-      return request.auth != null && request.auth.token.email == 'sukogames1996@gmail.com';
+      return request.auth != null && request.auth.token.email == 'sukogames1996@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     function hasActiveAdminProfile() {
