@@ -1068,7 +1068,7 @@
   contactBlock.name = "Contacto y redes sociales";
   contactBlock.optionalHttpsLinks = true;
   contactBlock.links = [
-    ["whatsappUrl", "WhatsApp", "#footerWhatsapp", "https://wa.me/593999999999?text=Hola%2C%20vengo%20desde%20la%20web%20Visita%20Loja%20y%20deseo%20m%C3%A1s%20informaci%C3%B3n."],
+    ["whatsappUrl", "WhatsApp", "#footerWhatsapp", "https://wa.me/593963111180?text=Hola%2C%20vengo%20desde%20la%20web%20Visita%20Loja%20y%20deseo%20m%C3%A1s%20informaci%C3%B3n."],
     ["youtubeUrl", "YouTube", "#footerYoutube", "https://www.youtube.com/@VisitaLoja"],
     ["tiktokUrl", "TikTok", "#footerTiktok", "https://www.tiktok.com/@visitaloja.com"],
     ["instagramUrl", "Instagram", "#footerInstagram", "https://www.instagram.com/visitaloja.oficial/"],
@@ -1187,7 +1187,8 @@
         const link = document.querySelector(selector);
         if (!link) continue;
         if (block.optionalHttpsLinks) link.toggleAttribute("data-home-content-hidden", !saved[key]);
-        if (saved[key]) link.setAttribute("href", saved[key]);
+        // El número de ejemplo quedó guardado en la configuración: nunca debe llegar al público.
+        if (saved[key]) link.setAttribute("href", saved[key].replace("wa.me/593999999999", "wa.me/593963111180"));
         else link.removeAttribute("href");
       }
       if (block.image) {
