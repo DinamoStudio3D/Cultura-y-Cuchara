@@ -507,6 +507,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-sections.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=1">
 <link rel="stylesheet" href="css/places.css?v=1">
+<link rel="stylesheet" href="css/local-experiences.css?v=1">
 <script defer src="js/alive-preview.js?v=17"></script>
 <script defer src="js/place-detail-preview.js?v=1"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2">
@@ -4556,10 +4557,12 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             }, error => console.warn('No se pudo sincronizar la agenda pública:', error));
         }
 
+        let entrepreneursSynced = false; // La sección vacía solo se anuncia cuando el servidor lo confirma.
         let emprendedoresList = safeReadJSON('cyc_dynamic_emprendedores', []);
         if (db) {
             db.collection('siteContent').doc('entrepreneurs').onSnapshot(snapshot => {
-                if (!snapshot.exists || !Array.isArray(snapshot.data().items)) return;
+                entrepreneursSynced = !snapshot.metadata?.fromCache;
+                if (!snapshot.exists || !Array.isArray(snapshot.data().items)) { renderEmprendedoresUI(); return; }
                 emprendedoresList = snapshot.data().items.map(item => ({ ...item }));
                 localStorage.setItem('cyc_dynamic_emprendedores', JSON.stringify(emprendedoresList));
                 renderEmprendedoresUI();
@@ -6574,7 +6577,12 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                         </div>
                     </article>`;
             }).join('');
-            if (!filtered.length) container.innerHTML = `<p class="vl-enterprise-empty">${currentLang === 'en' ? (emprendedoresList.length?'No businesses match these filters. Try another search.':'New local businesses will appear here.') : (emprendedoresList.length?'No hay emprendimientos con estos filtros. Prueba otra búsqueda.':'Aquí encontrarás los nuevos emprendimientos de Loja.')}</p>`;
+            const noEntrepreneurs = typeof entrepreneursSynced !== 'undefined' && entrepreneursSynced && !emprendedoresList.length;
+            document.getElementById('emprendedores')?.toggleAttribute('data-no-entrepreneurs', noEntrepreneurs);
+            if (noEntrepreneurs) {
+                const en = currentLang === 'en';
+                container.innerHTML = `<div class="vl-enterprise-invite"><i class="fa-solid fa-store" aria-hidden="true"></i><div><h3>${en ? 'Do you have a small business in Loja?' : '¿Tienes un emprendimiento en Loja?'}</h3><p>${en ? 'This space is waiting for its first stories. Show what you make here.' : 'Este espacio espera sus primeras historias. Muestra aquí lo que haces.'}</p></div><div class="vl-enterprise-invite-links"><a href="planes.html">${en ? 'See the plans' : 'Conocer los planes'}</a><a href="#establecimientos">${en ? 'See places to visit' : 'Ver paradas'}</a></div></div>`;
+            } else if (!filtered.length) container.innerHTML = `<p class="vl-enterprise-empty">${currentLang === 'en' ? (emprendedoresList.length?'No businesses match these filters. Try another search.':'New local businesses will appear here.') : (emprendedoresList.length?'No hay emprendimientos con estos filtros. Prueba otra búsqueda.':'Aquí encontrarás los nuevos emprendimientos de Loja.')}</p>`;
             renderAdminEmprendedoresList();
         }
 
@@ -7055,6 +7063,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
             postcardImageReady = false;
             const sampleUrl = postcardSettings.sampleImg || 'assets/photos/photo-unavailable.svg';
+            // Sin foto todavía no hay nada que previsualizar: el CSS oculta el lienzo negro.
+            document.getElementById('postales')?.toggleAttribute('data-postcard-empty', !currentUploadedImageObj && !(postcardSampleImageUrl === sampleUrl && postcardSampleImageObj?.naturalWidth && !sampleUrl.endsWith('photo-unavailable.svg')));
             if (!currentUploadedImageObj && (!postcardSampleImageObj || postcardSampleImageUrl !== sampleUrl)) {
                 postcardSampleImageUrl = sampleUrl;
                 const sample = new Image(); postcardSampleImageObj = sample; sample.crossOrigin = 'anonymous';

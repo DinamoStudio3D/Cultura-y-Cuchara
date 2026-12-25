@@ -1,0 +1,419 @@
+/* Postales, Loja en el Tiempo y Emprendedores con el estilo de la portada.
+   Solo presentación; el contenido sale de index.html. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #postales#postales {
+    background: #f4f9ff !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales h2 {
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-heading > span {
+    background: #e3effb !important;
+    border-color: #cfe0ef !important;
+    --vl-text:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl177-mobile-preview-jump,
+  html.vl-alive-preview body#body-content #postales#postales .vl177-back-to-editor {
+    display: none !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-editor {
+    border: 1px solid #cfe0ef !important;
+    box-shadow: 0 6px 20px #10375b12 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-preview {
+    background: #e3effb !important;
+    border-color: #cfe0ef !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .postcard-preview-container {
+    border-color: #0b3f72 !important;
+    background: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales input[type=range],
+  html.vl-alive-preview body#body-content #postales#postales input[type=checkbox] {
+    accent-color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales input[type=file] {
+    padding: 12px !important;
+    border: 2px dashed #7fa9cf !important;
+    border-radius: 14px !important;
+    background: #f4f9ff !important;
+    box-sizing: border-box !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales input[type=file]::file-selector-button {
+    background: #0b3f72 !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer {
+    gap: 10px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button {
+    min-height: 84px !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    --vl-text:#10375b;
+    --vl-muted:#10375b;
+    --vl-accent:#10375b;
+    color: #10375b !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button > span {
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button > span:first-child {
+    font-size: 24px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button > span:last-child {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    max-width: 100% !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button[aria-pressed=true] {
+    background: #0b3f72 !important;
+    border-color: #0b3f72 !important;
+    --vl-text:#fff;
+    --vl-muted:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales #postcardFramesContainer > button[aria-pressed=true] > span {
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl167-options-grid select {
+    border: 1px solid #9fbad3 !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    padding: 10px !important;
+    min-height: 48px !important;
+    font-size: 16px !important;
+    width: 100% !important;
+    margin-top: 6px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-editor input[type=text] {
+    font-size: 16px !important;
+    border-color: #9fbad3 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl167-photo-options {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl167-photo-options legend {
+    padding: 0 !important;
+    margin-bottom: 8px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl167-transform-actions,
+  html.vl-alive-preview body#body-content #postales#postales .vl167-phrases > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl167-transform-actions button,
+  html.vl-alive-preview body#body-content #postales#postales .vl167-phrases button {
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 12px !important;
+    background: #eef5fc !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  :is(html.vl-alive-preview body#body-content #postales#postales .vl167-transform-actions button, html.vl-alive-preview body#body-content #postales#postales .vl167-phrases button) * {
+    color: inherit !important;
+  }
+  :is(html.vl-alive-preview body#body-content #postales#postales .vl167-transform-actions button, html.vl-alive-preview body#body-content #postales#postales .vl167-phrases button)[aria-pressed=true] {
+    background: #0b3f72 !important;
+    --vl-text:#fff;
+    --vl-accent:#fff;
+    color: #fff !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-editor p,
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-editor [class*="text-[10px]"],
+  html.vl-alive-preview body#body-content #postales#postales .vl-postcard-preview p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales button[onclick^=downloadPostcardImage],
+  html.vl-alive-preview body#body-content #postales#postales button[onclick^=sharePostcardWhatsapp] {
+    min-height: 50px !important;
+    border-radius: 13px !important;
+    font-size: 15px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    box-shadow: none !important;
+    font-weight: 800 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales button[onclick^=downloadPostcardImage] {
+    background: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales button[onclick^=sharePostcardWhatsapp] {
+    background: #fff !important;
+    border: 1px solid #0b3f72 !important;
+    --vl-text:#0b3f72;
+    --vl-accent:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales button[onclick^=sharePostcardWhatsapp] * {
+    color: #0b3f72 !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales .vl169-share-link {
+    font-size: 14px !important;
+    min-height: 44px !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .postcard-preview-container {
+    display: none !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .vl-postcard-preview {
+    min-height: 320px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border: 2px dashed #7fa9cf !important;
+    background: #f4f9ff !important;
+  }
+  html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .vl-postcard-preview > h3 {
+    align-self: center !important;
+    margin-bottom: 0 !important;
+  }
+  html.vl-alive-preview:has(#postales:not([data-mobile-away])),
+  html.vl-alive-preview:has(#postales:not([data-mobile-away])) body#body-content {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  @media (min-width:901px) {
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview {
+      top: 84px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview .postcard-preview-container {
+      height: min(700px, calc(100vh - 270px)) !important;
+      width: auto !important;
+      max-width: 100% !important;
+    }
+  }
+  @media (max-width:900px) {
+    html.vl-alive-preview body#body-content #postales#postales {
+      padding-top: 24px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales .vl-postcard-heading {
+      margin-bottom: 18px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-editor :is(button, input, select) {
+      scroll-margin-block: calc(31vh + 130px) 90px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales .vl-postcard-workspace {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 14px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .vl-postcard-preview {
+      display: none !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview {
+      order: -1 !important;
+      position: sticky !important;
+      top: 64px !important;
+      z-index: 5 !important;
+      padding: 10px !important;
+      border-radius: 0 0 18px 18px !important;
+      box-shadow: 0 8px 20px #10375b24 !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview > h3,
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview > p[data-i18n] {
+      display: none !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview > #postcardImageStatus {
+      margin: 6px 0 0 !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview .postcard-preview-container {
+      height: clamp(170px, 31vh, 380px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      padding: 4px !important;
+      border-radius: 14px !important;
+    }
+    html.vl-alive-preview body#body-content #postales#postales:not([data-postcard-empty]) .vl-postcard-preview .postcard-preview-container > span {
+      display: none !important;
+    }
+    html.vl-alive-preview.vl-mobile-typing body#body-content #postales#postales .vl-postcard-preview {
+      position: static !important;
+    }
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo {
+    background: #0b2f55 !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo h2 {
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.03em !important;
+    font-size: clamp(28px, 3.4vw, 44px) !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo h2 * {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #timeSpotSearch {
+    padding: 12px 16px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #lojaTimeTabsContainer {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #lojaTimeTabsContainer > button {
+    background: #fff !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    text-align: center !important;
+    --vl-text:#10375b;
+    --vl-accent:#10375b;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #lojaTimeTabsContainer > button > span {
+    color: #10375b !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #lojaTimeTabsContainer > button[aria-pressed=true] {
+    background: #ffd29b !important;
+    border-color: #ffd29b !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #lojaTimeTabsContainer > button[aria-pressed=true] > span {
+    font-weight: 800 !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo .vl-time-panel {
+    background: #103d6b !important;
+    border-color: #2f618f !important;
+    box-shadow: none !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo .vl-time-details {
+    background: #0b2f55 !important;
+    border-color: #2f618f !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo .vl-time-details button {
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #timeAudioGuideBtn {
+    background: #1c5187 !important;
+    border-color: #4a7fb0 !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #timeLabelBefore,
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo #timeLabelAfter {
+    font-size: 12px !important;
+  }
+  html.vl-alive-preview body#body-content #loja-tiempo#loja-tiempo .vl-time-comparison label {
+    font-size: 14px !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores[data-no-entrepreneurs] .vl-enterprise-filters,
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores[data-no-entrepreneurs] .vl44-entrepreneur-link {
+    display: none !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-filters :is(input, select) {
+    min-height: 48px !important;
+    padding: 10px 14px !important;
+    border: 1px solid #9fbad3 !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    font-size: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 6px !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite {
+    grid-column: 1/-1 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 18px 22px !important;
+    padding: 26px !important;
+    border: 1px solid #cfe0ef !important;
+    border-radius: 20px !important;
+    background: #eef5fc !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite > i {
+    flex: 0 0 56px !important;
+    height: 56px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: 16px !important;
+    background: #0b3f72 !important;
+    color: #ffd29b !important;
+    font-size: 22px !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite > div:nth-child(2) {
+    flex: 1 1 260px !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite h3 {
+    margin: 0 0 6px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.02em !important;
+    color: #10375b !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite p {
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    color: #48627a !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite .vl-enterprise-invite-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite a {
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    padding: 0 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #0b3f72 !important;
+    border-radius: 13px !important;
+    background: #0b3f72 !important;
+    --vl-text:#fff;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite a + a {
+    background: #fff !important;
+    --vl-text:#0b3f72;
+    color: #0b3f72 !important;
+  }
+  @media (max-width:600px) {
+    html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite {
+      padding: 20px !important;
+    }
+    html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite .vl-enterprise-invite-links {
+      width: 100% !important;
+    }
+    html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite a {
+      flex: 1 1 130px !important;
+    }
+  }
+}
