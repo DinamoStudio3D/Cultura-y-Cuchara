@@ -10,3 +10,8 @@ test('public pages ship compiled styles and never compile them in the browser',(
   for(const file of sources(page))assert.ok(fs.existsSync(file),file);
  }
 });
+test('the reward summary and season editor belong to the loyalty program form',()=>{
+ const html=fs.readFileSync(path.join(root,'gestion-fidelidad.html'),'utf8'),form=id=>html.split('<form id="'+id+'"')[1].split('</form>')[0];
+ assert.ok(form('programForm').includes('id="existingRewardSummary"'));
+ assert.ok(!form('loginForm').includes('existingRewardSummary'));
+});
