@@ -41,6 +41,7 @@
   'loc_turismo-vilcabamba':wiki(['vilcabamba'],['Burkhard Mücke (CC BY-SA 4.0)']),
   'loc_turismo-mandango':wiki(['mandango-sendero','mandango-cerro'],['Arabsalam (CC BY-SA 4.0)']),
   // Portadas de cantón subidas por Visita Loja, usadas con su autorización.
+  'loc_turismo-saraguro':{names:['saraguro-sendero-roca']},
   'loc_turismo-catacocha':{names:['mirador-shiriculapo']},
   'loc_turismo-puyango':{names:['bosque-puyango']},
   'loc_turismo-guayacanes':{names:['guayacanes-mangahurco']}
