@@ -3234,6 +3234,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         function getInitialLanguage() {
             let saved = localStorage.getItem('cyc_lang');
             if (saved) return saved;
+            // Los buscadores se presentan en inglés; la portada que indexan es la española.
+            if (/bot|crawler|spider/i.test(navigator.userAgent)) return 'es';
             let browserLang = navigator.language || navigator.userLanguage || 'es';
             if (browserLang.toLowerCase().startsWith('en')) return 'en';
             return 'es';
@@ -3323,7 +3325,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if (englishTextsRequested || window.VisitaLojaEnglish) return;
             englishTextsRequested = true;
             const script = document.createElement('script');
-            script.src = '/js/english-texts.js?v=1';
+            script.src = '/js/english-texts.js?v=2';
             script.onload = () => applyAutomaticUiLanguage(document.body);
             script.onerror = () => { englishTextsRequested = false; script.remove(); };
             document.head.appendChild(script);
