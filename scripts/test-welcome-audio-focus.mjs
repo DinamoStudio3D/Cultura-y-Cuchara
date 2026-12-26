@@ -4,7 +4,7 @@ function fixture(){const events={},timers=new Map();let timerId=0;class Media{co
  const music=new Media('welcomeMusic'),toggle={classList:{toggle(){}},querySelector:()=>({}),setAttribute(){},addEventListener(t,f){this[t]=f}};
  const window={HTMLMediaElement:Media,addEventListener(t,f){(events[t]??=[]).push(f)},dispatchEvent(e){for(const f of events[e.type]||[])f(e)}};
  const document={getElementById:id=>id==='welcomeMusic'?music:toggle,addEventListener(){},removeEventListener(){}};
- const context={window,document,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail}},setTimeout:f=>{timers.set(++timerId,f);return timerId},clearTimeout:id=>timers.delete(id)};vm.createContext(context);vm.runInContext(focusSource,context);
+ const context={currentLang:'es',window,document,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail}},setTimeout:f=>{timers.set(++timerId,f);return timerId},clearTimeout:id=>timers.delete(id)};vm.createContext(context);vm.runInContext(focusSource,context);
  const start=html.indexOf('            const DEFAULT_WELCOME_MUSIC'),end=html.indexOf('            function applyInstitutionalSupport',start);vm.runInContext(html.slice(start,end)+'\nwindow.applyMusic=applyWelcomeMusic;',context);
  const speech=()=>({handlers:{},addEventListener(t,f){this.handlers[t]=f},emit(t){this.handlers[t]?.()}});
  return{music,toggle,window,Media,speech,start:()=>window.applyMusic({welcomeMusicEnabled:true,welcomeMusicUrl:'song.mp3'}),flush:async()=>{const callbacks=[...timers.values()];timers.clear();callbacks.forEach(f=>f());await Promise.resolve();}};
