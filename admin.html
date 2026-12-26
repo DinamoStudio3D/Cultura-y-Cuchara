@@ -2691,6 +2691,7 @@ function clearAdminPlaceFilters(){document.getElementById('placesPublicationFilt
 function revealSavedAdminPlace(place){const ids={publication:'placesPublicationFilter',category:'placesCategoryFilter',search:'placesSearch',sort:'placesSort'},filters=Object.fromEntries(Object.entries(ids).map(([key,id])=>[key,document.getElementById(id).value]));const next=window.VisitaLojaAdminPlaceDirectory.filtersAfterSave(place,filters,category=>placeCategoryMeta(category).label);for(const[key,id]of Object.entries(ids))document.getElementById(id).value=next[key];renderAdminPlaces();}
 function renderAdminPlaces() {
     window.VisitaLojaAdminBusinessJourney?.update(adminPlaces);
+    window.VisitaLojaPreparedPlaces?.render(adminPlaces);
     renderMerchantCreatePlaces();
     const list=document.getElementById('placesList'),filter=document.getElementById('placesCategoryFilter')?.value||'all',publicationFilter=document.getElementById('placesPublicationFilter')?.value||'all',sort=document.getElementById('placesSort')?.value||'name',search=(document.getElementById('placesSearch')?.value||'').trim().toLowerCase();
     renderPlacesCategorySummary(filter);
@@ -3685,7 +3686,7 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/admin-presentation-preview.js?v=78"></script>
 <script src="js/admin-content-drafts.js?v=76"></script>
 <script src="js/homepage-editor.js?v=78"></script>
-<script src="js/canton-content.js?v=100"></script><script src="js/admin-cantons.js?v=99"></script><script src="js/admin-place-gallery.js?v=93"></script><script src="js/admin-canton-media.js?v=94.1"></script><script src="js/admin-workspace-v220.js?v=2"></script><script src="js/admin-places-organizer.js?v=2"></script>
+<script src="js/canton-content.js?v=100"></script><script src="js/admin-cantons.js?v=99"></script><script src="js/admin-place-gallery.js?v=93"></script><script src="js/admin-prepared-places.js?v=1"></script><script src="js/admin-canton-media.js?v=94.1"></script><script src="js/admin-workspace-v220.js?v=2"></script><script src="js/admin-places-organizer.js?v=2"></script>
 <script src="js/admin-business-workflow-v222.js"></script>
 <script src="js/admin-business-journey.js?v=1"></script>
 <script src="js/admin-account-management-v224.js"></script>
