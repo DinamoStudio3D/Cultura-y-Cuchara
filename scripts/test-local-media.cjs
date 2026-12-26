@@ -18,3 +18,13 @@ test('unknown stops answer with the branded page and a 404 status',async()=>{
 test('retired logo is not requested by any page',()=>{
  for(const file of fs.readdirSync(root).filter(name=>name.endsWith('.html')&&!name.includes('preview')))assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/imgur\.com\/mmWzHK4/,file);
 });
+
+test('the cover prefers a place photo, never a text poster, and only fills the space with full-background logos',()=>{
+ const {hero}=require('../js/local-media.js'),img=id=>'https://i.imgur.com/'+id+'.png';
+ assert.deepEqual(hero({photos:[img('daLHqda')],logo:img('2SwWqsw')}),{src:img('2SwWqsw'),contain:false});
+ assert.deepEqual(hero({photos:[img('daLHqda'),img('nuevaFo')],logo:img('2SwWqsw')}),{src:img('nuevaFo'),contain:false});
+ assert.deepEqual(hero({photos:[img('yerXQfl')],logo:img('cyge6I0')}),{src:img('yerXQfl'),contain:false});
+ assert.deepEqual(hero({logo:img('CpCnMpw')}),{src:img('CpCnMpw'),contain:true});
+ assert.deepEqual(hero({photos:[img('daLHqda')]}),{src:img('daLHqda'),contain:false});
+ assert.deepEqual(hero(),{src:'',contain:false});
+});

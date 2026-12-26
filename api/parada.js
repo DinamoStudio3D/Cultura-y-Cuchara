@@ -36,7 +36,7 @@ function content(html,x,title){
  const gallery=(Array.isArray(x.gallery)?x.gallery:[]).map(g=>safeImage(g?.img)).filter(Boolean);
  const customLogo=safeImage(x.customLogoUrl),isLogo=src=>src===customLogo||localMedia.isLogo(src);
  const cover=safeImage(x.heroImage)||safeImage(x.image),logo=customLogo||gallery.find(isLogo)||"";
- const hero=[cover,gallery.find(src=>!isLogo(src))].find(src=>src&&!isLogo(src))||cover||logo;
+ const {src:hero,contain}=localMedia.hero({cover,photos:gallery.filter(src=>!isLogo(src)),logo,isLogo});
  const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
  setText("title",title);
  setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
@@ -49,7 +49,7 @@ function content(html,x,title){
  setAttrs("visit",{href:"fidelidad.html?place="+place});setAttrs("loyalty",{href:"fidelidad.html?place="+place});
  setAttrs("reviews",{href:"opiniones.html?place="+place});
  if(hero)setAttrs("heroImage",{src:hero,alt:title});
- if(!hero||isLogo(hero))html=html.replace('id="placeHero" data-vl-surface="dark" class="','id="placeHero" data-vl-surface="dark" class="'+(hero?"place-hero-logo ":"place-hero-without-photo "));
+ if(!hero||contain)html=html.replace('id="placeHero" data-vl-surface="dark" class="','id="placeHero" data-vl-surface="dark" class="'+(hero?"place-hero-logo ":"place-hero-without-photo "));
  if(logo){setAttrs("logo",{src:logo});setHidden("logo",false)}
  if(phone){setAttrs("whatsapp",{href:"https://wa.me/"+phone+"?text="+encodeURIComponent("Hola, deseo información sobre "+title)});setHidden("whatsapp",false)}
  setHidden("loading",true);setHidden("content",false);
@@ -72,7 +72,7 @@ function metadata(x){
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
  const images=[x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover].map(safeImage).filter(Boolean);
  // Una foto del lugar invita más que su logo al compartir el enlace.
- const image=images.find(src=>!localMedia.isLogo(src))||images[0]||BASE+"/visita-loja-compartir.png";
+ const image=localMedia.hero({photos:images,logo:images.find(localMedia.isLogo)}).src||BASE+"/visita-loja-compartir.png";
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
  const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
