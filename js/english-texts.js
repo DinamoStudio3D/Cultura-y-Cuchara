@@ -32,6 +32,7 @@
   'Sumar mi negocio':'Add my business',
   'Descubrir':'Discover',
   'Categorías turísticas':'Tourism categories',
+  'Rutas turísticas':'Tourist routes',
   'Cantones de Loja':'Cantons of Loja',
   'Atractivos turísticos':'Tourist attractions',
   'Explorar':'Explore',
