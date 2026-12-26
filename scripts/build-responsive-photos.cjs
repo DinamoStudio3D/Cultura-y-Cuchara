@@ -2,10 +2,10 @@
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),names=['centro-loja-torre-reloj','jipiro-pagoda-laguna','jipiro-laguna','atardecer-loja','panoramica-loja-blanco-negro','hecho-en-loja-talento'];
 const out=path.join(root,'assets/photos/responsive');fs.mkdirSync(out,{recursive:true});
-const report=[];
-for(const name of names){
+const report=[],cards=['lugar-catedral-fachada','lugar-catedral-torre','lugar-mandango-cerro','lugar-mandango-sendero','lugar-podocarpus','lugar-santo-domingo','lugar-vilcabamba','loja-puerta','loja-centro','luna-eolicas','bosque-puyango','saraguro-sendero-roca'];
+for(const name of [...names,...cards]){
  const original=path.join(root,'assets/photos',name+'.webp');
- for(const width of [640,1280]){
+ for(const width of cards.includes(name)?[640]:[640,1280]){
   const file=path.join(out,name+'-'+width+'.webp');
   const temporary=file+'.tmp.webp';
   execFileSync('convert',[original,'-resize',width+'x>','-quality','82','-define','webp:method=6',temporary]);
