@@ -9,4 +9,12 @@ test('fixed phrases are translated and unknown text or names are left alone',()=
  for(const value of ['Mar 5 estrellas','a 10 minutos','Dinamo Studio','Hotel Carrión Loja','constructor','__proto__','',null,undefined])assert.equal(M.translate(value),'');
 });
 test('every entry has a real translation without markup',()=>{for(const [es,en] of Object.entries({...M.text,...M.attributes})){assert(en.trim()&&es.trim());assert.notEqual(es,en);assert(!/[<>]/.test(en),en);assert.equal(es,es.replace(/\s+/g,' ').trim());}});
-test('Spanish visitors never download the English texts',()=>{for(const page of ['index.html','negocio.html']){const html=read(page);assert.match(html,/\/js\/english-texts\.js\?v=1/);assert.doesNotMatch(html,/<script[^>]*src="[^"]*english-texts/);}assert.match(read('index.html'),/if \(currentLang === 'en'\) requestEnglishTexts\(\)/);assert.match(read('negocio.html'),/if\(lang!=='en'/);});
+test('Spanish visitors never download the English texts',()=>{for(const page of ['index.html','negocio.html']){const html=read(page);assert.match(html,/\/js\/english-texts\.js\?v=2/);assert.doesNotMatch(html,/<script[^>]*src="[^"]*english-texts/);}assert.match(read('index.html'),/if \(currentLang === 'en'\) requestEnglishTexts\(\)/);assert.match(read('negocio.html'),/if\(lang!=='en'/);});
+test('canton sentences keep the canton and place names',()=>{
+ assert.equal(M.translate('1 lugar publicado en Saraguro.'),'1 published place in Saraguro.');
+ assert.equal(M.translate('Saraguro: lugares y turismo | Visita Loja'),'Saraguro: places and tourism | Visita Loja');
+ assert.equal(M.translate('RUTA RECOMENDADA · 2 h'),'RECOMMENDED ROUTE · 2 h');
+ assert.equal(M.translate('Historia propia del cantón.'),'');
+});
+test('both canton pages offer the language choice and load it before the directory',()=>{for(const page of ['canton.html','cantones.html']){const html=read(page);assert.match(html,/<select id="cantonLang"/);assert(html.indexOf('js/canton-language.js')>0&&html.indexOf('js/canton-language.js')<html.indexOf('js/canton-directory.js'));}});
+test('search engines get the Spanish homepage',()=>{const source=read('index.html').match(/function getInitialLanguage\(\) \{[\s\S]*?\n        \}/)[0],run=userAgent=>new Function('localStorage','navigator',source+';return getInitialLanguage()')({getItem:()=>null},{language:'en-US',userAgent});assert.equal(run('Mozilla/5.0 (compatible; Googlebot/2.1)'),'es');assert.equal(run('Mozilla/5.0 Chrome/130'),'en');});
