@@ -33,3 +33,21 @@ test('editorial city guide remains indexable without listings and enters sitemap
   const home=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');assert(home.includes('href="/que-hacer-en-loja"'));
  }finally{globalThis.fetch=original}
 });
+
+test('a stop page is readable before JavaScript: story, hours, address and photo, escaped and without a loader',async()=>{
+ const original=globalThis.fetch;const map=fields=>({mapValue:{fields}});
+ const photo=id=>map({img:sv('https://i.imgur.com/'+id+'.png')});
+ try{
+  globalThis.fetch=async()=>({ok:true,json:async()=>({documents:[doc('hotel-x',{title:sv('Hotel <X> $& Loja'),desc:sv('Historia "real" <script>'),hours:sv('24/7'),address:sv('Calle Colón'),category:sv('hotel'),gallery:{arrayValue:{values:[photo('cyge6I0'),photo('yerXQfl')]}},commerce:map({whatsapp:sv('+593 99 000 0000')})}),doc('vacio',{tag:sv('aliado')})]})});
+  const body=(await invoke(require('../api/parada.js'),{slug:'hotel-x-loja'})).body;
+  const node=id=>body.match(new RegExp('<(\\w+)[^>]*\\bid="'+id+'"[^>]*>([^<]*)'));
+  assert.equal(node('title')[2],'Hotel &lt;X&gt; $&amp; Loja');assert.equal(node('story')[2],'Historia &quot;real&quot; &lt;script&gt;');
+  assert.equal(node('hours')[2],'24/7');assert.equal(node('address')[2],'Calle Colón');
+  assert.match(node('loading')[0],/class="[^"]*\bhidden\b/);assert.doesNotMatch(node('content')[0],/class="[^"]*\bhidden\b/);
+  assert.match(node('heroImage')[0],/yerXQfl/);assert.match(node('logo')[0],/cyge6I0/);assert.doesNotMatch(node('logo')[0],/class="[^"]*\bhidden\b/);
+  assert.match(body,/id="seoOgImage"[^>]*yerXQfl/);assert.match(node('whatsapp')[0],/wa\.me\/593990000000/);assert.match(node('dishBox')[0],/\bhidden\b/);
+  const empty=(await invoke(require('../api/parada.js'),{slug:'vacio'})).body;
+  assert.match(empty,/Consultar con el establecimiento/);assert.match(empty,/place-hero-without-photo relative/);assert.match(empty,/<a id="whatsapp"[^>]*class="hidden/);
+ }finally{globalThis.fetch=original}
+});
+test('public information pages declare canonical and sharing data',()=>{for(const name of ['planes','sumar-negocio','aliados','cantones','mesa-turistica','tienda','publicidad']){const html=fs.readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8');assert(html.includes('<link rel="canonical" href="https://www.visitaloja.com/'+name+'.html">'),name);assert.match(html,/property="og:image" content="https:\/\/www\.visitaloja\.com\//,name);}});
