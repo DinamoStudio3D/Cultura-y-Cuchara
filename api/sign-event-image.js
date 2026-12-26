@@ -2,7 +2,7 @@
 const crypto = require("node:crypto");
 const PROJECT_ID = "cultura-y-cuchara";
 const WEB_API_KEY = "AIzaSyAfPB59mntjuK7Yi8H-Bn9fUGdpJzTrRYE";
-const LEGACY_ADMIN_EMAIL = "sukogames1996@gmail.com";
+const OWNER_UID = "w8XIIfEJyMcvh959jc38puUQRjP2";
 function createHandler({
   fetchImpl = fetch,
   env = process.env,
@@ -65,7 +65,7 @@ function createHandler({
       } catch (_) {}
       let authorized =
         (user.emailVerified === true &&
-          String(user.email || "").toLowerCase() === LEGACY_ADMIN_EMAIL) ||
+          user.localId === OWNER_UID) ||
         claims.admin === true ||
         claims.role === "admin";
       if (!authorized) {

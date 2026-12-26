@@ -24,7 +24,7 @@
   if(!confirm('¿Quitar tu correo de los datos públicos? Tu cuenta, tus negocios y tus fotos no cambian.'))return;
   button.disabled=true;note.textContent='Revisando…';let done=0,failed=0;
   try{
-   if(!await root.VisitaLojaAdminAccess.resolve(user,{legacyEmail:LEGACY_ADMIN_EMAIL,adminUsers:db.collection('adminUsers')}))throw Error('access');
+   if(!await root.VisitaLojaAdminAccess.resolve(user,{adminUsers:db.collection('adminUsers')}))throw Error('access');
    for(const name of COLLECTIONS){
     let docs;try{docs=(await db.collection(name).get()).docs;}catch(_){failed++;continue;}
     for(const item of docs){if(!Object.keys(patch(item.data())).length)continue;

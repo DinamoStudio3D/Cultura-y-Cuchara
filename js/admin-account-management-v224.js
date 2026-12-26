@@ -2,11 +2,12 @@
 (function(root){
  'use strict';
  // Igual que canManageAdminUsers() en firestore.rules: un perfil de adminUsers no basta.
- async function canManage(user,{legacyEmail}){
+ async function canManage(user,{isOwner}){
   if(!user?.uid)return false;
+  if(isOwner(user))return true;
   try{
    const token=await user.getIdTokenResult(),claims=token.claims||{};
-   return claims.admin===true||claims.role==='admin'||claims.email===legacyEmail;
+   return claims.admin===true||claims.role==='admin';
   }catch(_){return false;}
  }
  function createController(deps){
@@ -17,7 +18,7 @@
    try{
     if(!actor||!await deps.authorize(actor)||deps.auth.currentUser?.uid!==actor.uid)throw {code:'access/unauthorized'};
     const email=String(input.email||'').trim().toLowerCase(),displayName=String(input.displayName||'').trim(),role=input.role;
-    if(email===deps.legacyEmail)throw {code:'access/protected'};
+    if(email===String(actor.email||'').toLowerCase())throw {code:'access/protected'};
     if(!displayName||displayName.length>80||!/^\S+@\S+\.\S+$/.test(email)||typeof input.password!=='string'||input.password.length<8||!['admin','owner'].includes(role))throw {code:'input/invalid'};
     await deps.secondary.setPersistence(deps.persistence);
     const credential=await deps.secondary.createUserWithEmailAndPassword(email,input.password);uid=credential.user.uid;

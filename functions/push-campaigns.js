@@ -14,7 +14,7 @@ function content(input){
 }
 function service({db,send,clock=Date.now,uuid=randomUUID,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  function scope(origin){return db.collection('pushScopes').doc(hash(origin));}
- async function admin(user){if(user.admin===true||user.role==='admin'||user.email_verified===true&&user.email==='sukogames1996@gmail.com')return;const snap=await db.collection('adminUsers').doc(user.uid).get();if(!snap.exists||snap.data().active!==true||snap.data().role!=='admin')fail(403,'Solo administración puede gestionar avisos.');}
+ async function admin(user){if(user.admin===true||user.role==='admin'||user.email_verified===true&&user.uid==='w8XIIfEJyMcvh959jc38puUQRjP2')return;const snap=await db.collection('adminUsers').doc(user.uid).get();if(!snap.exists||snap.data().active!==true||snap.data().role!=='admin')fail(403,'Solo administración puede gestionar avisos.');}
  async function quota(root,user,kind,max,cooldown=0){const ref=root.collection('limits').doc(hash(user.uid+kind));await db.runTransaction(async tx=>{const snap=await tx.get(ref),old=snap.exists?snap.data():{},now=clock(),day=new Date(now).toISOString().slice(0,10),count=old.day===day?old.count:0;if((count||0)>=max||cooldown&&now-(old.lastAt||0)<cooldown)fail(429,'Se alcanzó el límite de pruebas o envíos. Espera antes de volver a intentarlo.');tx.set(ref,{day,count:(count||0)+1,lastAt:now});});}
  const eligible=(device,userId)=>device?.active===true&&device.consentVersion===1&&typeof device.token==='string'&&(!userId||device.userId===userId);
  const project=doc=>{const d=doc.data();return {id:doc.id,title:d.title,message:d.message,url:d.url,createdAt:d.createdAt,createdBy:d.createdBy,status:d.status,total:d.total,testedAt:d.testedAt||null};};

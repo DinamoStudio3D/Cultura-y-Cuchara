@@ -5,7 +5,7 @@ function createHandler({authenticate=req=>require('../api/_firebase-admin').auth
   if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Método no permitido.'});}
   try{
    const user=await authenticate(req);const database=db();
-   let admin=user.admin===true||user.role==='admin'||(user.email_verified===true&&user.email==='sukogames1996@gmail.com');
+   let admin=user.admin===true||user.role==='admin'||(user.email_verified===true&&user.uid==='w8XIIfEJyMcvh959jc38puUQRjP2');
    if(!admin){const profile=await database.collection('adminUsers').doc(user.uid).get();admin=profile.exists&&profile.data().active===true&&profile.data().role==='admin';}
    if(!admin)return res.status(403).json({error:'Esta prueba es solo para administración.'});
    const vapidKey=env.FCM_WEB_VAPID_PUBLIC_KEY||'';

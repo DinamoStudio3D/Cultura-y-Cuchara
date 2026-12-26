@@ -222,7 +222,7 @@ async function advertiser(req,b){
 }
 async function admin(req,b){
  const u=await authenticatedUser(req), db=firestore();
- if(u.admin!==true&&u.role!=='admin'&&!(u.email_verified&&u.email==='sukogames1996@gmail.com')){
+ if(u.admin!==true&&u.role!=='admin'&&!(u.email_verified&&u.uid==='w8XIIfEJyMcvh959jc38puUQRjP2')){
   const user=(await db.doc('adminUsers/'+u.uid).get()).data();
   check(user?.active===true&&user.role==='admin',403);
  }

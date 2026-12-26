@@ -1,8 +1,11 @@
 (function(root){
  'use strict';
- async function resolve(user,{legacyEmail,adminUsers}){
+ // Cuenta principal, reconocida por su identificador. Los permisos reales los deciden las reglas de Firestore.
+ const OWNER_UID='w8XIIfEJyMcvh959jc38puUQRjP2';
+ const isOwner=user=>!!user&&user.uid===OWNER_UID;
+ async function resolve(user,{adminUsers}){
   if(!user)return false;
-  if(String(user.email||'').toLowerCase()===String(legacyEmail).toLowerCase())return true;
+  if(isOwner(user))return true;
   try{
    const token=await user.getIdTokenResult(true),claims=token.claims||{};
    if(claims.admin===true||claims.role==='admin')return true;
@@ -10,5 +13,5 @@
    return !!data&&data.active===true&&data.role==='admin';
   }catch(_){return false;}
  }
- const api={resolve};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaAdminAccess=api;
+ const api={resolve,isOwner,OWNER_UID};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaAdminAccess=api;
 })(typeof window==='object'?window:globalThis);

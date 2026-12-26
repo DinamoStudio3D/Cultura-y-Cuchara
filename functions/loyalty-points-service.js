@@ -11,7 +11,7 @@ async function manager(tx,db,actor,placeId){
  if(!actor?.uid)fail('unauthenticated','Inicia sesión.');
  const [admin,merchant]=await Promise.all([tx.get(db.collection('adminUsers').doc(actor.uid)),tx.get(db.collection('missionRewardMerchants').doc(actor.uid))]);
  const profile=admin.exists?admin.data():{},claims=actor.token||{};
- const isAdmin=claims.admin===true||['admin','owner'].includes(claims.role)||claims.email_verified===true&&claims.email==='sukogames1996@gmail.com'||profile.active===true&&['admin','owner'].includes(profile.role);
+ const isAdmin=claims.admin===true||['admin','owner'].includes(claims.role)||claims.email_verified===true&&actor.uid==='w8XIIfEJyMcvh959jc38puUQRjP2'||profile.active===true&&['admin','owner'].includes(profile.role);
  const m=merchant.exists?merchant.data():{};
  if(!isAdmin&&(m.active===false||!Array.isArray(m.placeIds)||!m.placeIds.includes(placeId)))fail('permission-denied','Parada no autorizada.');
  return isAdmin;
