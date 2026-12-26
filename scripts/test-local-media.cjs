@@ -28,3 +28,9 @@ test('the cover prefers a place photo and only a leading full-background logo ta
  assert.deepEqual(hero({gallery:[img('CpCnMpw')],logo:img('CpCnMpw')}),{src:img('CpCnMpw'),contain:true});
  assert.deepEqual(hero(),{src:'',contain:false});
 });
+
+test('a wrong published point is corrected only while it stays untouched',()=>{
+ const gps='https://www.google.com/maps/search/?api=1&query=',old={id:'loc_turismo-puyango',lat:-3.905,lng:-80.00861,gps:gps+'-3.905,-80.00861',gallery:[{img:'https://res.cloudinary.com/a.jpg'}]},copy=structuredClone(old),out=M.withPhotos(old);
+ assert.deepEqual(old,copy);assert.deepEqual([out.lat,out.lng,out.gps],[-3.88268,-80.08204,gps+'-3.88268,-80.08204']);
+ const edited={...old,lat:-3.88};assert.equal(M.withPhotos(edited),edited);const other={...old,id:'x'};assert.equal(M.withPhotos(other),other);
+});
