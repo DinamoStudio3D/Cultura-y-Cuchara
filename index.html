@@ -489,7 +489,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/local-media.js?v=1"></script><script src="js/place-discovery.js?v=5"></script>
+<script src="js/local-media.js?v=4"></script><script src="js/place-discovery.js?v=5"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -4958,7 +4958,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 }
                 const nextLocations = [];
                 snapshot.forEach((doc) => {
-                    const location = { ...window.VisitaLojaLocalMedia.map(doc.data()), id: doc.id };
+                    const location = window.VisitaLojaLocalMedia.withPhotos({ ...window.VisitaLojaLocalMedia.map(doc.data()), id: doc.id });
                     const normalizedLocationName = String(location.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
                     if (!location.audioUrl && (doc.id === 'dinamo_studio' || normalizedLocationName.includes('dinamo'))) location.audioUrl = 'audios/dinamo-the-weight-of-one-note.mp3';
                     const searchable = [location.category, location.tag, location.title, location.type].join(' ').toLowerCase();
