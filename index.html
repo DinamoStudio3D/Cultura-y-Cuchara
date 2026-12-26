@@ -3317,13 +3317,26 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         const automaticOriginalText = new WeakMap();
         const automaticOriginalAttributes = new WeakMap();
 
+        // Las demás frases en inglés se descargan solo si hacen falta.
+        let englishTextsRequested = false;
+        function requestEnglishTexts() {
+            if (englishTextsRequested || window.VisitaLojaEnglish) return;
+            englishTextsRequested = true;
+            const script = document.createElement('script');
+            script.src = '/js/english-texts.js?v=1';
+            script.onload = () => applyAutomaticUiLanguage(document.body);
+            script.onerror = () => { englishTextsRequested = false; script.remove(); };
+            document.head.appendChild(script);
+        }
+
         function applyAutomaticUiLanguage(root = document.body) {
             if (!root) return;
+            if (currentLang === 'en') requestEnglishTexts();
             const translateTextNode = node => {
                 if (!automaticOriginalText.has(node)) automaticOriginalText.set(node, node.nodeValue);
                 const original = automaticOriginalText.get(node), trimmed = original.trim();
-                const translated = automaticEnglishText[trimmed];
-                const desired = currentLang === 'en' && translated ? original.replace(trimmed, translated) : original;
+                const translated = currentLang === 'en' && trimmed ? automaticEnglishText[trimmed] || window.VisitaLojaEnglish?.translate(trimmed) : '';
+                const desired = translated ? original.replace(trimmed, () => translated) : original;
                 if (node.nodeValue !== desired) node.nodeValue = desired;
             };
             if (root.nodeType === Node.TEXT_NODE) {
@@ -3345,7 +3358,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 const original = automaticOriginalAttributes.get(element);
                 [['placeholder','placeholder'],['title','title'],['ariaLabel','aria-label']].forEach(([key,attribute]) => {
                     if (original[key] == null || (attribute === 'placeholder' && element.hasAttribute('data-i18n-placeholder'))) return;
-                    const desired = currentLang === 'en' ? (automaticEnglishAttributes[original[key]] || original[key]) : original[key];
+                    const desired = currentLang === 'en' ? (automaticEnglishAttributes[original[key]] || window.VisitaLojaEnglish?.translate(original[key]) || original[key]) : original[key];
                     if (element.getAttribute(attribute) !== desired) element.setAttribute(attribute, desired);
                 });
             });
@@ -9511,7 +9524,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const playing = !audio.paused || (window.VisitaLojaAudioFocus?.hasForegroundAudio() && resumeAfterForeground && !visitorPaused);
                 toggle.classList.toggle('hidden', !settings.enabled || !settings.url);
                 toggle.querySelector('i').className = `fa-solid ${playing ? 'fa-pause' : 'fa-play'}`;
-                const label = playing ? 'Pausar música de bienvenida' : 'Reanudar música de bienvenida';
+                const label = currentLang === 'en' ? (playing ? 'Pause welcome music' : 'Resume welcome music') : (playing ? 'Pausar música de bienvenida' : 'Reanudar música de bienvenida');
                 toggle.setAttribute('aria-label', label);
                 toggle.title = label;
             }
@@ -9582,6 +9595,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 }
                 updateButton();
             });
+            window.addEventListener('languagechange', updateButton);
             audio.addEventListener('play', updateButton);
             audio.addEventListener('pause', updateButton);
             audio.addEventListener('ended', () => {
@@ -9657,7 +9671,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 </script>
 
     <script src="js/photo-library-model.js?v=4" defer></script>
-    <script src="js/photo-library-public.js?v=7" defer></script>
+    <script src="js/photo-library-public.js?v=8" defer></script>
     <script src="js/chabaquito-runtime-config.js" defer></script>
     <script src="js/chabaquito-public-v2.js?v=233-70" defer></script>
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
@@ -9859,6 +9873,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         }
     }
     window.addEventListener('languagechange', translateMobile);
+    window.addEventListener('languagechange', () => { back.lastElementChild.textContent = rootFor(current)?.querySelector('h2')?.textContent?.trim() || ''; });
     document.getElementById('langSelectorMobile')?.addEventListener('change', () => requestAnimationFrame(translateMobile));
     document.getElementById('langSelector')?.addEventListener('change', () => requestAnimationFrame(translateMobile));
 
