@@ -2,6 +2,7 @@
 const PROJECT_ID="cultura-y-cuchara",BASE="https://www.visitaloja.com";
 const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'utf8');
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
+const localMedia=require("../js/local-media.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
@@ -18,10 +19,46 @@ const groups=[
  ["BarOrPub","Bar","bar bares"]
 ];
 const clean=value=>typeof value==="string"?value.replace(/\s+/g," ").trim():"";
+const capital=text=>text.charAt(0).toUpperCase()+text.slice(1);
+const safeImage=src=>{try{const u=new URL(localMedia.url(clean(src)),BASE);return clean(src)&&["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
+const contactPhone=x=>String(x.businessProfile?.whatsapp||x.commerce?.whatsapp||x.subscription?.contactWhatsapp||"").replace(/\D/g,"");
+function mapsUrl(x){
+ try{const url=new URL(x.gps);if(["https:","http:"].includes(url.protocol))return url.href}catch{}
+ const located=Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180;
+ return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(located?x.lat+","+x.lng:[pick(x,"address"),pick(x,"title"),"Loja, Ecuador"].filter(Boolean).join(", "));
+}
+// Entrega la ficha ya escrita: buscadores y vistas previas no dependen de JavaScript.
+// Sigue las mismas reglas que render() en negocio.html, que después la completa.
+function content(html,x,title){
+ const setText=(id,value)=>{html=html.replace(new RegExp('(<(\\w+) id="'+id+'"[^>]*>)[^<]*(</\\2>)'),(_,open,tag,close)=>open+esc(value)+close)};
+ const setAttrs=(id,attrs)=>{html=html.replace(new RegExp('<[^>]*\\bid="'+id+'"[^>]*>'),tag=>{for(const[name,value]of Object.entries(attrs)){tag=tag.replace(new RegExp(' '+name+'="[^"]*"'),"");tag=tag.replace(/>$/,()=>" "+name+'="'+esc(value)+'">')}return tag})};
+ const setHidden=(id,hidden)=>{html=html.replace(new RegExp('<[^>]*\\bid="'+id+'"[^>]*>'),tag=>tag.replace(/class="([^"]*)"|(?=>$)/,(m,list)=>'class="'+[...(list||"").split(" ").filter(c=>c&&c!=="hidden"),...(hidden?["hidden"]:[])].join(" ")+'"'))};
+ const gallery=(Array.isArray(x.gallery)?x.gallery:[]).map(g=>safeImage(g?.img)).filter(Boolean);
+ const customLogo=safeImage(x.customLogoUrl),isLogo=src=>src===customLogo||localMedia.isLogo(src);
+ const cover=safeImage(x.heroImage)||safeImage(x.image),logo=customLogo||gallery.find(isLogo)||"";
+ const hero=[cover,gallery.find(src=>!isLogo(src))].find(src=>src&&!isLogo(src))||cover||logo;
+ const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
+ setText("title",title);
+ setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
+ setText("story",String(pick(x,"history")||pick(x,"story")||pick(x,"desc")||"Descubre esta parada y vive una experiencia especial en Loja."));
+ setText("hours",clean(pick(x,"hours"))||"Consultar con el establecimiento");
+ setText("address",clean(pick(x,"address"))||"Loja");
+ setText("dish",dish);setHidden("dishBox",!dish);
+ setText("dishLabel",x.category==="hotel"?"Beneficio":x.category==="turismo"?"Experiencia":"Especialidad");
+ setAttrs("directions",{href:mapsUrl(x)});
+ setAttrs("visit",{href:"fidelidad.html?place="+place});setAttrs("loyalty",{href:"fidelidad.html?place="+place});
+ setAttrs("reviews",{href:"opiniones.html?place="+place});
+ if(hero)setAttrs("heroImage",{src:hero,alt:title});
+ if(!hero||isLogo(hero))html=html.replace('id="placeHero" data-vl-surface="dark" class="','id="placeHero" data-vl-surface="dark" class="'+(hero?"place-hero-logo ":"place-hero-without-photo "));
+ if(logo){setAttrs("logo",{src:logo});setHidden("logo",false)}
+ if(phone){setAttrs("whatsapp",{href:"https://wa.me/"+phone+"?text="+encodeURIComponent("Hola, deseo información sobre "+title)});setHidden("whatsapp",false)}
+ setHidden("loading",true);setHidden("content",false);
+ return html;
+}
 function metadata(x){
  const title=clean(pick(x,"title"))||x.id;
  const category=slug(x.category);
- const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",clean(pick(x,"tag"))||"Parada"];
+ const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
  const town=clean(x.canton)||"Loja";
  const locality=slug(town)==="loja"?"Loja":town+", Loja";
  const headline=title+" | "+label+" en "+locality+" | VisitaLoja.com";
@@ -33,21 +70,19 @@ function metadata(x){
  const details=intro||[clean(pick(x,"dish")),address,clean(pick(x,"hours"))].filter(Boolean).join(" · ");
  const summary=title+" · "+label+" en "+locality+". "+(details||"Conoce esta parada y consulta cómo llegar en VisitaLoja.");
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
- let image=BASE+"/visita-loja-compartir.png";
- for(const src of [x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover]){
-  if(!clean(src))continue;
-  try{const u=new URL(require('../js/local-media.js').url(src),BASE);if(["https:","http:"].includes(u.protocol)){image=u.href;break}}catch{}
- }
+ const images=[x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover].map(safeImage).filter(Boolean);
+ // Una foto del lugar invita más que su logo al compartir el enlace.
+ const image=images.find(src=>!localMedia.isLogo(src))||images[0]||BASE+"/visita-loja-compartir.png";
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
- const phone=clean(x.phone)||clean(x.whatsapp);
+ const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
  if(phone)structured.telephone=phone;
  const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:image,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:image};
- return template.replace(/<title>[^<]*<\/title>/,()=>"<title>"+esc(headline)+"</title>")
+ const html=template.replace(/<title>[^<]*<\/title>/,()=>"<title>"+esc(headline)+"</title>")
  .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">')
  .replace(/<(?:link|meta) id="(seo\w+)"[^>]+>/g,(tag,key)=>values[key]?tag.replace(/(href|content)="[^"]*"/,(_,attr)=>attr+'="'+esc(values[key])+'"'):tag)
- .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>')
- .replace(/<h1 id="title"[^>]*>/,tag=>tag+esc(title));
+ .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>');
+ return content(html,x,title);
 }
 module.exports=async function handler(req,res){
  try{
