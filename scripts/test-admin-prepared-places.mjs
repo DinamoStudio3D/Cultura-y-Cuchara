@@ -13,7 +13,7 @@ test('prepared places fill existing fields as unpublished tourism drafts',()=>{
  }
 });
 test('a place already saved is recognised by its name',()=>{const p=M.places[0];assert(M.saved(p,[{title:'  PUERTA de la ciudad '}]));assert(!M.saved(p,[{title:'Hotel Puerta'}]));assert(!M.saved(p,undefined));});
-test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=6/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
+test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=7/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
 
 test('the joint publication skips doubtful points and never states unconfirmed hours or prices',()=>{
  assert.deepEqual(M.places.filter(M.needsPoint).map(p=>p.id),['lourdes','botanico','el-cisne']);
@@ -21,7 +21,8 @@ test('the joint publication skips doubtful points and never states unconfirmed h
 });
 test('free photos show by themselves with their author and never replace saved ones',()=>{
  const credits=fs.readFileSync(new URL('../creditos-fotos.html',import.meta.url),'utf8'),media=require('../js/local-media.js'),free=M.places.filter(p=>p.photoBy);
- assert.deepEqual(Object.keys(media.FREE),free.map(M.recordId));
+ assert.deepEqual(Object.keys(media.FREE).filter(id=>media.FREE[id].by),free.map(M.recordId));
+ for(const id of ['catacocha','puyango','guayacanes']){const place=M.places.find(p=>p.id===id),out=media.withPhotos({id:M.recordId(place),title:place.title,desc:'x',gallery:[]});assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert.equal(out.desc,'x');}
  for(const place of free){const id=M.recordId(place),bare={id,title:place.title,desc:'Texto propio',descEn:'Own text',gallery:[]},copy=structuredClone(bare),out=media.withPhotos(bare);
   assert.deepEqual(bare,copy);assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert(out.desc.startsWith('Texto propio\n\n'));
   for(const by of place.photoBy)assert(out.desc.includes(by)&&out.descEn.includes(by));
