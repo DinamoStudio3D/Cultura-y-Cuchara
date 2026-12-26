@@ -64,11 +64,22 @@
  }
  const saved=(place,records)=>(records||[]).find(item=>normal(item.title)===normal(place.title));
  const mapUrl=place=>`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
- const api={AREAS,places,values,saved,mapUrl};
+ // Los puntos dudosos se revisan uno por uno; el resto puede publicarse en conjunto.
+ const needsPoint=place=>place.check.some(text=>/punto del mapa/i.test(text));
+ const recordId=place=>'loc_turismo-'+place.id;
+ // Misma ficha que guarda el formulario, sin horarios ni precios pendientes de confirmar.
+ function record(place){
+  const v=values(place),price=text=>text.split(' · ').filter(part=>!/USD/.test(part)).join(' · '),hours=place.check.some(text=>/horario|precio/i.test(text))?'':v.placeHours;
+  return{publicationStatus:'published',validationMode:'merchant_confirmation',cantonId:place.canton||'loja',category:'turismo',tag:v.placeTag,tagEn:v.placeTag,title:v.placeTitle,titleEn:v.placeTitleEn,desc:v.placeDesc,descEn:v.placeDescEn,audioUrl:'',audioUrlEn:'',dish:price(v.placeDish),dishEn:price(v.placeDishEn),hours,openHour:null,closeHour:null,hoursConfirmed:false,address:v.placeAddress,lat:place.lat,lng:place.lng,gps:mapUrl(place),iconClass:place.icon,mapMarkerStyle:'icon',customLogoUrl:'',youtubeUrl:'',gallery:place.photos.map((name,index)=>({img:PHOTO+name,title:`${place.title} - ${index+1}`})),menuQrId:null,
+   menu:{active:false,title:'Productos destacados',titleEn:'Featured products',dishes:[]},
+   commerce:{whatsapp:'',orderActive:false,reservationActive:false},
+   subscription:{plan:'free',status:'active',startAt:'',endAt:'',monthlyAmount:0,paymentHistory:[],benefits:{},promotion:{active:false}}};
+ }
+ const api={AREAS,places,values,saved,mapUrl,needsPoint,recordId,record};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(typeof document==='undefined')return;
  const el=id=>document.getElementById(id);
- let host,records=[];
+ let host,records=[],publishing=false,note='';
  function use(id){
   const place=places.find(item=>item.id===id);if(!place||saved(place,records))return;
   if(typeof adminUnsavedChanges!=='undefined'&&adminUnsavedChanges&&!confirm('Tienes cambios sin guardar. ¿Quieres descartarlos y abrir este lugar?'))return;
@@ -84,11 +95,27 @@
   el('placeFormMessage').className='text-sm text-cyan-100';
   setAdminUnsavedChanges(true);
  }
+ async function publishAll(){
+  const user=auth.currentUser,list=places.filter(place=>!saved(place,records)&&!needsPoint(place));if(publishing||!user||!list.length)return;
+  if(!confirm(`¿Publicar ${list.length===1?list[0].title:'los '+list.length+' lugares'}? Se verán en la web y en el mapa de inmediato. Después puedes editar cada uno, agregar fotos u ocultarlo.`))return;
+  publishing=true;note='Publicando lugares…';render();const failed=[],done=[];
+  try{
+   if(!await root.VisitaLojaAdminAccess.resolve(user,{legacyEmail:LEGACY_ADMIN_EMAIL,adminUsers:db.collection('adminUsers')}))throw Error('access');
+   for(const place of list){try{
+    if(auth.currentUser?.uid!==user.uid)throw Error('access');
+    const ref=db.collection('locales').doc(recordId(place));
+    await db.runTransaction(async tx=>{if(!(await tx.get(ref)).exists)tx.set(ref,{...record(place),updatedBy:user.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});});
+    done.push({id:ref.id,title:place.title});
+   }catch(_){failed.push(place.title);}}
+  }catch(_){failed.push(...list.map(place=>place.title));}
+  publishing=false;records=[...records,...done.filter(item=>!records.some(saved=>saved.id===item.id))];
+  note=failed.length?'No se pudieron publicar: '+failed.join(', ')+'. Revisa la conexión y vuelve a intentarlo.':'Lugares publicados. Ya se ven en la web y en el mapa.';render();
+ }
  function render(list){
   if(Array.isArray(list))records=list;
-  if(!host||!document.contains(host)){const browser=document.querySelector('.admin-places-browser');if(!browser)return;host=document.createElement('section');host.id='preparedPlaces';host.setAttribute('aria-labelledby','preparedPlacesTitle');host.className='rounded-2xl border border-emerald-400/30 bg-emerald-400/5 p-4 mb-5';host.addEventListener('click',event=>{const button=event.target.closest('[data-prepared-place]');if(button)use(button.dataset.preparedPlace);});browser.prepend(host);}
-  const left=places.filter(place=>!saved(place,records));host.hidden=!left.length;
-  host.innerHTML=left.length?`<h3 id="preparedPlacesTitle" class="font-black text-lg">Lugares turísticos listos para revisar</h3><p class="text-sm text-gray-300 mt-1 mb-3">Textos en español e inglés ya escritos. Ábrelos, revísalos y guárdalos. Desaparecen de aquí al guardarlos.</p>${AREAS.map(([area,label])=>{const group=left.filter(place=>(place.area||'ciudad')===area);return group.length?`<details class="mt-3"${area===(left[0].area||'ciudad')?' open':''}><summary class="cursor-pointer font-bold py-2">${label} (${group.length})</summary><div class="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${group.map(place=>`<article class="rounded-xl border border-white/15 p-3 flex flex-col gap-2"><b>${place.title}</b><span class="text-xs text-gray-300">${place.photos.length?'Con foto':'Falta tu foto'} · <a class="underline" href="${mapUrl(place)}" target="_blank" rel="noopener noreferrer">Ver punto en el mapa</a></span><button type="button" data-prepared-place="${place.id}" class="bg-emerald-400 text-black font-black rounded-xl px-4 py-2.5 text-sm mt-auto">Revisar y guardar</button></article>`).join('')}</div></details>`:'';}).join('')}`:'';
+  if(!host||!document.contains(host)){const browser=document.querySelector('.admin-places-browser');if(!browser)return;host=document.createElement('section');host.id='preparedPlaces';host.setAttribute('aria-labelledby','preparedPlacesTitle');host.className='rounded-2xl border border-emerald-400/30 bg-emerald-400/5 p-4 mb-5';host.addEventListener('click',event=>{const button=event.target.closest('[data-prepared-place]');if(button)use(button.dataset.preparedPlace);else if(event.target.closest('#preparedPlacesAll'))publishAll();});browser.prepend(host);}
+  const left=places.filter(place=>!saved(place,records));host.hidden=!left.length&&!note;const quick=left.filter(place=>!needsPoint(place)).length;
+  host.innerHTML=(left.length?`<h3 id="preparedPlacesTitle" class="font-black text-lg">Lugares turísticos listos para revisar</h3><p class="text-sm text-gray-300 mt-1 mb-3">Textos en español e inglés ya escritos. Ábrelos uno por uno para revisarlos, o publica juntos los que ya tienen su punto en el mapa y edítalos después.</p>${quick?`<button id="preparedPlacesAll" type="button" class="border border-emerald-400/40 text-emerald-200 font-bold rounded-xl px-4 py-3 mb-2"${publishing?' disabled':''}>Publicar ${quick===1?'1 lugar':quick+' lugares'}</button>`:''}${AREAS.map(([area,label])=>{const group=left.filter(place=>(place.area||'ciudad')===area);return group.length?`<details class="mt-3"${area===(left[0].area||'ciudad')?' open':''}><summary class="cursor-pointer font-bold py-2">${label} (${group.length})</summary><div class="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${group.map(place=>`<article class="rounded-xl border border-white/15 p-3 flex flex-col gap-2"><b>${place.title}</b><span class="text-xs text-gray-300">${place.photos.length?'Con foto':'Falta tu foto'} · <a class="underline" href="${mapUrl(place)}" target="_blank" rel="noopener noreferrer">${needsPoint(place)?'Confirma su punto en el mapa':'Ver punto en el mapa'}</a></span><button type="button" data-prepared-place="${place.id}" class="bg-emerald-400 text-black font-black rounded-xl px-4 py-2.5 text-sm mt-auto">Revisar y guardar</button></article>`).join('')}</div></details>`:'';}).join('')}`:'')+`<p id="preparedPlacesNote" role="status" class="text-amber-200 mt-3">${note}</p>`;
  }
  root.VisitaLojaPreparedPlaces={...api,render,use};
  // El directorio se monta en DOMContentLoaded; la lista llega después desde renderAdminPlaces().
