@@ -13,21 +13,21 @@ test('prepared places fill existing fields as unpublished tourism drafts',()=>{
  }
 });
 test('a place already saved is recognised by its name',()=>{const p=M.places[0];assert(M.saved(p,[{title:'  PUERTA de la ciudad '}]));assert(!M.saved(p,[{title:'Hotel Puerta'}]));assert(!M.saved(p,undefined));});
-test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=5/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
+test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=6/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
 
 test('the joint publication skips doubtful points and never states unconfirmed hours or prices',()=>{
  assert.deepEqual(M.places.filter(M.needsPoint).map(p=>p.id),['lourdes','botanico','el-cisne']);
  for(const place of M.places){const r=M.record(place);assert.equal(r.publicationStatus,'published');assert.equal(r.category,'turismo');assert(CANTONS.some(c=>c.id===r.cantonId));assert(r.title&&r.desc&&r.descEn&&r.dish);assert(!/USD/.test(r.dish+r.dishEn));assert(!('updatedBy' in r));if(place.check.some(t=>/horario/i.test(t)))assert.equal(r.hours,'');}
 });
-test('free photos keep their author and only fill places without photos',()=>{
- const credits=fs.readFileSync(new URL('../creditos-fotos.html',import.meta.url),'utf8'),free=M.places.filter(p=>p.photoBy);
- assert.deepEqual(free.map(p=>p.id),['catedral','santo-domingo','podocarpus','vilcabamba','mandango']);
- for(const place of free){for(const photo of place.photos)assert(credits.includes('/assets/photos/'+photo),photo);
-  const patch=M.photoPatch(place,{desc:'Texto propio',descEn:'Own text',gallery:[]});
-  assert.equal(patch.gallery.length,place.photos.length);assert.deepEqual(Object.keys(patch),['gallery','desc','descEn']);assert(patch.desc.startsWith('Texto propio\n\n'));
-  for(const by of place.photoBy)assert(patch.desc.includes(by)&&patch.descEn.includes(by)&&/CC BY/.test(by));
-  assert.equal(M.photoPatch(place,{desc:patch.desc,descEn:patch.descEn,gallery:[]}).desc,patch.desc);
-  assert.equal(M.photoPatch(place,{desc:'x',gallery:[{img:'https://res.cloudinary.com/x.jpg'}]}),null);assert.equal(M.photoPatch(place,M.record(place)),null);
+test('free photos show by themselves with their author and never replace saved ones',()=>{
+ const credits=fs.readFileSync(new URL('../creditos-fotos.html',import.meta.url),'utf8'),media=require('../js/local-media.js'),free=M.places.filter(p=>p.photoBy);
+ assert.deepEqual(Object.keys(media.FREE),free.map(M.recordId));
+ for(const place of free){const id=M.recordId(place),bare={id,title:place.title,desc:'Texto propio',descEn:'Own text',gallery:[]},copy=structuredClone(bare),out=media.withPhotos(bare);
+  assert.deepEqual(bare,copy);assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert(out.desc.startsWith('Texto propio\n\n'));
+  for(const by of place.photoBy)assert(out.desc.includes(by)&&out.descEn.includes(by));
+  for(const photo of place.photos)assert(credits.includes('/assets/photos/'+photo),photo);
+  const own={...bare,gallery:[{img:'https://res.cloudinary.com/x.jpg'}]};assert.equal(media.withPhotos(own),own);
+  const published={id,...M.record(place)};assert.equal(media.withPhotos(published),published);
  }
- assert.equal(M.photoPatch(M.places.find(p=>p.id==='ahuaca'),{gallery:[]}),null);
+ const other={id:'x',gallery:[]};assert.equal(media.withPhotos(other),other);
 });
