@@ -516,7 +516,7 @@
           transaction.set(settingsRef, {
             homepageContent: publishedContent,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            updatedBy: auth.currentUser.email,
+            updatedBy: auth.currentUser.uid,
           }, { merge: true });
         });
         dirty = false;
