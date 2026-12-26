@@ -97,7 +97,7 @@
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     const currentUser = auth() && auth().currentUser;
-    if (currentUser && currentUser.email) payload.updatedBy = currentUser.email;
+    if (currentUser) payload.updatedBy = currentUser.uid;
     if (options && options.note) payload.updateNote = String(options.note).slice(0, 240);
 
     await db().collection(api.SETTINGS_COLLECTION).doc(api.SETTINGS_DOCUMENT).set(payload, { merge: true });
