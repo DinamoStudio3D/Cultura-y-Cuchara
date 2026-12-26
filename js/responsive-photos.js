@@ -2,18 +2,22 @@
 (function(root){
  'use strict';
  const widths={'centro-loja-torre-reloj':1440,'jipiro-pagoda-laguna':1800,'jipiro-laguna':1800,'atardecer-loja':1800,'panoramica-loja-blanco-negro':1800,'hecho-en-loja-talento':1440};
+ // Fotos de tarjetas: basta una versión de 640 px además de la original.
+ const cards={'lugar-catedral-fachada':1280,'lugar-catedral-torre':1280,'lugar-mandango-cerro':1280,'lugar-mandango-sendero':1280,'lugar-podocarpus':960,'lugar-santo-domingo':1200,'lugar-vilcabamba':1280,'loja-puerta':1600,'loja-centro':1600,'luna-eolicas':1200,'bosque-puyango':852,'saraguro-sendero-roca':1080};
+ const SITE='https://www.visitaloja.com',escape=value=>String(value).replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
  const fallbacks=new WeakMap();
  function sources(src){
   try{
-   const base=new URL(root.location.href),url=new URL(src,base);
+   const base=new URL(root.location?.href||SITE),url=new URL(src,base);
    if(url.protocol==='https:'&&url.hostname==='res.cloudinary.com'&&!url.username&&!url.password&&!url.search&&!url.hash){
     // Only untransformed, versioned public upload URLs returned by our uploader.
     const cloud=url.pathname.match(/^\/([a-zA-Z0-9_-]+)\/image\/upload\/(v[0-9]+\/[a-zA-Z0-9_./%-]+\.(?:webp|jpg|jpeg|png|avif))$/);
     if(cloud)return [640,1280,1920].map(width=>url.origin+'/'+cloud[1]+'/image/upload/c_limit,w_'+width+'/f_auto/q_auto:best/'+cloud[2]+' '+width+'w').join(', ');
    }
-   if(url.origin!==base.origin||url.search||url.hash)return '';
+   if((url.origin!==base.origin&&url.origin!==SITE)||url.search||url.hash)return '';
    const match=url.pathname.match(/^\/assets\/photos\/([a-z0-9-]+)\.webp$/),name=match?.[1];
-   if(!widths[name])return '';
+   if(Object.hasOwn(cards,name||''))return '/assets/photos/responsive/'+name+'-640.webp 640w, /assets/photos/'+name+'.webp '+cards[name]+'w';
+   if(!Object.hasOwn(widths,name||''))return '';
    return '/assets/photos/responsive/'+name+'-640.webp 640w, /assets/photos/responsive/'+name+'-1280.webp 1280w, /assets/photos/'+name+'.webp '+widths[name]+'w';
   }catch(_){return '';}
  }
@@ -35,5 +39,7 @@
   }
   image.src=src;return image;
  }
- root.VisitaLojaResponsivePhotos={sources,set};
-})(window);
+ // Atributos para tarjetas escritas como HTML. Quien los use debe quitar srcset si la imagen falla.
+ function attrs(src,sizes='100vw'){const list=sources(src);return list?` srcset="${escape(list)}" sizes="${escape(sizes)}"`:'';}
+ const api={sources,set,attrs};if(typeof module==='object'&&module.exports)module.exports=api;else root.VisitaLojaResponsivePhotos=api;
+})(typeof window==='object'?window:globalThis);
