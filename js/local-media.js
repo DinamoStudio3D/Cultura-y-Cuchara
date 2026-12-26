@@ -46,7 +46,15 @@
   'loc_turismo-puyango':{names:['bosque-puyango']},
   'loc_turismo-guayacanes':{names:['guayacanes-mangahurco']}
  };
- function withPhotos(place){
+ // Puntos publicados con un error comprobado. Solo cambia si la ficha conserva exactamente el punto equivocado.
+ const POINTS={'loc_turismo-puyango':{from:[-3.905,-80.00861],to:[-3.88268,-80.08204]}};
+ function withPoint(place){
+  const fix=Object.hasOwn(POINTS,place?.id)?POINTS[place.id]:null;
+  if(!fix||Number(place.lat)!==fix.from[0]||Number(place.lng)!==fix.from[1])return place;
+  return{...place,lat:fix.to[0],lng:fix.to[1],...(place.gps?{gps:String(place.gps).replace(fix.from.join(','),fix.to.join(','))}:{})};
+ }
+ function withPhotos(source){
+  const place=withPoint(source);
   const free=Object.hasOwn(FREE,place?.id)?FREE[place.id]:null;
   if(!free||place.heroImage||place.image||(Array.isArray(place.gallery)&&place.gallery.some(item=>item?.img)))return place;
   const credit=(text,label,and)=>!text||!free.by||text.includes(free.by[0])?text:text+'\n\n'+label+': '+free.by.join(and)+', Wikimedia Commons.';
