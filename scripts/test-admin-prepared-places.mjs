@@ -13,7 +13,7 @@ test('prepared places fill existing fields as unpublished tourism drafts',()=>{
  }
 });
 test('a place already saved is recognised by its name',()=>{const p=M.places[0];assert(M.saved(p,[{title:'  PUERTA de la ciudad '}]));assert(!M.saved(p,[{title:'Hotel Puerta'}]));assert(!M.saved(p,undefined));});
-test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=3/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
+test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=4/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
 
 test('the joint publication skips doubtful points and never states unconfirmed hours or prices',()=>{
  assert.deepEqual(M.places.filter(M.needsPoint).map(p=>p.id),['lourdes','botanico','el-cisne']);

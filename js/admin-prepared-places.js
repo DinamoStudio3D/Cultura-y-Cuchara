@@ -100,7 +100,7 @@
   if(!confirm(`¿Publicar ${list.length===1?list[0].title:'los '+list.length+' lugares'}? Se verán en la web y en el mapa de inmediato. Después puedes editar cada uno, agregar fotos u ocultarlo.`))return;
   publishing=true;note='Publicando lugares…';render();const failed=[],done=[];
   try{
-   if(!await root.VisitaLojaAdminAccess.resolve(user,{legacyEmail:LEGACY_ADMIN_EMAIL,adminUsers:db.collection('adminUsers')}))throw Error('access');
+   if(!await root.VisitaLojaAdminAccess.resolve(user,{adminUsers:db.collection('adminUsers')}))throw Error('access');
    for(const place of list){try{
     if(auth.currentUser?.uid!==user.uid)throw Error('access');
     const ref=db.collection('locales').doc(recordId(place));

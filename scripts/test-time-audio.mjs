@@ -11,7 +11,7 @@ const env = {
 };
 async function call({
   token = "fixture-token",
-  user = { localId: "test", email: "sukogames1996@gmail.com", emailVerified: true },
+  user = { localId: "w8XIIfEJyMcvh959jc38puUQRjP2", email: "owner@example.test", emailVerified: true },
   profile = null,
   config = env,
 } = {}) {
@@ -58,8 +58,8 @@ test("audio signing rejects anonymous, non-admin and disabled accounts", async (
     (
       await call({
         user: {
-          localId: "test",
-          email: "sukogames1996@gmail.com", emailVerified: true,
+          localId: "w8XIIfEJyMcvh959jc38puUQRjP2",
+          email: "owner@example.test", emailVerified: true,
           disabled: true,
         },
       })

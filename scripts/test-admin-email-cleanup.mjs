@@ -8,5 +8,9 @@ test('only authorship emails change; public contacts and dates stay untouched',(
 test('clean documents need no write',()=>{assert.deepEqual(patch({updatedBy:'uid123',a:[{by:'administrador'}]}),{});assert.deepEqual(patch({}),{});});
 test('the panels no longer save the administrator email as author',()=>{
  for(const f of ['admin.html','gestion-mesa-turistica.html','gestion-opiniones.html','gestion-tienda.html','js/admin-brands.js','js/admin-chabaquito-missions-v2.js','js/homepage-editor.js','js/admin-subscription-plans.js','js/admin-visit-validation-mode-integration.js','js/fidelity-admin-saves-v223.js'])assert(!/\b(updatedBy|recordedBy|moderatedBy|by)\s*[:=]\s*[\w.?& ]*\.email/.test(read(f)),f);
- assert(COLLECTIONS.includes('locales'));assert.match(read('admin.html'),/js\/admin-email-cleanup\.js\?v=1/);
+ assert(COLLECTIONS.includes('locales'));assert.match(read('admin.html'),/js\/admin-email-cleanup\.js\?v=2/);
+});
+
+test('no page or API recognises the main account by a written email',()=>{
+ for(const f of ['admin.html','gestion-fidelidad.html','gestion-mesa-turistica.html','gestion-opiniones.html','gestion-tienda.html','js/admin-access-check.js','api/sign-event-image.js','server/publicidad.js','functions/push-test.js','functions/push-campaigns.js','functions/loyalty-points-service.js'])assert(!/[\w.]+@gmail\.com/.test(read(f)),f);
 });
