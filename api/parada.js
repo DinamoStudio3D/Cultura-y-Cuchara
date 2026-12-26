@@ -36,7 +36,7 @@ function content(html,x,title){
  const gallery=(Array.isArray(x.gallery)?x.gallery:[]).map(g=>safeImage(g?.img)).filter(Boolean);
  const customLogo=safeImage(x.customLogoUrl),isLogo=src=>src===customLogo||localMedia.isLogo(src);
  const cover=safeImage(x.heroImage)||safeImage(x.image),logo=customLogo||gallery.find(isLogo)||"";
- const {src:hero,contain}=localMedia.hero({cover,photos:gallery.filter(src=>!isLogo(src)),logo,isLogo});
+ const {src:hero,contain}=localMedia.hero({cover,gallery,logo,isLogo});
  const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
  setText("title",title);
  setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
@@ -72,7 +72,7 @@ function metadata(x){
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
  const images=[x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover].map(safeImage).filter(Boolean);
  // Una foto del lugar invita más que su logo al compartir el enlace.
- const image=localMedia.hero({photos:images,logo:images.find(localMedia.isLogo)}).src||BASE+"/visita-loja-compartir.png";
+ const image=localMedia.hero({gallery:images}).src||BASE+"/visita-loja-compartir.png";
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
  const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
