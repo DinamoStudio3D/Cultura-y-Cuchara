@@ -38,17 +38,19 @@ function content(html,x,title){
  const cover=safeImage(x.heroImage)||safeImage(x.image),logo=customLogo||gallery.find(isLogo)||"";
  const {src:hero,contain}=localMedia.hero({cover,gallery,logo,isLogo});
  const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
+ const spot=x.category==="turismo";// Un lugar público no tiene tarjeta de fidelidad ni encargado.
  setText("title",title);
  setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
  setText("story",String(pick(x,"history")||pick(x,"story")||pick(x,"desc")||"Descubre esta parada y vive una experiencia especial en Loja."));
- setText("hours",clean(pick(x,"hours"))||"Consultar con el establecimiento");
+ setText("hours",clean(pick(x,"hours"))||(spot?"Confirma antes de ir":"Consultar con el establecimiento"));
  setText("address",clean(pick(x,"address"))||"Loja");
  setText("dish",dish);setHidden("dishBox",!dish);
  setText("dishLabel",x.category==="hotel"?"Beneficio":x.category==="turismo"?"Experiencia":"Especialidad");
  setAttrs("directions",{href:mapsUrl(x)});
  setAttrs("visit",{href:"fidelidad.html?place="+place});setAttrs("loyalty",{href:"fidelidad.html?place="+place});
+ if(spot){setHidden("visit",true);setHidden("loyalty",true)}
  setAttrs("reviews",{href:"opiniones.html?place="+place});
- if(hero)setAttrs("heroImage",{src:hero,alt:title});
+ if(hero)setAttrs("heroImage",{src:hero,alt:title,...(spot?{style:"object-position:center 5%!important"}:{})});
  if(!hero||contain)html=html.replace('id="placeHero" data-vl-surface="dark" class="','id="placeHero" data-vl-surface="dark" class="'+(hero?"place-hero-logo ":"place-hero-without-photo "));
  if(logo){setAttrs("logo",{src:logo});setHidden("logo",false)}
  if(phone){setAttrs("whatsapp",{href:"https://wa.me/"+phone+"?text="+encodeURIComponent("Hola, deseo información sobre "+title)});setHidden("whatsapp",false)}

@@ -51,3 +51,14 @@ test('a stop page is readable before JavaScript: story, hours, address and photo
  }finally{globalThis.fetch=original}
 });
 test('public information pages declare canonical and sharing data',()=>{for(const name of ['planes','sumar-negocio','aliados','cantones','mesa-turistica','tienda','publicidad']){const html=fs.readFileSync(new URL('../'+name+'.html',import.meta.url),'utf8');assert(html.includes('<link rel="canonical" href="https://www.visitaloja.com/'+name+'.html">'),name);assert.match(html,/property="og:image" content="https:\/\/www\.visitaloja\.com\//,name);}});
+
+test('a public tourist place never offers loyalty cards nor business wording',async()=>{
+ const original=globalThis.fetch;
+ try{
+  globalThis.fetch=async url=>String(url).endsWith(':runQuery')?{ok:true,json:async()=>[]}:{ok:true,json:async()=>({documents:[doc('plaza',{category:sv('turismo')}),doc('hostal')]})};
+  const tag=(body,id)=>body.match(new RegExp('<[^>]*\\bid="'+id+'"[^>]*>'))[0],hidden=value=>/class="[^"]*\bhidden\b/.test(value);
+  const plaza=(await invoke(require('../api/parada.js'),{slug:'plaza'})).body,hostal=(await invoke(require('../api/parada.js'),{slug:'hostal'})).body;
+  for(const id of ['visit','loyalty']){assert(hidden(tag(plaza,id)),id);assert(!hidden(tag(hostal,id)),id);}
+  assert.match(plaza,/id="hours"[^>]*>Confirma antes de ir</);assert.match(hostal,/id="hours"[^>]*>Consultar con el establecimiento</);
+ }finally{globalThis.fetch=original}
+});
