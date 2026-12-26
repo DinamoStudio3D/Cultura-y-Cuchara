@@ -2,6 +2,7 @@
 const PROJECT_ID="cultura-y-cuchara",BASE="https://www.visitaloja.com";
 const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'utf8');
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
+const {CANTONS}=require("../js/chabaquito-place-config.js");
 const localMedia=require("../js/local-media.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -61,7 +62,7 @@ function metadata(x){
  const title=clean(pick(x,"title"))||x.id;
  const category=slug(x.category);
  const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
- const town=clean(x.canton)||"Loja";
+ const town=clean(x.canton)||CANTONS.find(c=>c.id===x.cantonId)?.name||"Loja";
  const locality=slug(town)==="loja"?"Loja":town+", Loja";
  const headline=title+" | "+label+" en "+locality+" | VisitaLoja.com";
  const canonical=BASE+"/parada/"+encodeURIComponent(slug(x.slug||x.title||x.id));
