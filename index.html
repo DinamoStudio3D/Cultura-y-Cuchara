@@ -3457,7 +3457,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             updateVisitorDocumentLabel();
             document.getElementById('visitorConsent').checked = Boolean(profile.consentAt);
         }
-        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=tourist?'Número de pasaporte *':'Número de cédula *'}
+        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'Passport number *':'Ecuadorian ID number *'):(tourist?'Número de pasaporte *':'Número de cédula *')}
         document.getElementById('visitorType')?.addEventListener('change',updateVisitorDocumentLabel);
 
         let expiringLoyaltyBenefits = [];
