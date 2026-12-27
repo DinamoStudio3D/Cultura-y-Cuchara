@@ -124,4 +124,78 @@
       grid-column: span 2 !important;
     }
   }
+
+  /* Un solo fondo y un solo ancho de cabecera a pie. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content { --vl-gutter: 16px; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content { background: #f5f8fc !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content > nav { padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]),
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { max-width: none !important; padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
+
+  /* Música: siempre en el mismo sitio, sobre la foto y sin tapar accesos. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) {
+    position: absolute !important; top: 116px !important; bottom: auto !important; right: var(--vl-gutter) !important;
+    width: 44px !important; min-width: 44px !important; height: 44px !important; padding: 0 !important; border-radius: 50% !important; justify-content: center !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { width: 44px !important; min-width: 44px !important; height: 44px !important; padding: 0 !important; border-radius: 50% !important; justify-content: center !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #welcomeMusicToggle#welcomeMusicToggle::after { content: none !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-bottom: 28px !important; }
+
+  /* Publica tu negocio: se ve que lleva a algún lado. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business { background: #fff !important; box-shadow: none !important; border: 1px solid #cfe0ef !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business > b {
+    display: grid !important; place-items: center !important; flex: 0 0 44px !important; height: 44px !important;
+    border-radius: 50% !important; background: #075bb2 !important; color: #fff !important; font-size: 19px !important; transition: transform .2s !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business:hover > b { transform: translateX(4px) !important; }
+
+  /* Dos accesos principales con ilustración y una línea que los explica. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) {
+    position: relative !important; overflow: hidden !important; grid-column: 1/-1 !important; min-height: 132px !important;
+    justify-content: center !important; gap: 6px !important; padding: 18px 130px 18px 20px !important; font-size: 19px !important; line-height: 1.2 !important;
+    background: #0b3f72 no-repeat right 14px center / 104px auto !important;
+  }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > [data-mobile-route] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8 260 138' fill='none'%3E%3Cpath d='M14 112C70 118 70 66 120 74s50 30 84 2 8-44 34-52' stroke='%239fd0ff' stroke-width='4' stroke-linecap='round' stroke-dasharray='2 12'/%3E%3Ccircle cx='14' cy='112' r='8' fill='%23ffc454'/%3E%3Ccircle cx='120' cy='74' r='6' fill='%23fff'/%3E%3Cpath d='M238 34s-15-15-15-25a15 15 0 0 1 30 0c0 10-15 25-15 25Z' fill='%23ffad42'/%3E%3Ccircle cx='238' cy='9' r='5' fill='%230b3f72'/%3E%3C/svg%3E") !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > [data-mobile-guide] { background-color: #075bb2 !important; border-color: #075bb2 !important; background-image: url("/assets/photos/chabaquito-320.webp") !important; background-position: right 12px bottom -14px !important; background-size: auto 122px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide])::before { display: none !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) > small {
+    display: block !important; font-size: 14px !important; font-weight: 500 !important; line-height: 1.4 !important; color: #e4eef7 !important; -webkit-text-fill-color: #e4eef7 !important; max-width: 25em !important;
+  }
+
+  /* Marcas: el control de movimiento acompaña al título. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands { position: relative !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands .vr-pause { position: absolute !important; top: 14px !important; right: 20px !important; margin: 0 !important; min-height: 44px !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 13px !important; text-decoration: underline !important; text-underline-offset: 3px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands .vr-title { padding-right: 0 !important; }
+
+  @media (max-width:767px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content { padding-bottom: 0 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands .vr-pause { position: static !important; margin: 4px 0 0 !important; }
+  }
+  @media (min-width:768px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content { --vl-gutter: max(24px, calc((100vw - 1240px)/2)); }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) { grid-column: span 1 !important; min-height: 168px !important; padding: 22px 190px 22px 26px !important; font-size: 23px !important; background-position: right 18px center !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > [data-mobile-guide] { background-size: auto 160px !important; background-position: right 24px bottom -16px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > [data-mobile-route] { background-size: 180px auto !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands .vr-pause { top: 18px !important; right: 28px !important; }
+  }
+  @media (min-width:960px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) { grid-column: span 2 !important; }
+
+    /* Pie de página abierto y ordenado en computadora. */
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer { padding: 44px var(--vl-gutter) 32px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer > .vl-footer-all { max-width: none !important; margin: 24px 0 0 !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer > .vl-footer-all > summary { display: none !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer > .vl-footer-all > .max-w-7xl { display: grid !important; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) !important; gap: 48px !important; align-items: start !important; max-width: none !important; margin: 0 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-footer-navigation { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 28px !important; margin: 0 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-footer-navigation > strong { grid-column: 1/-1 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-footer-navigation > a { font-size: 14px !important; min-height: 44px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer > .vl-footer-all > .max-w-7xl > div:last-child { text-align: left !important; font-size: 14px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer > .vl-footer-all > .max-w-7xl > div:last-child div.flex { justify-content: flex-start !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer #contacto { max-width: none !important; margin: 28px 0 0 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer #contacto strong { font-size: 21px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-photographer-credits { max-width: none !important; margin: 24px 0 0 !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-photographer-credits .vl-geovanny-credit { background: #ffffff12 !important; border-color: #ffffff2e !important; box-shadow: none !important; padding: 16px 18px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-geovanny-credit-icon { background: #ffffff1f !important; }
+  }
 }

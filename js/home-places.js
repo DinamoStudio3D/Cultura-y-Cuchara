@@ -40,16 +40,19 @@
     .place:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,#041d3be6)}
     .place span{position:absolute;z-index:1;left:16px;right:16px;bottom:15px}
     .place b{display:block;font-size:20px;line-height:1.2;font-weight:800}.place small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#e9f2fd}
-    .routes{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-    .route{display:flex;gap:14px;align-items:center;height:100%;padding:10px;background:#fff;border:1px solid #d5e3ef;border-radius:18px}
+    .routes{display:flex;gap:12px;margin:0;padding:0 0 2px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
+    .routes::-webkit-scrollbar{display:none}.routes li{flex:0 0 min(80%,300px);scroll-snap-align:start}
+    .route{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #d5e3ef;border-radius:20px;overflow:hidden}
+    .route:focus-visible{outline-offset:-4px}
     .route:hover{border-color:#075bb2}
-    .route img{flex:none;width:92px;height:78px;border-radius:12px;object-fit:cover;background:#e4edf6}
-    .route b{display:block;font-size:16px;line-height:1.25;font-weight:800}.route small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
+    .route img{flex:none;width:100%;height:158px;object-fit:cover;background:#e4edf6;transition:transform .4s}.route>i{display:block;overflow:hidden}
+    .route span{display:block;padding:14px 16px 16px}
+    .route b{display:block;font-size:17px;line-height:1.25;font-weight:800}.route small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .credits{display:flex;align-items:center;width:fit-content;min-height:44px;margin:0 0 0 auto;font-size:13px;color:#465f77;text-decoration:underline;text-underline-offset:3px}
-    @media(min-width:768px){.routes{grid-template-columns:repeat(3,minmax(0,1fr))}.places li{flex-basis:250px}}
+    @media(min-width:768px){.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
     @media(min-width:1100px){.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.place b{font-size:18px}}
-    @media(hover:hover){.place:hover img{transform:scale(1.05)}}
-    @media(prefers-reduced-motion:reduce){.place img{transition:none}.place:hover img{transform:none}}`;
+    @media(hover:hover){.place:hover img,.route:hover img{transform:scale(1.05)}}
+    @media(prefers-reduced-motion:reduce){.place img,.route img{transition:none}.place:hover img,.route:hover img{transform:none}}`;
   const host = document.createElement('div');
   host.id = 'homePlaces';
   host.setAttribute('role', 'region');
@@ -66,7 +69,7 @@
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
       <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
       <div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
-      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}">${img(r[1], 92, 78)}<span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>
+      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>
       <a class="credits" href="/creditos-fotos.html">${w.credits}</a>`;
   }
   render();
