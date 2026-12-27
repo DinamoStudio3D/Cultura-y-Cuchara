@@ -98,7 +98,7 @@ class Catalog extends HTMLElement{
   this.billing.onchange=()=>{if(!this.admin)window.setBilling(this.billing.value);this.render()};
   this.readHash=()=>{if(this.admin||!location.hash.startsWith('#catalogo'))return;
    this.opened=location.hash.slice(10);this.more=!!this.opened;this.search.value='';this.category.value=this.opened==='publicidad'?'Espacios publicitarios':'';this.render();
-   requestAnimationFrame(()=>{this.scrollIntoView({block:'start'});const item=this.stack.querySelector('.open');if(item&&item.getBoundingClientRect().top>innerHeight*0.55)item.scrollIntoView({block:'center'})});
+   requestAnimationFrame(()=>{this.scrollIntoView({block:'start'});const item=this.stack.querySelector('.open');if(item&&item.getBoundingClientRect().top>innerHeight*0.55)item.scrollIntoView({block:'start'})});
   };
   if(!this.admin)window.addEventListener('hashchange',this.readHash);
  }
