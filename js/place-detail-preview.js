@@ -8,6 +8,10 @@
  actions.append(gps,save,share);title.after(actions);
  const more=card.querySelector('.vl-map-more summary span');
  const galleryDuplicate=card.querySelector('.vl-action-discover button[onclick="openMenuGallery()"]');if(galleryDuplicate)galleryDuplicate.hidden=true;
+ const back=document.getElementById('previewReturnToPlaces'),mapLink=document.getElementById('previewMapLink');
+ if(back&&mapLink){const nav=document.createElement('nav');nav.className='vl-sheet-nav';nav.setAttribute('aria-label','Visita Loja');card.prepend(nav);nav.append(back,mapLink);}
+ const info=document.getElementById('previewHours')?.parentElement?.parentElement,full=document.getElementById('openFullStop');
+ if(info&&full)info.after(full);
  card.classList.add('vl-detail-polished');
  function copy(){
   const en=document.getElementById('langSelector')?.value==='en',saved=document.getElementById('previewFav')?.className.includes('text-red-500');
@@ -15,7 +19,7 @@
   if(saveLabel.textContent!==label)saveLabel.textContent=label;
   save.setAttribute('aria-pressed',String(!!saved));save.setAttribute('aria-label',label);save.title=label;
   const shareText=document.getElementById('previewShareLinkLabel');if(shareText)shareText.textContent=en?'Share':'Compartir';
-  const back=document.getElementById('previewReturnToPlaces');if(back)back.textContent=en?'‹ Back to my results':'‹ Volver a mis resultados';
+  if(back)back.textContent=en?'‹ Back':'‹ Volver';
   if(more)more.lastChild.textContent=en?' Stamps, benefits and reviews':' Sellos, beneficios y opiniones';
  }
  copy();window.addEventListener('languagechange',copy);

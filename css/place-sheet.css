@@ -1,0 +1,42 @@
+/* Ficha de cada lugar: navegación en una fila, foto completa y datos antes de los botones.
+   Solo presentación; las acciones conservan sus funciones y permisos. */
+@layer vl-layout {
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-sheet-nav { display:flex !important; justify-content:space-between !important; align-items:center !important; gap:8px !important; width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; background:none !important; grid-column:1/-1 !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-sheet-nav > button:not([hidden]) { display:inline-flex !important; align-items:center !important; width:auto !important; min-height:44px !important; margin:0 !important; padding:8px 14px !important; border:1px solid #c7dbed !important; border-radius:12px !important; background:#fff !important; --vl-text:#123b66; --vl-accent:#123b66; color:#123b66 !important; font-size:14px !important; font-weight:700 !important; line-height:1.2 !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-sheet-nav > #previewMapLink { margin-left:auto !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard[data-empty="true"] .vl-sheet-nav { display:none !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewPhotoButton:not([hidden]) { padding:0 !important; border:0 !important; aspect-ratio:auto !important; height:auto !important; max-height:none !important; min-height:0 !important; align-self:start !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewPlacePhoto { display:block !important; position:static !important; width:100% !important; height:230px !important; max-height:none !important; padding:0 !important; box-sizing:border-box !important; object-fit:contain !important; background:#f2f7fc !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished[data-category="turismo"] #previewPlacePhoto { height:260px !important; object-fit:cover !important; object-position:50% 20% !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewOpenStatus.vl-hours-unknown { display:none !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewOpenStatus { font-size:13px !important; padding:5px 10px !important; border-radius:9px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewTag { font-size:12px !important; letter-spacing:.02em !important; padding:5px 10px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished div:has(> #previewTag) { padding-right:0 !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-detail-primary :is(a,button,span) { font-size:14px !important; font-weight:700 !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewDesc { font-size:15px !important; margin-bottom:4px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewReadMore:not([hidden]) { display:inline-flex !important; align-items:center !important; width:auto !important; min-height:44px !important; margin:0 0 6px !important; padding:0 !important; border:0 !important; background:none !important; --vl-text:#075bb2; --vl-accent:#075bb2; color:#075bb2 !important; font-size:15px !important; font-weight:700 !important; text-decoration:underline !important; text-underline-offset:3px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished :is(#previewHours,#previewAddress,#previewDish) { font-size:15px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished div:has(> div > #previewHours) i { --vl-accent:#075bb2; color:#075bb2 !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #previewBusinessProfile :is(.vl-profile-chip-list > span,.vl-profile-links > a) { background:#eef5fc !important; border:1px solid #cfe0ef !important; --vl-text:#123b66; --vl-accent:#123b66; color:#123b66 !important; font-size:13px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #previewBusinessProfile .vl-profile-section-title { font-size:15px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard .vl-actions-organized :is(button,a) { font-size:14px !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard .vl-actions-organized #previewAudioGuideBtn { background:#eaf3ff !important; border-color:#b7d1ee !important; --vl-text:#075bb2; --vl-accent:#075bb2; color:#075bb2 !important; -webkit-text-fill-color:#075bb2 !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-sheet-nav { order:-1 !important; }
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished[data-category="turismo"] #previewPlacePhoto[src*="santo-domingo"] { object-position:100% 100% !important; }
+
+ html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-action-discover:not(:has(#previewBusinessVideoBtn:not([hidden]))) #previewAudioGuideBtn { grid-column:1/-1 !important; }
+
+ @media (min-width:768px) {
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished > .vl-sheet-nav { grid-row:1 !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished > :is(#previewPhotoButton,div:has(> #previewTitle)) { grid-row:2 !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished > .vl-place-actions { grid-row:3 !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard { scroll-margin-top:96px !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished[data-category="turismo"] #previewPlacePhoto { height:clamp(280px,29vw,380px) !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewPlacePhoto { height:300px !important; }
+ }
+}
