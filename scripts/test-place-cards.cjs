@@ -5,5 +5,5 @@ test('place cards lead with the photo and keep unknown hours out of the list',()
  assert.match(css,/\.local-item\.turismo > \.vl17-media img \{ object-fit: cover !important/);
  assert.match(css,/\.vl-hours-unknown \{ display: none !important/);
  assert.match(html,/class="vl-hours-unknown /);assert.match(html,/'Partner brand':'Marca aliada'/);
- assert.match(html,/css\/places\.css\?v=2/);
+ assert.match(html,/css\/places\.css\?v=3/);
 });
