@@ -1597,7 +1597,7 @@ async function toggleAdminAccess(userId,isActive){
     try{
         await adminUsersRef.doc(userId).update({active:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});
         await recordAdminAudit(next?'admin.access_enabled':'admin.access_disabled','access',`${next?'Reactivó':'Bloqueó'} un acceso administrativo`,{targetUid:userId,targetEmail:item.email||''});
-        await loadAdminUsers();
+        await loadAdminUsers();message(document.getElementById('adminsMessage'),next?'Acceso reactivado.':'Acceso bloqueado.',true);
     }catch(error){message(document.getElementById('adminsMessage'),'No se pudo modificar el acceso.');}
 }
 async function changeAdminRole(userId,role){
@@ -1605,7 +1605,7 @@ async function changeAdminRole(userId,role){
     try{
         await adminUsersRef.doc(userId).update({role,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});
         await recordAdminAudit('admin.role_changed','access','Cambió un rol administrativo',{targetUid:userId,targetEmail:item.email||'',role});
-        await loadAdminUsers();
+        await loadAdminUsers();message(document.getElementById('adminsMessage'),'Rol actualizado.',true);
     }catch(error){message(document.getElementById('adminsMessage'),'No se pudo cambiar el rol.');await loadAdminUsers();}
 }
 let adminAccountController;
