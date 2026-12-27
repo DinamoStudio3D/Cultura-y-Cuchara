@@ -7,6 +7,8 @@ const SPONSORS=[
  {id:'ile',name:'ILE',image:'ile.png'},
  {id:'netplus',name:'NettPlus',image:'netplus.png'}
 ];
+// Ids de marcas con alianza confirmada. Solo ellas muestran «con el apoyo de…» en las secciones.
+const CONFIRMED=[];
 
 function card(item){
  const el=document.createElement('div');
@@ -37,19 +39,19 @@ function sponsorSignature(sponsor,logo,label,dark){
 
 function renderSponsoredExperiences(){
  const entrepreneurs=document.getElementById('emprendedores');
- if(entrepreneurs&&!entrepreneurs.querySelector('[data-sponsor-experience="banco"]')){
+ if(CONFIRMED.includes('banco-de-loja')&&entrepreneurs&&!entrepreneurs.querySelector('[data-sponsor-experience="banco"]')){
    const intro=entrepreneurs.querySelector('.text-center');
    if(intro){const wrap=document.createElement('div');wrap.dataset.sponsorExperience='banco';wrap.appendChild(sponsorSignature('Banco de Loja','banco-de-loja.png','Descubre y apoya lo nuestro · con el apoyo de',false));intro.appendChild(wrap);}
  }
 
  const spices=document.getElementById('especias');
- if(spices&&!spices.querySelector('[data-sponsor-experience="ile"]')){
+ if(CONFIRMED.includes('ile')&&spices&&!spices.querySelector('[data-sponsor-experience="ile"]')){
    const intro=spices.querySelector('.text-center');
    if(intro){const wrap=document.createElement('div');wrap.dataset.sponsorExperience='ile';wrap.appendChild(sponsorSignature('ILE','ile.png','Sabores de Loja · con el apoyo de',true));intro.appendChild(wrap);}
  }
 
  const map=document.getElementById('mapa');
- if(map&&!map.querySelector('[data-sponsor-experience="netplus"]')){
+ if(CONFIRMED.includes('netplus')&&map&&!map.querySelector('[data-sponsor-experience="netplus"]')){
    const intro=map.querySelector('.text-center') || map.querySelector('.max-w-7xl') || map.firstElementChild;
    if(intro){const wrap=document.createElement('div');wrap.className='text-center';wrap.dataset.sponsorExperience='netplus';wrap.appendChild(sponsorSignature('NettPlus','netplus.png','Explora Loja conectado · con el apoyo de',false));intro.insertBefore(wrap,intro.firstChild);}
  }

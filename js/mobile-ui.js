@@ -94,7 +94,7 @@
     const alliesLabel = document.querySelector('#desktopAlliesLink span');
     if (alliesLabel) alliesLabel.textContent = isEnglish() ? 'Allies' : 'Aliados';
     const sponsorCtaLabel = document.getElementById('principalSponsorsCtaLabel');
-    if (sponsorCtaLabel) sponsorCtaLabel.textContent = isEnglish() ? 'Meet our allies' : 'Conoce a nuestros aliados';
+    if (sponsorCtaLabel) sponsorCtaLabel.textContent = isEnglish() ? 'See the proposals' : 'Ver las propuestas';
   }
 
   function renderMesaTuristicaSpotlight() {
@@ -136,17 +136,17 @@
     section.innerHTML = `
       <div class="max-w-6xl mx-auto">
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brandGold/10 border border-brandGold/30 text-brandGold text-2xl mb-4 shadow-warm-glow"><i class="fa-solid fa-handshake"></i></div>
-        <p class="text-[10px] sm:text-xs font-black uppercase tracking-[.28em] text-gray-400 mb-2">Aliados principales de VisitaLoja</p>
-        <h3 class="text-3xl sm:text-4xl font-black text-white mb-4">Juntos <span class="text-brandGold">impulsamos Loja</span></h3>
-        <p class="text-sm sm:text-base text-gray-300 max-w-3xl mx-auto leading-relaxed">VisitaLoja conecta turismo, cultura, gastronomía y comercio con el apoyo de empresas comprometidas con el desarrollo de nuestra provincia.</p>
+        <p class="text-[10px] sm:text-xs font-black uppercase tracking-[.28em] text-gray-400 mb-2">Propuestas de alianza</p>
+        <h3 class="text-3xl sm:text-4xl font-black text-white mb-4">Marcas que queremos <span class="text-brandGold">sumar</span></h3>
+        <p class="text-sm sm:text-base text-gray-300 max-w-3xl mx-auto leading-relaxed">Estas marcas tienen una propuesta para apoyar a VisitaLoja. Todavía no son patrocinadores confirmados.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 text-left">
-          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="banco-de-loja.png" alt="Banco de Loja" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Aliado financiero</p><h4 class="text-xl font-black text-gray-900 mb-2">Banco de Loja</h4><p class="text-sm leading-relaxed text-gray-600">Impulsando el desarrollo y los emprendimientos de nuestra provincia.</p></div></article>
-          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="netplus.png" alt="NettPlus" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Aliado de conectividad</p><h4 class="text-xl font-black text-gray-900 mb-2">NettPlus</h4><p class="text-sm leading-relaxed text-gray-600">Conectando tu recorrido por Loja.</p></div></article>
-          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="ile.png" alt="ILE - Industria Lojana de Especerías" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Aliado de identidad, gastronomía y producción lojana</p><h4 class="text-xl font-black text-gray-900 mb-2">ILE</h4><p class="text-sm leading-relaxed text-gray-600">Celebrando los sabores y la identidad de nuestra tierra.</p></div></article>
+          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="banco-de-loja.png" alt="Banco de Loja" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Sector financiero · Propuesta</p><h4 class="text-xl font-black text-gray-900 mb-2">Banco de Loja</h4><p class="text-sm leading-relaxed text-gray-600">Propuesta para acercar sus servicios a visitantes y emprendedores.</p></div></article>
+          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="netplus.png" alt="NettPlus" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Conectividad · Propuesta</p><h4 class="text-xl font-black text-gray-900 mb-2">NettPlus</h4><p class="text-sm leading-relaxed text-gray-600">Propuesta para acompañar los mapas y recorridos de VisitaLoja.</p></div></article>
+          <article class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col"><div class="h-36 flex items-center justify-center px-7 py-5 border-b border-gray-100"><img src="ile.png" alt="ILE - Industria Lojana de Especerías" class="max-h-24 max-w-[82%] object-contain" loading="lazy"></div><div class="p-6 flex-1"><p class="text-[10px] font-black uppercase tracking-[.18em] text-brandGold mb-2">Gastronomía · Propuesta</p><h4 class="text-xl font-black text-gray-900 mb-2">ILE</h4><p class="text-sm leading-relaxed text-gray-600">Propuesta para destacar los sabores y la identidad de nuestra tierra.</p></div></article>
         </div>
         <div class="mt-8 flex flex-col items-center gap-5">
           <span class="bg-black/50 px-5 py-3 rounded-xl border border-gray-800 text-xs font-bold text-gray-400 uppercase tracking-widest"><i class="fa-solid fa-certificate text-brandGold mr-1.5"></i>Respaldo institucional: <span>Mesa Turística de Loja</span></span>
-          <a href="aliados.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brandGold px-6 py-3 text-sm font-black text-white shadow-warm-glow hover:bg-brandGoldHover transition"><span id="principalSponsorsCtaLabel">Conoce a nuestros aliados</span><i class="fa-solid fa-arrow-right"></i></a>
+          <a href="aliados.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brandGold px-6 py-3 text-sm font-black text-white shadow-warm-glow hover:bg-brandGoldHover transition"><span id="principalSponsorsCtaLabel">Ver las propuestas</span><i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>`;
   }
@@ -159,7 +159,7 @@
     if (document.getElementById('visitaLojaSponsorsScript')) return;
     const script = document.createElement('script');
     script.id = 'visitaLojaSponsorsScript';
-    script.src = 'js/sponsors.js';
+    script.src = 'js/sponsors.js?v=2';
     script.defer = true;
     script.addEventListener('load', () => window.VisitaLojaSponsors?.renderSponsoredExperiences?.());
     document.body.appendChild(script);
