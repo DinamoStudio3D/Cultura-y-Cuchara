@@ -13,8 +13,6 @@ function imageURL(value) {
   if (!value || typeof value !== 'string') return '';
   try { const url = new URL(localMedia.url(value), BASE); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : ''; } catch (_) { return ''; }
 }
-// Logos de Sport Burger y La Viña Dulce guardados como primera imagen de su galería.
-const GALLERY_LOGOS = ['igfb3hmerbcjqsu9m5yc', 'wh0ubdvyqzjkneapa7zq'];
 const languageScript = require('./tourist-routes.cjs').languageScript;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
 const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -44,7 +42,7 @@ module.exports = function render(key, items, availableKeys, config, lang) {
     const gallery = Array.isArray(x.gallery) ? x.gallery : [];
     const photos = [x.heroImage, ...gallery.map(g => typeof g === 'string' ? g : g?.img), x.cover, x.image].filter(imageURL);
     // Primero una foto del lugar; el logo solo si no hay otra imagen.
-    const isLogo = src => src === x.customLogoUrl || localMedia.isLogo(src) || GALLERY_LOGOS.some(id => src.includes(id)), chosen = photos.find(src => !isLogo(src)) || photos[0], photo = imageURL(chosen), logo = Boolean(photo) && isLogo(chosen);
+    const isLogo = src => src === x.customLogoUrl || localMedia.isLogo(src), chosen = photos.find(src => !isLogo(src)) || photos[0], photo = imageURL(chosen), logo = Boolean(photo) && isLogo(chosen);
     const address = plain((en && x.addressEn) || x.address_es || x.address), summary = excerpt((en && x.descEn) || x.desc_es || x.desc);
     return `<article class="place-card"><a class="place-link" href="${esc(href)}"><div class="place-media${logo ? ' is-logo' : ''}">${photo ? `<img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" decoding="async" onerror="this.hidden=true">` : ''}<span class="photo-fallback" aria-hidden="true">${pin}<span>${L.next}</span></span></div><div class="place-details"><h3>${esc(name)}</h3>${address ? `<p class="address">${pin}<span>${esc(address)}</span></p>` : ''}${summary ? `<p class="summary">${esc(summary)}</p>` : ''}<span class="place-action">${L.action} ${arrow}</span></div></a></article>`;
   }).join('');
