@@ -506,7 +506,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-hero.css?v=1">
 <link rel="stylesheet" href="css/home-sections.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=1">
-<link rel="stylesheet" href="css/places.css?v=1">
+<link rel="stylesheet" href="css/places.css?v=2">
 <link rel="stylesheet" href="css/local-experiences.css?v=1">
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=17"></script>
@@ -5792,18 +5792,18 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
                 const gpsUrl=publicPlaceDirectionsUrl(loc,userCoords);
 
-                const openBadge = !window.VisitaLojaDiscovery.knownHours(loc) ? `<span class="text-[10px] text-gray-500">${currentLang==='en'?'Hours to confirm':'Horario por confirmar'}</span>` : isOpen
+                const openBadge = !window.VisitaLojaDiscovery.knownHours(loc) ? `<span class="vl-hours-unknown text-[10px] text-gray-500">${currentLang==='en'?'Hours to confirm':'Horario por confirmar'}</span>` : isOpen
                     ? `<span class="bg-green-100 text-green-800 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-green-600"></i> ${currentLang==='en'?'Open':'Abierto'}</span>`
                     : `<span class="bg-gray-100 text-gray-500 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-gray-400"></i> ${currentLang==='en'?'Closed':'Cerrado'}</span>`;
 
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
                             <div class="vl-card-labels">
-                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>Marca aliada':locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado Visita Loja</span>':''}
+                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado Visita Loja</span>':''}
                                 ${loc.category==='aliado'?'':openBadge}
                             </div>
                         <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''}">
-                            <img src="${escapeHTML(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||''))||'assets/photos/photo-unavailable.svg')}"${window.VisitaLojaResponsivePhotos?.attrs(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||'')),'(max-width:640px) 210px, 320px')||''} onerror="if(this.srcset){this.removeAttribute('srcset');return}this.onerror=null;this.src='assets/photos/photo-unavailable.svg'" alt="${loc.category==='aliado'&&hasCustomLogo?`Logo de ${locTitle}`:''}" class="w-full h-full object-contain" loading="lazy" decoding="async">
+                            <img src="${escapeHTML(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||''))||'assets/photos/photo-unavailable.svg')}"${window.VisitaLojaResponsivePhotos?.attrs(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||'')),'(max-width:640px) 260px, 340px')||''} onerror="if(this.srcset){this.removeAttribute('srcset');return}this.onerror=null;this.src='assets/photos/photo-unavailable.svg'" alt="${loc.category==='aliado'&&hasCustomLogo?`Logo de ${locTitle}`:''}" class="w-full h-full object-contain" loading="lazy" decoding="async">
 
 
                             ${hasFeaturedVideo?`<span class="vl-video-photo-badge"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>${currentLang==='en'?'ON VIDEO':'EN VÍDEO'}</span>`:''}
@@ -9679,7 +9679,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
     <script src="js/chabaquito-guide.js?v=1" defer></script>
     <script src="js/welcome-settings.js?v=78" defer></script>
-    <script src="js/homepage-content.js?v=86" defer></script>
+    <script src="js/homepage-content.js?v=87" defer></script>
 <script src="js/mobile-ui.js?v=66" defer></script>
 
 <script id="visitaloja-dropdown-navigation-js-v29">

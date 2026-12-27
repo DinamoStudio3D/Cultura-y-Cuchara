@@ -442,4 +442,44 @@
       gap: 10px !important;
     }
   }
+  /* Lista de paradas: primero la foto completa, después nombre, tipo y estado. */
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid { align-items: stretch !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item:not(.hidden-item) { justify-content: flex-start !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl17-detail,
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-content { display: contents !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl17-media {
+    order: 0 !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    background: #fff !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl17-media img { object-fit: contain !important; padding: 10px !important; box-sizing: border-box !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item.turismo > .vl17-media img { object-fit: cover !important; object-position: 50% 12% !important; padding: 0 !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item.turismo > .vl17-media img[src*="santo-domingo"] { object-position: 85% 100% !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item div:has(> .local-title) { order: 1 !important; margin: 0 !important; padding: 14px 16px 0 !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .local-title { --vl-text:#123b66; color: #123b66 !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl-card-labels {
+    order: 2 !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 16px 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl-card-labels > span:first-child { flex: 1 0 100% !important; padding: 0 !important; background: none !important; --vl-text:#465f77; color: #465f77 !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl-card-labels > .vl-hours-unknown { display: none !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-explore { order: 3 !important; margin: auto 16px 16px !important; width: auto !important; box-sizing: border-box !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl-card-labels { margin-bottom: 12px !important; }
+  @media (max-width:767px) {
+    html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl17-media { height: 150px !important; }
+    html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item div:has(> .local-title) { padding: 10px 10px 0 !important; }
+    html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item > .vl-card-labels { padding: 4px 10px 0 !important; }
+    html.vl-alive-preview.vl-section-portal body#body-content #placesSpotlightGrid#placesSpotlightGrid#placesSpotlightGrid #localesGrid .local-item .vl-card-explore { margin: auto 10px 10px !important; }
+  }
 }
