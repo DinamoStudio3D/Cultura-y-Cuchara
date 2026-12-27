@@ -6,7 +6,8 @@
  let revision=0;
  function hide(){for(const img of targets){img.hidden=true;img.removeAttribute('src');}}
  hide();
- firebase.firestore().collection('settings').doc('main').onSnapshot({includeMetadataChanges:true},snapshot=>{
+ // Las páginas de cantones usan una conexión con nombre propio, no la predeterminada.
+ firebase.apps[0].firestore().collection('settings').doc('main').onSnapshot({includeMetadataChanges:true},snapshot=>{
   if(!snapshot.exists||snapshot.metadata.fromCache)return;
   const token=++revision;hide();const saved=snapshot.data().logoUrl,raw=window.VisitaLojaLocalMedia?.url(saved)??saved;
   if(typeof raw!=='string'||!raw.trim())return;
