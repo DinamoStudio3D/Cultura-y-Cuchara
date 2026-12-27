@@ -21,3 +21,9 @@
 .status-result{border-radius:18px;padding:22px;margin-top:24px;background:#e8f3ff}.status-result.approved{background:#e5f6ec}.status-result.error{background:#fdeceb}.status-result.neutral{background:#f0f4f8}.signup-page .status-result h2{font-size:22px;letter-spacing:-.025em;margin:0 0 6px}.status-result.approved h2{color:#14532d}.status-result.error h2{color:#8f1f18}.status-result :is(p,small){color:#334e68}.status-result small{display:block;margin-top:18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.status-result .plans-primary{margin-top:18px}
 .status-result ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.status-result li{border-top:5px solid #b9cbdc;border-radius:3px;padding-top:9px;font-size:14px;color:#465f77}.status-result li.done{border-color:#075bb2;color:#123b66;font-weight:700}.status-result.approved li.done{border-color:#1c7c45;color:#14532d}
 @media(max-width:480px){#statusForm>div{display:grid}.status-main{padding-block:26px 44px}}
+
+/* Mismo aspecto que la portada. */
+.signup-main{padding-block:32px 48px}.signup-intro{top:96px}.signup-intro h1,.status-main h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}.status-main{min-height:calc(100vh - 160px)}.signup-card{border-color:#cfe0ef;border-radius:20px}
+.signup-page .signup-intro .signup-safe{border-radius:14px}
+@media(max-width:900px){.signup-main{gap:20px;padding-block:20px 36px}.signup-intro ol{gap:10px;margin:18px 0}.signup-intro>p{font-size:16px}}
+@media(max-width:560px){.signup-card{padding:20px 16px}#applicationForm{gap:24px}#applicationForm fieldset{gap:16px}.signup-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#applicationForm .signup-plans label{padding:10px;gap:9px;font-size:15px}.signup-plans small{font-size:13px}}
