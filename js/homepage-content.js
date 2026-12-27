@@ -1079,7 +1079,7 @@
     preserveDefault: true, noVisibility: true, previewAnchor: "contacto",
     fields: [["title", "Texto final", '[data-i18n="footerText"]',
       "Loja se conoce, se saborea y se hospeda. Con el respaldo de la Mesa Turística de Loja. © 2026.",
-      "Loja is experienced, tasted and hosted. Endorsed by Loja Municipality & Tourism Board. © 2026."]]
+      "Loja is experienced, tasted and hosted. Supported by the Loja Tourism Board. © 2026."]]
   });
   // Retired homepage sections must not remain as ineffective admin controls.
   const retiredHomepageBlocks = new Set(['explore', 'welcomePlaces', 'welcomeAgenda']);
@@ -1146,6 +1146,8 @@
     if (element.dataset.i18n === "postcardDesc" && /fiavl/i.test(value)) {
       value = document.documentElement.lang === "en" ? "Choose a frame and create your own Loja postcard." : "Elige un marco y crea tu propia postal de Loja.";
     }
+    // Texto guardado antiguo: el Municipio nunca confirmó su respaldo.
+    if (element.dataset.i18n === "footerText") value = String(value).replace("Endorsed by Loja Municipality & Tourism Board", "Supported by the Loja Tourism Board");
     element.dataset.homeManaged = "true";
     const icons = Array.from(element.children)
       .filter((e) => e.tagName === "I")

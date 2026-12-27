@@ -33,7 +33,13 @@
  body.support-page .partner-list article>div:last-child { padding:18px 20px !important; }
  body.support-page .partner-list article p:first-child { margin:0 0 4px !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important; }
  body.support-page .partner-list article a { margin-top:6px !important; }
- body.support-page main .vl-navy { border-radius:20px !important; }
+ @media (min-width:768px) { body.support-page .partner-list.is-four { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+ @media (min-width:1100px) { body.support-page .partner-list.is-four { grid-template-columns:repeat(4,minmax(0,1fr)) !important; } }
+ body.support-page .support-intro { margin:0 0 12px !important; }
+ body.support-page .support-intro h2 { font-weight:800 !important; }
+ body.support-page .support-intro p { max-width:70ch !important; margin:4px 0 0 !important; font-size:16px !important; line-height:1.5 !important; color:#465f77 !important; }
+ body.support-page main .partner-list .vl-navy { border-radius:0 !important; }
+ body.support-page main section>.vl-navy { border-radius:20px !important; }
  body.support-page main section>.vl-navy { padding:24px !important; text-align:left !important; }
  body.support-page main section>.vl-navy p { max-width:76ch !important; margin:6px 0 0 !important; }
  /* Mesa Turística */
