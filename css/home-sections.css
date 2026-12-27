@@ -208,3 +208,8 @@
     html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content > footer.vl-site-footer.vl-site-footer { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important; }
   }
 }
+/* Pocos logos sin movimiento: en celular caben de tres en tres. */
+@media (max-width:767px) {
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands[data-motion=false] .vr-group { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands[data-motion=false] .vr-brand { flex:none !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important; margin:0 !important; padding:6px !important; }
+}

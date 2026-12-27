@@ -1,6 +1,6 @@
 (function(root){'use strict';
-const initialPartners=[{name:'Prefectura de Loja',image:'https://www.visitaloja.com/assets/photos/negocios/5AUlBxH.webp',href:''},
- {name:"Cámara de Emprendedores de Loja",image:'https://www.visitaloja.com/assets/photos/negocios/0hPDERn.webp',href:''}];
+// Instituciones con apoyo confirmado. Prefectura y Cámara de Emprendedores están en «Propuestas de alianza» de la portada.
+const initialPartners=[];
 function https(value){
  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
 }
