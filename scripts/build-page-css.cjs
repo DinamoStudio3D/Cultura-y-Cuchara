@@ -9,7 +9,6 @@ const PAGES={
  'estado-solicitud':{colors:{brand:'#ea580c',gold:'#f59e0b',teal:'#14b8a6',ink:'#101010'}},
  'mesa-turistica':{},
  opiniones:{},
- planes:{colors:{ink:'#0b0b0f',brand:'#EA580C',gold:'#f59e0b',cream:'#fff8ed',teal:'#14b8a6'},boxShadow:{glow:'0 0 40px rgba(234,88,12,.22)'}},
  privacidad:{},
  'sumar-negocio':{colors:{ink:'#101010',brand:'#ea580c',gold:'#f59e0b',teal:'#14b8a6',cream:'#fff8ed'}},
  terminos:{},
