@@ -142,3 +142,22 @@
     }
   }
 }
+
+/* Detalles: portada alineada con el contenido, opiniones compactas y un solo azul. */
+@layer vl-layout {
+  body.place-detail-page .place-breadcrumbs a { font-size: 14px !important; min-height: 44px !important; }
+  body.place-detail-page > header small { font-size: 12px !important; }
+  body.place-detail-page #content#content #reviews { background: #fff !important; border: 1px solid #d3e1ed !important; box-shadow: none !important; }
+  body.place-detail-page #content#content #reviews:hover { border-color: #075bb2 !important; }
+  body.place-detail-page #content#content #reviews, body.place-detail-page #content#content #loyalty, body.place-detail-page #content#content aside > a { min-height: 0 !important; height: auto !important; }
+  body.place-detail-page #content#content #reviews > div { align-items: center !important; }
+  body.place-detail-page #content#content #reviewAverage:empty { display: none !important; }
+  body.place-detail-page #content#content #reviewCount { margin: 0 !important; font-size: 15px !important; }
+  body.place-detail-page #content#content #gallery > button::after { background: #123b66 !important; }
+  /* La única foto ya se ve en la portada de la página. */
+  body.place-detail-page #content#content #placeHero:has(#heroImage:not([hidden])):not(.place-hero-logo) ~ section #gallerySection:has(#gallery > button:only-child):not(:has(#photoCredits:not(.hidden))) { display: none !important; }
+  @media (min-width: 1024px) {
+    body.place-detail-page #content#content #placeHero { width: calc(100% - 64px) !important; max-width: 1120px !important; margin-inline: auto !important; }
+    body.place-detail-page .place-detail-footer { padding-inline: max(32px, calc((100% - 1120px) / 2)) !important; }
+  }
+}
