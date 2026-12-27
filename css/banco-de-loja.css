@@ -45,3 +45,40 @@ h3 { font-size: 1.2rem; }
   .brand { min-height: 205px; }
   .bank-mark { width: 122px; border-radius: 15px; padding: 12px; }
 }
+/* Mismo aspecto que la portada. */
+:root { background: #f5f8fc; color: #172d45; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; }
+.shell { width: auto; margin: 0; padding-inline: max(24px, calc((100vw - 1240px)/2)); }
+.top { display: block; min-height: 0; background: #082d51; color: #fff; }
+.top .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.top a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none; }
+.top img { box-sizing: border-box; width: 46px; height: 46px; padding: 4px; border-radius: 50%; background: #fff; object-fit: contain; }
+.top a:focus-visible, .button:focus-visible { outline-color: #ffad42; }
+main.shell { padding-top: 24px; }
+.hero { border-radius: 20px; background: #123b66; }
+.hero-copy { padding: 32px; }
+.eyebrow { letter-spacing: 0; text-transform: none; font-size: .9rem; margin-bottom: .4rem; color: #cfe0ef; }
+h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; }
+h1 br { display: none; }
+.hero-copy > p:not(.eyebrow) { margin: .7rem 0 1.1rem; font-size: 1.06rem; }
+.button { border-radius: 14px; color: #123b66; }
+.brand { min-height: 280px; }
+.bank-mark { width: 170px; border-radius: 20px; padding: 20px; box-shadow: none; }
+h2 { font-size: 22px; letter-spacing: -.02em; color: #123b66; }
+.discover { padding: 26px 0 36px; }
+.tiles { margin-top: 12px; }
+.tile { border-color: #cfe0ef; border-radius: 20px; }
+.tile:hover { border-color: #075bb2; }
+.tile-label { letter-spacing: 0; text-transform: none; font-size: .82rem; margin-bottom: .3rem; color: #075bb2; }
+.tile h3 { color: #123b66; }
+.tile p { color: #465f77; }
+.arrow { color: #075bb2; }
+.footer { background: #082d51; color: #fff; padding: 20px 0; }
+@media (max-width: 680px) {
+  .shell { width: auto; padding-inline: 16px; }
+  .hero-copy { padding: 22px 20px; }
+  .brand { min-height: 180px; }
+  .bank-mark { width: 116px; padding: 14px; }
+  .tile { padding: 16px 42px 16px 18px; }
+}
