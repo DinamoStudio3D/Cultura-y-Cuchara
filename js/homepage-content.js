@@ -1043,7 +1043,7 @@
   );
   blocks.push({id:"placesCardText",name:"Textos de las tarjetas de lugares",adminModule:"places",selector:"#localesGrid",noVisibility:true,fields:[
     ["title","Antetítulo de las tarjetas","#localesGrid .vl-card-kicker","DESCUBRE LOJA","DISCOVER LOJA"],
-    ["button","Invitación a abrir detalles","#localesGrid .vl-card-explore > span:first-child","Ver detalles del lugar","View place details"]
+    ["button","Invitación a abrir detalles","#localesGrid .vl-card-explore > span:first-child","Ver detalles","View details"]
   ]});
   // Presentation only: category IDs, associations and passport eligibility stay unchanged.
   for (const [id,name,nameEn,icon] of [["hotel", "Hoteles y hospedaje", "Hotels & Lodging", "🏨"], ["hueca", "Huecas tradicionales", "Traditional Eateries", "🥘"], ["urbana", "Restaurantes", "Restaurants", "🍽️"], ["cafe", "Cafeterías", "Coffee Shops", "☕"], ["heladeria", "Heladerías", "Ice Cream Shops", "🍦"], ["panaderia", "Panaderías y reposterías", "Bakeries & Pastry Shops", "🥐"], ["bar", "Bares y vida nocturna", "Bars & Nightlife", "🍹"], ["entretenimiento", "Entretenimiento", "Entertainment", "🎳"], ["turismo", "Atractivos turísticos", "Tourist Attractions", "📍"], ["artesania", "Artesanías y comercios locales", "Crafts & Local Shops", "🧵"], ["aliado", "Marcas aliadas", "Partner Brands", "🤝"]]) {
