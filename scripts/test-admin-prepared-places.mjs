@@ -22,6 +22,7 @@ test('the joint publication skips doubtful points and never states unconfirmed h
 test('free photos show by themselves with their author and never replace saved ones',()=>{
  const credits=fs.readFileSync(new URL('../creditos-fotos.html',import.meta.url),'utf8'),media=require('../js/local-media.js'),free=M.places.filter(p=>p.photoBy);
  assert.deepEqual(Object.keys(media.FREE).filter(id=>media.FREE[id].by),free.map(M.recordId));
+ {const id='loc_turismo-santo-domingo',out=media.withPhotos({id,title:'Santo Domingo',desc:'x',descEn:'y',gallery:[]});assert.equal(out.gallery[0].img.split('/').pop(),'santo-domingo-torres.webp');assert.equal(out.desc,'x\n\nFotografía: Juanjo Visuals.');assert.equal(media.withPhotos(out).desc,out.desc);}
  for(const id of ['saraguro','catacocha','puyango','guayacanes']){const place=M.places.find(p=>p.id===id),out=media.withPhotos({id:M.recordId(place),title:place.title,desc:'x',gallery:[]});assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert.equal(out.desc,'x');}
  for(const place of free){const id=M.recordId(place),bare={id,title:place.title,desc:'Texto propio',descEn:'Own text',gallery:[]},copy=structuredClone(bare),out=media.withPhotos(bare);
   assert.deepEqual(bare,copy);assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert(out.desc.startsWith('Texto propio\n\n'));

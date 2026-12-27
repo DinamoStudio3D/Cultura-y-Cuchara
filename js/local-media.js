@@ -36,6 +36,8 @@
  const wiki=(names,by)=>({names:names.map(name=>'lugar-'+name),by});
  const FREE={
   'loc_turismo-catedral':wiki(['catedral-torre','catedral-fachada'],['Martín Vasco (CC BY-SA 4.0)','Eccgp turistica (CC BY 3.0)']),
+  // Foto entregada por Visita Loja; el sello del autor se conserva en la imagen.
+  'loc_turismo-santo-domingo':{names:['santo-domingo-torres'],author:'Juanjo Visuals'},
   'loc_turismo-podocarpus':wiki(['podocarpus'],['Arabsalam (CC BY-SA 4.0)']),
   'loc_turismo-vilcabamba':wiki(['vilcabamba'],['Burkhard Mücke (CC BY-SA 4.0)']),
   'loc_turismo-mandango':wiki(['mandango-sendero','mandango-cerro'],['Arabsalam (CC BY-SA 4.0)']),
@@ -62,7 +64,7 @@
   const place=withName(withPoint(source));
   const free=Object.hasOwn(FREE,place?.id)?FREE[place.id]:null;
   if(!free||place.heroImage||place.image||(Array.isArray(place.gallery)&&place.gallery.some(item=>item?.img)))return place;
-  const credit=(text,label,and)=>!text||!free.by||text.includes(free.by[0])?text:text+'\n\n'+label+': '+free.by.join(and)+', Wikimedia Commons.';
+  const credit=(text,label,and)=>free.author&&text&&!text.includes(free.author)?text+'\n\n'+label+': '+free.author+'.':!text||!free.by||text.includes(free.by[0])?text:text+'\n\n'+label+': '+free.by.join(and)+', Wikimedia Commons.';
   return{...place,gallery:free.names.map((name,index)=>({img:origin()+'/assets/photos/'+name+'.webp',title:place.title+' - '+(index+1)})),desc:credit(place.desc,'Fotografía',' y '),descEn:credit(place.descEn,'Photography',' and ')};
  }
  const api={url,map,withPhotos,FREE,isLogo,hero,PHOTOS,OFFICIAL};if(typeof module==='object'&&module.exports)module.exports=api;else root.VisitaLojaLocalMedia=api;

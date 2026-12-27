@@ -3,7 +3,7 @@
  'use strict';
  const widths={'centro-loja-torre-reloj':1440,'jipiro-pagoda-laguna':1800,'jipiro-laguna':1800,'atardecer-loja':1800,'panoramica-loja-blanco-negro':1800,'hecho-en-loja-talento':1440};
  // Fotos de tarjetas: basta una versión de 640 px además de la original.
- const cards={'lugar-catedral-fachada':1280,'lugar-catedral-torre':1280,'lugar-mandango-cerro':1280,'lugar-mandango-sendero':1280,'lugar-podocarpus':960,'lugar-vilcabamba':1280,'loja-puerta':1600,'loja-centro':1600,'luna-eolicas':1200,'bosque-puyango':852,'saraguro-sendero-roca':1080};
+ const cards={'lugar-catedral-fachada':1280,'lugar-catedral-torre':1280,'lugar-mandango-cerro':1280,'lugar-mandango-sendero':1280,'lugar-podocarpus':960,'santo-domingo-torres':1600,'lugar-vilcabamba':1280,'loja-puerta':1600,'loja-centro':1600,'luna-eolicas':1200,'bosque-puyango':852,'saraguro-sendero-roca':1080};
  const SITE='https://www.visitaloja.com',escape=value=>String(value).replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
  const fallbacks=new WeakMap();
  function sources(src){
