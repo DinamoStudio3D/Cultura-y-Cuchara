@@ -66,12 +66,12 @@
  const heading=document.createElement('h2');heading.textContent='Fotos y videos';multimedia.append(heading);
  const stories=hub.querySelector('.vl-mobile-stories');if(stories)multimedia.append(stories);main.append(multimedia);
  hub.querySelector('.vl-mobile-hub-heading')?.after(grid);
- function copy(){const en=document.getElementById('langSelector')?.value==='en';for(const link of grid.children){const c=link._portalCopy;c.title.textContent=en?c.en:c.es;c.small.textContent=en?c.descEn:c.desc;}const title=document.getElementById('mobileExploreTitle');if(title)title.textContent=en?'Where shall we start?':'¿Por dónde empezamos?';heading.textContent=en?'Photos and videos':'Fotos y videos';const business=hub.querySelector('.vl-mobile-business strong');if(business)business.textContent=en?'List your business':'Publica tu negocio';}
+ function copy(){const en=document.getElementById('langSelector')?.value==='en';for(const link of grid.children){const c=link._portalCopy;c.title.textContent=en?c.en:c.es;c.small.textContent=en?c.descEn:c.desc;}const title=document.getElementById('mobileExploreTitle');if(title)title.textContent=en?'Where shall we start?':'¿Por dónde empezamos?';heading.textContent=en?'Photos and videos':'Fotos y videos';const business=hub.querySelector('.vl-mobile-business strong');if(business)business.textContent=en?'List your business':'Publica tu negocio';for(const [key,es,english] of [['route','Dinos cuánto tiempo tienes y te armamos el recorrido.','Tell us how much time you have and we’ll plan your trip.'],['guide','Pregúntale qué comer, qué ver y cómo llegar.','Ask what to eat, what to see and how to get there.']]){const button=hub.querySelector(`[data-mobile-${key}]`);if(!button)continue;let note=button.querySelector('small');if(!note){note=document.createElement('small');button.append(' ',note);}note.textContent=en?english:es;}}
  copy();window.addEventListener('languagechange',()=>requestAnimationFrame(copy));
 })();
 /* Group supporting content so home has three visual blocks. */
 (() => {
- const media=matchMedia('(max-width:767px)');
+ const wide=matchMedia('(min-width:960px)');
  const footer=document.querySelector('body > footer.vl-site-footer');
  if(footer){
   const original=footer.firstElementChild;const brand=original?.firstElementChild;
@@ -81,7 +81,7 @@
   for(const child of [...footer.children])if(child!==brand&&child.tagName!=='STYLE')details.append(child);
   footer.append(details);
   const copy=()=>summary.textContent=document.getElementById('langSelector')?.value==='en'?'Information, contact and credits':'Información, contacto y créditos';
-  const layout=()=>{details.open=!media.matches&&!document.documentElement.classList.contains('vl-section-portal');copy();};media.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
+  const layout=()=>{details.open=wide.matches;copy();};wide.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
  }
  const main=document.getElementById('main-content'),brands=document.getElementById('registeredBrands'),sponsors=document.getElementById('banco-de-loja-destacado');
  if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);group.append(brands,sponsors);}
