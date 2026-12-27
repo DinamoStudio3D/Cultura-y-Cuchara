@@ -6,3 +6,9 @@ test('the shop uses the shared guide look and keeps every id its script needs',(
  assert.match(html,/category-guides\.css/);assert.match(html,/\/css\/shop\.css\?v=/);assert.doesNotMatch(html,/public-colors\.css|cdnjs\.cloudflare/);
  for(const [,id] of html.matchAll(/getElementById\('([\w]+)'\)/g))assert(html.includes('id="'+id+'"'),id);
 });
+test('products without a fixed price use WhatsApp and never the cart',()=>{
+ const askPrice=eval(html.match(/const askPrice=(.+);\n/)[1]);assert(askPrice({priceOnRequest:true}));for(const x of [{},{priceOnRequest:false},{price:0}])assert(!askPrice(x));
+ assert.match(html,/askPrice\(p\)\|\|Number\(p\.stock\)<=0\)return/);
+ const panel=fs.readFileSync(path.join(__dirname,'../gestion-tienda.html'),'utf8'),mug=eval('('+panel.match(/const MUG=(\{.+\});\n/)[1]+')');
+ assert.equal(mug.data.priceOnRequest,true);assert(!isTest(mug.data));assert(fs.existsSync(path.join(__dirname,'..',new URL(mug.data.image).pathname)));
+});
