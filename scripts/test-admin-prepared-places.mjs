@@ -13,7 +13,7 @@ test('prepared places fill existing fields as unpublished tourism drafts',()=>{
  }
 });
 test('a place already saved is recognised by its name',()=>{const p=M.places[0];assert(M.saved(p,[{title:'  PUERTA de la ciudad '}]));assert(!M.saved(p,[{title:'Hotel Puerta'}]));assert(!M.saved(p,undefined));});
-test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=9/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
+test('the panel loads the list and refreshes it with the saved places',()=>{assert.match(html,/js\/admin-prepared-places\.js\?v=10/);assert.match(html,/VisitaLojaPreparedPlaces\?\.render\(adminPlaces\)/);});
 
 test('the joint publication skips doubtful points and never states unconfirmed hours or prices',()=>{
  assert.deepEqual(M.places.filter(M.needsPoint).map(p=>p.id),['lourdes','botanico','el-cisne']);
@@ -22,6 +22,7 @@ test('the joint publication skips doubtful points and never states unconfirmed h
 test('free photos show by themselves with their author and never replace saved ones',()=>{
  const credits=fs.readFileSync(new URL('../creditos-fotos.html',import.meta.url),'utf8'),media=require('../js/local-media.js'),free=M.places.filter(p=>p.photoBy);
  assert.deepEqual(Object.keys(media.FREE).filter(id=>media.FREE[id].by),free.map(M.recordId));
+ {const id='loc_turismo-santo-domingo',out=media.withPhotos({id,title:'Santo Domingo',desc:'x',descEn:'y',gallery:[]});assert.equal(out.gallery[0].img.split('/').pop(),'santo-domingo-torres.webp');assert.equal(out.desc,'x\n\nFotografía: Juanjo Visuals.');assert.equal(media.withPhotos(out).desc,out.desc);}
  for(const id of ['saraguro','catacocha','puyango','guayacanes']){const place=M.places.find(p=>p.id===id),out=media.withPhotos({id:M.recordId(place),title:place.title,desc:'x',gallery:[]});assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert.equal(out.desc,'x');}
  for(const place of free){const id=M.recordId(place),bare={id,title:place.title,desc:'Texto propio',descEn:'Own text',gallery:[]},copy=structuredClone(bare),out=media.withPhotos(bare);
   assert.deepEqual(bare,copy);assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert(out.desc.startsWith('Texto propio\n\n'));
@@ -31,4 +32,11 @@ test('free photos show by themselves with their author and never replace saved o
   const published={id,...M.record(place)};assert.equal(media.withPhotos(published),published);
  }
  const other={id:'x',gallery:[]};assert.equal(media.withPhotos(other),other);
+});
+
+test('a preview copy serves its own new photos and the live site keeps its address',()=>{
+ const media=require('../js/local-media.js'),show=()=>media.withPhotos({id:'loc_turismo-santo-domingo',title:'x',gallery:[]}).gallery[0].img,{VERCEL_ENV,VERCEL_BRANCH_URL}=process.env;
+ try{Object.assign(process.env,{VERCEL_ENV:'preview',VERCEL_BRANCH_URL:'copia.vercel.app'});assert.equal(show(),'https://copia.vercel.app/assets/photos/santo-domingo-torres.webp');
+  process.env.VERCEL_ENV='production';assert.equal(show(),'https://www.visitaloja.com/assets/photos/santo-domingo-torres.webp');}
+ finally{for(const [key,value] of Object.entries({VERCEL_ENV,VERCEL_BRANCH_URL}))if(value===undefined)delete process.env[key];else process.env[key]=value;}
 });
