@@ -326,7 +326,7 @@
   [/^Descubre (.+), sus lugares turísticos y negocios en Visita Loja\.$/,name=>`Discover ${name}, its tourist attractions and businesses on Visita Loja.`],
   [/^(.+): lugares y turismo \| Visita Loja$/,name=>`${name}: places and tourism | Visita Loja`],
   [/^(\d+) lugar(?:es)? publicados? en (.+)\.$/,(count,name)=>`${count} published ${count==='1'?'place':'places'} in ${name}.`],
-  [/^(\d+) cantones para explorar\.$/,count=>`${count} ${count==='1'?'canton':'cantons'} to explore.`],
+  [/^(\d+) cant(?:ón|ones) para explorar\.$/,count=>`${count} ${count==='1'?'canton':'cantons'} to explore.`],
   [/^(\d+) lugares con ubicación disponible\.$/,count=>`${count} ${count==='1'?'place':'places'} with a location available.`],
   [/^Estamos preparando más información de (.+)\. Todavía no hay lugares publicados en esta selección\.$/,name=>`We are preparing more information about ${name}. There are no published places here yet.`],
   [/^No pudimos cargar los lugares de (.+)\. Vuelve a intentarlo\.$/,name=>`We could not load the places in ${name}. Please try again.`],
