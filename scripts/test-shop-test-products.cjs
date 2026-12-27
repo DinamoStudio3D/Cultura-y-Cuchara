@@ -9,6 +9,10 @@ test('the shop uses the shared guide look and keeps every id its script needs',(
 test('products without a fixed price use WhatsApp and never the cart',()=>{
  const askPrice=eval(html.match(/const askPrice=(.+);\n/)[1]);assert(askPrice({priceOnRequest:true}));for(const x of [{},{priceOnRequest:false},{price:0}])assert(!askPrice(x));
  assert.match(html,/askPrice\(p\)\|\|Number\(p\.stock\)<=0\)return/);
- const panel=fs.readFileSync(path.join(__dirname,'../gestion-tienda.html'),'utf8'),mug=eval('('+panel.match(/const MUG=(\{.+\});\n/)[1]+')');
- assert.equal(mug.data.priceOnRequest,true);assert(!isTest(mug.data));assert(fs.existsSync(path.join(__dirname,'..',new URL(mug.data.image).pathname)));
+});
+test('the first mug shows its real data until it is renamed in the panel',()=>{
+ const mug=eval('('+html.match(/const MUG=(\{.+\});\n/)[1]+')'),withMug=new Function('MUG','isTestProduct','return '+html.match(/const withMug=(.+);\n/)[1])(mug,isTest);
+ const shown=withMug({id:mug.id,name:'Prueba 1',price:5,stock:10});assert.equal(shown.price,6);assert.equal(shown.stock,10);assert(!isTest(shown));
+ const renamed={id:mug.id,name:'Jarro negro',price:8};assert.equal(withMug(renamed),renamed);assert(isTest(withMug({id:'otro',name:'Prueba 2'})));
+ assert(fs.existsSync(path.join(__dirname,'..',new URL(mug.data.image).pathname)));
 });
