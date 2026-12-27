@@ -9,7 +9,9 @@
  const LOGOS='2SwWqsw 8vlckpu bDE0QhC cyge6I0 fC2uASj qt6cyZR CUsJl0A mmWzHK4 CpCnMpw'.split(' ');
  // Logos con fondo completo: llenan la portada sin verse cortados.
  const FULL_LOGOS=['2SwWqsw'];
- const origin=()=>root.location?.protocol==='https:'?root.location.origin:'https://www.visitaloja.com';
+ // En el servidor de una copia de prueba de Vercel, las fotos nuevas solo existen en esa copia.
+ const preview=()=>{const env=root.process?.env;return env?.VERCEL_ENV==='preview'&&env.VERCEL_BRANCH_URL?'https://'+env.VERCEL_BRANCH_URL:'';};
+ const origin=()=>root.location?.protocol==='https:'?root.location.origin:preview()||'https://www.visitaloja.com';
  function url(value){
   if(typeof value!=='string')return value;
   const id=/^https?:\/\/i\.imgur\.com\/([A-Za-z0-9]{5,8})\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.exec(value.trim())?.[1];

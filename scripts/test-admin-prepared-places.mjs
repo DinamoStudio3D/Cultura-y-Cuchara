@@ -33,3 +33,10 @@ test('free photos show by themselves with their author and never replace saved o
  }
  const other={id:'x',gallery:[]};assert.equal(media.withPhotos(other),other);
 });
+
+test('a preview copy serves its own new photos and the live site keeps its address',()=>{
+ const media=require('../js/local-media.js'),show=()=>media.withPhotos({id:'loc_turismo-santo-domingo',title:'x',gallery:[]}).gallery[0].img,{VERCEL_ENV,VERCEL_BRANCH_URL}=process.env;
+ try{Object.assign(process.env,{VERCEL_ENV:'preview',VERCEL_BRANCH_URL:'copia.vercel.app'});assert.equal(show(),'https://copia.vercel.app/assets/photos/santo-domingo-torres.webp');
+  process.env.VERCEL_ENV='production';assert.equal(show(),'https://www.visitaloja.com/assets/photos/santo-domingo-torres.webp');}
+ finally{for(const [key,value] of Object.entries({VERCEL_ENV,VERCEL_BRANCH_URL}))if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});
