@@ -10,7 +10,6 @@ const PAGES={
  'mesa-turistica':{},
  opiniones:{},
  privacidad:{},
- 'sumar-negocio':{colors:{ink:'#101010',brand:'#ea580c',gold:'#f59e0b',teal:'#14b8a6',cream:'#fff8ed'}},
  terminos:{},
  visita:{}
 };
