@@ -13,7 +13,6 @@ const PAGES={
  privacidad:{},
  'sumar-negocio':{colors:{ink:'#101010',brand:'#ea580c',gold:'#f59e0b',teal:'#14b8a6',cream:'#fff8ed'}},
  terminos:{},
- tienda:{},
  visita:{}
 };
 // Los paneles cargan módulos bajo demanda: se revisan todos los scripts para no perder clases.
