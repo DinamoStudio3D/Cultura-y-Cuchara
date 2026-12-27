@@ -12,3 +12,9 @@ test('the status page uses the current brand and separates a lost connection fro
  assert.doesNotMatch(page,/VIVE|cdnjs\.cloudflare|public-colors\.css/);assert.match(page,/if\(!snapshot\.exists\)\{show\('neutral'/);assert.match(page,/catch\(_\)\{show\('error','<h2>No pudimos consultar/);assert.match(page,/url\.origin===location\.origin/);
  for(const [,id] of page.matchAll(/getElementById\('([\w]+)'\)/g))assert(page.includes('id="'+id+'"'),id);
 });
+test('the welcome search label has no patch behind it and the client login button is readable',()=>{
+ const css=name=>fs.readFileSync(path.join(__dirname,'../css/'+name),'utf8');
+ assert.match(css('mobile-welcome.css'),/\.vl-welcome-primary \* \{ background:transparent!important; \}/);
+ assert.match(css('customer-workspace-v226.css'),/\.customer-login button\{[^}]*--vl-text:#10253b/);
+ assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../fidelidad.html'),'utf8'),/las Previews/);
+});
