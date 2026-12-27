@@ -1,0 +1,38 @@
+/* Opiniones y Fidelidad: misma cabecera, márgenes y tarjetas que la portada. */
+@layer vl-colors {
+ body.vl-light.visitor-page>header { background:#082d51 !important; border:0 !important; --vl-text:#fff; --vl-muted:#cfe0ef; --vl-accent:#cfe0ef; }
+ body.vl-light.visitor-page>header :is(h1,a) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+ body.vl-light.visitor-page>header p { color:#cfe0ef !important; -webkit-text-fill-color:#cfe0ef !important; }
+ body.vl-light.visitor-page>header a { background:none !important; border:0 !important; }
+ body.vl-light.visitor-page>header select { background:#fff !important; color:#123b66 !important; -webkit-text-fill-color:#123b66 !important; border:0 !important; }
+ body.vl-light.visitor-page>header :is(a,select):focus-visible { outline:3px solid #ffad42 !important; }
+ body.vl-light.visitor-page>header .vl-light-logo { box-sizing:border-box !important; width:46px !important; height:46px !important; padding:4px !important; border-radius:50% !important; background:#fff !important; object-fit:contain !important; }
+ body.vl-light.visitor-page main .card { border-color:#cfe0ef !important; border-radius:20px !important; box-shadow:none !important; }
+}
+@layer vl-layout {
+ body.visitor-page { --vl-gutter:16px; }
+ body.visitor-page>header>div { box-sizing:border-box !important; max-width:none !important; min-height:64px !important; padding:8px var(--vl-gutter) !important; }
+ body.visitor-page>header h1 { font-size:16px !important; line-height:1.25 !important; letter-spacing:-.01em !important; margin:0 !important; }
+ body.visitor-page>header p { margin:0 !important; font-size:12px !important; font-weight:600 !important; letter-spacing:0 !important; line-height:1.3 !important; }
+ body.visitor-page>header a { display:inline-flex !important; align-items:center !important; min-height:44px !important; padding:0 4px !important; font-size:15px !important; font-weight:700 !important; }
+ body.visitor-page>header select { min-height:44px !important; font-size:14px !important; }
+ body.visitor-page>main { box-sizing:border-box !important; max-width:none !important; margin:0 !important; padding:20px var(--vl-gutter) 36px !important; }
+ body.visitor-page main .card { padding:20px !important; }
+ body.visitor-page main .card :is(h2,h3) { letter-spacing:-.02em !important; line-height:1.2 !important; }
+ body.visitor-page main .card>p:first-child, body.visitor-page main .card>div:first-child>div>p:first-child { letter-spacing:0 !important; }
+ /* Opiniones */
+ body.reviews-page>main { display:grid !important; gap:14px !important; align-items:start !important; }
+ body.reviews-page>main>section { margin:0 !important; }
+ body.reviews-page>main>section.hidden { display:none !important; }
+ body.reviews-page #placeName { font-size:clamp(26px,3vw,36px) !important; }
+ /* Fidelidad: antes de ingresar solo se muestra el acceso; las tarjetas y filtros aparecen con la sesión abierta. */
+ body.loyalty-page>main>section { margin-inline:auto !important; }
+ body.loyalty-page>main>section:not(#wallet), body.loyalty-page #wallet:has(#walletGoogle:not(.hidden)) { max-width:620px !important; }
+ body.loyalty-page #wallet:has(#walletGoogle:not(.hidden)) :is(.loyalty-wallet-tools,#customerWorkspaceNav,#customerWorkspaceContent) { display:none !important; }
+ @media (min-width:768px) { body.visitor-page { --vl-gutter:max(24px,calc((100vw - 1240px)/2)); } body.visitor-page main .card { padding:26px !important; } }
+ @media (min-width:960px) {
+  body.reviews-page>main { grid-template-columns:minmax(0,5fr) minmax(0,7fr) !important; gap:18px !important; }
+  body.reviews-page>main>section { grid-column:1 !important; }
+  body.reviews-page>main>section:last-child { grid-column:2 !important; grid-row:1/span 5 !important; }
+ }
+}
