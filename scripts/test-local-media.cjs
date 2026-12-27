@@ -26,6 +26,9 @@ test('the cover prefers a place photo and only a leading full-background logo ta
  assert.deepEqual(hero({cover:img('portada'),gallery:[img('2SwWqsw')]}),{src:img('portada'),contain:false});
  assert.deepEqual(hero({gallery:[img('cyge6I0'),img('yerXQfl')],logo:img('cyge6I0')}),{src:img('yerXQfl'),contain:false});
  assert.deepEqual(hero({gallery:[img('CpCnMpw')],logo:img('CpCnMpw')}),{src:img('CpCnMpw'),contain:true});
+ // Un logo subido a Cloudinary como primera imagen cede la portada a la foto siguiente.
+ const cloud=id=>'https://res.cloudinary.com/x/image/upload/v1/visitaloja/places/gallery/'+id+'.webp';
+ assert.deepEqual(hero({gallery:[cloud('igfb3hmerbcjqsu9m5yc'),cloud('r2gqtzwonh5vdgnugbwa')]}),{src:cloud('r2gqtzwonh5vdgnugbwa'),contain:false});
  assert.deepEqual(hero(),{src:'',contain:false});
 });
 

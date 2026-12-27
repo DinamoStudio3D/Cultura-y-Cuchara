@@ -6,7 +6,7 @@
  // Logos con versión oficial en el sitio. Imgur ya eliminó mmWzHK4 y CpCnMpw.
  const OFFICIAL={CUsJl0A:'/assets/brand/visitaloja-official-384.webp',mmWzHK4:'/assets/brand/visitaloja-official-384.webp',CpCnMpw:'/assets/photos/negocios/qt6cyZR.webp'};
  // Imágenes guardadas en galerías que son logos: no sirven como foto de portada.
- const LOGOS='2SwWqsw 8vlckpu bDE0QhC cyge6I0 fC2uASj qt6cyZR CUsJl0A mmWzHK4 CpCnMpw'.split(' ');
+ const LOGOS='2SwWqsw 8vlckpu bDE0QhC cyge6I0 fC2uASj qt6cyZR CUsJl0A mmWzHK4 CpCnMpw igfb3hmerbcjqsu9m5yc wh0ubdvyqzjkneapa7zq'.split(' ');
  // Logos con fondo completo: llenan la portada sin verse cortados.
  const FULL_LOGOS=['2SwWqsw'];
  // En el servidor de una copia de prueba de Vercel, las fotos nuevas solo existen en esa copia.
@@ -18,7 +18,7 @@
   const path=OFFICIAL[id]||(PHOTOS.includes(id)?'/assets/photos/negocios/'+id+'.webp':'');
   return path?origin()+path:value;
  }
- const fileId=value=>/\/([A-Za-z0-9]{5,8})\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.exec(String(value||''))?.[1];
+ const fileId=value=>/\/([A-Za-z0-9]{5,8}|[a-z0-9]{20})\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.exec(String(value||''))?.[1];
  function isLogo(value){return LOGOS.includes(fileId(value));}
  // Portada de una ficha: una foto del lugar; si no hay, su logo.
  // Si la primera imagen de la galería es un logo de fondo completo, el negocio lo eligió como portada.
