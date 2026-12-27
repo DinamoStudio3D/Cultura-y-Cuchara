@@ -1,0 +1,63 @@
+/* Aliados y Mesa Turística: mismo aspecto que la portada (cabecera azul, bloques compactos y alineados). */
+@layer vl-colors {
+ body.vl-light.support-page>header, body.vl-light.support-page>footer { background:#082d51 !important; border:0 !important; --vl-text:#fff; --vl-muted:#cfe0ef; --vl-accent:#fff; color:#fff !important; }
+ body.vl-light.support-page>:is(header,footer) :is(a,span,i) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+ body.vl-light.support-page>header small { color:#cfe0ef !important; -webkit-text-fill-color:#cfe0ef !important; }
+ body.vl-light.support-page>header .vl-light-logo { box-sizing:border-box !important; width:46px !important; height:46px !important; padding:4px !important; border-radius:50% !important; background:#fff !important; object-fit:contain !important; }
+ body.vl-light.support-page>header a+a { border:0 !important; background:none !important; }
+ body.vl-light.support-page>header a:focus-visible { outline:3px solid #ffad42 !important; }
+ body.vl-light.support-page main :is(.glass,article):not(.mesa-facts *) { background:#fff !important; border:1px solid #cfe0ef !important; box-shadow:none !important; border-radius:20px !important; }
+ body.vl-light.support-page .mesa-facts article { border:0 !important; background:none !important; box-shadow:none !important; border-radius:0 !important; }
+ @media (max-width:767px) { body.vl-light.support-page .mesa-facts article+article { border-top:1px solid #e3ebf2 !important; } }
+}
+@layer vl-layout {
+ body.support-page { --vl-gutter:16px; min-height:100vh !important; display:flex !important; flex-direction:column !important; }
+ body.support-page main { flex:1 0 auto !important; }
+ body.support-page>header>div { box-sizing:border-box !important; max-width:none !important; min-height:64px !important; padding:8px var(--vl-gutter) !important; }
+ body.support-page>header a { font-size:15px !important; font-weight:700 !important; line-height:1.25 !important; letter-spacing:0 !important; }
+ body.support-page>header a+a { display:flex !important; align-items:center !important; min-height:44px !important; padding:0 !important; }
+ body.support-page>header small { display:block !important; margin-top:2px !important; font-size:12px !important; font-weight:500 !important; }
+ body.support-page main>section { box-sizing:border-box !important; max-width:none !important; margin:0 !important; padding:12px var(--vl-gutter) !important; }
+ body.support-page main>section.hidden { display:none !important; }
+ body.support-page main>section:first-child { padding-top:24px !important; }
+ body.support-page main>section:last-of-type { padding-bottom:36px !important; }
+ body.support-page main>section>div { max-width:none !important; }
+ body.support-page main h1 { margin:0 !important; font-size:clamp(28px,4vw,44px) !important; line-height:1.1 !important; letter-spacing:-.03em !important; text-wrap:balance; }
+ body.support-page main h2 { font-size:22px !important; line-height:1.2 !important; letter-spacing:-.02em !important; margin:0 !important; }
+ body.support-page main h1+p { max-width:62ch !important; margin:10px 0 0 !important; font-size:17px !important; line-height:1.55 !important; }
+ body.support-page main article h2 { font-size:19px !important; }
+ body.support-page main article p { margin:4px 0 0 !important; font-size:15px !important; line-height:1.5 !important; }
+ /* Aliados */
+ body.support-page .partner-list { gap:14px !important; }
+ body.support-page .partner-list article>div:first-child { height:150px !important; padding:18px !important; border-color:#e3ebf2 !important; }
+ body.support-page .partner-list article>div:last-child { padding:18px 20px !important; }
+ body.support-page .partner-list article p:first-child { margin:0 0 4px !important; font-size:13px !important; letter-spacing:0 !important; text-transform:none !important; }
+ body.support-page .partner-list article a { margin-top:6px !important; }
+ body.support-page main .vl-navy { border-radius:20px !important; }
+ body.support-page main section>.vl-navy { padding:24px !important; text-align:left !important; }
+ body.support-page main section>.vl-navy p { max-width:76ch !important; margin:6px 0 0 !important; }
+ /* Mesa Turística */
+ body.support-page .mesa-hero { gap:20px !important; }
+ body.support-page .mesa-hero>.glass { padding:0 !important; border:0 !important; background:none !important; }
+ body.support-page .mesa-hero>.glass>div { max-width:none !important; min-height:0 !important; height:210px !important; padding:24px !important; }
+ body.support-page .mesa-hero>.glass img { width:auto !important; max-width:100% !important; height:100% !important; min-height:0 !important; }
+ body.support-page .mesa-hero>div:last-child>div { margin-top:16px !important; padding:14px 16px !important; border-radius:14px !important; font-size:15px !important; line-height:1.5 !important; }
+ body.support-page .mesa-facts { gap:0 !important; background:#fff !important; border:1px solid #cfe0ef !important; border-radius:20px !important; }
+ body.support-page .mesa-facts article { padding:20px !important; }
+ body.support-page .mesa-facts h2 { margin-top:10px !important; }
+ body.support-page .mesa-facts i { font-size:24px !important; }
+ body.support-page #institutionsSection~section .text-center, body.support-page main>section>.text-center { text-align:left !important; }
+ body.support-page>footer { padding:20px var(--vl-gutter) !important; text-align:left !important; }
+ body.support-page>footer>div { max-width:none !important; padding:0 !important; }
+ @media (min-width:768px) { body.support-page { --vl-gutter:max(24px,calc((100vw - 1240px)/2)); } }
+ @media (max-width:767px) {
+  body.support-page .partner-list article { display:grid !important; grid-template-columns:112px minmax(0,1fr) !important; }
+  body.support-page .partner-list article>div:first-child { height:auto !important; padding:12px !important; border-bottom:0 !important; border-right:1px solid #e3ebf2 !important; }
+  body.support-page .partner-list article img { max-width:100% !important; }
+  body.support-page .partner-list article>div:last-child { padding:14px 16px !important; }
+  body.support-page .mesa-hero>.glass>div { height:150px !important; padding:18px !important; }
+  body.support-page .mesa-facts article { display:grid !important; grid-template-columns:30px minmax(0,1fr) !important; column-gap:12px !important; padding:14px 16px !important; }
+  body.support-page .mesa-facts i { grid-row:1/3 !important; font-size:20px !important; margin-top:2px !important; }
+  body.support-page .mesa-facts h2 { margin:0 !important; }
+ }
+}
