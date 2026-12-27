@@ -36,7 +36,6 @@
  const wiki=(names,by)=>({names:names.map(name=>'lugar-'+name),by});
  const FREE={
   'loc_turismo-catedral':wiki(['catedral-torre','catedral-fachada'],['Martín Vasco (CC BY-SA 4.0)','Eccgp turistica (CC BY 3.0)']),
-  'loc_turismo-santo-domingo':wiki(['santo-domingo'],['Arabsalam (CC BY-SA 4.0)']),
   'loc_turismo-podocarpus':wiki(['podocarpus'],['Arabsalam (CC BY-SA 4.0)']),
   'loc_turismo-vilcabamba':wiki(['vilcabamba'],['Burkhard Mücke (CC BY-SA 4.0)']),
   'loc_turismo-mandango':wiki(['mandango-sendero','mandango-cerro'],['Arabsalam (CC BY-SA 4.0)']),
