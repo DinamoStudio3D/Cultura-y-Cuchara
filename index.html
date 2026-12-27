@@ -375,7 +375,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <script src="js/public-color-contract.js?v=55"></script>
 <link rel="stylesheet" href="css/site-spacing-v105.css?v=105"><link rel="stylesheet" href="/css/public-brand-blue-v202.css">
 <link rel="stylesheet" href="css/photo-credits.css?v=4"><link rel="stylesheet" href="css/mobile-welcome.css?v=3">
-<script src="js/account-access.js?v=2"></script><link rel="stylesheet" href="css/visitor-avatars.css?v=1"><script src="js/visitor-avatars.js?v=1"></script>
+<script src="js/account-access.js?v=2"></script><script src="js/visitor-phone.js?v=1"></script><link rel="stylesheet" href="css/visitor-avatars.css?v=1"><script src="js/visitor-avatars.js?v=1"></script>
 <style id="vl-card-accessibility-2026">
 /* Visible keyboard focus and usable touch targets for establishment cards. */
 #establecimientos #localesGrid > .local-item:focus-visible,
@@ -861,7 +861,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     <div class="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-900"><p><i class="fa-brands fa-google mr-2"></i><strong>Ya ingresaste con Google.</strong></p><p class="text-xs mt-1 text-blue-700">Completa estos datos para finalizar tu registro en Visita Loja.</p><button type="button" onclick="switchVisitorGoogleAccount()" class="mt-3 text-xs font-black underline hover:text-blue-600"><i class="fa-solid fa-repeat mr-1"></i>Ingresar con otra cuenta de Google</button></div>
                     <label class="block"><span class="text-sm font-bold block mb-2">Nombre completo *</span><input id="visitorFullName" type="text" maxlength="100" autocomplete="name" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-brandGold outline-none"></label>
                     <label class="block"><span class="text-sm font-bold block mb-2">Correo electrónico</span><input id="visitorEmail" type="email" readonly class="w-full border border-gray-200 bg-gray-100 text-gray-600 rounded-xl px-4 py-3"></label>
-                    <label class="block"><span class="text-sm font-bold block mb-2">Número de WhatsApp *</span><div class="flex"><span class="bg-gray-100 border border-r-0 border-gray-300 rounded-l-xl px-3 py-3 text-sm font-bold">+593</span><input id="visitorWhatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="0?9[0-9]{8}" placeholder="0991234567" required class="w-full border border-gray-300 rounded-r-xl px-4 py-3 focus:border-brandGold outline-none"></div><span class="text-xs text-gray-500 mt-1 block">Ingresa un celular ecuatoriano de 10 dígitos.</span></label>
+                    <div class="block"><label for="visitorWhatsapp" class="text-sm font-bold block mb-2">Número de WhatsApp *</label><div class="grid sm:grid-cols-2 gap-2"><select id="visitorPhoneCountry" aria-label="País de tu número" class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white focus:border-brandGold outline-none"><option value="593">Ecuador +593</option></select><input id="visitorWhatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0991234567" required aria-describedby="visitorPhoneHint" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-brandGold outline-none"></div><span id="visitorPhoneHint" class="text-xs text-gray-500 mt-1 block"></span></div>
                     <div class="grid sm:grid-cols-2 gap-4"><label class="block"><span class="text-sm font-bold block mb-2">Ciudad de residencia *</span><input id="visitorCity" type="text" maxlength="80" autocomplete="address-level2" value="Loja" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-brandGold outline-none"></label><label class="block"><span class="text-sm font-bold block mb-2">Tipo de visitante *</span><select id="visitorType" required class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white focus:border-brandGold outline-none"><option value="lojano">Vivo en Loja</option><option value="turista">Visito Loja</option></select></label></div><div class="grid sm:grid-cols-2 gap-4"><label class="block"><span class="text-sm font-bold block mb-2">Fecha de nacimiento *</span><input id="visitorBirthDate" type="date" autocomplete="bday" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-brandGold outline-none"><small class="text-gray-500">Se utiliza para beneficios de cumpleaños.</small></label><label class="block"><span id="visitorDocumentLabel" class="text-sm font-bold block mb-2">Número de cédula *</span><input id="visitorDocumentNumber" type="text" maxlength="20" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:border-brandGold outline-none"><small class="text-gray-500">Dato privado; ningún negocio podrá verlo.</small></label></div>
                     <label class="flex items-start gap-3 text-sm text-gray-600 bg-gray-50 rounded-xl p-3"><input id="visitorConsent" type="checkbox" required class="mt-1 accent-orange-600"><span>Acepto la <a href="/privacidad.html" target="_blank" rel="noopener" class="font-bold text-orange-700 underline">Privacidad</a> y los <a href="/terminos.html" target="_blank" rel="noopener" class="font-bold text-orange-700 underline">Términos</a> de Visita Loja.</span></label>
                     <p id="visitorProfileMessage" class="hidden text-sm rounded-xl p-3" role="alert"></p>
@@ -3250,7 +3250,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             "Ingresa o crea tu cuenta":"Sign in or create your account","Usa tu cuenta de Google. Si ya te registraste, entrarás directamente con tus datos guardados.":"Use your Google account. If you already registered, you will sign in with your saved information.",
             "Ingresar o registrarme con Google":"Sign in or register with Google","Completa tu perfil":"Complete your profile","Completa estos datos para finalizar tu registro en Visita Loja.":"Complete these details to finish your Visita Loja registration.",
             "Ingresar con otra cuenta de Google":"Use another Google account","Nombre completo *":"Full name *","Correo electrónico":"Email address","Número de WhatsApp *":"WhatsApp number *",
-            "Ingresa un celular ecuatoriano de 10 dígitos.":"Enter a 10-digit Ecuadorian mobile number.","Ciudad de residencia *":"City of residence *","Tipo de visitante *":"Visitor type *",
+            "Ciudad de residencia *":"City of residence *","Tipo de visitante *":"Visitor type *",
             "Turista":"Tourist","Lojano/a":"Loja resident","Acepto que Visita Loja guarde estos datos para administrar mi cuenta, pasaporte y beneficios.":"I agree that Visita Loja may store this information to manage my account, passport and benefits.",
             "Guardar y continuar":"Save and continue","Comienza tu recorrido":"Start your journey","Explora una nueva parada":"Explore a new stop",
             "Visita nuestros aliados locales para canjear promociones exclusivas.":"Visit our local partners to redeem exclusive promotions.","Continuar navegando en la web":"Continue browsing",
@@ -3449,7 +3449,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             document.getElementById('visitorGoogleEmail').textContent = user.email || '';
             document.getElementById('visitorFullName').value = profile.fullName || user.displayName || '';
             document.getElementById('visitorEmail').value = user.email || '';
-            document.getElementById('visitorWhatsapp').value = profile.whatsappDisplay || '';
+            VisitaLojaVisitorPhone.mount(profile, currentLang === 'en');
             document.getElementById('visitorCity').value = profile.city || 'Loja';
             document.getElementById('visitorType').value = profile.visitorType || 'lojano';
             document.getElementById('visitorBirthDate').value = profile.birthDate || '';
@@ -3457,7 +3457,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             updateVisitorDocumentLabel();
             document.getElementById('visitorConsent').checked = Boolean(profile.consentAt);
         }
-        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=tourist?'Número de pasaporte *':'Número de cédula *'}
+        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'Passport number *':'Ecuadorian ID number *'):(tourist?'Número de pasaporte *':'Número de cédula *')}
         document.getElementById('visitorType')?.addEventListener('change',updateVisitorDocumentLabel);
 
         let expiringLoyaltyBenefits = [];
@@ -3751,16 +3751,16 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             event.preventDefault();
             const user = visitorAuth?.currentUser;
             if (!user || !db) return;
-            const rawWhatsapp = document.getElementById('visitorWhatsapp').value.replace(/\D/g, '');
-            const nationalWhatsapp = rawWhatsapp.startsWith('0') ? rawWhatsapp : `0${rawWhatsapp}`;
-            if (!/^09\d{8}$/.test(nationalWhatsapp)) {
-                setVisitorMessage('visitorProfileMessage', 'Ingresa un número celular ecuatoriano válido, por ejemplo 0991234567.', true);
+            const english = currentLang === 'en', phoneCountry = document.getElementById('visitorPhoneCountry').value;
+            const phone = VisitaLojaVisitorPhone.parse(phoneCountry, document.getElementById('visitorWhatsapp').value);
+            if (!phone) {
+                setVisitorMessage('visitorProfileMessage', VisitaLojaVisitorPhone.errorText(phoneCountry, english), true);
                 return;
             }
             const visitorTypeValue=document.getElementById('visitorType').value,birthDate=document.getElementById('visitorBirthDate').value,documentNumber=document.getElementById('visitorDocumentNumber').value.trim().toUpperCase();
-            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){setVisitorMessage('visitorProfileMessage','Ingresa una fecha de nacimiento válida.',true);return}
-            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage','La cédula debe contener 10 números.',true);return}
-            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage','Ingresa un número de pasaporte válido.',true);return}
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){setVisitorMessage('visitorProfileMessage',english?'Enter a valid date of birth.':'Ingresa una fecha de nacimiento válida.',true);return}
+            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'The Ecuadorian ID must have 10 digits.':'La cédula debe contener 10 números.',true);return}
+            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'Enter a valid passport number.':'Ingresa un número de pasaporte válido.',true);return}
             const button = document.getElementById('saveVisitorProfileButton');
             button.disabled = true;
             try {
@@ -3770,8 +3770,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     uid: user.uid,
                     fullName: document.getElementById('visitorFullName').value.trim(),
                     email: user.email || '',
-                    whatsapp: `+593${nationalWhatsapp.slice(1)}`,
-                    whatsappDisplay: nationalWhatsapp,
+                    whatsapp: phone.whatsapp,
+                    whatsappDisplay: phone.display,
                     city: document.getElementById('visitorCity').value.trim(),
                     visitorType: visitorTypeValue,
                     birthDate,
