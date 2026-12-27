@@ -7,3 +7,8 @@ test('the application form keeps its look, ids and every submitted field',()=>{
  for(const id of ['ownerName','ownerPhone','ownerEmail','businessName','businessCategory','businessDescription','businessAddress','applicationConsent'])assert.match(html,new RegExp('id="'+id+'"[^>]*required'),id);
  for(const id of ['businessHours','businessMaps','businessSocial','businessImage'])assert.doesNotMatch(html,new RegExp('id="'+id+'"[^>]*required'),id);
 });
+test('the status page uses the current brand and separates a lost connection from an unknown code',()=>{
+ const page=fs.readFileSync(path.join(__dirname,'../estado-solicitud.html'),'utf8');
+ assert.doesNotMatch(page,/VIVE|cdnjs\.cloudflare|public-colors\.css/);assert.match(page,/if\(!snapshot\.exists\)\{show\('neutral'/);assert.match(page,/catch\(_\)\{show\('error','<h2>No pudimos consultar/);assert.match(page,/url\.origin===location\.origin/);
+ for(const [,id] of page.matchAll(/getElementById\('([\w]+)'\)/g))assert(page.includes('id="'+id+'"'),id);
+});
