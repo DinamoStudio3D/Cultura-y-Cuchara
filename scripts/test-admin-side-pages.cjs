@@ -48,3 +48,16 @@ test('admin panel: notices survive the reset and failed saves restore the previo
  assert.equal((html.match(/catch\(error\)\{customCampaigns=previous;renderCustomCampaignsAdmin\(\);/g)||[]).length,3);
  assert.match(html,/if\(incompleteDish>=0\)/);
 });
+test('loyalty: refreshing after one assignment keeps the unsaved places of other businesses',()=>{
+ const html=read('gestion-fidelidad.html'),code=html.match(/const placeKey=[^\n]*\n[^\n]*\nfunction pendingAssignments[^\n]*/)[0];
+ const select=(uid,saved,ids)=>({dataset:{merchant:uid,saved},selectedOptions:ids.map(value=>({value}))});
+ const c={document:{querySelectorAll:()=>[select('a','x|y',['y','x']),select('b','',['z'])]}};vm.createContext(c);vm.runInContext(code,c);
+ assert.equal(JSON.stringify([...c.pendingAssignments()]),'[["b",["z"]]]');
+ assert.match(html,/placeKey\(merchant\.placeIds\|\|\[\]\)\)pending\.delete/);
+ assert.match(html,/pending\.get\(merchant\.id\)\|\|merchant\.placeIds/);
+});
+test('admin accounts: access and role changes are confirmed after the list reloads',()=>{
+ const html=read('admin.html');
+ assert.match(html,/await loadAdminUsers\(\);message\([^;]*'Acceso reactivado\.':'Acceso bloqueado\.',true\)/);
+ assert.match(html,/await loadAdminUsers\(\);message\([^;]*'Rol actualizado\.',true\)/);
+});
