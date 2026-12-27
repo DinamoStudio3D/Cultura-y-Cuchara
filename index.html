@@ -504,9 +504,9 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <script defer src="js/mobile-agenda.js?v=1"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=34">
 <link rel="stylesheet" href="css/home-hero.css?v=1">
-<link rel="stylesheet" href="css/home-sections.css?v=4">
+<link rel="stylesheet" href="css/home-sections.css?v=5">
 <link rel="stylesheet" href="css/agenda-map.css?v=1">
-<link rel="stylesheet" href="css/places.css?v=2">
+<link rel="stylesheet" href="css/places.css?v=3">
 <link rel="stylesheet" href="css/local-experiences.css?v=1">
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=18"></script>
@@ -9891,7 +9891,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     const placeGrid=document.getElementById('localesGrid');
     const directoryHost=document.getElementById('placesSpotlightGrid');
     const gridAnchor=document.createComment('Original place list position');
-    let directoryCategory='all',directoryLimit=4;
+    let directoryCategory='all',directoryLimit=8,directoryIntro=true;
     let placesReturn=null,restoringPlaces=false;
     const placePositions=new Map();
     let quickFilters,loadingCards,retryPlaces;
@@ -9904,7 +9904,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             button.setAttribute('aria-pressed',String(pressed));button.disabled=!source||(key==='near'&&near.disabled);
             button.textContent=key==='open'?(en?'Open now':'Abierto ahora'):key==='saved'?(en?'Saved':'Guardados'):(near?.disabled?(en?'Locating…':'Buscando ubicación…'):(en?'Near me':'Cerca de mí'));
         }
-        quickFilters.querySelector('[data-clear-quick]').textContent=en?'Clear filters':'Limpiar filtros';
+        const clear=quickFilters.querySelector('[data-clear-quick]');clear.textContent=en?'Clear filters':'Limpiar filtros';
+        clear.hidden=directoryIntro||(directoryCategory==='all'&&!document.getElementById('searchInput')?.value.trim()&&!quickFilters.querySelector('[aria-pressed="true"]'));
     }
     function syncDirectoryCards(){
         if(!placeGrid||!directoryHost)return;
@@ -9912,7 +9913,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===directoryCategory));
         const cards=[...placeGrid.children],matches=cards.filter(card=>!card.classList.contains('hidden-item'));
         let shown=0;
-        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryLimit===4&&directoryCategory==='all'&&card.classList.contains('aliado'));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
+        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryIntro&&directoryCategory==='all'&&(card.classList.contains('aliado')||card.querySelector('.vl17-media img[src*="photo-unavailable"]')));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
         const sync=document.getElementById('dataSyncStatus')?.dataset.syncState||'loading',pending=sync==='loading'&&!cards.length,failed=['error','offline'].includes(sync)&&!cards.length;
         directoryHost.setAttribute('aria-busy',String(pending));
         if(loadingCards)loadingCards.hidden=!pending;
@@ -9931,7 +9932,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         quickFilters.addEventListener('click',event=>{
             const button=event.target.closest('button');if(!button)return;
             if(button.hasAttribute('data-clear-quick')){window.VisitaLojaDirectory?.reset();return;}
-            directoryLimit=8;
+            directoryLimit=8;directoryIntro=false;
             if(button.dataset.quickFilter==='near')document.getElementById('placesNearMeButton')?.click();
             else {const source=document.getElementById(button.dataset.quickFilter==='open'?'placeOpenFilter':'placeSavedFilter');if(source){source.checked=!source.checked;source.dispatchEvent(new Event('change',{bubbles:true}));}}
             syncDirectoryCards();
@@ -9943,11 +9944,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
         const categoryGrid=document.getElementById('exploreCategoryGrid');if(categoryGrid)new MutationObserver(syncDirectoryCards).observe(categoryGrid,{childList:true});
         const sync=document.getElementById('dataSyncStatus');if(sync)new MutationObserver(syncDirectoryCards).observe(sync,{attributes:true,attributeFilter:['data-sync-state']});
-        document.getElementById('directoryLoadMore')?.addEventListener('click',()=>{directoryLimit+=8;syncDirectoryCards();});
+        document.getElementById('directoryLoadMore')?.addEventListener('click',()=>{directoryLimit+=8;directoryIntro=false;syncDirectoryCards();});
         window.VisitaLojaDirectory={
-            choose(category){directoryCategory=category;directoryLimit=8;window.filterItems?.(category,null);syncDirectoryCards();},
-            search(query){directoryLimit=8;const field=document.getElementById('searchInput');if(field)field.value=query;window.searchItems?.();syncDirectoryCards();},
-            reset(){directoryCategory='all';directoryLimit=8;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();syncDirectoryCards();},
+            choose(category){directoryCategory=category;directoryLimit=8;directoryIntro=false;window.filterItems?.(category,null);syncDirectoryCards();},
+            search(query){directoryLimit=8;directoryIntro=false;const field=document.getElementById('searchInput');if(field)field.value=query;window.searchItems?.();syncDirectoryCards();},
+            reset(){directoryCategory='all';directoryLimit=8;directoryIntro=false;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();syncDirectoryCards();},
             refresh:syncDirectoryCards
         };
         syncDirectoryCards();window.addEventListener('languagechange',syncDirectoryCards);
@@ -9958,7 +9959,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         const active = media.matches || document.documentElement.classList.contains('vl-section-portal');
         document.documentElement.classList.toggle('vl-mobile-browse', active);
         if(placeGrid&&directoryHost){
-            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);if(!restoringPlaces){directoryCategory='all';directoryLimit=4;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();}syncDirectoryCards();}
+            if(current==='categorias'&&placeGrid.parentElement!==directoryHost){directoryHost.append(placeGrid);if(!restoringPlaces){directoryCategory='all';directoryLimit=8;directoryIntro=true;const field=document.getElementById('placesDirectoryQuery');if(field)field.value='';window.clearAllPlaceFilters?.();}syncDirectoryCards();}
             else if(current!=='categorias'&&placeGrid.parentElement===directoryHost){gridAnchor.parentNode?.insertBefore(placeGrid,gridAnchor.nextSibling);}
         }
         if(current!=='mapa') document.getElementById('mapa')?.classList.remove('show-place','vl192-selected-stop');

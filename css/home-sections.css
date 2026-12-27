@@ -198,4 +198,13 @@
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-photographer-credits .vl-geovanny-credit { background: #ffffff12 !important; border-color: #ffffff2e !important; box-shadow: none !important; padding: 16px 18px !important; }
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer .vl-geovanny-credit-icon { background: #ffffff1f !important; }
   }
+
+  /* La franja «Volver al inicio» usa los mismos márgenes que la cabecera. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-section-back:not([hidden]) { padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > nav { padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
+  @media (max-width:767px) {
+    /* El hueco de la barra inferior lleva el color del pie, no una franja clara. */
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content { padding-bottom: 0 !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content > footer.vl-site-footer.vl-site-footer { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important; }
+  }
 }
