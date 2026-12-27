@@ -1,5 +1,5 @@
 (function(root){'use strict';
-// Instituciones con apoyo confirmado. Prefectura y Cámara de Emprendedores están en «Propuestas de alianza» de la portada.
+// Instituciones con apoyo confirmado. Prefectura y Cámara de Emprendedores están en «Propuestas de alianza institucional» de la portada.
 const initialPartners=[];
 function https(value){
  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
