@@ -161,3 +161,53 @@
     body.place-detail-page .place-detail-footer { padding-inline: max(32px, calc((100% - 1120px) / 2)) !important; }
   }
 }
+
+/* Mismo aspecto que la portada: azul oscuro arriba y abajo, foto protagonista y fotos antes del texto. */
+@layer vl-colors {
+  body.place-detail-page, body.place-detail-page main#content { background: #f5f8fc !important; }
+  body.place-detail-page > header, body.place-detail-page footer.place-detail-footer { background: #082d51 !important; border: 0 !important; }
+  body.place-detail-page > header small { color: #cfe0ef !important; }
+  body.place-detail-page > header .place-header-logo { box-sizing: border-box !important; width: 46px !important; height: 46px !important; padding: 4px !important; border-radius: 50% !important; background: #fff !important; }
+  body.place-detail-page #content#content aside > a[href="tienda.html"] { background: #fff !important; border: 1px solid #cfe0ef !important; --vl-text: #123b66; --vl-muted: #465f77; --vl-accent: #075bb2; }
+  body.place-detail-page #content#content aside > a[href="tienda.html"]:hover { border-color: #075bb2 !important; }
+  body.place-detail-page #content#content aside > a[href="tienda.html"] h3 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+  body.place-detail-page #content#content aside > a[href="tienda.html"] p { color: #465f77 !important; -webkit-text-fill-color: #465f77 !important; }
+  body.place-detail-page #content#content#content #placeHero { width: auto !important; max-width: none !important; margin-inline: var(--vl-gutter) !important; box-shadow: none !important; }
+  /* Atractivos (sin «Registrar visita»): la foto se funde con el azul. */
+  @media (min-width:801px) {
+    body.place-detail-page #content#content#content #placeHero:has(#visit.hidden):not(.place-hero-without-photo) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; }
+    body.place-detail-page #content#content#content #placeHero:has(#visit.hidden) #heroImage:not([hidden]) { min-height: 440px !important; background: none !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%) !important; mask-image: linear-gradient(90deg, transparent, #000 24%) !important; }
+  }
+  @media (max-width:800px) {
+    body.place-detail-page #content#content#content #placeHero:has(#visit.hidden):has(#heroImage:not([hidden])) { position: relative !important; isolation: isolate !important; }
+    body.place-detail-page #content#content#content #placeHero:has(#visit.hidden) #heroImage:not([hidden]) { grid-area: 1/1 !important; aspect-ratio: auto !important; height: clamp(360px, 54svh, 460px) !important; }
+    body.place-detail-page #content#content#content #placeHero:has(#visit.hidden):has(#heroImage:not([hidden])) > div.relative { grid-area: 1/1 !important; position: relative !important; display: flex !important; align-items: flex-end !important; padding: 18px !important; background: linear-gradient(transparent 38%, #041d3bbf 66%, #041d3bf2) !important; }
+  }
+}
+@layer vl-layout {
+  body.place-detail-page { --vl-gutter: 16px; }
+  body.place-detail-page > header > div { box-sizing: border-box !important; max-width: none !important; min-height: 64px !important; padding: 8px var(--vl-gutter) !important; }
+  body.place-detail-page .place-breadcrumbs { max-width: none !important; padding: 8px var(--vl-gutter) !important; }
+  body.place-detail-page #content#content > section.grid, body.place-detail-page #content#content > #promo { box-sizing: border-box !important; max-width: none !important; padding-inline: var(--vl-gutter) !important; }
+  body.place-detail-page #content#content > section.grid { padding-block: 16px 28px !important; }
+  body.place-detail-page #content#content > #placeMore { max-width: none !important; padding-inline: var(--vl-gutter) !important; }
+  body.place-detail-page footer.place-detail-footer { padding-inline: var(--vl-gutter) !important; }
+  body.place-detail-page #content#content > section.grid :is(article, aside > a) { border-color: #cfe0ef !important; border-radius: 20px !important; box-shadow: none !important; }
+  /* Los títulos ya dicen qué es cada bloque. */
+  body.place-detail-page #content#content :is(#placeStory, #gallerySection, #menuSection) p.tracking-widest { display: none !important; }
+  body.place-detail-page #content#content :is(#placeStory, #gallerySection, #menuSection) h2 { margin: 0 !important; font-size: 22px !important; }
+  body.place-detail-page #content#content #gallery { margin-top: 14px !important; }
+  body.place-detail-page #content#content #story { margin-top: 10px !important; font-size: 16px !important; line-height: 1.6 !important; }
+  @media (max-width:767px) {
+    body.place-detail-page #content#content #gallerySection { order: 1 !important; }
+    body.place-detail-page #content#content #placeStory { order: 2 !important; }
+    body.place-detail-page #content#content > section.grid { gap: 14px !important; }
+  }
+  @media (min-width:768px) {
+    body.place-detail-page { --vl-gutter: max(24px, calc((100vw - 1240px) / 2)); }
+    body.place-detail-page #content#content > section.grid > div { display: flex !important; flex-direction: column !important; gap: 20px !important; }
+    body.place-detail-page #content#content > section.grid > div > * { margin: 0 !important; }
+    body.place-detail-page #content#content #gallerySection { order: -1 !important; }
+    body.place-detail-page #content#content #story { max-width: 68ch !important; }
+  }
+}

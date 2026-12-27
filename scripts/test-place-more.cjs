@@ -5,6 +5,6 @@ test('place page suggests published places and keeps photo credits',()=>{
  const photos=[...js.matchAll(/'([\w-]+\.webp)'/g)].map(m=>m[1]);assert.equal(photos.length,5);
  for(const photo of photos)assert(fs.existsSync(path.join(root,'assets/photos/responsive',photo)),photo);
  assert.match(js,/place\[0\] !== here/);assert.match(js,/creditos-fotos\.html/);
- assert.match(html,/js\/place-more\.js\?v=1/);assert.match(html,/place-page\.css\?v=2/);
+ assert.match(html,/js\/place-more\.js\?v=1/);assert.match(html,/place-page\.css\?v=3/);
  assert.match(css,/:not\(:has\(#photoCredits:not\(\.hidden\)\)\)/);
 });
