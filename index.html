@@ -3326,7 +3326,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if (englishTextsRequested || window.VisitaLojaEnglish) return;
             englishTextsRequested = true;
             const script = document.createElement('script');
-            script.src = '/js/english-texts.js?v=3';
+            script.src = '/js/english-texts.js?v=4';
             script.onload = () => applyAutomaticUiLanguage(document.body);
             script.onerror = () => { englishTextsRequested = false; script.remove(); };
             document.head.appendChild(script);
