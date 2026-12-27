@@ -6,7 +6,6 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const PAGES={
  aliados:{colors:{brandGold:'#f59e0b',brandDark:'#111827'}},
- 'estado-solicitud':{colors:{brand:'#ea580c',gold:'#f59e0b',teal:'#14b8a6',ink:'#101010'}},
  'mesa-turistica':{},
  opiniones:{},
  privacidad:{},
