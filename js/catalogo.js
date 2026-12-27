@@ -2,7 +2,7 @@
 'use strict';
 const css=`
 :host{display:block;background:#f3f6fb;color:#102847;font:15px/1.5 system-ui,sans-serif;scroll-margin-top:84px;text-align:left;color-scheme:light}
-*{box-sizing:border-box}section{max-width:1140px;margin:auto;padding:42px 22px}
+*{box-sizing:border-box}section{max-width:var(--vl-catalog-width,1140px);margin:auto;padding:var(--vl-catalog-padding,42px 22px)}
 h2,h3,p{margin:0}h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.12;margin:7px 0 12px}
 h3{font-size:22px;letter-spacing:-.03em}p{color:#405775}small{font-size:13px;color:#485d76}
 .kicker{font-weight:850;font-size:12px;letter-spacing:.12em;color:#195887;text-transform:uppercase}
