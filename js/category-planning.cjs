@@ -37,8 +37,10 @@ const plans = {
     links: [['/restaurantes-en-loja', 'Planea dónde comer'], ['/cafeterias-en-loja', 'Descubre cafeterías']]
   }
 };
-module.exports = key => {
-  const plan = plans[key];
+const english = require('./category-english.cjs');
+module.exports = (key, lang) => {
+  const en = lang === 'en', plan = (en ? english.PLANS : plans)[key], city = 'que-hacer-en-loja';
+  const to = href => en ? english.path(href) : href;
   if (!plan) return '';
-  return `<section class="wrap category-planning" aria-labelledby="planning-title"><p class="eyebrow">Un plan pensado para ti</p><h2 id="planning-title">${plan.title}</h2><p class="planning-intro">${plan.intro}</p><div class="planning-grid">${plan.steps.map(([title, text], i) => `<article><span class="planning-number" aria-hidden="true">0${i + 1}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div><details class="planning-question"><summary>${plan.question}</summary><p>${plan.answer}</p></details><nav class="planning-links" aria-label="Completa tu visita"><a href="/que-hacer-en-loja">Qué hacer en la ciudad de Loja</a>${plan.links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}<a href="/#mapa">Explorar el mapa</a></nav></section>`;
+  return `<section class="wrap category-planning" aria-labelledby="planning-title"><p class="eyebrow">${en ? 'A plan made for you' : 'Un plan pensado para ti'}</p><h2 id="planning-title">${plan.title}</h2><p class="planning-intro">${plan.intro}</p><div class="planning-grid">${plan.steps.map(([title, text], i) => `<article><span class="planning-number" aria-hidden="true">0${i + 1}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div><details class="planning-question"><summary>${plan.question}</summary><p>${plan.answer}</p></details><nav class="planning-links" aria-label="${en ? 'Complete your visit' : 'Completa tu visita'}"><a href="${en ? english.path(city) : '/' + city}">${en ? 'Things to do in the city of Loja' : 'Qué hacer en la ciudad de Loja'}</a>${plan.links.map(([href, label]) => `<a href="${to(href)}">${label}</a>`).join('')}<a href="/#mapa">${en ? 'Explore the map' : 'Explorar el mapa'}</a></nav></section>`;
 };
