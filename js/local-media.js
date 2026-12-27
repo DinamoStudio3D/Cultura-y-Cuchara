@@ -53,8 +53,14 @@
   if(!fix||Number(place.lat)!==fix.from[0]||Number(place.lng)!==fix.from[1])return place;
   return{...place,lat:fix.to[0],lng:fix.to[1],...(place.gps?{gps:String(place.gps).replace(fix.from.join(','),fix.to.join(','))}:{})};
  }
+ // El nombre de un negocio es su marca: en inglés se muestra igual. Los lugares turísticos sí se traducen.
+ function withName(place){
+  const category=String(place?.category||'').trim();
+  if(!category||!place.title||!place.titleEn||place.titleEn===place.title||/^(turismo|atractivo|naturaleza|cultura|destino|lugar|sitio)/i.test(category))return place;
+  return{...place,titleEn:place.title};
+ }
  function withPhotos(source){
-  const place=withPoint(source);
+  const place=withName(withPoint(source));
   const free=Object.hasOwn(FREE,place?.id)?FREE[place.id]:null;
   if(!free||place.heroImage||place.image||(Array.isArray(place.gallery)&&place.gallery.some(item=>item?.img)))return place;
   const credit=(text,label,and)=>!text||!free.by||text.includes(free.by[0])?text:text+'\n\n'+label+': '+free.by.join(and)+', Wikimedia Commons.';

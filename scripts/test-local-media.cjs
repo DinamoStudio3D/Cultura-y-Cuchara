@@ -34,3 +34,8 @@ test('a wrong published point is corrected only while it stays untouched',()=>{
  assert.deepEqual(old,copy);assert.deepEqual([out.lat,out.lng,out.gps],[-3.88268,-80.08204,gps+'-3.88268,-80.08204']);
  const edited={...old,lat:-3.88};assert.equal(M.withPhotos(edited),edited);const other={...old,id:'x'};assert.equal(M.withPhotos(other),other);
 });
+test('business names stay as written in English while tourist places are translated',()=>{
+ const shop={id:'a',title:'Nota para Buena',titleEn:'Note for Buena',category:'urbana'},copy=structuredClone(shop);
+ assert.equal(M.withPhotos(shop).titleEn,'Nota para Buena');assert.deepEqual(shop,copy);
+ for(const place of [{...shop,category:'turismo',titleEn:'City Gate'},{...shop,category:''},{...shop,titleEn:undefined}])assert.equal(M.withPhotos(place),place);
+});
