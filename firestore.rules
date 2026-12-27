@@ -36,6 +36,37 @@ service cloud.firestore {
       return hasAdminClaim() || isLegacyAdmin();
     }
 
+    function textBetween(value, low, high) {
+      return value is string && value.size() >= low && value.size() <= high;
+    }
+
+    function validBusinessApplication(data) {
+      return data.keys().hasOnly([
+          'ownerName', 'ownerPhone', 'ownerEmail', 'businessName', 'category',
+          'description', 'address', 'hours', 'mapsUrl', 'socialUrl', 'imageUrl',
+          'requestedPlan', 'requestedPlanName', 'trackingCode', 'status', 'source',
+          'submittedAt'
+        ])
+        && textBetween(data.ownerName, 1, 100)
+        && data.ownerPhone is string && data.ownerPhone.matches('^[0-9]{9,15}$')
+        && textBetween(data.ownerEmail, 3, 140)
+        && textBetween(data.businessName, 1, 120)
+        && textBetween(data.category, 1, 40)
+        && textBetween(data.description, 1, 700)
+        && textBetween(data.address, 1, 220)
+        && textBetween(data.hours, 0, 120)
+        && textBetween(data.mapsUrl, 0, 500)
+        && textBetween(data.socialUrl, 0, 300)
+        && textBetween(data.imageUrl, 0, 500)
+        && textBetween(data.requestedPlan, 1, 80)
+        && textBetween(data.requestedPlanName, 1, 200)
+        && data.trackingCode is string
+        && data.trackingCode.matches('^SOL-[A-Z0-9]{6,16}$')
+        && data.status == 'pending'
+        && data.source == 'sumar-negocio'
+        && data.submittedAt == request.time;
+    }
+
     function isProfileOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
@@ -271,6 +302,26 @@ service cloud.firestore {
     match /storeProducts/{productId} {
       allow read: if isViveLojaAdmin() || resource.data.active == true;
       allow create, update, delete: if isViveLojaAdmin();
+    }
+
+    // Solicitudes de «Sumar negocio»: cualquiera puede enviar una, solo la administración las lee.
+    match /businessApplications/{applicationId} {
+      allow read, update, delete: if isViveLojaAdmin();
+      allow create: if validBusinessApplication(request.resource.data);
+    }
+
+    // Seguimiento público por código, sin datos personales. No se puede listar.
+    match /businessApplicationStatus/{trackingCode} {
+      allow get: if true;
+      allow list: if isViveLojaAdmin();
+      allow create: if isViveLojaAdmin() || (
+        trackingCode.matches('^SOL-[A-Z0-9]{6,16}$')
+        && request.resource.data.keys().hasOnly(['trackingCode', 'status', 'updatedAt'])
+        && request.resource.data.trackingCode == trackingCode
+        && request.resource.data.status == 'pending'
+        && request.resource.data.updatedAt == request.time
+      );
+      allow update, delete: if isViveLojaAdmin();
     }
 
     match /verifiedReviews/{reviewId} {

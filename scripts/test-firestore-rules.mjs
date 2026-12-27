@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { collection, getDocs, doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, getDocs, doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 
 const env = await initializeTestEnvironment({
   projectId: 'demo-visitaloja',
@@ -62,6 +62,40 @@ try {
   await assertFails(updateDoc(entry(admin),{state:'closed'}));
   await assertFails(deleteDoc(entry(admin)));
   console.log('Seguimiento privado: lectura, creación, límites e historial verificados');
+  // «Sumar negocio»: el visitante envía solicitud y seguimiento en un mismo lote.
+  const application = {
+    ownerName:'Persona de prueba',ownerPhone:'0991234567',ownerEmail:'prueba@example.test',
+    businessName:'Café de prueba',category:'cafe',description:'Café de altura',address:'Calle de prueba',
+    hours:'',mapsUrl:'',socialUrl:'',imageUrl:'',requestedPlan:'free',requestedPlanName:'Parada Presente',
+    trackingCode:'SOL-ABCDE12345',status:'pending',source:'sumar-negocio',submittedAt:serverTimestamp()
+  };
+  const send = (db, id, patch={}, statusPatch={}) => {
+    const batch = writeBatch(db), data = {...application,...patch};
+    batch.set(doc(db,'businessApplications',id),data);
+    batch.set(doc(db,'businessApplicationStatus',data.trackingCode),{trackingCode:data.trackingCode,status:'pending',updatedAt:serverTimestamp(),...statusPatch});
+    return batch.commit();
+  };
+  await assertSucceeds(send(visitor,'one'));
+  await assertSucceeds(send(user,'two',{trackingCode:'SOL-ABCDE12346',description:'x'.repeat(700)}));
+  for (const patch of [{status:'approved'},{description:'x'.repeat(701)},{ownerPhone:'abc'},{extra:true},{source:'otro'},{trackingCode:'malo'},{submittedAt:new Date(0)}]) {
+    await assertFails(send(visitor,'bad',{trackingCode:'SOL-ZZZZZ00000',...patch}));
+  }
+  await assertFails(send(visitor,'bad',{trackingCode:'SOL-ZZZZZ00001'},{status:'approved'}));
+  await assertFails(send(visitor,'three')); // un código usado no se reescribe
+  const statusOf = db => doc(db,'businessApplicationStatus','SOL-ABCDE12345');
+  await assertSucceeds(getDoc(statusOf(visitor)));
+  await assertSucceeds(getDoc(doc(visitor,'businessApplicationStatus','SOL-NOEXISTE1')));
+  for (const client of [visitor,user]) {
+    await assertFails(getDoc(doc(client,'businessApplications','one')));
+    await assertFails(getDocs(collection(client,'businessApplications')));
+    await assertFails(getDocs(collection(client,'businessApplicationStatus')));
+    await assertFails(updateDoc(statusOf(client),{status:'approved'}));
+    await assertFails(deleteDoc(doc(client,'businessApplications','one')));
+  }
+  await assertSucceeds(getDocs(collection(admin,'businessApplications')));
+  await assertSucceeds(updateDoc(doc(admin,'businessApplications','one'),{status:'approved',placeId:'cafe'}));
+  await assertSucceeds(setDoc(statusOf(admin),{status:'approved',publicUrl:'/parada/cafe'},{merge:true}));
+  console.log('Solicitudes de negocios: envío, seguimiento, privacidad y límites verificados');
   console.log('Firestore permissions: visitor and admin scenarios passed');
 } finally {
   await env.cleanup();
