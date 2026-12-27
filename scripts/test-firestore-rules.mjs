@@ -96,6 +96,13 @@ try {
   await assertSucceeds(updateDoc(doc(admin,'businessApplications','one'),{status:'approved',placeId:'cafe'}));
   await assertSucceeds(setDoc(statusOf(admin),{status:'approved',publicUrl:'/parada/cafe'},{merge:true}));
   console.log('Solicitudes de negocios: envío, seguimiento, privacidad y límites verificados');
+  const traveler = env.authenticatedContext('traveler', {email:'traveler@example.test'}).firestore(), mine = doc(traveler,'userProfiles','traveler');
+  const profile = (whatsapp,whatsappDisplay) => ({uid:'traveler',fullName:'Persona Viajera',email:'traveler@example.test',whatsapp,whatsappDisplay,city:'Lima',visitorType:'turista',birthDate:'1990-01-01',documentType:'passport',documentNumber:'AB12345',photoURL:'',profileComplete:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),consentAt:serverTimestamp()});
+  for (const [full,shown] of [['+51987654321','987654321'],['51987654321','51987654321'],['+5939123','+5939123'],['+593991234567','+593991234567'],['+59322570000','+59322570000'],['+0123456789','+0123456789'],['+1234567','+1234567'],['+1234567890123456','+1234567890123456'],['+51 987654321','+51 987654321']]) await assertFails(setDoc(mine,profile(full,shown)));
+  await assertSucceeds(setDoc(mine,profile('+593991234567','0991234567')));
+  const {createdAt,consentAt,...changes} = profile('+51987654321','+51987654321');
+  await assertSucceeds(setDoc(mine,changes,{merge:true}));
+  console.log('Perfil de visitante: celular de Ecuador y de otros países verificado');
   console.log('Firestore permissions: visitor and admin scenarios passed');
 } finally {
   await env.cleanup();

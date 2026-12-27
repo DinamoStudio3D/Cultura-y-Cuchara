@@ -84,9 +84,16 @@ service cloud.firestore {
         && request.resource.data.fullName.size() >= 2
         && request.resource.data.fullName.size() <= 100
         && request.resource.data.whatsapp is string
-        && request.resource.data.whatsapp.matches('^\\+5939[0-9]{8}$')
         && request.resource.data.whatsappDisplay is string
-        && request.resource.data.whatsappDisplay.matches('^09[0-9]{8}$')
+        && (
+          (request.resource.data.whatsapp.matches('^\\+5939[0-9]{8}$')
+            && request.resource.data.whatsappDisplay.matches('^09[0-9]{8}$'))
+          ||
+          // Números de otros países: se guardan completos, con + y código de país.
+          (request.resource.data.whatsapp.matches('^\\+[1-9][0-9]{7,14}$')
+            && !request.resource.data.whatsapp.matches('^\\+593.*')
+            && request.resource.data.whatsappDisplay == request.resource.data.whatsapp)
+        )
         && request.resource.data.city is string
         && request.resource.data.city.size() >= 2
         && request.resource.data.city.size() <= 80
