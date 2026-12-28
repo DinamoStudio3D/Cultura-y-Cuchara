@@ -495,7 +495,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=5"></script>
+<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=6"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -505,7 +505,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
     
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
-    <script defer src="js/mobile-place-experience.js?v=3"></script>
+    <script defer src="js/mobile-place-experience.js?v=4"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=35">
@@ -5794,7 +5794,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(category==='aliado')return{color:'#7c3aed',glow:'rgba(124,58,237,.30)'};
             return{color:'#f59e0b',glow:'rgba(245,158,11,.30)'};
         }
-        function openCategoryList(category){window.VisitaLojaMobileBrowse?.open('establecimientos');const button=[...document.querySelectorAll('.filter-btn')].find(item=>item.dataset.placeCategory===category)||null;filterItems(category,button);document.getElementById('establecimientos')?.scrollIntoView({behavior:'smooth',block:'start'});}
+        function openCategoryList(category){openFreshPlaces();const button=[...document.querySelectorAll('.filter-btn')].find(item=>item.dataset.placeCategory===category)||null;filterItems(category,button);document.getElementById('establecimientos')?.scrollIntoView({behavior:'smooth',block:'start'});}
 
         function filterMapGroup(group){activeMapGroup=group;document.querySelectorAll('.map-legend-option').forEach(button=>{const active=button.dataset.mapGroup===group;button.classList.toggle('bg-brandDark',active);button.classList.toggle('text-white',active);button.classList.toggle('text-gray-700',!active);button.setAttribute('aria-pressed',String(active));});if(markersLayer){markersLayer.clearLayers();locations.forEach(location=>{if(mapGroupMatches(location,group)&&markersMap[location.id])markersLayer.addLayer(markersMap[location.id]);});if(userMarkerInstance)userMarkerInstance.addTo(markersLayer);}document.querySelectorAll('.local-item').forEach(card=>{const location=locations.find(item=>String(item.id)===String(card.dataset.locationId));card.classList.toggle('hidden-item',!location||!mapGroupMatches(location,group));});const labels=currentLang==='en'?{all:'All points',food:'Food & dining',stay:'Accommodation',tourism:'Attractions',partners:'Partner brands'}:{all:'Todos los puntos',food:'Gastronomía',stay:'Hospedaje',tourism:'Atractivos',partners:'Marcas aliadas'},toggle=document.getElementById('mapLegendToggle');if(toggle)toggle.innerHTML=`<i class="fa-solid fa-layer-group text-brandGold"></i> ${labels[group]||labels.all}`;const legend=document.getElementById('mapLegendPanel');if(legend&&!legend.classList.contains('vl113-map-toolbar'))legend.classList.add('hidden');toggle?.setAttribute('aria-expanded','false');showToast(`Mapa: ${labels[group]||labels.all}`);}
 
@@ -8663,7 +8663,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         let placeNearRequest = 0;
         function togglePlacesOpenNow(){const field=document.getElementById('placeOpenFilter');field.checked=!field.checked;searchItems();}
         for(const canton of window.ChabaquitoPlaceConfig.CANTONS){const option=new Option(canton.name,canton.id);document.getElementById('placeCantonFilter').append(option);}
-        function openSavedPlaces(){window.VisitaLojaMobileBrowse?.open('establecimientos');clearAllPlaceFilters();document.getElementById('placeSavedFilter').checked=true;searchItems();document.getElementById('establecimientos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+        function openFreshPlaces(){window.VisitaLojaMobilePlaces?.startFresh?.();window.VisitaLojaMobileBrowse?.open('establecimientos');clearAllPlaceFilters();}
+        function openSavedPlaces(){openFreshPlaces();document.getElementById('placeSavedFilter').checked=true;searchItems();document.getElementById('establecimientos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
         document.addEventListener('visitaloja:mobile-place-filter', event => {
             const {action, filter, state} = event.detail || {};
             if (action === 'clear') {
@@ -8708,7 +8709,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function searchFromWelcome(event) {
             event.preventDefault();
             const query = document.getElementById('welcomeSearch').value.trim();
-            window.VisitaLojaMobileBrowse?.open('establecimientos');
+            openFreshPlaces();
             runSmartSearch(query);
             document.getElementById('establecimientos').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
         }

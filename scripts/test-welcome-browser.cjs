@@ -8,7 +8,7 @@ const start=html.indexOf('<section id="inicio"'),end=html.indexOf('<!-- World To
 const welcome=html.slice(start,end);
 const cssFiles=['css/mobile-ui.css','css/public-layout.css','css/public-colors.css','css/welcome-v77.css','css/discovery-cards.css'];
 const css=fs.readFileSync('/tmp/visitaloja-tailwind.css','utf8')+cssFiles.map(file=>fs.readFileSync(path.join(root,file),'utf8')).join('\n');
-const functions=html.slice(html.indexOf('        function searchFromWelcome(event)'),html.indexOf('        function clearSmartSearch()'));
+const functions='function openFreshPlaces(){}\n'+html.slice(html.indexOf('        function searchFromWelcome(event)'),html.indexOf('        function clearSmartSearch()'));
 (async()=>{
  fs.mkdirSync(output,{recursive:true});
  const browser=await chromium.launch({executablePath:process.env.VISITALOJA_QA_BROWSER||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
