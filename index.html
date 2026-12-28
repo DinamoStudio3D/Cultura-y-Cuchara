@@ -518,7 +518,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=20"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=7">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=8">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -972,7 +972,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
     <div id="upcomingEventsModal" class="hidden fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm px-3 py-5 sm:p-8 items-center justify-center" role="dialog" aria-modal="true" aria-label="Galería de próximos eventos" onclick="if(event.target===this)closeUpcomingEventsModal()">
         <div class="relative w-full max-w-3xl max-h-[94vh] overflow-y-auto rounded-3xl bg-[#171925] border border-white/15 text-white shadow-2xl">
             <div class="sticky top-0 z-10 bg-[#171925]/95 backdrop-blur-md px-4 sm:px-6 py-4 flex items-center justify-between gap-3 border-b border-white/10">
-                <div><p class="text-[10px] uppercase tracking-widest font-black text-orange-400">VisitaLoja.com</p><h2 class="font-black text-lg sm:text-xl">Agenda de próximos eventos</h2></div>
+                <div><p class="text-[10px] uppercase tracking-widest font-black text-orange-400">VisitaLoja.com</p><h2 class="font-black text-lg sm:text-xl">Próximos eventos</h2></div>
                 <div class="flex items-center gap-2"><span id="upcomingEventCounter" class="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold">0 / 0</span><button type="button" onclick="closeUpcomingEventsModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20" aria-label="Cerrar galería"><i class="fa-solid fa-xmark"></i></button></div>
             </div>
             <div class="px-4 sm:px-6 py-4">
@@ -980,7 +980,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 <div class="mt-4"><div id="upcomingEventDate" class="text-xs font-black uppercase tracking-widest text-orange-400"></div><h3 id="upcomingEventTitle" class="text-xl sm:text-2xl font-black mt-1"></h3><p id="upcomingEventPlace" class="text-sm text-sky-300 mt-2"></p><p id="upcomingEventDescription" class="text-sm text-gray-300 mt-3 whitespace-pre-line leading-relaxed"></p></div>
                 <div class="mt-5 flex flex-wrap gap-3 items-center justify-between">
                     <div class="flex gap-2"><button type="button" onclick="stepUpcomingEvent(-1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20" aria-label="Evento anterior"><i class="fa-solid fa-chevron-left"></i></button><button type="button" onclick="stepUpcomingEvent(1)" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20" aria-label="Evento siguiente"><i class="fa-solid fa-chevron-right"></i></button></div>
-                    <button type="button" id="upcomingEventMapButton" class="rounded-xl bg-orange-500 hover:bg-orange-400 px-5 py-3 font-bold text-sm"><i class="fa-solid fa-location-dot mr-1"></i> Ver en el mapa</button>
+                    <button type="button" id="upcomingEventShareButton" class="rounded-xl bg-white/10 px-5 py-3 font-bold text-sm"><i class="fa-solid fa-share-nodes mr-1"></i> <span>Compartir</span></button>
+                    <button type="button" id="upcomingEventMapButton" class="rounded-xl bg-orange-500 hover:bg-orange-400 px-5 py-3 font-bold text-sm"><i class="fa-solid fa-location-dot mr-1"></i> <span>Ver en el mapa</span></button>
                 </div>
             </div>
         </div>
@@ -4608,6 +4609,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 renderEverything();
                 checkLiveEventsBanner();
                 renderGeneralEventMarkers();
+                if (!snapshot.metadata?.fromCache) openEventFromUrl();
             }, error => { console.warn('No se pudo sincronizar la agenda pública:', error); agendaUnavailable = !agendaSynced; renderEverything(); });
         }
 
@@ -5393,6 +5395,46 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 .sort((a, b) => upcomingEventTimestamp(a) - upcomingEventTimestamp(b));
         }
         let upcomingEventModalIndex = 0;
+        // Compartir un evento con un enlace que abre justo ese evento.
+        function agendaEventShareData(event) {
+            const en = currentLang === 'en', title = (en && event.titleEn) || event.title || 'Evento en Loja';
+            const day = event.date ? new Date(event.date + 'T12:00:00-05:00').toLocaleDateString(en ? 'en-US' : 'es-EC', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' }) : '';
+            return { title, text: [title, [day, event.time].filter(Boolean).join(' · '), event.location].filter(Boolean).join('\n'), url: `${location.origin}/?evento=${encodeURIComponent(event.id)}#agenda` };
+        }
+        async function shareAgendaEvent(eventId) {
+            const event = eventsList.find(item => String(item.id) === String(eventId));
+            if (!event) return;
+            const data = agendaEventShareData(event);
+            try {
+                if (navigator.share) await navigator.share(data);
+                else { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); showToast(currentLang === 'en' ? 'Event link copied' : 'Enlace del evento copiado'); }
+            } catch (_) { /* La persona cerró la ventana de compartir. */ }
+        }
+        let sharedEventHandled = false;
+        function openEventFromUrl() {
+            const url = new URL(location.href), id = url.searchParams.get('evento');
+            if (!id || sharedEventHandled) return;
+            sharedEventHandled = true;
+            url.searchParams.delete('evento');
+            history.replaceState(history.state, '', url);
+            openAgendaEvent(id);
+        }
+        function openAgendaEvent(id) {
+            const index = upcomingSortedEvents().findIndex(item => String(item.id) === String(id));
+            if (index < 0) { showToast(currentLang === 'en' ? 'This event has ended or is no longer published' : 'Este evento ya pasó o ya no está publicado'); return; }
+            openUpcomingEventsModal();
+            upcomingEventModalIndex = index;
+            renderUpcomingEventModal();
+        }
+        // Si el día elegido no tiene eventos, ofrecer los siguientes en lugar de dejar la agenda vacía.
+        function nextAgendaEventsHtml() {
+            const en = currentLang === 'en', items = upcomingSortedEvents().filter(event => event.id).slice(0, 3);
+            if (!items.length) return '';
+            return `<section class="vl-next-events" aria-labelledby="vlNextEventsTitle"><h3 id="vlNextEventsTitle">${en ? 'Coming up in Loja' : 'Lo próximo en Loja'}</h3>${items.map(event => {
+                const day = new Date(event.date + 'T12:00:00-05:00'), format = options => new Intl.DateTimeFormat(en ? 'en-US' : 'es-EC', { ...options, timeZone: 'America/Guayaquil' }).format(day);
+                return `<button type="button" onclick="openAgendaEvent(decodeURIComponent('${encodeURIComponent(event.id).replace(/'/g, '%27')}'))"><span class="vl-next-date"><strong>${format({ day: 'numeric' })}</strong>${escapeHTML(format({ month: 'short' }).replace('.', ''))}</span><span class="vl-next-info"><strong>${escapeHTML((en && event.titleEn) || event.title || 'Evento en Loja')}</strong><small>${escapeHTML([event.time, event.location].filter(Boolean).join(' · '))}</small></span></button>`;
+            }).join('')}</section>`;
+        }
         function closeUpcomingEventsModal() {
             const modal = document.getElementById('upcomingEventsModal');
             if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
@@ -5417,6 +5459,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 document.getElementById('upcomingEventPlace').textContent = 'VisitaLoja.com';
                 document.getElementById('upcomingEventDescription').textContent = 'Todavía no hay actividades futuras publicadas. Vuelve pronto para descubrir los próximos eventos de Loja.';
                 document.getElementById('upcomingEventMapButton').classList.add('hidden');
+                document.getElementById('upcomingEventShareButton').hidden = true;
                 return;
             }
             document.getElementById('upcomingEventMapButton').classList.remove('hidden');
@@ -5451,8 +5494,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 poster.appendChild(img);
             } else {
                 const placeholder = document.createElement('div');
-                placeholder.className = 'py-24 text-orange-300/50 text-6xl';
-                placeholder.textContent = '📅';
+                placeholder.className = 'vl-event-noposter';
+                const day = document.createElement('strong'), month = document.createElement('span');
+                day.textContent = String(Number(event.date.slice(8)));
+                month.textContent = new Date(event.date + 'T12:00:00-05:00').toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-EC', { month: 'long', timeZone: 'America/Guayaquil' });
+                placeholder.append(day, month);
                 poster.appendChild(placeholder);
             }
             document.getElementById('upcomingEventCounter').textContent = (upcomingEventModalIndex + 1) + ' / ' + items.length;
@@ -5460,6 +5506,12 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             document.getElementById('upcomingEventTitle').textContent = title;
             document.getElementById('upcomingEventPlace').textContent = '📍 ' + (event.location || 'Loja');
             document.getElementById('upcomingEventDescription').textContent = description;
+            const en = currentLang === 'en', shareButton = document.getElementById('upcomingEventShareButton');
+            document.querySelector('#upcomingEventsModal h2').textContent = en ? 'Upcoming events' : 'Próximos eventos';
+            shareButton.querySelector('span').textContent = en ? 'Share' : 'Compartir';
+            document.querySelector('#upcomingEventMapButton span').textContent = en ? 'View on map' : 'Ver en el mapa';
+            shareButton.hidden = !event.id;
+            shareButton.onclick = () => shareAgendaEvent(event.id);
             document.getElementById('upcomingEventMapButton').onclick = () => {
                 closeUpcomingEventsModal();
                 focusEventOnMap(Number(event.lat) || -3.9931, Number(event.lng) || -79.2042, title, event.date || '', event.location || '', event.type || '');
@@ -6371,6 +6423,11 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 String(startDate.getMonth() + 1).padStart(2, '0'),
                 String(startDate.getDate()).padStart(2, '0')
             ].join('');
+            // Con hora: evento a su hora de Ecuador (dos horas si no se indicó el final). Sin hora: todo el día.
+            const clock = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '') ? new Date(`${ev.date}T${value}:00-05:00`) : null;
+            const utc = moment => moment.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+            const starts = clock(ev.time), given = clock(ev.endTime);
+            const ends = starts && (given && given > starts ? given : new Date(starts.getTime() + 2 * 60 * 60 * 1000));
             const uid = encodeURIComponent(String(eventId)) + '@viveloja';
             const ics = [
                 'BEGIN:VCALENDAR',
@@ -6380,8 +6437,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 'BEGIN:VEVENT',
                 'UID:' + uid,
                 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z'),
-                'DTSTART;VALUE=DATE:' + cleanDate,
-                'DTEND;VALUE=DATE:' + endDate,
+                starts ? 'DTSTART:' + utc(starts) : 'DTSTART;VALUE=DATE:' + cleanDate,
+                starts ? 'DTEND:' + utc(ends) : 'DTEND;VALUE=DATE:' + endDate,
                 'SUMMARY:' + escapeCalendarText(title),
                 'DESCRIPTION:' + escapeCalendarText(desc),
                 'LOCATION:' + escapeCalendarText(ev.location),
@@ -6392,7 +6449,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'vive-loja-' + String(title || 'evento').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics';
+            link.download = 'visita-loja-' + String(title || 'evento').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics';
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -6482,7 +6539,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
             if (!visibleItems.length && baseItems.length) {
-                agendaContainer.innerHTML=mobileAgenda?.empty() || `<p class="vl-agenda-filter-empty">${currentLang==='en'?'No events match these filters. Try another date or search.':'No hay eventos con estos filtros. Prueba otra fecha o búsqueda.'}</p>`;
+                agendaContainer.innerHTML=(mobileAgenda?.empty() && mobileAgenda.empty() + nextAgendaEventsHtml()) || `<p class="vl-agenda-filter-empty">${currentLang==='en'?'No events match these filters. Try another date or search.':'No hay eventos con estos filtros. Prueba otra fecha o búsqueda.'}</p>`;
                 renderAdminEventsList();return;
             }
             if (typeof agendaUnavailable !== 'undefined' && agendaUnavailable && agendaViewMode === 'all' && !baseItems.length) {
@@ -6492,7 +6549,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
             if (!visibleItems.length && mobileAgenda?.empty()) {
-                agendaContainer.innerHTML = mobileAgenda.empty();
+                agendaContainer.innerHTML = mobileAgenda.empty() + nextAgendaEventsHtml();
                 renderAdminEventsList();
                 return;
             }
@@ -6551,7 +6608,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                             <p class="text-xs text-gray-500 mb-3"><i class="fa-solid fa-location-dot text-brandGold mr-1"></i> ${escapeHTML(place)}</p>
                             ${isFestival
                                 ? `<div class="grid grid-cols-2 gap-2"><button type="button" onclick="selectFestivalDay('${String(ev.date || '').replace(/'/g, "\\'")}');window.VisitaLojaMobileBrowse?.open('festival-live');document.getElementById('festival-live')?.scrollIntoView({behavior:'smooth'})" class="border border-fuchsia-500 text-fuchsia-700 px-3 py-2.5 rounded-xl font-bold text-xs"><i class="fa-solid fa-masks-theater mr-1"></i> ${currentLang === 'en' ? 'View program' : 'Ver programación'}</button>${mapUrl ? `<a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener noreferrer" class="bg-brandDark text-brandGold px-3 py-2.5 rounded-xl font-bold text-center text-xs"><i class="fa-solid fa-map-pin mr-1"></i> ${festivalMapLinkLabel(ev)}</a>` : ev.route ? `<a href="${fiavlParadeMapUrl}" class="bg-brandDark text-brandGold px-3 py-2.5 rounded-xl font-bold text-center text-xs">${currentLang === 'en' ? 'View route on map' : 'Ver recorrido en el mapa'}</a>` : `<span class="border border-gray-200 text-gray-600 px-3 py-2.5 rounded-xl text-center text-xs">${ev.locationPrecision === 'recorrido' ? (currentLang === 'en' ? 'Parade route' : 'Recorrido del desfile') : 'Ubicación pendiente'}</span>`}</div>`
-                                : `<div class="grid grid-cols-2 gap-2"><button type="button" onclick="downloadAgendaEventCalendar(decodeURIComponent('${safeId}'))" class="border border-brandGold text-brandGold px-3 py-2.5 rounded-xl font-bold text-xs"><i class="fa-regular fa-calendar-plus mr-1"></i> ${currentLang === 'en' ? 'Calendar' : 'Calendario'}</button>${mapUrl ? `<a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener noreferrer" class="bg-brandDark text-brandGold px-3 py-2.5 rounded-xl font-bold text-center text-xs"><i class="fa-solid fa-route mr-1"></i> ${currentLang === 'en' ? 'Directions' : 'Cómo llegar'}</a>` : `<span class="border border-gray-200 text-gray-400 px-3 py-2.5 rounded-xl text-center text-xs">${currentLang === 'en' ? 'Location pending' : 'Ubicación pendiente'}</span>`}</div>`}
+                                : `<div class="grid grid-cols-2 gap-2"><button type="button" onclick="downloadAgendaEventCalendar(decodeURIComponent('${safeId}'))" class="border border-brandGold text-brandGold px-3 py-2.5 rounded-xl font-bold text-xs"><i class="fa-regular fa-calendar-plus mr-1"></i> ${currentLang === 'en' ? 'Calendar' : 'Calendario'}</button>${mapUrl ? `<a href="${escapeHTML(mapUrl)}" target="_blank" rel="noopener noreferrer" class="bg-brandDark text-brandGold px-3 py-2.5 rounded-xl font-bold text-center text-xs"><i class="fa-solid fa-route mr-1"></i> ${currentLang === 'en' ? 'Directions' : 'Cómo llegar'}</a>` : `<span class="border border-gray-200 text-gray-400 px-3 py-2.5 rounded-xl text-center text-xs">${currentLang === 'en' ? 'Location pending' : 'Ubicación pendiente'}</span>`}${ev.id && !isPast ? `<button type="button" class="vl-event-share" onclick="shareAgendaEvent(decodeURIComponent('${safeId}'))"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> ${currentLang === 'en' ? 'Share event' : 'Compartir evento'}</button>` : ''}</div>`}
                         </div></div>
                     </article>`);
             });
