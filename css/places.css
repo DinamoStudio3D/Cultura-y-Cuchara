@@ -620,3 +620,10 @@
     html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .discovery-card-links { margin-top: auto !important; }
   }
 }
+
+/* Mis favoritos activo en el celular: favoritos y ruta juntos, y el filtro de cantón a todo el ancho. */
+@layer vl-layout { @media (max-width:767px) {
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos#establecimientos > div > .saved-places-access:has(#savedPlacesRoute:not([hidden])) { grid-column: 1/-1 !important; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos#establecimientos > div > .saved-places-access:has(#savedPlacesRoute:not([hidden])) > * { width: 100% !important; margin: 0 !important; padding-inline: 10px !important; box-sizing: border-box !important; white-space: nowrap !important; }
+  html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos#establecimientos > div:has(#savedPlacesRoute:not([hidden])) > .vl-mobile-search-filters { grid-column: 1/-1 !important; width: 100% !important; max-width: none !important; }
+} }

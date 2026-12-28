@@ -379,3 +379,13 @@ html.vl-alive-preview body#body-content #accountModal#accountModal#accountModal 
   html body#body-content #smartRouteForm :is(select, input:not([type=checkbox])) { width: 100% !important; min-width: 0 !important; padding-inline: 8px 4px !important; font-weight: 500 !important; }
 }
 html body#body-content #smartRouteForm [type=checkbox] { width: 22px !important; height: 22px !important; flex: none !important; }
+
+/* Mi ruta vacía: un paso claro en lugar de botones que aún no sirven. */
+html body#body-content #itineraryModal#itineraryModal.is-empty #itineraryListContainer + div { display: none !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions { display: grid !important; gap: 10px !important; margin-top: 20px !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > button { min-height: 48px !important; padding: 10px 16px !important; border: 1px solid #075bb2 !important; border-radius: 12px !important; background: #fff !important; color: #075bb2 !important; font-size: 15px !important; font-weight: 700 !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > button:first-child { background: #075bb2 !important; color: #fff !important; }
+@layer vl-colors {
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button { color: #075bb2 !important; }
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button:first-child { color: #fff !important; }
+}
