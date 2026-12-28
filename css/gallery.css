@@ -1,10 +1,10 @@
 /* Fotos y videos: entrada, galería y videos con el estilo de la portada.
    Solo presentación; las fotos salen del panel y se muestran enteras, sin recortes. */
 @layer vl-layout {
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content:has(> :is(#loja-en-imagenes, #loja-en-video).active, > main > #multimedia.active) { background: #f5f8fc !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content:has(> :is(#loja-en-imagenes, #loja-en-video).active, > main > #multimedia.active) { background: #f8f4ec !important; }
 
   /* Entrada */
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia { max-width: none !important; margin: 0 !important; padding: 20px var(--vl-gutter) 36px !important; background: #f5f8fc !important; box-sizing: border-box !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia { max-width: none !important; margin: 0 !important; padding: 20px var(--vl-gutter) 36px !important; background: #f8f4ec !important; box-sizing: border-box !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia > h2 { margin: 0 0 14px !important; font-size: 28px !important; color: #123b66 !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia .vl-mobile-stories { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; margin: 0 !important; padding: 0 !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia .vl-mobile-stories > a { position: relative !important; display: block !important; height: clamp(190px, 29svh, 260px) !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 20px !important; overflow: hidden !important; background: #123b66 !important; box-shadow: none !important; }
@@ -17,7 +17,7 @@
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #multimedia#multimedia#multimedia .vl-mobile-stories > a:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 3px !important; }
 
   /* Galería */
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes { padding: 20px var(--vl-gutter) 36px !important; background: #f5f8fc !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes { padding: 20px var(--vl-gutter) 36px !important; background: #f8f4ec !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes .vl-photo-gallery-inner { max-width: none !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes .vl-photo-gallery-head { margin: 0 0 18px !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes .vl-photo-gallery-head > p:first-child, html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes .vl-gallery-story { display: none !important; }
@@ -34,7 +34,7 @@
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-imagenes#loja-en-imagenes#loja-en-imagenes .vl-photo-gallery-credit { margin: 10px 0 0 !important; font-size: 13px !important; line-height: 1.5 !important; color: #465f77 !important; }
 
   /* Videos */
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-video#loja-en-video#loja-en-video { padding: 20px var(--vl-gutter) 36px !important; background: #f5f8fc !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-video#loja-en-video#loja-en-video { padding: 20px var(--vl-gutter) 36px !important; background: #f8f4ec !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-video#loja-en-video#loja-en-video > * { max-width: none !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-video#loja-en-video#loja-en-video .video-gallery-heading { margin: 0 0 18px !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #loja-en-video#loja-en-video#loja-en-video .video-gallery-kicker { display: none !important; }

@@ -127,7 +127,7 @@
 
   /* Un solo fondo y un solo ancho de cabecera a pie. */
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content { --vl-gutter: 16px; }
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content { background: #f5f8fc !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content { background: #fff !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content > nav { padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]),
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { max-width: none !important; padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
@@ -236,4 +236,28 @@ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #home
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada div > span { font-size: 15px !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada > a { grid-column: auto !important; }
   }
+}
+/* Blanco y arena: el fondo es blanco y dos franjas arena separan las secciones.
+   La primera franja (rutas) vive en js/home-places.js. */
+@layer vl-layout {
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]), html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { background: #fff !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) { padding-bottom: 0 !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) { padding-top: 36px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > #vlPaidHome { margin-top: 14px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more { margin-top: 14px !important; padding: 36px 0 !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { padding-top: 36px !important; padding-bottom: 20px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more { background: #f8f4ec !important; box-shadow: 0 0 0 100vmax #f8f4ec !important; clip-path: inset(0 -100vmax) !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > h3 { margin: 0 0 8px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > h3::before { content: "" !important; display: block !important; width: 32px !important; height: 3px !important; margin: 0 0 12px !important; border-radius: 3px !important; background: #d9962e !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is(a, button):not([data-mobile-route], [data-mobile-guide]) { border-color: #ebe3d4 !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) > section#registeredBrands#registeredBrands, html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) > section#banco-de-loja-destacado#banco-de-loja-destacado { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  @media (min-width:768px) {
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) { padding-top: 56px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > #vlPaidHome { margin-top: 34px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more { margin-top: 34px !important; padding: 56px 0 !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { padding-top: 56px !important; padding-bottom: 36px !important; }
+  }
+  /* Las secciones interiores comparten el mismo arena. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#establecimientos#establecimientos#establecimientos, #emprendedores#emprendedores#emprendedores, #especias#especias#especias, #pasaporte#pasaporte#pasaporte, #misiones#misiones#misiones, #postales#postales#postales, #agenda#agenda#agenda, #podcast#podcast#podcast, #patrocinadores#patrocinadores#patrocinadores, #historias#historias#historias, #tendencia#tendencia#tendencia, #promociones#promociones#promociones) { background: #f8f4ec !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-section-back.vl-mobile-section-back:not([hidden]) { background: #fff !important; border-bottom: 1px solid #ebe3d4 !important; }
 }
