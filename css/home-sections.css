@@ -213,3 +213,27 @@
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands[data-motion=false] .vr-group { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) #registeredBrands[data-motion=false] .vr-brand { flex:none !important; box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important; margin:0 !important; padding:6px !important; }
 }
+/* Mesa Turística: respaldo con convenio vigente. */
+@layer vl-colors {
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada { background: #123b66 !important; color: #fff !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada :is(h2, p, span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada p { color: #ffd89a !important; -webkit-text-fill-color: #ffd89a !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada > a { background: #fff !important; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+}
+@layer vl-layout {
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada { display: grid !important; grid-template-columns: 112px minmax(0, 1fr) !important; gap: 14px 16px !important; align-items: center !important; grid-column: 1 / -1 !important; margin: 0 0 22px !important; padding: 18px !important; border-radius: 16px !important; box-sizing: border-box !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada img { width: 100% !important; height: auto !important; object-fit: contain !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada p { margin: 0 0 4px !important; font-size: 13px !important; font-weight: 700 !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada h2 { margin: 0 !important; font-size: 18px !important; line-height: 1.25 !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada div > span { display: block !important; margin-top: 6px !important; font-size: 14px !important; line-height: 1.45 !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada > a { grid-column: 1 / -1 !important; display: flex !important; align-items: center !important; justify-content: center !important; min-height: 46px !important; padding: 0 20px !important; border-radius: 12px !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; }
+html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada > a:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 3px !important; }
+}
+@media (min-width: 768px) {
+  @layer vl-layout {
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada { grid-template-columns: 150px minmax(0, 1fr) auto !important; gap: 26px !important; padding: 20px 28px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada h2 { font-size: 23px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada div > span { font-size: 15px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview #mesaDestacada > a { grid-column: auto !important; }
+  }
+}
