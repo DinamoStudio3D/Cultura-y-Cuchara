@@ -20,7 +20,7 @@
     notice = document.createElement('div');
     notice.className = 'vl-load-notice';
     notice.setAttribute('role', 'alert');
-    notice.style.cssText = 'box-sizing:border-box;width:calc(100% - 4px);max-width:min(520px,calc(100vw - 32px));margin:16px auto;padding:20px;border:1px solid #cfe0ef;border-radius:20px;background:#fff;text-align:center;font-size:16px;line-height:1.5;color:#22384f';
+    notice.style.cssText = 'box-sizing:border-box;width:calc(100% - 4px);max-width:min(520px,calc(100vw - 32px));margin:16px auto;padding:20px;border:1px solid #e6dccb;border-radius:20px;background:#fff;text-align:center;font-size:16px;line-height:1.5;color:#22384f';
     const text = document.createElement('p');
     text.style.cssText = 'margin:0 0 14px;color:#22384f';
     text.textContent = en ? 'This is taking longer than usual. Check your connection and try again.' : 'Está tardando más de lo normal. Revisa tu conexión y vuelve a intentarlo.';

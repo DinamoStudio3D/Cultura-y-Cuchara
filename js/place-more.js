@@ -23,7 +23,7 @@
     a:focus-visible{outline:3px solid #ffad42;outline-offset:3px}
     h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
     ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-    .place{display:block;height:100%;overflow:hidden;background:#fff;border:1px solid #d5e3ef;border-radius:18px}
+    .place{display:block;height:100%;overflow:hidden;background:#fff;border:1px solid #e6dccb;border-radius:18px}
     .place:hover{border-color:#075bb2}
     img{display:block;width:100%;height:130px;object-fit:cover;background:#e4edf6}
     img[src*=jipiro]{object-position:82%}

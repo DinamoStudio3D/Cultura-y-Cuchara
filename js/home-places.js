@@ -54,7 +54,7 @@
     .events{display:grid;gap:12px;margin:0;padding:0;list-style:none}
     .event{display:flex;align-items:center;gap:14px;height:100%;min-height:92px;padding:14px;background:#fff;border:1px solid #ebe3d4;border-radius:20px}
     .event:hover{border-color:#075bb2}
-    .event time{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:14px;background:#e8f2fc;font-size:14px;font-weight:700;line-height:1.1}
+    .event time{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:14px;background:#f6ecd9;font-size:14px;font-weight:700;line-height:1.1}
     .event time b{font-size:24px;font-weight:800}
     .event span{min-width:0}.event span b{display:block;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
     .event small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
