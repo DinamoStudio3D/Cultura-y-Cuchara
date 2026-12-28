@@ -512,7 +512,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=19"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=3">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=4">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -3435,7 +3435,24 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             });
             const authMessage = document.getElementById('visitorAuthMessage');
             if (authMessage) authMessage.classList.add('hidden');
+            showVisitorAccountHeading(view);
         }
+
+        function showVisitorAccountHeading(view) {
+            const en = currentLang === 'en', title = document.getElementById('accountDialogTitle');
+            const copy = {
+                accountSignedOut: en ? ['Sign in to Visita Loja', 'Save your places, collect stamps and claim your benefits.'] : ['Entra a Visita Loja', 'Guarda lugares, junta sellos y usa tus beneficios.'],
+                visitorProfileForm: en ? ['Your details', 'We use them to protect your stamps and rewards.'] : ['Tus datos', 'Los usamos para proteger tus sellos y premios.'],
+                accountReady: en ? ['My account', 'Your stamps, saved places and benefits.'] : ['Mi cuenta', 'Tus sellos, lugares guardados y beneficios.']
+            }[view];
+            if (title && copy) { title.textContent = copy[0]; if (title.nextElementSibling) title.nextElementSibling.textContent = copy[1]; }
+        }
+        window.addEventListener('languagechange', () => setTimeout(() => {
+            const view = ['accountSignedOut', 'visitorProfileForm', 'accountReady'].find(id => !document.getElementById(id)?.classList.contains('hidden'));
+            if (view) showVisitorAccountHeading(view);
+            renderExpiringBenefits();
+            updateLowDataControls();
+        }, 0));
 
         function openAccountModal() {
             const modal = document.getElementById('accountModal');
@@ -9428,6 +9445,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 if(id === 'adminModal') {
                     switchAdminTab('locales');
                 }
+                // Dentro del contenido la cabecera fija tapa las ventanas.
+                if(id === 'qrClaimModal' && m.parentElement !== document.body) document.body.append(m);
                 m.classList.remove('hidden');
                 if(id==='promoPopupModal')window.VisitaLojaPromoDialog?.open();
                 m.setAttribute('role', 'dialog');

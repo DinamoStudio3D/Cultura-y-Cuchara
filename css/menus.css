@@ -83,3 +83,35 @@ html body#body-content #smartRouteModal#smartRouteModal #eventDayAnchor { backgr
 html body#body-content #toastMessage#toastMessage { z-index: 2147483000 !important; background: #123b66 !important; border: 1px solid rgba(255, 255, 255, .35) !important; border-radius: 14px !important; box-shadow: 0 6px 24px rgba(8, 45, 81, .28) !important; }
 html body#body-content #toastMessage#toastMessage i[hidden] { display: none !important; }
 }
+
+/* Mi cuenta, registrar parada y progreso del pasaporte. */
+@layer vl-layout {
+html body#body-content #accountModal#accountModal #accountReady .grid > button[onclick^="openExperience"]:has(strong) { background: #f5f8fc !important; border: 1px solid #cfe0ef !important; border-radius: 14px !important; }
+html body#body-content #accountModal#accountModal #accountReady .grid > button:has(strong) :is(i, strong) { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+html body#body-content #accountModal#accountModal #accountReady .grid > button:has(strong) span { color: #465f77 !important; -webkit-text-fill-color: #465f77 !important; font-size: 13px !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceProgressCard { background: #123b66 !important; border-radius: 16px !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceProgressCard :is(p, h4, h5, strong, i, span) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceProgressCard p { font-size: 13px !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceProgressBar { background: #ffcf8f !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceNextButton { background: #075bb2 !important; flex: none !important; }
+html body#body-content #accountModal#accountModal #accountReady #experienceNextMeta { font-size: 13px !important; }
+html body#body-content #accountModal#accountModal #accountReady h4 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+html body#body-content #accountModal#accountModal #accountReady :is(#lowDataToggleAccount, .bg-gray-50) { background: #f5f8fc !important; border-color: #cfe0ef !important; }
+html body#body-content #accountModal#accountModal #accountReady button.bg-brandDark { background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; min-height: 48px !important; font-size: 14px !important; }
+html body#body-content #accountModal#accountModal #accountReady button[onclick^="editVisitorProfile"] { background: #e8f2fc !important; color: #123b66 !important; min-height: 48px !important; font-size: 14px !important; }
+html body#body-content #accountModal#accountModal #accountReady button[onclick^="signOutVisitor"] { min-height: 44px !important; font-size: 14px !important; }
+html body#body-content #accountModal#accountModal #accountReady a.underline { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+html body#body-content #accountModal#accountModal :is(#accountReadyAvatar, #visitorProfileForm .bg-orange-50) { border-color: #cfe0ef !important; }
+html body#body-content #accountModal#accountModal #visitorProfileForm .bg-orange-50 { background: #f5f8fc !important; }
+html body#body-content #qrClaimModal#qrClaimModal { align-items: center !important; padding: 16px !important; }
+html body#body-content #qrClaimModal#qrClaimModal > div { background: #fff !important; height: auto !important; min-height: 0 !important; max-height: calc(100dvh - 32px) !important; overflow-y: auto !important; margin: auto !important; border: 1px solid #cfe0ef !important; border-radius: 20px !important; }
+html body#body-content #qrClaimModal#qrClaimModal > div > div:nth-of-type(1) { background: #e8f2fc !important; box-shadow: none !important; }
+html body#body-content #qrClaimModal#qrClaimModal > div > div:nth-of-type(1) i { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+html body#body-content #qrClaimModal#qrClaimModal .bg-brandCream { background: #f5f8fc !important; border-color: #cfe0ef !important; }
+html body#body-content #qrClaimModal#qrClaimModal #qrModalTitle { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; font-size: 21px !important; }
+html body#body-content #qrClaimModal#qrClaimModal p { font-size: 14px !important; }
+html body#body-content #qrClaimModal#qrClaimModal #qrLocalNameDisplay { font-size: 16px !important; }
+html body#body-content #qrClaimModal#qrClaimModal #secureVisitButton { background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; min-height: 50px !important; font-size: 15px !important; text-transform: none !important; letter-spacing: 0 !important; border-radius: 12px !important; box-shadow: none !important; }
+html body#body-content #qrClaimModal#qrClaimModal a[href="fidelidad.html"]:not(#secureVisitButton) { color: #075bb2 !important; border-color: #cfe0ef !important; font-size: 14px !important; min-height: 48px !important; }
+html body#body-content #pasaporteModal#pasaporteModal #passportProgressBar { background: #075bb2 !important; }
+}
