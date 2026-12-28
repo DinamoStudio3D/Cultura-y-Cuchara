@@ -174,6 +174,10 @@
     font-size: 14px !important;
     min-height: 44px !important;
   }
+  /* Sin foto todavía: solo subir foto y elegir marco; lo demás aparece al cargarla. */
+  html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .vl-postcard-editor > :not(.vl177-mobile-preview-jump):not(:has(#postcardImageInput)):not(:has(#postcardFramesContainer)):not([onclick^=sharePostcardLink]) {
+    display: none !important;
+  }
   html.vl-alive-preview body#body-content #postales#postales[data-postcard-empty] .postcard-preview-container {
     display: none !important;
   }
@@ -425,6 +429,10 @@
     font-size: 15px !important;
     font-weight: 800 !important;
     text-decoration: none !important;
+  }
+  html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite a {
+    text-align: center !important;
+    justify-content: center !important;
   }
   html.vl-alive-preview body#body-content #emprendedores#emprendedores .vl-enterprise-invite a + a {
     background: #fff !important;
