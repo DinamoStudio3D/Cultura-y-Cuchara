@@ -5286,7 +5286,9 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
             if (s.latestVideoThumbUrl) {
                 const thumbEl = document.getElementById('modalVideoThumbImg');
-                if(thumbEl) thumbEl.src = s.latestVideoThumbUrl;
+                const videoId = String(s.latestYoutubeUrl || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
+                // La foto de banco no corresponde al video: usar la portada real de YouTube.
+                if(thumbEl) thumbEl.src = /unsplash\.com/.test(s.latestVideoThumbUrl) ? (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : 'assets/photos/photo-unavailable.svg') : s.latestVideoThumbUrl;
             }
         }
 
@@ -7125,9 +7127,11 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const userMsg = document.getElementById('postcardUserMsg')?.value.trim() || defaultPostcardMessage();
 
             postcardImageReady = false;
-            const sampleUrl = postcardSettings.sampleImg || 'assets/photos/photo-unavailable.svg';
+            // Las fotos de banco (Unsplash) no son de Loja: no se usan de muestra; se espera la foto de la persona.
+            const configuredSample = String(postcardSettings.sampleImg || ''), sampleUrl = /unsplash\.com|photo-unavailable\.svg/.test(configuredSample) ? '' : configuredSample;
             // Sin foto todavía no hay nada que previsualizar: el CSS oculta el lienzo negro.
-            document.getElementById('postales')?.toggleAttribute('data-postcard-empty', !currentUploadedImageObj && !(postcardSampleImageUrl === sampleUrl && postcardSampleImageObj?.naturalWidth && !sampleUrl.endsWith('photo-unavailable.svg')));
+            document.getElementById('postales')?.toggleAttribute('data-postcard-empty', !currentUploadedImageObj && !(postcardSampleImageUrl === sampleUrl && postcardSampleImageObj?.naturalWidth));
+            if (!currentUploadedImageObj && !sampleUrl) { setPostcardImageStatus(currentLang === 'en' ? 'Upload your photo to create the postcard.' : 'Sube tu fotografía para crear la postal.'); return; }
             if (!currentUploadedImageObj && (!postcardSampleImageObj || postcardSampleImageUrl !== sampleUrl)) {
                 postcardSampleImageUrl = sampleUrl;
                 const sample = new Image(); postcardSampleImageObj = sample; sample.crossOrigin = 'anonymous';

@@ -61,3 +61,10 @@ test('custom PNG must be ready before exporting the composed postcard',()=>{
  c.renderPostcardPreview();assert.equal(c.postcardImageReady,false);
  c.loadedCustomFrameImages.custom={complete:true,naturalWidth:800,naturalHeight:1200};c.renderPostcardPreview();assert.equal(c.postcardImageReady,true);
 });
+
+test('a generic stock photo is never offered as the sample postcard',()=>{
+ let status='',loads=0;const empty=new Set(),postales={toggleAttribute(name,on){on?empty.add(name):empty.delete(name);}};
+ const f=fixture({postcardSettings:{sampleImg:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1080'},setPostcardImageStatus:text=>{status=text;},Image:class{constructor(){loads++;}}});
+ f.nodes.postales=postales;f.context.renderPostcardPreview();
+ assert.equal(loads,0);assert.ok(empty.has('data-postcard-empty'));assert.equal(f.context.postcardImageReady,false);assert.match(status,/Sube tu fotograf/);
+});
