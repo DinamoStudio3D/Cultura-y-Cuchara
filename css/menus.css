@@ -186,3 +186,6 @@ html body#body-content .vl-site-footer a:is([href*="privacidad"], [href*="termin
 #sectionEmptyNotice a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid #075bb2; border-radius: 12px; background: #fff; color: #075bb2 !important; font-weight: 700; }
 #sectionEmptyNotice a:first-child { background: #075bb2; color: #fff !important; }
 @layer vl-colors { html body#body-content #sectionEmptyNotice a:first-child { color: #fff !important; -webkit-text-fill-color: #fff !important; } }
+
+/* Dentro de una sección, el pie empieza abajo aunque el contenido tarde en llegar */
+html.vl-mobile-browse:not(.vl-portal-home) body#body-content > main { min-height: 100vh; }

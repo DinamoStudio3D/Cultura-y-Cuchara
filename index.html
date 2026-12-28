@@ -2,7 +2,12 @@
 <html lang="es" class="scroll-smooth vl-alive-preview vl-section-portal vl-screen-portal">
 <head>
     <meta name="google-site-verification" content="_LduSu1kIJq6vx_CBaNcBBa93jtlFsUqhSZKMdrnNmw" />
-    <meta charset="UTF-8"><style id="sponsor-grid">@layer sponsor-layout {
+    <meta charset="UTF-8"><style id="vl-opening-section-style">
+/* Enlace directo a una sección: no mostrar otras mientras se abre. Si algo falla, a los 4 s se muestra igual. */
+@keyframes vl-opening-show{to{visibility:visible}}
+html.vl-opening-section body>main,html.vl-opening-section body>footer{visibility:hidden;animation:vl-opening-show 0s 4s forwards}
+</style>
+<style id="sponsor-grid">@layer sponsor-layout {
 html body#body-content #homeBrandsOverview #banco-de-loja-destacado{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;min-width:0!important}
 html body#body-content #homeBrandsOverview #banco-de-loja-destacado .sponsor-static{display:flex!important}
 
@@ -14,6 +19,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 }</style>
     <script>
     // Legacy printed QR links must leave the homepage before branding or media load.
+    if(location.hash.length>1&&location.hash!=='#inicio')document.documentElement.classList.add('vl-opening-section');
     (()=>{const params=new URLSearchParams(location.search);if(!params.has('qr')||params.has('checkin'))return;document.documentElement.style.visibility='hidden';const target=new URL('/qr.html',location.origin);target.searchParams.set('qr',params.get('qr')||'');location.replace(target.href);})();
     </script>
     <script>
@@ -10141,6 +10147,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     const publishedObserver = new MutationObserver(records => { if (records.every(record => hub.contains(record.target))) return; syncExtraLinks(); translateMobile(); if (!emptyNotice.hidden) syncEmptyNotice(); });
     publishedObserver.observe(main, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'aria-hidden'], childList: true, characterData: true });
     fromHash();
+    // Mostrar la sección cuando ya terminaron los archivos diferidos que cambian la distribución.
+    const showSection = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('vl-opening-section')));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showSection, { once: true });
+    else showSection();
 })();
 
 
