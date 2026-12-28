@@ -51,7 +51,7 @@
     image.alt = ''; image.width = 44; image.height = 44; image.decoding = 'async';
     if (window.VisitaLojaResponsivePhotos?.set) window.VisitaLojaResponsivePhotos.set(image, safe, '44px'); else image.src = safe;
     image.addEventListener('error', () => { image.removeAttribute('srcset'); image.src = '/assets/photos/photo-unavailable.svg'; }, { once: true });
-    const tag = String((en && place.tagEn) || (en && place.category === 'turismo' ? 'Tourist attraction' : place.tag) || '').trim();
+    const tag = String(en && place.category === 'turismo' && (!place.tagEn || place.tagEn === place.tag) ? 'Tourist attraction' : (en && place.tagEn) || place.tag || '').trim();
     const partner = place.category === 'aliado' && (!tag || /^aliad[oa]$/i.test(tag));
     return row(buildLocationShareUrl(place), String((en && place.titleEn) || place.title || ''), partner ? (en ? 'Partner brand' : 'Marca aliada') : tag || (en ? 'Visita Loja stop' : 'Parada Visita Loja'), image);
   }
