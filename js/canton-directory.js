@@ -26,6 +26,9 @@
  const canton=catalogue.find(c=>c.id===cantonId);
  if(!canton){el('cantonTitle').textContent='Cantón no encontrado';el('cantonIntro').textContent='Regresa a todos los cantones para escoger uno de los 16 cantones de Loja.';return;}
  document.title=canton.name+' | Visita Loja';el('cantonTitle').textContent=canton.name;el('cantonIntro').textContent='Explora los lugares y negocios de '+canton.name+'. Abre cada ficha para consultar su descripción, ubicación y más información.';el('cantonResults').hidden=false;
+ const GUIDES={loja:[['guias/que-comer-en-loja','guides/what-to-eat-in-loja','Qué comer en Loja','What to eat in Loja'],['guias/como-llegar-a-loja','guides/how-to-get-to-loja','Cómo llegar a Loja','How to get to Loja'],['guias/loja-con-ninos','guides/loja-with-kids','Loja con niños','Loja with kids'],['rutas/centro-historico','routes/centro-historico','El centro de Loja a pie','Downtown Loja on foot'],['guias/vilcabamba','guides/vilcabamba','Vilcabamba desde Loja','Vilcabamba from Loja'],['guias/parque-podocarpus','guides/podocarpus-national-park','Parque Nacional Podocarpus','Podocarpus National Park']],saraguro:[['guias/saraguro','guides/saraguro','Saraguro desde Loja','Saraguro from Loja']]};
+ function renderGuides(){const box=el('cantonGuideLinks'),list=GUIDES[canton.id];if(!box||!list)return;const en=el('cantonLang')?.value==='en';box.hidden=false;box.innerHTML='<h2>'+(en?'Plan your trip':'Prepara tu viaje')+'</h2><ul>'+list.map(([es,english,title,titleEn])=>`<li><a href="/${en?'en/'+english:es}">${en?titleEn:title}<span aria-hidden="true"> →</span></a></li>`).join('')+'</ul>';}
+ renderGuides();window.addEventListener?.('cantonlanguage',renderGuides);
  let currentRecords=[],loaded=false,presentation=content.clean();
  function isPublicPlace(p){return content.publicPlace(p,canton.id);}
  function photosOf(p){return (Array.isArray(p.gallery)?p.gallery:[]).filter(item=>content.image(item?.img));}

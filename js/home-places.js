@@ -18,9 +18,14 @@
     ['escapada-vilcabamba', R + 'lugar-mandango-sendero-640.webp', 'Escapada a Vilcabamba', 'Un día · En auto o bus', 'Vilcabamba getaway', 'A full day · By car or bus'],
     ['bosque-y-atardecer', R + 'atardecer-loja-640.webp', 'Del bosque nublado al atardecer', 'Un día · En auto', 'From cloud forest to sunset', 'A full day · By car']
   ];
+  const guides = [
+    ['que-comer-en-loja', R + 'repe-lojano-640.webp', 'Qué comer en Loja', 'Platos y bebidas típicas', 'What to eat in Loja', 'Local dishes and drinks', 'what-to-eat-in-loja'],
+    ['cuando-viajar-a-loja', R + 'guayacanes-mangahurco-640.webp', 'Cuándo viajar a Loja', 'Clima, fiestas y qué llevar', 'Best time to visit Loja', 'Weather, festivals and packing', 'best-time-to-visit-loja'],
+    ['loja-con-ninos', R + 'jipiro-pagoda-laguna-640.webp', 'Loja con niños', 'Parques, animales y paseos cortos', 'Loja with kids', 'Parks, animals and short walks', 'loja-with-kids']
+  ];
   const words = {
-    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', events: 'Próximos eventos', agenda: 'Ver agenda', stories: 'Historias de Loja', allStories: 'Ver todas', base: '/rutas', credits: 'Créditos de las fotos' },
-    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', events: 'Upcoming events', agenda: 'See agenda', stories: 'Stories of Loja', allStories: 'See all', base: '/en/routes', credits: 'Photo credits' }
+    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', guides: 'Guías para tu viaje', moreGuides: 'Ver guías', guideBase: '/guias', events: 'Próximos eventos', agenda: 'Ver agenda', stories: 'Historias de Loja', allStories: 'Ver todas', base: '/rutas', credits: 'Créditos de las fotos' },
+    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', guides: 'Travel guides', moreGuides: 'See guides', guideBase: '/en/guides', events: 'Upcoming events', agenda: 'See agenda', stories: 'Stories of Loja', allStories: 'See all', base: '/en/routes', credits: 'Photo credits' }
   };
   const css = `
     :host{display:block!important;min-width:0;max-width:100%;color:#123b66;font-family:inherit;text-align:left}
@@ -92,7 +97,9 @@
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
       <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
       <div class="band"><div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
-      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>${eventRow(w, lang)}${storyRow(w, lang, img)}
+      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>
+      <div class="head stories"><h2>${w.guides}</h2><a href="${w.guideBase}">${w.moreGuides}</a></div>
+      <ul class="routes" role="list">${guides.map(g => `<li><a class="route" href="${w.guideBase}/${lang === 'en' ? g[6] : g[0]}"><i>${img(g[1], 300, 158)}</i><span><b>${g[at]}</b><small>${g[at + 1]}</small></span></a></li>`).join('')}</ul>${eventRow(w, lang)}${storyRow(w, lang, img)}
       <a class="credits" href="/creditos-fotos.html">${w.credits}</a></div>`;
   }
   render();

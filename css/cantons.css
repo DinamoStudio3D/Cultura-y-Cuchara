@@ -144,3 +144,14 @@ body .canton-footer.canton-footer.canton-footer-full { border-top: 3px solid #d9
     body.canton-detail-page #cantones :is(#cantonMapSection, #cantonRoutesSection, .canton-about) { padding: 26px !important; }
   }
 }
+
+/* Guías y rutas relacionadas con el cantón. */
+@layer vl-layout {
+  body.canton-detail-page #cantones .canton-guide-links:not([hidden]) { margin: 28px 0 0 !important; }
+  body.canton-detail-page #cantones .canton-guide-links ul { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+  body.canton-detail-page #cantones .canton-guide-links a { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; min-height: 52px !important; padding: 8px 16px !important; border: 1px solid #e6dccb !important; border-radius: 16px !important; background: #fff !important; color: #075bb2 !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; }
+  body.canton-detail-page #cantones .canton-guide-links a:hover { border-color: #075bb2 !important; }
+  body.canton-detail-page #cantones .canton-guide-links a:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 2px !important; }
+}
+/* Enlaces legales del pie más fáciles de tocar. */
+body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { display: inline-flex; align-items: center; min-height: 40px; }
