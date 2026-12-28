@@ -389,3 +389,14 @@ html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > 
   html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button { color: #075bb2 !important; }
   html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button:first-child { color: #fff !important; }
 }
+
+/* Mi cuenta: flecha centrada. Planificador en computadora: el objetivo ocupa toda la fila. */
+@layer vl-layout {
+  html body#body-content #accountModal#accountModal #experienceNextButton { display: grid !important; place-items: center !important; flex: none !important; padding: 0 !important; }
+  html body#body-content #smartRouteForm#smartRouteForm > label:nth-of-type(7) { grid-column: 1 / -1 !important; }
+  html body#body-content #accountModal#accountModal #expiringBenefitsPanel#expiringBenefitsPanel strong { font-size: 12px; }
+}
+@layer vl-colors {
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal #itineraryListContainer > section.bg-brandDark { background: #123b66 !important; border-color: #123b66 !important; }
+}
+@layer vl-layout { html body#body-content #accountModal#accountModal #expiringBenefitsList#expiringBenefitsList strong { font-size: 12px !important; } }
