@@ -513,7 +513,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-sections.css?v=10">
 <link rel="stylesheet" href="css/gallery.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=4">
-<link rel="stylesheet" href="css/places.css?v=4">
+<link rel="stylesheet" href="css/places.css?v=5">
 <link rel="stylesheet" href="css/local-experiences.css?v=4">
 <link rel="stylesheet" href="css/journey.css?v=2">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=21"></script>
@@ -880,7 +880,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     <button id="lowDataToggleAccount" type="button" onclick="toggleLowDataMode()" class="w-full mt-4 border border-emerald-200 bg-emerald-50 text-emerald-800 rounded-2xl p-3 flex items-center justify-between gap-3 text-left"><span class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-emerald-100 grid place-items-center"><i class="fa-solid fa-leaf"></i></span><span><b class="block text-xs">Modo de bajo consumo</b><small id="lowDataAccountStatus" class="text-[10px] text-emerald-700">Automático según tu conexión</small></span></span><i class="fa-solid fa-toggle-off text-xl low-data-toggle-icon"></i></button>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
                         <button type="button" onclick="openExperiencePassport()" class="bg-orange-50 border border-orange-100 rounded-2xl p-3 text-center"><i class="fa-solid fa-stamp text-brandGold"></i><strong id="experienceStampCount" class="block text-2xl mt-1">0</strong><span class="text-[10px] text-gray-500" data-i18n="expStamps">Sellos</span></button>
-                        <button type="button" onclick="openExperienceFavorites()" class="bg-rose-50 border border-rose-100 rounded-2xl p-3 text-center"><i class="fa-solid fa-seedling text-rose-500"></i><strong id="experienceFavoriteCount" class="block text-2xl mt-1">0</strong><span class="text-[10px] text-gray-500" data-i18n="expFavorites">Favoritos</span></button>
+                        <button type="button" onclick="openExperienceFavorites()" class="bg-rose-50 border border-rose-100 rounded-2xl p-3 text-center"><i class="fa-solid fa-heart text-rose-500"></i><strong id="experienceFavoriteCount" class="block text-2xl mt-1">0</strong><span class="text-[10px] text-gray-500" data-i18n="expFavorites">Favoritos</span></button>
                         <button type="button" onclick="openExperiencePlanner()" class="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center"><i class="fa-solid fa-route text-sky-600"></i><strong id="experienceRouteCount" class="block text-2xl mt-1">0</strong><span class="text-[10px] text-gray-500" data-i18n="expRoute">En mi ruta</span></button>
                         <button type="button" onclick="openExperienceAgenda()" class="bg-violet-50 border border-violet-100 rounded-2xl p-3 text-center"><i class="fa-solid fa-calendar-check text-violet-600"></i><strong id="experienceAgendaCount" class="block text-2xl mt-1">0</strong><span class="text-[10px] text-gray-500" data-i18n="expAgenda">Mi agenda</span></button>
                     </div>
@@ -1450,7 +1450,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
                 <button id="previewMapLink" type="button" onclick="showMobileMap()">Ver en el mapa</button>
                     <button id="previewReturnToPlaces" type="button" hidden onclick="window.VisitaLojaMobileBrowse?.returnToPlaces()">‹ Volver a mis resultados</button>
                 <button id="previewFavBtn" type="button" disabled aria-label="Añadir o quitar de mi ruta" onclick="toggleFavoriteCurrent(this)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10" title="Añadir a mi ruta">
-                    <i id="previewFav" class="fa-solid fa-seedling"></i>
+                    <i id="previewFav" class="fa-regular fa-heart"></i>
                 </button>
                 <button id="previewPhotoButton" type="button" hidden onclick="openMenuGallery()" class="vl-preview-photo" aria-label="Ver fotografías del lugar"><img id="previewPlacePhoto" alt="" decoding="async" loading="lazy"><span id="previewPhotoLabel"></span></button>
                 <div>
@@ -2151,7 +2151,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div><p class="text-[10px] uppercase tracking-widest text-brandGold font-black">Ruta recomendada</p><h4 id="smartRouteSummary" class="text-lg font-black"></h4></div>
                         <div class="flex gap-2">
-                            <button type="button" onclick="addSmartRouteToFavorites()" class="bg-brandDark text-brandGold px-3 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-seedling mr-1"></i>Guardar ruta</button>
+                            <button type="button" onclick="addSmartRouteToFavorites()" class="bg-brandDark text-brandGold px-3 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-heart mr-1"></i>Guardar ruta</button>
                             <button type="button" onclick="shareSmartRoute()" class="bg-green-500 text-white px-3 py-2 rounded-xl text-xs font-bold"><i class="fa-brands fa-whatsapp mr-1"></i>Compartir</button>
                         </div>
                     </div>
@@ -5881,7 +5881,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
                 const actionId=encodeURIComponent(String(loc.id)).replace(/'/g,'%27');
                 const isFav = favoriteLocations.includes(loc.id);
-                const favClass = isFav ? "fa-solid fa-seedling text-red-500 scale-110" : "fa-solid fa-seedling text-brandGold";
+                const favClass = isFav ? "fa-solid fa-heart text-red-500 scale-110" : "fa-regular fa-heart text-brandGold";
                 const favBg = isFav ? "bg-red-50 text-red-600 border-red-300" : "bg-black/60 text-brandGold border-brandGold/40";
 
                 let cardDistHtml = "";
@@ -5896,14 +5896,18 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     ? `<span class="bg-green-100 text-green-800 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-green-600"></i> ${currentLang==='en'?'Open':'Abierto'}</span>`
                     : `<span class="bg-gray-100 text-gray-500 font-bold px-2.5 py-0.5 rounded text-[10px]"><i class="fa-solid fa-circle text-[6px] mr-1 text-gray-400"></i> ${currentLang==='en'?'Closed':'Cerrado'}</span>`;
 
+                // Primero una foto real del lugar; las marcas aliadas muestran su logo.
+                const isLogoPhoto=src=>!src||src===loc.customLogoUrl||!!window.VisitaLojaLocalMedia?.isLogo?.(src);
+                const cardPhotos=(Array.isArray(loc.gallery)?loc.gallery:[]).map(item=>item?.img).filter(Boolean);
+                const cardPhoto=loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:(loc.category==='aliado'?cardPhotos[0]:cardPhotos.find(src=>!isLogoPhoto(src))||cardPhotos[0])||'';
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
                             <div class="vl-card-labels">
                                 <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado Visita Loja</span>':''}
                                 ${loc.category==='aliado'?'':openBadge}
                             </div>
-                        <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''}">
-                            <img src="${escapeHTML(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||''))||'assets/photos/photo-unavailable.svg')}"${window.VisitaLojaResponsivePhotos?.attrs(window.VisitaLojaPodcastMedia.safeMediaUrl(String(loc.category==='aliado'&&hasCustomLogo?loc.customLogoUrl:loc.gallery?.[0]?.img||'')),'(max-width:640px) 260px, 340px')||''} onerror="if(this.srcset){this.removeAttribute('srcset');return}this.onerror=null;this.src='assets/photos/photo-unavailable.svg'" alt="${loc.category==='aliado'&&hasCustomLogo?`Logo de ${locTitle}`:''}" class="w-full h-full object-contain" loading="lazy" decoding="async">
+                        <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''} ${isLogoPhoto(cardPhoto)?'':'vl-real-photo'}">
+                            <img src="${escapeHTML(window.VisitaLojaPodcastMedia.safeMediaUrl(String(cardPhoto))||'assets/photos/photo-unavailable.svg')}"${window.VisitaLojaResponsivePhotos?.attrs(window.VisitaLojaPodcastMedia.safeMediaUrl(String(cardPhoto)),'(max-width:767px) 120px, 400px')||''} onerror="if(this.srcset){this.removeAttribute('srcset');return}this.onerror=null;this.src='assets/photos/photo-unavailable.svg'" alt="${loc.category==='aliado'&&hasCustomLogo?`Logo de ${locTitle}`:''}" class="w-full h-full object-contain" loading="lazy" decoding="async">
 
 
                             ${hasFeaturedVideo?`<span class="vl-video-photo-badge"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>${currentLang==='en'?'ON VIDEO':'EN VÍDEO'}</span>`:''}
@@ -6075,13 +6079,13 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const icon = btn.querySelector('i');
             if (index > -1) {
                 favoriteLocations.splice(index, 1);
-                icon.className = "fa-solid fa-seedling text-brandGold";
+                icon.className = "fa-regular fa-heart text-brandGold";
                 btn.className = "absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10";
                 showToast(`Quitado de tu ruta`);
             } else {
                 favoriteLocations.push(loc.id);
                 trackBusinessEvent(loc.id,'favorite');
-                icon.className = "fa-solid fa-seedling text-red-500 scale-110";
+                icon.className = "fa-solid fa-heart text-red-500 scale-110";
                 btn.className = "absolute top-5 right-5 w-10 h-10 rounded-full bg-red-50 backdrop-blur border border-red-300 text-red-600 flex items-center justify-center hover:scale-110 transition shadow-lg text-lg z-10";
                 showToast(`¡Añadido a Mi Ruta! ☕`);
                 completeChabaquitoMission('ruta');
@@ -6093,7 +6097,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const cardIcon = document.getElementById(`cardFav_${loc.id}`);
             if(cardIcon) {
                 const isNowFav = favoriteLocations.includes(loc.id);
-                cardIcon.className = isNowFav ? "fa-solid fa-seedling text-red-500 scale-110" : "fa-solid fa-seedling text-brandGold";
+                cardIcon.className = isNowFav ? "fa-solid fa-heart text-red-500 scale-110" : "fa-regular fa-heart text-brandGold";
                 const parentBtn = cardIcon.closest('button');
                 if(parentBtn) {
                     parentBtn.className = isNowFav 
@@ -6111,13 +6115,13 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
             if (index > -1) {
                 favoriteLocations.splice(index, 1);
-                if(icon) icon.className = "fa-solid fa-seedling text-brandGold";
+                if(icon) icon.className = "fa-regular fa-heart text-brandGold";
                 if(parentBtn) { parentBtn.classList.remove("bg-red-50","text-red-600","border-red-300"); parentBtn.classList.add("bg-white","text-brandGold","border-gray-200"); parentBtn.setAttribute("aria-pressed","false"); parentBtn.setAttribute("title","Añadir a mi ruta"); parentBtn.setAttribute("aria-label","Añadir a mi ruta"); }
                 showToast(`Quitado de tu ruta`);
             } else {
                 favoriteLocations.push(localId);
                 trackBusinessEvent(localId,'favorite');
-                if(icon) icon.className = "fa-solid fa-seedling text-red-500 scale-110";
+                if(icon) icon.className = "fa-solid fa-heart text-red-500 scale-110";
                 if(parentBtn) { parentBtn.classList.remove("bg-white","bg-black/60","text-brandGold","border-brandGold/40","border-gray-200"); parentBtn.classList.add("bg-red-50","text-red-600","border-red-300"); parentBtn.setAttribute("aria-pressed","true"); parentBtn.setAttribute("title","Quitar de mi ruta"); parentBtn.setAttribute("aria-label","Quitar de mi ruta"); }
                 showToast(`¡Añadido a Mi Ruta! ☕`);
                 completeChabaquitoMission('ruta');
@@ -6131,7 +6135,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const previewFavIcon = document.getElementById('previewFav');
                 const previewBtn = document.getElementById('previewFavBtn');
                 const isNowFav = favoriteLocations.includes(localId);
-                if(previewFavIcon) previewFavIcon.className = isNowFav ? "fa-solid fa-seedling text-red-500 scale-110" : "fa-solid fa-seedling text-brandGold";
+                if(previewFavIcon) previewFavIcon.className = isNowFav ? "fa-solid fa-heart text-red-500 scale-110" : "fa-regular fa-heart text-brandGold";
                 if(previewBtn) {
                     previewBtn.className = isNowFav 
                         ? "absolute top-5 right-5 w-10 h-10 rounded-full bg-red-50 backdrop-blur border border-red-300 text-red-600 flex items-center justify-center hover:scale-110 transition shadow-lg text-lg z-10"
@@ -6312,7 +6316,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             
             const cardIcon = document.getElementById(`cardFav_${id}`);
             if(cardIcon) {
-                cardIcon.className = "fa-solid fa-seedling text-brandGold";
+                cardIcon.className = "fa-regular fa-heart text-brandGold";
                 const parentBtn = cardIcon.closest('button');
                 if(parentBtn) parentBtn.className = "absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/60 text-brandGold border-brandGold/40 backdrop-blur border flex items-center justify-center hover:scale-110 transition shadow-lg text-lg";
             }
@@ -6321,7 +6325,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(currentLoc && currentLoc.id === id) {
                 const previewFavIcon = document.getElementById('previewFav');
                 const previewBtn = document.getElementById('previewFavBtn');
-                if(previewFavIcon) previewFavIcon.className = "fa-solid fa-seedling text-brandGold";
+                if(previewFavIcon) previewFavIcon.className = "fa-regular fa-heart text-brandGold";
                 if(previewBtn) previewBtn.className = "absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10";
             }
             
@@ -8238,10 +8242,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const previewBtn = document.getElementById('previewFavBtn');
             const isFav = favoriteLocations.includes(loc.id);
             if(isFav) {
-                favIcon.className = "fa-solid fa-seedling text-red-500 scale-110";
+                favIcon.className = "fa-solid fa-heart text-red-500 scale-110";
                 previewBtn.className = "absolute top-5 right-5 w-10 h-10 rounded-full bg-red-50 backdrop-blur border border-red-300 text-red-600 flex items-center justify-center hover:scale-110 transition shadow-lg text-lg z-10";
             } else {
-                favIcon.className = "fa-solid fa-seedling text-brandGold";
+                favIcon.className = "fa-regular fa-heart text-brandGold";
                 previewBtn.className = "absolute top-5 right-5 w-10 h-10 rounded-full bg-black/40 backdrop-blur border border-brandGold/40 text-brandGold flex items-center justify-center hover:bg-brandGold hover:text-brandDark transition shadow-lg text-lg z-10";
             }
 
