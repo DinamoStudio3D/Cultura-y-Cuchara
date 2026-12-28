@@ -233,3 +233,37 @@ html body#body-content #upcomingEventsModal#upcomingEventsModal .vl-event-nopost
   html body#body-content #upcomingEventsModal#upcomingEventsModal div:has(> #upcomingEventMapButton) > div { width: 100% !important; justify-content: space-between !important; }
   html body#body-content #upcomingEventsModal#upcomingEventsModal :is(#upcomingEventShareButton:not([hidden]), #upcomingEventMapButton) { flex: 1 1 130px !important; min-height: 48px !important; padding: 0 10px !important; font-size: 15px !important; }
 }
+
+/* Fondo general y Agenda en el diseño claro */
+html body#body-content { background-color: #f5f8fc !important; }
+#agenda#agenda { background: #f5f8fc !important; border-top: 0 !important; }
+#agenda .vl-agenda-legacy-header.vl-agenda-legacy-header { margin: 0 0 28px !important; text-align: left !important; }
+#agenda .vl-agenda-legacy-header h2 { margin: 4px 0 8px !important; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; letter-spacing: -.02em; }
+#agenda .vl-agenda-legacy-header p { max-width: 640px; margin: 0 !important; font-size: 17px !important; color: #465f77 !important; }
+#agenda .vl-agenda-legacy-header > span, #agenda .vl-agenda-legacy-header > span * { font-size: 15px !important; letter-spacing: 0 !important; text-transform: none !important; color: #075bb2 !important; }
+#agenda#agenda .vl-agenda-card.vl-agenda-card { border: 1px solid #cfe0ef !important; border-radius: 20px !important; box-shadow: none !important; }
+#agenda#agenda .vl-agenda-card h3 { font-size: 22px !important; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+#agenda#agenda .vl-agenda-media > span { padding: 6px 12px !important; border-radius: 999px !important; background: #123b66 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; }
+#agenda#agenda .vl-agenda-media > button { width: 44px !important; height: 44px !important; border: 1px solid #cfe0ef !important; box-shadow: none !important; }
+#agenda#agenda .vl-agenda-card-actions :is(button, a) { min-height: 48px; border-color: #cfe0ef !important; font-size: 15px !important; }
+#agenda#agenda .vl-agenda-card-actions a { display: inline-flex; align-items: center; justify-content: center; background: #075bb2 !important; border-color: #075bb2 !important; }
+#agenda#agenda .vl-agenda-calendar-art { min-height: 200px !important; padding: 36px 20px !important; gap: 14px !important; }
+#agenda#agenda .vl-agenda-calendar-art > i { font-size: 44px !important; }
+/* Pasaporte: pasos en azul suave */
+@layer vl-colors {
+  html body#body-content .vl-site-footer .vl-photographer-credits .vl-geovanny-credit a.vl-geovanny-credit-link.vl-geovanny-credit-link { background: #fff !important; border-color: #fff !important; }
+  html body#body-content .vl-site-footer .vl-photographer-credits .vl-geovanny-credit a.vl-geovanny-credit-link.vl-geovanny-credit-link, html body#body-content .vl-site-footer .vl-photographer-credits .vl-geovanny-credit a.vl-geovanny-credit-link.vl-geovanny-credit-link * { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+}
+html body#body-content #pasaporte#pasaporte .vl-passport-steps > li > span { background: #e8f2fc !important; color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+/* Cartelera de la portada: título legible y controles redondos */
+@layer vl-colors {
+  html body#body-content #inicio#inicio #eventsBillboard .vb-heading :is(.vb-title, .vb-all) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+}
+html body#body-content #inicio#inicio #eventsBillboard .vb-title { font-size: 18px !important; }
+html body#body-content #inicio#inicio #eventsBillboard .vb-all { font-size: 14px !important; }
+html body#body-content #inicio#inicio #eventsBillboard .vb-dot { width: 24px !important; min-width: 24px !important; height: 24px !important; min-height: 24px !important; }
+html body#body-content #inicio#inicio #eventsBillboard :is(.vb-arrow, .vb-pause) { min-height: 44px !important; }
+html body#body-content #inicio#inicio #eventsBillboard :is(.vb-arrow) { width: 44px !important; height: 44px !important; }
+html body#body-content #inicio#inicio #eventsBillboard :is(.vb-counter, .vb-pause) { font-size: 13px !important; }
+html body#body-content #inicio#inicio #eventsBillboard:not(.vb-is-empty) { margin-bottom: 16px !important; }
+@media (max-width: 767px) { html body#body-content #inicio#inicio #eventsBillboard .vb-stage { aspect-ratio: auto !important; width: 100% !important; height: 120px !important; min-height: 0 !important; } }

@@ -5,7 +5,8 @@ function render(events,options={}){
  const host=options.host||root.document?.getElementById('eventsBillboard'),api=root.VisitaLojaEventsSpotlight;
  if(!host||!api)return;
  let previous=states.get(host);if(previous?.timer)root.clearInterval(previous.timer);
- const items=api.upcoming(events,options.now).slice(0,15),en=options.lang==='en',doc=host.ownerDocument;
+ // Solo eventos con afiche: los demás salen con su fecha en «Próximos eventos».
+ const items=api.upcoming(events,options.now).filter(event=>api.safeImage(event.bannerImg)||api.safeImage(event.img)).slice(0,15),en=options.lang==='en',doc=host.ownerDocument;
  host.hidden=false;host.replaceChildren();host.classList.remove('vb-is-empty');
  if(!items.length){
   states.delete(host);host.classList.add('vb-is-empty');host.removeAttribute('aria-roledescription');
