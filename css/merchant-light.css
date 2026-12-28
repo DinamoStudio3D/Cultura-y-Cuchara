@@ -1,11 +1,11 @@
 /* Portal de negocios con los colores de VisitaLoja: fondo claro y tarjetas blancas. */
-body.merchant-light { background:#f5f8fc !important; color:#22384f !important; }
+body.merchant-light { background:#f8f4ec !important; color:#22384f !important; }
 .merchant-light > header { background:#082d51 !important; border:0 !important; backdrop-filter:none !important; }
 .merchant-light > header :is(p, h1, a, button, i) { color:#fff !important; }
 .merchant-light > header :is(a, button) { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:44px; border-color:rgba(255,255,255,.35) !important; background:none !important; }
 .merchant-light main { color:#22384f; }
 .merchant-light main :is(h1, h2, h3, h4, strong, b, label, summary, legend) { color:#123b66 !important; }
-.merchant-light main :is(.card, section.bg-slate-900, .bg-slate-900) { background:#fff !important; border:1px solid #cfe0ef !important; border-radius:20px !important; box-shadow:none !important; }
+.merchant-light main :is(.card, section.bg-slate-900, .bg-slate-900) { background:#fff !important; border:1px solid #e6dccb !important; border-radius:20px !important; box-shadow:none !important; }
 /* Textos claros que venían del diseño oscuro */
 .merchant-light main .text-white { color:#22384f !important; }
 .merchant-light main :is([class*="text-gray-"], [class*="text-slate-"]) { color:#465f77 !important; }
@@ -15,12 +15,12 @@ body.merchant-light { background:#f5f8fc !important; color:#22384f !important; }
 .merchant-light main [class*="text-red-"] { color:#a11d1d !important; }
 .merchant-light main [class*="text-pink-"] { color:#a01c5c !important; }
 /* Recuadros suaves */
-.merchant-light main :is([class*="bg-black/"], [class*="bg-white/"], [class*="bg-cyan-500/"]) { background:#eef5fc !important; }
+.merchant-light main :is([class*="bg-black/"], [class*="bg-white/"], [class*="bg-cyan-500/"]) { background:#f8f4ec !important; }
 .merchant-light main :is([class*="bg-emerald-500/"]) { background:#e9f7ef !important; }
 .merchant-light main :is([class*="bg-amber-500/"], [class*="bg-amber-400/"]) { background:#fff6e5 !important; }
 .merchant-light main [class*="bg-red-500/"] { background:#fdf0f0 !important; }
 .merchant-light main [class*="bg-pink-500/"] { background:#fdf0f6 !important; }
-.merchant-light main :is([class*="border-white/"], [class*="border-cyan-"], [class*="border-sky-"], [class*="border-slate-"], [class*="border-violet-"]) { border-color:#cfe0ef !important; }
+.merchant-light main :is([class*="border-white/"], [class*="border-cyan-"], [class*="border-sky-"], [class*="border-slate-"], [class*="border-violet-"]) { border-color:#e6dccb !important; }
 .merchant-light main [class*="border-emerald-"] { border-color:#a9d9bd !important; }
 .merchant-light main [class*="border-amber-"] { border-color:#f0cf95 !important; }
 .merchant-light main [class*="border-red-"] { border-color:#e3b4b4 !important; }
@@ -36,18 +36,18 @@ body.merchant-light { background:#f5f8fc !important; color:#22384f !important; }
 .merchant-light main ::placeholder { color:#5b6f84 !important; }
 .merchant-light main :is(input, select, textarea):focus-visible { outline:3px solid #ffad42 !important; outline-offset:1px; }
 /* Tarjeta de sellos */
-.merchant-light .stamp-slot { border-color:#a9c4dc; background:#f5f8fc; }
+.merchant-light .stamp-slot { border-color:#a9c4dc; background:#f8f4ec; }
 .merchant-light .stamp-slot.done { border-color:#13753b; background:#e9f7ef; color:#13753b; }
-html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:light !important; }
+html:has(> body.merchant-light) { background:#f8f4ec !important; color-scheme:light !important; }
 /* Mi negocio: accesos rápidos */
-.merchant-light .merchant-quick { background:#fff !important; border:1px solid #cfe0ef !important; border-radius:20px; color:#465f77 !important; }
+.merchant-light .merchant-quick { background:#fff !important; border:1px solid #e6dccb !important; border-radius:20px; color:#465f77 !important; }
 .merchant-light .merchant-quick :is(.merchant-quick-label, i) { color:#075bb2 !important; letter-spacing:0; }
 .merchant-light .merchant-quick .merchant-quick-label { font-size:12px; }
 .merchant-light .merchant-quick :is(p, small, span):not(.merchant-quick-label) { color:#465f77 !important; }
-.merchant-light .merchant-quick-action { background:#eef5fc !important; border:1px solid #cfe0ef !important; box-shadow:none !important; }
+.merchant-light .merchant-quick-action { background:#f8f4ec !important; border:1px solid #e6dccb !important; box-shadow:none !important; }
 .merchant-light .merchant-quick-action:hover { border-color:#075bb2 !important; }
 /* Mi negocio: menú y secciones */
-.merchant-light .merchant-workspace-nav { background:#fff; border-color:#cfe0ef; border-radius:20px; }
+.merchant-light .merchant-workspace-nav { background:#fff; border-color:#e6dccb; border-radius:20px; }
 .merchant-light .merchant-workspace-nav > p { color:#465f77; font-size:12px; letter-spacing:0; }
 .merchant-light .merchant-workspace-nav button { color:#465f77; }
 .merchant-light .merchant-workspace-nav button > i { color:#075bb2; }
@@ -55,11 +55,11 @@ html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:li
 .merchant-light .merchant-workspace-nav button[aria-pressed=true] { border-color:#075bb2; box-shadow:none; }
 .merchant-light .merchant-workspace-nav button[aria-pressed=true] :is(b, small, i) { color:#fff !important; }
 .merchant-light .merchant-workspace-nav button[aria-pressed=true] > i { color:#fff !important; }
-.merchant-light .merchant-workspace-profile { border-color:#cfe0ef; color:#075bb2; }
+.merchant-light .merchant-workspace-profile { border-color:#e6dccb; color:#075bb2; }
 .merchant-light .merchant-pane-heading > p:first-child { color:#075bb2; font-size:12px; letter-spacing:0; margin-bottom:4px; }
 .merchant-light .merchant-pane-heading > p:last-child { color:#465f77; }
 .merchant-light .merchant-pane-heading h2:focus { outline:none; }
-.merchant-light .merchant-workspace-empty { background:#fff; border-color:#cfe0ef; color:#465f77; }
+.merchant-light .merchant-workspace-empty { background:#fff; border-color:#e6dccb; color:#465f77; }
 .merchant-light .merchant-draft-tools { background:#fff; border-color:#a9c4dc; }
 .merchant-light .merchant-draft-tools > p, .merchant-light .merchant-points-example .merchant-example-note { color:#465f77; }
 .merchant-light .merchant-workspace :is(button, a, input, select, textarea, summary):focus-visible { outline-color:#ffad42; }
@@ -72,11 +72,11 @@ html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:li
   .merchant-light > header .flex-wrap { flex-wrap:nowrap; }
 }
 /* Herramientas de campañas, promociones, avisos y puntos */
-.merchant-light :is(#loyaltyCampaignStudio, #loyaltyPromotionStudio, #loyaltyNotificationConsole, .loyalty-points) { background:#fff !important; border-color:#cfe0ef !important; border-radius:20px; color:#465f77 !important; }
+.merchant-light :is(#loyaltyCampaignStudio, #loyaltyPromotionStudio, #loyaltyNotificationConsole, .loyalty-points) { background:#fff !important; border-color:#e6dccb !important; border-radius:20px; color:#465f77 !important; }
 .merchant-light :is(#loyaltyCampaignStudio, #loyaltyPromotionStudio, #loyaltyNotificationConsole, .loyalty-points) :is(p, li, small) { color:#465f77 !important; }
 .merchant-light :is(.loyalty-studio-heading > span, .loyalty-studio-phases legend, .promotion-draft small, #promoStatus, #noticeStatus, .loyalty-points .lp-kicker, .loyalty-points .lp-balance, .loyalty-points .lp-status) { color:#075bb2 !important; letter-spacing:0; }
-.merchant-light :is(.loyalty-notification-example, .loyalty-points .lp-note, .loyalty-points .lp-card, .loyalty-points .lp-benefit) { background:#eef5fc !important; border-color:#cfe0ef !important; color:#22384f !important; }
-.merchant-light :is(.loyalty-studio-actions button, .notification-link, #noticeSave, .loyalty-points button) { background:#eef5fc !important; border-color:#9bb6cf !important; color:#123b66 !important; }
+.merchant-light :is(.loyalty-notification-example, .loyalty-points .lp-note, .loyalty-points .lp-card, .loyalty-points .lp-benefit) { background:#f6ecd9 !important; border-color:#e6dccb !important; color:#22384f !important; }
+.merchant-light :is(.loyalty-studio-actions button, .notification-link, #noticeSave, .loyalty-points button) { background:#e8f2fc !important; border-color:#9bb6cf !important; color:#123b66 !important; }
 .merchant-light :is(.loyalty-studio-actions button:first-child, .loyalty-points button.lp-primary) { background:#075bb2 !important; border-color:#075bb2 !important; color:#fff !important; }
 /* La tabla de clientes se desliza dentro de su tarjeta, no toda la página. */
 .merchant-light #analyticsPanel, .merchant-light #analyticsPanel > *, .merchant-light .merchant-workspace-content > * { min-width:0; max-width:100%; }
@@ -87,7 +87,7 @@ html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:li
   .merchant-light .merchant-workspace-nav button { flex-direction:column; justify-content:center; gap:4px; min-height:60px; padding:8px 4px; text-align:center; }
   .merchant-light .merchant-workspace-nav button b { font-size:13px; }
   .merchant-light .merchant-workspace-nav button small { display:none; }
-  .merchant-light .merchant-workspace-profile { grid-column:1 / -1; border-left:0; border-top:1px solid #cfe0ef; padding:10px 0 2px; text-align:center; }
+  .merchant-light .merchant-workspace-profile { grid-column:1 / -1; border-left:0; border-top:1px solid #e6dccb; padding:10px 0 2px; text-align:center; }
 }
 @media (max-width:640px) {
   .merchant-light .merchant-quick-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
@@ -95,11 +95,11 @@ html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:li
   .merchant-light .merchant-quick-action > span { display:none; }
 }
 /* Mi publicidad */
-.merchant-light #myAdPanel { background:#fff !important; border:1px solid #cfe0ef !important; border-radius:20px; color:#465f77 !important; }
+.merchant-light #myAdPanel { background:#fff !important; border:1px solid #e6dccb !important; border-radius:20px; color:#465f77 !important; }
 .merchant-light #myAdPanel :is(p, li, span, small, td, dd, form, label) { color:#465f77 !important; }
 .merchant-light #myAdPanel :is(summary, h2, h3, h4, strong, b, th, dt) { color:#123b66 !important; }
-.merchant-light #myAdPanel :is(section, article, form, details, li, div) { background-color:#fff !important; border-color:#cfe0ef !important; }
-.merchant-light #myAdPanel :is(button, a) { background:#eef5fc !important; border-color:#9bb6cf !important; color:#123b66 !important; }
+.merchant-light #myAdPanel :is(section, article, form, details, li, div) { background-color:#fff !important; border-color:#e6dccb !important; }
+.merchant-light #myAdPanel :is(button, a) { background:#e8f2fc !important; border-color:#9bb6cf !important; color:#123b66 !important; }
 .merchant-light #myAdPanel button[type=submit] { background:#075bb2 !important; border-color:#075bb2 !important; color:#fff !important; }
 .merchant-light #businessControl:not(.hidden) { display:block; }
 /* Estado del premio: franja suave con texto oscuro */
@@ -111,10 +111,22 @@ html:has(> body.merchant-light) { background:#f5f8fc !important; color-scheme:li
   .merchant-light .loyalty-points :is(p, .lp-benefit p, .lp-note, .lp-card) { color:#465f77 !important; }
   .merchant-light .loyalty-points :is(input, select, textarea, select option) { color:#22384f !important; background:#fff !important; border-color:#8093a8 !important; }
   .merchant-light .loyalty-points :is(input, textarea)::placeholder { color:#5b6f84 !important; }
-  .merchant-light .loyalty-points button { --vl-text:#123b66; color:#123b66 !important; background:#eef5fc !important; }
+  .merchant-light .loyalty-points button { --vl-text:#123b66; color:#123b66 !important; background:#e8f2fc !important; }
   .merchant-light .loyalty-points button.lp-primary { --vl-text:#fff; color:#fff !important; background:#075bb2 !important; }
 }
 .merchant-light #myAdPanel :is(select, input) { background:#fff !important; border-color:#8093a8 !important; color:#22384f !important; color-scheme:light; font-size:16px; }
-.merchant-light #myAdPanel .maStat { background:#eef5fc !important; }
+.merchant-light #myAdPanel .maStat { background:#f8f4ec !important; }
 .merchant-light #myAdPanel :is(input[type=radio], input[type=checkbox]) { width:20px; min-height:20px; }
 @media (max-width:640px) { .merchant-light .loyalty-points button { padding-inline:8px; font-size:13px; hyphens:auto; } }
+/* Paneles en blanco y arena: el azul queda para lo que se toca o está activo. */
+body.merchant-light.merchant-light main :is(a, button):is([class*="bg-black/"], [class*="bg-white/"], [class*="bg-cyan-500/"], [class*="bg-indigo-500/"], [class*="bg-blue-500/"], [class*="bg-violet-500/"], .merchant-quick-action) { background:#e8f2fc !important; }
+.merchant-light main :is(p, div.text-xs, div.text-sm):is([class*="text-cyan-"], [class*="text-sky-"], [class*="text-violet-"]) { color:#465f77 !important; }
+.merchant-light main :is([class~="text-2xl"], [class~="text-3xl"], [class~="text-4xl"]):not(a, button, i, a *, button *) { color:#123b66 !important; }
+.merchant-light :is([class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], .eyebrow) { font-size:12px !important; }
+.merchant-light main div[class~="h-2"] > [class*="bg-emerald-400"] { background:#d9962e !important; }
+.merchant-light main div[class~="h-2"]:has(> [class*="bg-emerald-400"]) { background:#e6dccb !important; }
+.merchant-light main .loyalty-notification-example span { font-size:12px; }
+.merchant-light main :is(input[type=checkbox], input[type=radio]) { accent-color:#075bb2 !important; }
+.merchant-light main #csv { background:#fff !important; }
+.merchant-light :is(.loyalty-studio-heading, .loyalty-studio-phases, #loyaltyCampaignStudio, #loyaltyPromotionStudio, #loyaltyNotificationConsole, .loyalty-points) span { font-size:max(12px, .8rem); }
+body.merchant-light.merchant-light main :is(a, button):is([class*="bg-teal-500/"], [class*="bg-sky-500/"], [class*="bg-fuchsia-500/"]) { background:#e8f2fc !important; }
