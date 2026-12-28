@@ -5,7 +5,7 @@
 const SPONSORS=[
  {id:'banco-de-loja',name:'Banco de Loja',image:'banco-de-loja.png'},
  {id:'ile',name:'ILE',image:'ile.png'},
- {id:'netplus',name:'NettPlus',image:'netplus.png'}
+ {id:'netplus',name:'NettPlus',image:'/assets/brand/netplus.webp'}
 ];
 // Ids de marcas con alianza confirmada. Solo ellas muestran «con el apoyo de…» en las secciones.
 const CONFIRMED=[];
@@ -53,7 +53,7 @@ function renderSponsoredExperiences(){
  const map=document.getElementById('mapa');
  if(CONFIRMED.includes('netplus')&&map&&!map.querySelector('[data-sponsor-experience="netplus"]')){
    const intro=map.querySelector('.text-center') || map.querySelector('.max-w-7xl') || map.firstElementChild;
-   if(intro){const wrap=document.createElement('div');wrap.className='text-center';wrap.dataset.sponsorExperience='netplus';wrap.appendChild(sponsorSignature('NettPlus','netplus.png','Explora Loja conectado · con el apoyo de',false));intro.insertBefore(wrap,intro.firstChild);}
+   if(intro){const wrap=document.createElement('div');wrap.className='text-center';wrap.dataset.sponsorExperience='netplus';wrap.appendChild(sponsorSignature('NettPlus','/assets/brand/netplus.webp','Explora Loja conectado · con el apoyo de',false));intro.insertBefore(wrap,intro.firstChild);}
  }
 }
 

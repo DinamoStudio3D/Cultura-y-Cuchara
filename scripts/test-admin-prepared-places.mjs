@@ -27,7 +27,7 @@ test('free photos show by themselves with their author and never replace saved o
  for(const place of free){const id=M.recordId(place),bare={id,title:place.title,desc:'Texto propio',descEn:'Own text',gallery:[]},copy=structuredClone(bare),out=media.withPhotos(bare);
   assert.deepEqual(bare,copy);assert.deepEqual(out.gallery.map(x=>x.img.split('/').pop()),place.photos);assert(out.desc.startsWith('Texto propio\n\n'));
   for(const by of place.photoBy)assert(out.desc.includes(by)&&out.descEn.includes(by));
-  for(const photo of place.photos)assert(credits.includes('/assets/photos/'+photo),photo);
+  for(const photo of place.photos)assert(credits.includes('/assets/photos/responsive/'+photo.replace('.webp','-640.webp')),photo);
   const own={...bare,gallery:[{img:'https://res.cloudinary.com/x.jpg'}]};assert.equal(media.withPhotos(own),own);
   const published={id,...M.record(place)};assert.equal(media.withPhotos(published),published);
  }
