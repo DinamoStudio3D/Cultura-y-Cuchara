@@ -96,7 +96,7 @@ html body#body-content #accountModal#accountModal #accountReady #experienceProgr
 html body#body-content #accountModal#accountModal #accountReady #experienceNextButton { background: #075bb2 !important; flex: none !important; }
 html body#body-content #accountModal#accountModal #accountReady #experienceNextMeta { font-size: 13px !important; }
 html body#body-content #accountModal#accountModal #accountReady h4 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
-html body#body-content #accountModal#accountModal #accountReady :is(#lowDataToggleAccount, .bg-gray-50) { background: #f5f8fc !important; border-color: #e6dccb !important; }
+html body#body-content #accountModal#accountModal #accountReady :is(#lowDataToggleAccount, .bg-gray-50) { background: #f8f4ec !important; border-color: #e6dccb !important; }
 html body#body-content #accountModal#accountModal #accountReady button.bg-brandDark { background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; min-height: 48px !important; font-size: 14px !important; }
 html body#body-content #accountModal#accountModal #accountReady button[onclick^="editVisitorProfile"] { background: #e8f2fc !important; color: #123b66 !important; min-height: 48px !important; font-size: 14px !important; }
 html body#body-content #accountModal#accountModal #accountReady button[onclick^="signOutVisitor"] { min-height: 44px !important; font-size: 14px !important; }
@@ -368,4 +368,40 @@ html.vl-alive-preview body#body-content #accountModal#accountModal#accountModal 
     html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 + p { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; overflow: hidden !important; margin-top: 4px !important; }
     html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 ~ span { margin-top: 8px !important; font-size: 13px !important; }
   }
+}
+
+/* Planificador: dos campos por fila también en el celular. */
+@media (max-width:639px) {
+  html body#body-content #smartRouteForm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px 10px !important; }
+  html body#body-content #smartRouteForm > :is(button, label:has([type=checkbox])) { grid-column: 1 / -1 !important; }
+  html body#body-content #smartRouteForm > label:nth-of-type(7) { grid-column: 1 / -1 !important; }
+  html body#body-content #smartRouteForm > label { min-width: 0 !important; }
+  html body#body-content #smartRouteForm :is(select, input:not([type=checkbox])) { width: 100% !important; min-width: 0 !important; padding-inline: 8px 4px !important; font-weight: 500 !important; }
+}
+html body#body-content #smartRouteForm [type=checkbox] { width: 22px !important; height: 22px !important; flex: none !important; }
+
+/* Mi ruta vacía: un paso claro en lugar de botones que aún no sirven. */
+html body#body-content #itineraryModal#itineraryModal.is-empty #itineraryListContainer + div { display: none !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions { display: grid !important; gap: 10px !important; margin-top: 20px !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > button { min-height: 48px !important; padding: 10px 16px !important; border: 1px solid #075bb2 !important; border-radius: 12px !important; background: #fff !important; color: #075bb2 !important; font-size: 15px !important; font-weight: 700 !important; }
+html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > button:first-child { background: #075bb2 !important; color: #fff !important; }
+@layer vl-colors {
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button { color: #075bb2 !important; }
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal .vl-route-empty-actions > button:first-child { color: #fff !important; }
+}
+
+/* Mi cuenta: flecha centrada. Planificador en computadora: el objetivo ocupa toda la fila. */
+@layer vl-layout {
+  html body#body-content #accountModal#accountModal #experienceNextButton { display: grid !important; place-items: center !important; flex: none !important; padding: 0 !important; }
+  html body#body-content #smartRouteForm#smartRouteForm > label:nth-of-type(7) { grid-column: 1 / -1 !important; }
+  html body#body-content #accountModal#accountModal #expiringBenefitsPanel#expiringBenefitsPanel strong { font-size: 12px; }
+}
+@layer vl-colors {
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal #itineraryListContainer > section.bg-brandDark { background: #123b66 !important; border-color: #123b66 !important; }
+}
+@layer vl-layout { html body#body-content #accountModal#accountModal #expiringBenefitsList#expiringBenefitsList strong { font-size: 12px !important; } }
+@layer vl-colors {
+  html body#body-content #itineraryModal#itineraryModal#itineraryModal#itineraryModal #itineraryListContainer span.bg-brandDark { background: #123b66 !important; }
+  /* Agenda sin actividades: botones suaves, porque arriba ya están los principales. */
+  html.vl-mobile-browse body#body-content #agenda#agenda#agenda#agenda .vl-mobile-agenda-empty button { background: #e8f2fc !important; color: #075bb2 !important; }
 }

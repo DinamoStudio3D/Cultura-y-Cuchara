@@ -155,3 +155,10 @@ body .canton-footer.canton-footer.canton-footer-full { border-top: 3px solid #d9
 }
 /* Enlaces legales del pie más fáciles de tocar. */
 body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { display: inline-flex; align-items: center; min-height: 40px; }
+/* Tablet y computadora: tarjetas de lugares más cortas. */
+@layer vl-layout {
+  @media (min-width:768px) {
+    body.canton-detail-page #cantones .canton-place .canton-place-copy > p:not(.canton-place-address) { -webkit-line-clamp: 2 !important; margin-bottom: 8px !important; }
+    body.canton-detail-page #cantones .canton-place .canton-place-address { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+  }
+}

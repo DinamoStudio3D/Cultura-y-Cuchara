@@ -93,7 +93,8 @@
         if (photo.getAttribute('srcset')) { image.sizes = '64px'; image.srcset = photo.getAttribute('srcset'); }
         image.addEventListener('error', () => { if (image.srcset) image.removeAttribute('srcset'); else image.style.visibility = 'hidden'; });
         image.src = photo.getAttribute('src');
-        if (!card.classList.contains('turismo')) image.className = 'is-logo';
+        // Solo los logos se muestran completos; las fotos llenan el recuadro.
+        if (!photo.closest('.vl17-media').classList.contains('vl-real-photo')) image.className = 'is-logo';
         button.append(image);
       }
       strong.textContent = name;

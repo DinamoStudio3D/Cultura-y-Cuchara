@@ -212,3 +212,14 @@
     body.place-detail-page #content#content #story { max-width: 68ch !important; }
   }
 }
+
+/* «Leer más» en los textos largos del celular. */
+@layer vl-layout {
+  body.place-detail-page #content#content #story.is-short { max-height: 230px !important; overflow: hidden !important; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+  body.place-detail-page #content#content .place-story-more { display: inline-flex !important; align-items: center !important; min-height: 44px !important; margin: 8px 0 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: 12px !important; background: #e8f2fc !important; color: #075bb2 !important; font-size: 15px !important; font-weight: 700 !important; }
+  body.place-detail-page #content#content .place-story-more[hidden] { display: none !important; }
+  body.place-detail-page #content#content .place-story-more:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 2px !important; }
+}
+@layer vl-colors {
+  body.place-detail-page #content#content .place-story-more.place-story-more { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+}

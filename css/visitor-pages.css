@@ -52,3 +52,19 @@ html body.visitor-page.visitor-page.visitor-page.visitor-page .loyalty-pass .loy
 html body.visitor-page.visitor-page.visitor-page.visitor-page code { background: #f6ecd9 !important; }
 }
 @layer vl-layout { html body.visitor-page.visitor-page.visitor-page.visitor-page button small { font-size: 12px !important; } }
+
+/* Opiniones: estrellas proporcionales y cada opinión en su propia tarjeta. */
+.vl-stars { position: relative; display: inline-block; line-height: 1.2; letter-spacing: 1px; white-space: nowrap; }
+.vl-stars::before, .vl-stars::after { content: '★★★★★'; }
+.vl-stars::after { position: absolute; inset: 0 auto 0 0; width: var(--stars); overflow: hidden; }
+@layer vl-colors {
+  html body.visitor-page.visitor-page.visitor-page.visitor-page .vl-stars::before { color: #ddd0b8 !important; -webkit-text-fill-color: #ddd0b8 !important; }
+  html body.visitor-page.visitor-page.visitor-page.visitor-page .vl-stars::after { color: #b45309 !important; -webkit-text-fill-color: #b45309 !important; }
+  html body.visitor-page.visitor-page.visitor-page.visitor-page.reviews-page #reviews > article { background: #fff !important; border: 1px solid #e6dccb !important; }
+  html body.visitor-page.visitor-page.visitor-page.visitor-page.loyalty-page #walletRewards { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+}
+@layer vl-layout {
+  html body.visitor-page.visitor-page.visitor-page.visitor-page.reviews-page #reviews > article { padding: 16px !important; }
+  /* Tablet: premios y tarjetas de dos en dos, a todo el ancho. */
+  @media (min-width: 700px) { html body.visitor-page.visitor-page.visitor-page.visitor-page.loyalty-page .loyalty-wallet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important; } }
+}

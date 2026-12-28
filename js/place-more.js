@@ -42,4 +42,38 @@
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   main.append(host);
+
+  // Textos largos: en el celular se ven las primeras líneas y «Leer más» muestra el resto.
+  const story = document.getElementById('story');
+  if (story) {
+    const small = matchMedia('(max-width:767px)');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'place-story-more';
+    more.setAttribute('aria-controls', 'story');
+    let open = false, shown = '';
+    const label = () => {
+      const en = document.documentElement.lang === 'en';
+      more.textContent = open ? (en ? 'Show less' : 'Mostrar menos') : (en ? 'Read more' : 'Leer más');
+      more.setAttribute('aria-expanded', String(open));
+    };
+    const fit = () => {
+      if (story.textContent !== shown) { shown = story.textContent; open = false; }
+      story.classList.remove('is-short');
+      const long = small.matches && story.scrollHeight > 340;
+      story.classList.toggle('is-short', long && !open);
+      more.hidden = !long;
+      label();
+    };
+    more.addEventListener('click', () => {
+      open = !open;
+      fit();
+      if (!open) document.getElementById('placeStory')?.scrollIntoView({ block: 'start' });
+    });
+    story.after(more);
+    fit();
+    new MutationObserver(fit).observe(story, { childList: true, characterData: true, subtree: true });
+    small.addEventListener('change', fit);
+    window.addEventListener('load', fit, { once: true });
+  }
 })();
