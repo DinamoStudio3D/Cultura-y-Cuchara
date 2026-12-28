@@ -512,7 +512,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=19"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=2">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=3">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -2144,9 +2144,6 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     <label class="text-xs font-bold">Hora de inicio
                         <input id="smartRouteStartTime" type="time" value="10:00" class="mt-1 w-full bg-white border border-gray-300 rounded-xl px-3 py-3 text-sm">
                     </label>
-                    <label class="text-xs font-bold">¿Con quién viajas?
-                        <select id="smartRouteGroup" class="mt-1 w-full bg-white border border-gray-300 rounded-xl px-3 py-3 text-sm"><option value="solo">Solo</option><option value="couple">En pareja</option><option value="family">En familia</option><option value="friends">Con amigos</option></select>
-                    </label>
                     <label class="text-xs font-bold">Objetivo especial
                         <select id="smartRouteGoal" class="mt-1 w-full bg-white border border-gray-300 rounded-xl px-3 py-3 text-sm"><option value="explore">Conocer Loja</option><option value="passport">Avanzar mi pasaporte</option><option value="gastronomy">Sabores lojanos</option><option value="photos">Fotografía y recuerdos</option></select>
                     </label>
@@ -2169,7 +2166,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                     <div id="smartRouteStops" class="space-y-3"></div>
                     <p class="text-[10px] text-gray-500 mt-4 leading-relaxed">Los tiempos son estimados y pueden variar según el tránsito, ritmo de caminata y duración de cada visita.</p>
                 </div>
-                <div id="smartRouteEmpty" class="hidden mt-5 bg-amber-50 border border-amber-300 text-amber-800 rounded-xl p-4 text-sm">No encontramos suficientes lugares para esa selección. Prueba con “Un poco de todo”.</div>
+                <div id="smartRouteEmpty" class="hidden mt-5 bg-amber-50 border border-amber-300 text-amber-800 rounded-xl p-4 text-sm">No encontramos suficientes lugares para esa selección. Prueba con más tiempo o con “Un poco de todo”.</div>
             </div>
         </div>
     </div>
@@ -3303,7 +3300,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             "Mostrar solamente lugares abiertos ahora":"Show only places open now","Utiliza los horarios configurados para cada establecimiento.":"Uses the opening hours configured for each business.",
             "Preparar mi recorrido":"Prepare my route","Ruta recomendada":"Recommended route","Guardar ruta":"Save route",
             "Los tiempos son estimados y pueden variar según el tránsito, ritmo de caminata y duración de cada visita.":"Times are estimates and may vary depending on traffic, walking pace and the length of each visit.",
-            "No encontramos suficientes lugares para esa selección. Prueba con “Un poco de todo”.":"We could not find enough places for that selection. Try “A little of everything”.",
+            "No encontramos suficientes lugares para esa selección. Prueba con más tiempo o con “Un poco de todo”.":"We could not find enough places for that selection. Try more time or “A little of everything”.",
             "Carta del restaurante":"Restaurant menu","Compartir":"Share","Ver video":"Watch video","Lugares relacionados":"Related places","Galería del establecimiento":"Business gallery",
             "Esta fotografía no pudo cargarse.":"This photo could not be loaded.","Selecciona una miniatura o desliza la fotografía principal.":"Select a thumbnail or swipe the main photo.",
             "Compartir esta parada":"Share this stop","Abrir en YouTube":"Open on YouTube","También puedes usar las flechas del teclado.":"You can also use the arrow keys.",
@@ -4657,7 +4654,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         let postcardSettings = safeReadJSON('cyc_postcard_settings', {
             watermark: "VISITA LOJA",
             sampleImg: "assets/photos/photo-unavailable.svg",
-            defaultMsg: "¡Qué elegancia de la de Francia, qué sabor el de mi Loja!"
+            defaultMsg: "¡Enamorándome de los sabores de Loja!"
         });
 
         if (db) {
@@ -7057,11 +7054,19 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
             ctx.textAlign='right'; ctx.font='700 24px sans-serif'; ctx.fillText('VisitaLoja.com',W-65,H-40);
             ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(65,H-footer+25);ctx.lineTo(W-65,H-footer+25);ctx.stroke();
+            return H-footer;
         }
 
         function setPostcardImageStatus(message) {
             const status = document.getElementById('postcardImageStatus');
             if (status) status.textContent = message;
+        }
+
+        // La frase guardada de fábrica no coincidía con la que se muestra de ejemplo en la casilla.
+        function defaultPostcardMessage() {
+            const saved = String(postcardSettings.defaultMsg || '').trim(), usual = '¡Enamorándome de los sabores de Loja!';
+            if (saved && saved !== usual && !saved.startsWith('¡Qué elegancia de la de Francia')) return saved;
+            return currentLang === 'en' ? 'Falling in love with the flavors of Loja!' : usual;
         }
 
         function renderPostcardPreview() {
@@ -7093,7 +7098,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             // Datos de usuario
             const userName = document.getElementById('postcardUserName')?.value.trim() || (currentLang === 'en' ? "Loja Explorer" : "Viajero en Loja");
             const userSpot = document.getElementById('postcardUserSpot')?.value.trim() || "Loja, Ecuador";
-            const userMsg = document.getElementById('postcardUserMsg')?.value.trim() || postcardSettings.defaultMsg || "¡Qué elegancia de la de Francia, qué sabor el de mi Loja!";
+            const userMsg = document.getElementById('postcardUserMsg')?.value.trim() || defaultPostcardMessage();
 
             postcardImageReady = false;
             const sampleUrl = postcardSettings.sampleImg || 'assets/photos/photo-unavailable.svg';
@@ -7120,6 +7125,115 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             setPostcardImageStatus(currentLang === 'en' ? 'Postcard ready to download or share.' : 'Postal lista para descargar o compartir.');
         }
 
+        // Marcos con papel: la foto queda limpia y los textos van debajo, siempre legibles.
+        const postcardPaperFrames = {
+            vintage: { color:'#fdf8ec', ink:'#123b66', accent:'#b3261e', soft:'#5b6b7a', margin:70, footer:500, es:'Saludos desde Loja', en:'Greetings from Loja', font:'Georgia, serif' },
+            cafe: { color:'#4a2c1a', ink:'#fff4e3', accent:'#ffcf8f', soft:'#e6cfb6', margin:44, footer:470, es:'Loja es aroma y origen', en:'Loja: aroma and origin', font:'Georgia, serif' },
+            polaroid: { color:'#ffffff', ink:'#1d2b3a', accent:'#075bb2', soft:'#5b6b7a', margin:60, footer:520, es:'Un día en Loja', en:'A day in Loja', font:'"Segoe Print", "Bradley Hand", "Comic Sans MS", cursive' }
+        };
+
+        function drawPaperPostcard(ctx, paper, W, H, top, name, place, message) {
+            const en = currentLang === 'en', left = paper.margin + 10, stamp = currentPostcardTheme === 'vintage' ? 230 : 0, width = W - left * 2;
+            const write = (text, y, size, color, weight, font = 'sans-serif', limit = width) => {
+                let fit = size; const set = () => { ctx.font = `${weight} ${fit}px ${font}`; }; set();
+                while (fit > 18 && ctx.measureText(text).width > limit) { fit--; set(); }
+                ctx.fillStyle = color; ctx.fillText(text, left, y);
+            };
+            if (currentPostcardTheme === 'vintage') {
+                // Borde dentado de estampilla.
+                ctx.fillStyle = '#123b66';
+                const across = Math.round(W / 45), down = Math.round(H / 45);
+                for (let i = 0; i <= across; i++) for (const y of [0, H]) { ctx.beginPath(); ctx.arc(i * W / across, y, 13, 0, Math.PI * 2); ctx.fill(); }
+                for (let i = 0; i <= down; i++) for (const x of [0, W]) { ctx.beginPath(); ctx.arc(x, i * H / down, 13, 0, Math.PI * 2); ctx.fill(); }
+            }
+            ctx.textAlign = 'left';
+            write(en ? paper.en : paper.es, top + 90, 60, paper.ink, '700', paper.font, width - stamp);
+            if (postcardShowTexts) {
+                write(place, top + 155, 34, paper.accent, '800', 'sans-serif', width - stamp);
+                ctx.font = 'italic 500 34px Georgia, serif';
+                const lines = postcardTextLines(ctx, `“${message}”`, width - stamp).slice(0, 3);
+                lines.forEach((line, index) => write(line, top + 218 + index * 44, 34, paper.ink, 'italic 500', 'Georgia, serif', width - stamp));
+                write(name, top + 218 + lines.length * 44 + 18, 32, paper.ink, '700');
+            }
+            if (stamp && postcardShowTexts) {
+                ctx.save();
+                ctx.translate(W - 190, top + 150); ctx.rotate(-12 * Math.PI / 180);
+                ctx.strokeStyle = ctx.fillStyle = paper.accent; ctx.globalAlpha = .85; ctx.textAlign = 'center';
+                ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 104, 0, Math.PI * 2); ctx.stroke();
+                ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 90, 0, Math.PI * 2); ctx.stroke();
+                ctx.font = '800 19px sans-serif'; ctx.fillText(en ? 'FROM LOJA' : 'DESDE LOJA', 0, -30);
+                const today = new Date().toLocaleDateString(en ? 'en-US' : 'es-EC', { month:'short', year:'numeric', timeZone:'America/Guayaquil' }).replace(/\./g, '').toUpperCase();
+                ctx.font = '800 27px sans-serif'; ctx.fillText(today, 0, 9, 170);
+                ctx.font = '800 19px sans-serif'; ctx.fillText('ECUADOR', 0, 44);
+                ctx.restore();
+            }
+            const watermark = /fiavl/i.test(postcardSettings.watermark) || !postcardSettings.watermark ? 'VISITA LOJA' : postcardSettings.watermark;
+            write(watermark, H - 92, 26, paper.accent, '900');
+            write(en ? 'With the support of the Mesa Turística de Loja' : 'Con el respaldo de la Mesa Turística de Loja', H - 56, 22, paper.soft, '600');
+            drawPostcardSticker(ctx, W, top - 90);
+        }
+
+        function drawPostcardSticker(ctx, W, y) {
+            if (currentPostcardSticker !== 'none') {
+                ctx.save();
+                ctx.translate(W - 215, y);
+                ctx.rotate(-8 * Math.PI / 180);
+
+                if (currentPostcardSticker === 'cepa') {
+                    ctx.fillStyle = "#075bb2";
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "900 20px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("APROBADO POR UN", 0, -10);
+                    ctx.font = "900 26px sans-serif";
+                    ctx.fillText("LOJANO DE CEPA 🥘", 0, 24);
+
+                } else if (currentPostcardSticker === 'fiavl') {
+                    ctx.fillStyle = "#121212";
+                    ctx.strokeStyle = "#ffd9a8";
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#ffd9a8";
+                    ctx.font = "900 20px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("PASAPORTE CULTURAL", 0, -10);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "900 26px sans-serif";
+                    ctx.fillText("FIAVL 2026 🎭", 0, 24);
+
+                } else if (currentPostcardSticker === 'cafe') {
+                    ctx.fillStyle = "#45220c";
+                    ctx.strokeStyle = "#ffd9a8";
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#ffd9a8";
+                    ctx.font = "900 18px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("NOTAS A JAZMÍN Y MIEL", 0, -10);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "900 24px sans-serif";
+                    ctx.fillText("100% ARÁBICA ☕", 0, 24);
+
+                } else if (currentPostcardSticker === 'centinela') {
+                    ctx.fillStyle = "#161616";
+                    ctx.strokeStyle = "#f59e0b";
+                    ctx.lineWidth = 6;
+                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#f59e0b";
+                    ctx.font = "900 18px sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("EN LA FRONTERA SUR", 0, -10);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "900 24px sans-serif";
+                    ctx.fillText("CENTINELA DEL SUR 🏰", 0, 24);
+                }
+                ctx.restore();
+            }
+        }
+
         function drawPostcardContent(ctx, img, W, H, userName, userSpot, userMsg) {
             if (img && img.width > 0 && img.height > 0) img = postcardTransformedPhoto(img);
             // 1. Limpiar y Fondo base
@@ -7130,11 +7244,13 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
             // 2. Coordenadas de imagen según el marco
             let imgX = 0, imgY = 0, imgW = W, imgH = H;
-            if (currentPostcardTheme === 'vintage') {
-                imgX = 60;
-                imgY = 60;
-                imgW = W - 120;
-                imgH = H - 120;
+            const paper = postcardPaperFrames[currentPostcardTheme];
+            if (paper) {
+                imgX = imgY = paper.margin;
+                imgW = W - paper.margin * 2;
+                imgH = H - paper.margin - (postcardShowTexts ? paper.footer : 260);
+                ctx.fillStyle = paper.color;
+                ctx.fillRect(0, 0, W, H);
             }
 
             // 3. Dibujar la fotografía con el filtro seleccionado
@@ -7160,7 +7276,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
 
             const brandedFrame = availableBrandedPostcardFrames().find(frame => frame.id === currentPostcardTheme);
-            if (brandedFrame) { drawBrandedPostcard(ctx, brandedFrame, W, H, userName, userSpot, userMsg); ctx.restore(); return; }
+            if (brandedFrame) { const footerTop = drawBrandedPostcard(ctx, brandedFrame, W, H, userName, userSpot, userMsg); drawPostcardSticker(ctx, W, footerTop - 90); ctx.restore(); return; }
+
+            if (paper) { drawPaperPostcard(ctx, paper, W, H, imgY + imgH, userName, userSpot, userMsg); ctx.restore(); return; }
 
             // 4. Capa de degradado cinematográfico para legibilidad
             const customFrame = customPostcardFrames.find(f => f.id === currentPostcardTheme);
@@ -7240,189 +7358,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 ctx.font = "700 20px sans-serif";
                 ctx.fillText("ESCENARIO CULTURAL DEL ECUADOR", W / 2, 250);
 
-            } else if (currentPostcardTheme === 'vintage') {
-                ctx.fillStyle = "#fdfbf7";
-                const toothR = 14;
-                const step = 38;
-
-                for(let x = step; x < W; x += step) {
-                    ctx.beginPath(); ctx.arc(x, 0, toothR, 0, Math.PI); ctx.fill();
-                    ctx.beginPath(); ctx.arc(x, H, toothR, Math.PI, 0); ctx.fill();
-                }
-                for(let y = step; y < H; y += step) {
-                    ctx.beginPath(); ctx.arc(0, y, toothR, -Math.PI/2, Math.PI/2); ctx.fill();
-                    ctx.beginPath(); ctx.arc(W, y, toothR, Math.PI/2, -Math.PI/2); ctx.fill();
-                }
-
-                ctx.lineWidth = 8;
-                ctx.strokeStyle = "#8B4513";
-                ctx.strokeRect(60, 60, W - 120, H - 120);
-
-                ctx.save();
-                ctx.translate(W - 220, 240);
-                ctx.rotate(-14 * Math.PI / 180);
-                ctx.strokeStyle = "rgba(234, 88, 12, 0.85)";
-                ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.arc(0, 0, 95, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(0, 0, 75, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.fillStyle = "rgba(234, 88, 12, 0.9)";
-                ctx.font = "900 16px monospace";
-                ctx.textAlign = "center";
-                ctx.fillText("CORREOS DE LOJA", 0, -35);
-                ctx.font = "800 24px monospace";
-                ctx.fillText("SEP • 2026", 0, 8);
-                ctx.font = "700 14px monospace";
-                ctx.fillText("CENTINELA DEL SUR", 0, 42);
-                ctx.restore();
-
-                ctx.fillStyle = "#EA580C";
-                ctx.font = "900 36px serif";
-                ctx.textAlign = "center";
-                ctx.fillText("~ Saludos desde Loja ~", W / 2, 140);
-                ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-                ctx.font = "italic 22px serif";
-                ctx.fillText("Tierra de Música, Flores y Memoria", W / 2, 180);
-
-            } else if (currentPostcardTheme === 'cafe') {
-                ctx.lineWidth = 12;
-                ctx.strokeStyle = "#A25F2E";
-                ctx.strokeRect(34, 34, W - 68, H - 68);
-
-                ctx.save();
-                ctx.strokeStyle = "rgba(162, 95, 46, 0.28)";
-                ctx.lineWidth = 14;
-                ctx.beginPath();
-                ctx.arc(160, 200, 90, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.arc(155, 195, 76, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.save();
-                ctx.translate(W - 200, 160);
-                ctx.fillStyle = "rgba(18, 18, 18, 0.85)";
-                ctx.strokeStyle = "#EA580C";
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.roundRect(-120, -50, 240, 100, 14);
-                ctx.fill();
-                ctx.stroke();
-                ctx.fillStyle = "#EA580C";
-                ctx.font = "900 18px sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("☕ RUTA DEL CAFÉ", 0, -15);
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "800 24px sans-serif";
-                ctx.fillText("ALTURA 1,850m", 0, 15);
-                ctx.fillStyle = "#A25F2E";
-                ctx.font = "700 13px sans-serif";
-                ctx.fillText("Vilcabamba • Olmedo • Loja", 0, 36);
-                ctx.restore();
-
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "900 36px sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("LOJA ES AROMA Y ORIGEN", W / 2, 260);
-
-            } else if (currentPostcardTheme === 'polaroid') {
-                // Marco estilo Polaroid / Fotografía instantánea
-                ctx.lineWidth = 26;
-                ctx.strokeStyle = "#f3f0ea";
-                ctx.strokeRect(40, 40, W - 80, H - 80);
-
-                // Cinta washi-tape superior inclinada
-                ctx.save();
-                ctx.translate(W / 2, 70);
-                ctx.rotate(-4 * Math.PI / 180);
-                ctx.fillStyle = "rgba(234, 88, 12, 0.85)";
-                ctx.fillRect(-140, -18, 280, 36);
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "900 16px sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("♪ VISITA LOJA MUSICAL ♪", 0, 6);
-                ctx.restore();
-
-                // Faja blanca polaroid inferior
-                ctx.fillStyle = "#f3f0ea";
-                ctx.fillRect(40, H - 280, W - 80, 240);
-
-                ctx.fillStyle = "#121212";
-                ctx.font = "900 28px sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("RECUERDOS DE LA CIUDAD CASTELLANA", W / 2, H - 210);
-
-                ctx.fillStyle = "#EA580C";
-                ctx.font = "italic 700 20px serif";
-                ctx.fillText("Cuna de artistas, poetas y café", W / 2, H - 170);
             }
 
-            // 6. DIBUJAR STICKER CULTURAL
-            if (currentPostcardSticker !== 'none') {
-                ctx.save();
-                ctx.translate(W - 200, H - 560);
-                ctx.rotate(-8 * Math.PI / 180);
-
-                if (currentPostcardSticker === 'cepa') {
-                    ctx.fillStyle = "#EA580C";
-                    ctx.strokeStyle = "#ffffff";
-                    ctx.lineWidth = 6;
-                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = "#ffffff";
-                    ctx.font = "900 20px sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText("APROBADO POR UN", 0, -10);
-                    ctx.font = "900 26px sans-serif";
-                    ctx.fillText("LOJANO DE CEPA 🥘", 0, 24);
-
-                } else if (currentPostcardSticker === 'fiavl') {
-                    ctx.fillStyle = "#121212";
-                    ctx.strokeStyle = "#EA580C";
-                    ctx.lineWidth = 6;
-                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = "#EA580C";
-                    ctx.font = "900 20px sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText("PASAPORTE CULTURAL", 0, -10);
-                    ctx.fillStyle = "#ffffff";
-                    ctx.font = "900 26px sans-serif";
-                    ctx.fillText("FIAVL 2026 🎭", 0, 24);
-
-                } else if (currentPostcardSticker === 'cafe') {
-                    ctx.fillStyle = "#45220c";
-                    ctx.strokeStyle = "#EA580C";
-                    ctx.lineWidth = 6;
-                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = "#EA580C";
-                    ctx.font = "900 18px sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText("NOTAS A JAZMÍN Y MIEL", 0, -10);
-                    ctx.fillStyle = "#ffffff";
-                    ctx.font = "900 24px sans-serif";
-                    ctx.fillText("100% ARÁBICA ☕", 0, 24);
-
-                } else if (currentPostcardSticker === 'centinela') {
-                    ctx.fillStyle = "#161616";
-                    ctx.strokeStyle = "#f59e0b";
-                    ctx.lineWidth = 6;
-                    ctx.beginPath(); ctx.roundRect(-150, -45, 300, 90, 20); ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = "#f59e0b";
-                    ctx.font = "900 18px sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText("EN LA FRONTERA SUR", 0, -10);
-                    ctx.fillStyle = "#ffffff";
-                    ctx.font = "900 24px sans-serif";
-                    ctx.fillText("CENTINELA DEL SUR 🏰", 0, 24);
-                }
-                ctx.restore();
-            }
+            drawPostcardSticker(ctx, W, H - 560);
 
             // 7. TEXTOS DEL VIAJERO
             ctx.textAlign = "center";
@@ -8752,9 +8690,15 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const toast = document.getElementById('toastMessage');
             const toastText = document.getElementById('toastText');
             if(!toast || !toastText) return;
-            toastText.innerText = message;
+            const text = String(message ?? '');
+            const warning = /^(no |espera|error|tu navegador no|este marco|todavía no|could not|wait|this frame|there are not)/i.test(text);
+            toastText.innerText = text;
+            const icon = toast.querySelector('i');
+            // Si el mensaje ya trae su propio emoji no se repite otro icono.
+            if (icon) { icon.className = `fa-solid ${warning ? 'fa-circle-exclamation' : 'fa-circle-check'} mr-2`; icon.hidden = /^\p{Extended_Pictographic}/u.test(text); }
             toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), Math.min(7000, Math.max(3000, text.length * 70)));
         }
 
         function animateCounters() {
@@ -8998,7 +8942,6 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 openNow: document.getElementById('smartRouteOpenNow').checked,
                 date: document.getElementById('smartRouteDate')?.value || '',
                 startTime: document.getElementById('smartRouteStartTime')?.value || '10:00',
-                group: document.getElementById('smartRouteGroup')?.value || 'solo',
                 goal: document.getElementById('smartRouteGoal')?.value || 'explore'
             };
             const useGps = document.getElementById('smartRouteUseGps').checked;
@@ -9007,7 +8950,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 setMascotMessage('Estoy buscando tu ubicación para preparar la mejor ruta...');
                 navigator.geolocation.getCurrentPosition(position => {
                     userCoords = { lat: position.coords.latitude, lng: position.coords.longitude };
-                    buildSmartRoute(preferences, userCoords);
+                    const center = { lat: -3.9931, lng: -79.2042 };
+                    // Quien planifica desde otra provincia recibe una ruta desde el centro de Loja.
+                    const nearest = Math.min(...locations.map(place => calcularDistanciaKm(userCoords.lat, userCoords.lng, Number(place.lat), Number(place.lng))).filter(Number.isFinite));
+                    buildSmartRoute(preferences, nearest > 60 ? center : userCoords);
                 }, () => {
                     showToast('No pudimos obtener tu ubicación. Usaremos el centro de Loja.');
                     buildSmartRoute(preferences, { lat: -3.9931, lng: -79.2042 });
@@ -9020,14 +8966,22 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function buildSmartRoute(preferences, origin) {
             const results = document.getElementById('smartRouteResults');
             const empty = document.getElementById('smartRouteEmpty');
+            // El objetivo afina «Un poco de todo»; una categoría elegida a mano siempre manda.
+            const goalMatches = location => {
+                if (preferences.category !== 'all') return true;
+                if (preferences.goal === 'photos') return location.category === 'turismo';
+                if (preferences.goal === 'gastronomy') return !['turismo', 'hotel'].includes(location.category);
+                if (preferences.goal === 'passport') return location.category !== 'turismo';
+                return location.category !== 'hotel';
+            };
             let candidates = locations.filter(location =>
                 Number.isFinite(Number(location.lat)) && Number.isFinite(Number(location.lng)) &&
                 location.category !== 'aliado' &&
                 (preferences.category === 'all' || location.category === preferences.category) &&
+                goalMatches(location) &&
                 (!preferences.openNow || isLocOpenNow(location)) &&
                 ![location.category,location.tag,location.title,location.type].join(' ').toLowerCase().includes('motel')
             );
-            if(preferences.goal==='passport')candidates.sort((a,b)=>Number(visitedLocations.includes(a.id))-Number(visitedLocations.includes(b.id)));
 
             if (!candidates.length) {
                 currentSmartRoute = [];
@@ -9038,8 +8992,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
             if (empty) empty.classList.add('hidden');
             const intensityLimit = { short: 2, balanced: 4, complete: 6 }[preferences.intensity] || 4;
-            const timeLimit = Math.max(1, Math.floor(preferences.minutes / 45));
-            const maxStops = Math.min(intensityLimit, timeLimit, candidates.length);
+            const maxStops = Math.min(intensityLimit, candidates.length);
+            const visitMinutes = preferences.minutes <= 60 ? 20 : 30;
             const speedKmH = preferences.transport === 'drive' ? 24 : 4.5;
             const selected = [];
             let cursor = { lat: Number(origin.lat), lng: Number(origin.lng) };
@@ -9047,12 +9001,16 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             let totalMinutes = 0;
 
             while (candidates.length && selected.length < maxStops) {
-                candidates.sort((a, b) => calcularDistanciaKm(cursor.lat, cursor.lng, Number(a.lat), Number(a.lng)) - calcularDistanciaKm(cursor.lat, cursor.lng, Number(b.lat), Number(b.lng)));
+                // Cercanía primero; se prefiere lo no visitado (pasaporte) y alternar atractivos con negocios.
+                const last = selected[selected.length - 1];
+                const cost = place => calcularDistanciaKm(cursor.lat, cursor.lng, Number(place.lat), Number(place.lng))
+                    + (preferences.goal === 'passport' && visitedLocations.includes(place.id) ? 1000 : 0)
+                    + (last && preferences.category === 'all' && (place.category === 'turismo') === (last.category === 'turismo') ? 0.6 : 0);
+                candidates.sort((a, b) => cost(a) - cost(b));
                 const next = candidates.shift();
                 const distance = calcularDistanciaKm(cursor.lat, cursor.lng, Number(next.lat), Number(next.lng));
                 const travelMinutes = Math.max(2, Math.round((distance / speedKmH) * 60));
-                const visitMinutes = next.category === 'hotel' ? 20 : 30;
-                if (selected.length > 0 && totalMinutes + travelMinutes + visitMinutes > preferences.minutes) break;
+                if (totalMinutes + travelMinutes + visitMinutes > preferences.minutes || (preferences.transport !== 'drive' && distance > 3)) continue;
                 totalDistance += distance;
                 totalMinutes += travelMinutes + visitMinutes;
                 selected.push({ ...next, routeDistance: distance, travelMinutes, visitMinutes });
@@ -9069,8 +9027,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             renderSmartRoute(totalDistance, totalMinutes, preferences.transport);
             drawSmartRouteOnMap(origin);
             if (results) results.classList.remove('hidden');
-            setMascotMessage(`¡Ruta lista! Preparé ${selected.length} paradas para tu aventura.`);
-            showToast(`🗺️ Ruta creada con ${selected.length} paradas`);
+            setMascotMessage(`¡Ruta lista! Preparé ${selected.length} ${selected.length === 1 ? 'parada' : 'paradas'} para tu aventura.`);
+            showToast(currentLang === 'en' ? `🗺️ Route created: ${selected.length} ${selected.length === 1 ? 'stop' : 'stops'}` : `🗺️ Ruta creada con ${selected.length} ${selected.length === 1 ? 'parada' : 'paradas'}`);
+            results?.scrollIntoView({ block: 'start', behavior: 'smooth' });
             renderVisitorExperience();
         }
 
@@ -9079,7 +9038,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const stops = document.getElementById('smartRouteStops');
             const distanceText = totalDistance < 1 ? `${Math.round(totalDistance * 1000)} m` : `${totalDistance.toFixed(1)} km`;
             const dateValue=document.getElementById('smartRouteDate')?.value||'',startValue=document.getElementById('smartRouteStartTime')?.value||'10:00';
-            if (summary) summary.textContent = `${dateValue?new Date(dateValue+'T12:00:00').toLocaleDateString('es-EC',{weekday:'short',day:'numeric',month:'short'})+' · ':''}${startValue} · ${currentSmartRoute.length} paradas · ${distanceText} · ${Math.round(totalMinutes)} min`;
+            const en = currentLang === 'en', count = currentSmartRoute.length, total = Math.round(totalMinutes);
+            const durationText = total < 60 ? `${total} min` : `${Math.floor(total / 60)} h${total % 60 ? ` ${total % 60} min` : ''}`;
+            if (summary) summary.textContent = `${dateValue?new Date(dateValue+'T12:00:00').toLocaleDateString(en?'en-US':'es-EC',{weekday:'short',day:'numeric',month:'short'})+' · ':''}${startValue} · ${count} ${en ? (count === 1 ? 'stop' : 'stops') : (count === 1 ? 'parada' : 'paradas')} · ${distanceText} · ${durationText}`;
             let itineraryMinutes=(Number(startValue.split(':')[0])||10)*60+(Number(startValue.split(':')[1])||0);
             if (!stops) return;
             stops.innerHTML = currentSmartRoute.map((stop, index) => {
@@ -9101,7 +9062,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if (!map || !window.L || !currentSmartRoute.length) return;
             if (smartRouteLayer) map.removeLayer(smartRouteLayer);
             const points = [[Number(origin.lat), Number(origin.lng)], ...currentSmartRoute.map(stop => [Number(stop.lat), Number(stop.lng)])];
-            smartRouteLayer = L.polyline(points, { color: '#EA580C', weight: 5, opacity: 0.9, dashArray: '10 8' }).addTo(map);
+            smartRouteLayer = L.polyline(points, { color: '#075bb2', weight: 5, opacity: 0.9, dashArray: '10 8' }).addTo(map);
             map.fitBounds(smartRouteLayer.getBounds(), { padding: [45, 45], maxZoom: 16 });
         }
 
