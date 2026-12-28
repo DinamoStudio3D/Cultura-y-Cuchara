@@ -125,3 +125,26 @@ html body#body-content #pasaporteModal#pasaporteModal div:has(> p > [data-i18n="
 @layer vl-colors {
   #pasaporteModal div.bg-emerald-50 :is(a.bg-emerald-600, span.bg-emerald-500) { background: #075bb2 !important; color: #fff !important; }
 }
+
+/* Ventanas de video, galería, carta e historias: mismo diseño claro. La foto conserva su fondo oscuro. */
+html body#body-content :is(#latestVideoModal#latestVideoModal, #menuGalleryModal#menuGalleryModal, #restaurantMenuModal#restaurantMenuModal) { background: rgba(8, 29, 51, .82) !important; }
+html body#body-content #storyModal#storyModal { background: rgba(8, 29, 51, .82) !important; }
+html body#body-content :is(#latestVideoModal#latestVideoModal, #menuGalleryModal#menuGalleryModal, #restaurantMenuModal#restaurantMenuModal) > div { background: #fff !important; border: 1px solid #cfe0ef !important; border-radius: 20px !important; color: #22384f !important; }
+html body#body-content :is(#latestVideoModal#latestVideoModal, #menuGalleryModal#menuGalleryModal) > div > div:first-child { background: #082d51 !important; border: 0 !important; }
+html body#body-content :is(#latestVideoModal#latestVideoModal, #menuGalleryModal#menuGalleryModal) > div > div:first-child :is(h3, p, i) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal #galleryGrid { background: #eef5fc !important; border-color: #cfe0ef !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal #galleryGrid .border-brandGold { border-color: #075bb2 !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal aside { background: #fff !important; border-color: #cfe0ef !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal aside h4, html body#body-content #menuGalleryModal#menuGalleryModal aside h4 i { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 15px !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal aside > p { color: #465f77 !important; -webkit-text-fill-color: #465f77 !important; font-size: 14px !important; }
+html body#body-content #menuGalleryModal#menuGalleryModal aside button { background: #eef5fc !important; border: 1px solid #cfe0ef !important; color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; font-size: 14px !important; min-height: 48px; }
+html body#body-content #menuGalleryModal#menuGalleryModal aside button i { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+html body#body-content #restaurantMenuModal#restaurantMenuModal #restaurantMenuGrid { background: #f5f8fc !important; }
+html body#body-content #storyModal#storyModal > article { background: #fff !important; }
+@media (max-width: 1023px) {
+  html body#body-content #menuGalleryModal#menuGalleryModal > div { height: auto !important; max-height: calc(100dvh - 24px); }
+  html body#body-content #menuGalleryModal#menuGalleryModal #galleryStage { height: 52dvh; flex: none !important; }
+}
+@media (max-width: 1023px) {
+  html body#body-content #menuGalleryModal#menuGalleryModal > div > div:nth-child(2) { grid-template-rows: auto auto; align-content: start; overflow-y: auto; }
+}

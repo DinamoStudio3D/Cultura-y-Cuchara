@@ -64,7 +64,8 @@ function metadata(x){
  const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
  const town=clean(x.canton)||CANTONS.find(c=>c.id===x.cantonId)?.name||"Loja";
  const locality=slug(town)==="loja"?"Loja":town+", Loja";
- const headline=title+" | "+label+" en "+locality+" | VisitaLoja.com";
+ // Google corta los títulos largos: se acortan por partes sin perder el nombre.
+ const headline=[title+" | "+label+" en "+locality+" | VisitaLoja.com",title+" | "+locality+" | VisitaLoja.com",title+" | VisitaLoja.com"].find((h,i,all)=>h.length<=65||i===all.length-1);
  const canonical=BASE+"/parada/"+encodeURIComponent(slug(x.slug||x.title||x.id));
  const address=clean(pick(x,"address"));
  const story=clean(pick(x,"desc")).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu," ").replace(/\s+/g," ").trim();
