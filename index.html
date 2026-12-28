@@ -3335,7 +3335,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
             if (englishTextsRequested || window.VisitaLojaEnglish) return;
             englishTextsRequested = true;
             const script = document.createElement('script');
-            script.src = '/js/english-texts.js?v=8';
+            script.src = '/js/english-texts.js?v=9';
             script.onload = () => applyAutomaticUiLanguage(document.body);
             script.onerror = () => { englishTextsRequested = false; script.remove(); };
             document.head.appendChild(script);
