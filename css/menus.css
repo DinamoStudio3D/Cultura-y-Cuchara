@@ -96,7 +96,7 @@ html body#body-content #accountModal#accountModal #accountReady #experienceProgr
 html body#body-content #accountModal#accountModal #accountReady #experienceNextButton { background: #075bb2 !important; flex: none !important; }
 html body#body-content #accountModal#accountModal #accountReady #experienceNextMeta { font-size: 13px !important; }
 html body#body-content #accountModal#accountModal #accountReady h4 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
-html body#body-content #accountModal#accountModal #accountReady :is(#lowDataToggleAccount, .bg-gray-50) { background: #f5f8fc !important; border-color: #e6dccb !important; }
+html body#body-content #accountModal#accountModal #accountReady :is(#lowDataToggleAccount, .bg-gray-50) { background: #f8f4ec !important; border-color: #e6dccb !important; }
 html body#body-content #accountModal#accountModal #accountReady button.bg-brandDark { background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; min-height: 48px !important; font-size: 14px !important; }
 html body#body-content #accountModal#accountModal #accountReady button[onclick^="editVisitorProfile"] { background: #e8f2fc !important; color: #123b66 !important; min-height: 48px !important; font-size: 14px !important; }
 html body#body-content #accountModal#accountModal #accountReady button[onclick^="signOutVisitor"] { min-height: 44px !important; font-size: 14px !important; }
@@ -369,3 +369,13 @@ html.vl-alive-preview body#body-content #accountModal#accountModal#accountModal 
     html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 ~ span { margin-top: 8px !important; font-size: 13px !important; }
   }
 }
+
+/* Planificador: dos campos por fila también en el celular. */
+@media (max-width:639px) {
+  html body#body-content #smartRouteForm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px 10px !important; }
+  html body#body-content #smartRouteForm > :is(button, label:has([type=checkbox])) { grid-column: 1 / -1 !important; }
+  html body#body-content #smartRouteForm > label:nth-of-type(7) { grid-column: 1 / -1 !important; }
+  html body#body-content #smartRouteForm > label { min-width: 0 !important; }
+  html body#body-content #smartRouteForm :is(select, input:not([type=checkbox])) { width: 100% !important; min-width: 0 !important; padding-inline: 8px 4px !important; font-weight: 500 !important; }
+}
+html body#body-content #smartRouteForm [type=checkbox] { width: 22px !important; height: 22px !important; flex: none !important; }
