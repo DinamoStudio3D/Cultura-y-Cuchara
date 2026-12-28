@@ -3023,7 +3023,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 podSub: "Audio de muestra",
                 podTitle: "El Podcast de Loja",
                 podDesc: "Conoce a fondo las historias de sacrificio, recetas secretas y la herencia cultural que hay detrás de cada hueca, hotel y cafetería de nuestra provincia.",
-                footerText: "Loja se conoce, se saborea y se hospeda. Con el respaldo de la Mesa Turística de Loja. © 2026.",
+                footerText: "Loja se conoce, se saborea y se hospeda. Con el respaldo de la Mesa Turística de Loja. © " + Math.max(2026, new Date().getFullYear()) + ".",
                 modalItineraryTitle: "Mi Ruta Organizada",
                 btnShareItinerary: "Compartir mi Ruta Organizada por WhatsApp",
                 adminPinTitle: "Acceso Restringido",
@@ -3233,7 +3233,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 podSub: "Sample audio",
                 podTitle: "The Loja Podcast",
                 podDesc: "Get to know the stories of sacrifice, secret recipes and cultural heritage behind each eatery, hotel and coffee shop in our province.",
-                footerText: "Loja is experienced, tasted and hosted. Supported by the Loja Tourism Board. © 2026.",
+                footerText: "Loja is experienced, tasted and hosted. Supported by the Loja Tourism Board. © " + Math.max(2026, new Date().getFullYear()) + ".",
                 modalItineraryTitle: "My Organized Route",
                 btnShareItinerary: "Share my Organized Route via WhatsApp",
                 adminPinTitle: "Restricted Access",
@@ -9687,7 +9687,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
     <script src="js/chabaquito-guide.js?v=1" defer></script>
     <script src="js/welcome-settings.js?v=78" defer></script>
-    <script src="js/homepage-content.js?v=89" defer></script>
+    <script src="js/homepage-content.js?v=90" defer></script>
 <script src="js/mobile-ui.js?v=69" defer></script>
 
 <script id="visitaloja-dropdown-navigation-js-v29">
@@ -9823,6 +9823,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     // Los títulos en dos líneas necesitan un espacio al mostrarse en una sola.
     const headingText = section => [...(section?.querySelector('h2,h3')?.childNodes || [])].map(node => node.textContent).join(' ').replace(/\s+/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
     main.prepend(back);
+    // Un enlace puede llevar a una sección que hoy no tiene contenido: avisar en vez de dejar la página vacía.
+    const emptyNotice = document.createElement('div');
+    emptyNotice.id = 'sectionEmptyNotice';
+    emptyNotice.hidden = true;
+    back.after(emptyNotice);
+    let emptyTimer;
+    function syncEmptyNotice() {
+        const selected = back.hidden ? null : rootFor(current);
+        const empty = Boolean(selected) && selected.offsetHeight < 40;
+        if (empty === !emptyNotice.hidden) return;
+        if (empty) {
+            const en = document.getElementById('langSelector')?.value === 'en';
+            emptyNotice.innerHTML = en
+                ? '<h2>Nothing here right now</h2><p>This section has nothing published at the moment. Loja still has plenty to discover.</p><div><a href="#categorias">See places</a><a href="#inicio">Back to home</a></div>'
+                : '<h2>Por ahora no hay nada aquí</h2><p>Esta sección no tiene nada publicado en este momento. Loja tiene mucho más por descubrir.</p><div><a href="#categorias">Ver paradas</a><a href="#inicio">Volver al inicio</a></div>';
+        }
+        emptyNotice.hidden = !empty;
+    }
+    window.addEventListener('languagechange', () => { if (!emptyNotice.hidden) { emptyNotice.hidden = true; syncEmptyNotice(); } });
     // La invitación vive en esta franja para no tapar el contenido; el título sigue siendo el último hijo.
     const invite = document.getElementById('accountFloatingInvite');
     if (invite) back.lastElementChild.before(invite);
@@ -9978,6 +9997,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         }
         hub.hidden = !home;
         back.hidden = home;
+        // Esperar a que lleguen los datos antes de decir que está vacía.
+        emptyNotice.hidden = true;
+        clearTimeout(emptyTimer);
+        emptyTimer = home ? 0 : setTimeout(syncEmptyNotice, 2500);
         back.lastElementChild.textContent = headingText(selected);
         for (const link of bar.querySelectorAll('a')) {
             const selectedLink = link.hash === '#' + (home ? 'inicio' : selected?.id === 'establecimientos' ? 'categorias' : selected?.id);
@@ -10115,7 +10138,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     });
     // Public sections can be inserted after Firestore settings arrive.
     new MutationObserver(render).observe(main, { childList: true });
-    const publishedObserver = new MutationObserver(records => { if (records.every(record => hub.contains(record.target))) return; syncExtraLinks(); translateMobile(); });
+    const publishedObserver = new MutationObserver(records => { if (records.every(record => hub.contains(record.target))) return; syncExtraLinks(); translateMobile(); if (!emptyNotice.hidden) syncEmptyNotice(); });
     publishedObserver.observe(main, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'aria-hidden'], childList: true, characterData: true });
     fromHash();
 })();

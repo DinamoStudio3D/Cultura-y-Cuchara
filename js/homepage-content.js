@@ -1155,7 +1155,8 @@
       value = document.documentElement.lang === "en" ? "Choose a frame and create your own Loja postcard." : "Elige un marco y crea tu propia postal de Loja.";
     }
     // Texto guardado antiguo: el Municipio nunca confirmó su respaldo.
-    if (element.dataset.i18n === "footerText") value = String(value).replace("Endorsed by Loja Municipality & Tourism Board", "Supported by the Loja Tourism Board");
+    if (element.dataset.i18n === "footerText") value = String(value).replace("Endorsed by Loja Municipality & Tourism Board", "Supported by the Loja Tourism Board")
+      .replace(/© 20\d\d/, () => "© " + Math.max(2026, new Date().getFullYear()));
     element.dataset.homeManaged = "true";
     const icons = Array.from(element.children)
       .filter((e) => e.tagName === "I")
