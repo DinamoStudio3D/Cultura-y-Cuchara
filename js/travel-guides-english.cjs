@@ -88,5 +88,70 @@ module.exports={
     ['Get ready for the heat','The Catamayo stretch is hot. Bring water, a hat, sunscreen and shoes you have already worn in.'],
     ['Walk with others','Agree on a meeting point, because it gets very crowded, and follow the traffic instructions.'],
     ['Leave no trash','Carry a bag and keep your waste in it.']]}],
-  links:['About Catamayo','Other dates to travel','Hotels in Loja']}
+  links:['About Catamayo','Other dates to travel','Hotels in Loja']},
+ saraguro:{slug:'saraguro',title:'Saraguro, Ecuador: things to do and how to get there',h1:'Saraguro from Loja',description:'Things to do in Saraguro, Ecuador: the Sunday market, crafts, communities and Kichwa celebrations, plus how to get there from Loja and visit with respect.',
+  alt:'Wooden walkway next to a large rock wall in Saraguro',credit:'Trail in Saraguro. Photo used with permission from Visita Loja',
+  answer:'Saraguro is about 62 km north of Loja, around an hour and a half by bus. If you can choose, go on a Sunday: it is market day.',
+  sections:[
+   {title:'How to get there',items:[
+    ['From Loja','At the bus terminal, take a bus to Saraguro or Cuenca. The ride takes around an hour and a half. Ask about the last bus back too.'],
+    ['From Cuenca','Buses between Cuenca and Loja go through Saraguro. Tell the driver you are getting off there.']]},
+   {title:'Things to do',items:[
+    ['Go to the Sunday market','Families come in from the communities with their produce, and you will see many people in traditional clothing.'],
+    ['See the central park','It is the heart of the town, facing the church of San Pedro.'],
+    ['Look for crafts','Beaded necklaces and woolen textiles are made by hand. Buy directly from the people who make them.'],
+    ['Visit a community','Ñamarín, Las Lagunas and Ilincho are among the communities known for community tourism. Book ahead: there is not always someone to welcome you without notice.'],
+    ['Walk to Baño del Inca','This is an area of caves and a waterfall linked to the old Inca road. Hire a community guide and ask about the state of the trail.']]},
+   {title:'Visiting with respect',items:[
+    ['Ask before taking photos','Always ask before you photograph a person or a ceremony.'],
+    ['The celebrations belong to the community','Inti Raymi, in June, and Kapak Raymi, in December, are living celebrations. Join in if you are invited and follow their guidance.']]},
+   {title:'Before you go',items:[
+    ['Bring warm clothes','It is at about 2,500 meters above sea level. Nights are cold, and fog and rain are common.'],
+    ['If you want to see workshops, ask which day','Sunday is market day, but some workshops may be closed.']]}],
+  links:['History, food and celebrations in Saraguro','When to visit Loja','How to get to Loja']},
+ 'parque-podocarpus':{slug:'podocarpus-national-park',title:'Podocarpus National Park from Loja: Cajanuma trails',h1:'Podocarpus National Park',description:'How to visit Podocarpus from Loja, Ecuador: getting to Cajanuma, trails to suit your time, what to bring and what to confirm before you go.',
+  alt:'Bromeliad in Podocarpus National Park',credit:'Bromeliad in Podocarpus. Photo: Arabsalam, CC BY-SA 4.0',
+  answer:'From Loja you enter through Cajanuma, south of the city. If you are short on time, walk the 400-meter Oso de Anteojos trail. With a free morning, hike Los Miradores.',
+  sections:[
+   {title:'Getting to Cajanuma',items:[
+    ['The turnoff','It is about 13 km south of Loja, on the road to Vilcabamba.'],
+    ['From the turnoff to the refuge','There are another 8 to 9 km uphill on a dirt road. The trails start at the top, so it is best to go by car or taxi.'],
+    ['Arrange your return','If you take a taxi, agree on the price and the pick-up time. If you get off a bus at the turnoff, allow about two hours to walk uphill.']]},
+   {title:'Choose your trail',rows:[
+    ['Oso de Anteojos (Spectacled Bear)','400-meter loop. 15 to 20 minutes, the easiest one'],
+    ['Bosque Nublado (Cloud Forest)','About 700 meters, medium difficulty'],
+    ['Los Miradores (The Viewpoints)','Loop of about 5 km. Three to four hours, demanding'],
+    ['Lagunas del Compadre','Route of about 14.5 km, high difficulty. It must be arranged with the park in advance']],note:'These figures come from different published sources and may vary a little. Park staff will tell you which trails are open.'},
+   {title:'What you can see',items:[
+    ['Cloud forest','Moss-covered trees, orchids and bromeliads like the one in the photo.'],
+    ['Birds','It is a favorite destination for birdwatchers. Start early and walk quietly.'],
+    ['A very large park','It protects about 146,000 hectares between Loja and Zamora Chinchipe. Cajanuma is just one of its entrances.']]},
+   {title:'Before you set out',items:[
+    ['Confirm entry','The most recent reports say entry is free. Check the opening hours, registration and road conditions with the park.'],
+    ['Dress for cold and rain','Bring warm clothes, a rain jacket and shoes with good grip, even if it is sunny in the city.'],
+    ['Bring water and food','Do not count on buying anything at the top. Take your trash back with you.'],
+    ['Do not hike alone','Stay on the marked trail and turn back if the fog closes in.']]}],
+  links:['From cloud forest to sunset','Continue to Vilcabamba','The weather in Loja']},
+ 'loja-con-ninos':{slug:'loja-with-kids',title:'Loja with kids: parks, animals and family plans',h1:'Loja with kids',description:'Things to do with kids in Loja, Ecuador: Jipiro Park, the zoo, La Tebaida and short nature walks, with opening hours, prices and tips.',
+  alt:'Lagoon at Jipiro Park with its pagoda and a swan-shaped boat',credit:'Jipiro Park, Loja. Photo: Geovanny Muñoz',
+  answer:'If you only have a morning, combine the zoo with Jipiro Park: both are in the north of the city.',
+  sections:[
+   {title:'The three easiest plans',items:[
+    ['Jipiro Park','It has a lagoon, a pagoda, playgrounds and a replica of Saint Basil’s Cathedral with slides. The public areas are free; boats and other activities may have a cost.'],
+    ['Orillas del Zamora Zoo','It cares for more than thirty species. Many of its animals were rescued or donated.'],
+    ['La Tebaida Park','In the south of the city, by the river, with a lagoon and room to run around or have a picnic.']]},
+   {title:'Zoo: opening hours and prices',rows:[
+    ['Hours','Monday to Sunday and public holidays, 8:30 a.m. to 5 p.m.'],
+    ['Adults','2 US dollars'],
+    ['Children aged 3 to 12','1 US dollar'],
+    ['Seniors and people with disabilities','1 US dollar']],note:'Published by the Municipality of Loja and checked in December 2026. Confirm before you go.'},
+   {title:'A little farther away',items:[
+    ['A short walk in Podocarpus','The Oso de Anteojos trail, in Cajanuma, is 400 meters long and takes about 20 minutes. Bring warm clothes and a rain jacket.'],
+    ['An afternoon in Vilcabamba','It is one hour away, with warmer weather and a quiet central park.']]},
+   {title:'Tips for a good day',items:[
+    ['Go in the morning','The first months of the year are the rainiest. Have an indoor plan just in case.'],
+    ['Bring a change of clothes','Loja can have sun and rain on the same day.'],
+    ['Take care near the water','Jipiro and La Tebaida have lagoons: keep an eye on little ones.'],
+    ['Do not feed the animals','It can harm them, both at the zoo and in the parks.']]}],
+  links:['See the family route','Visiting Podocarpus','Restaurants in Loja']}
 };
