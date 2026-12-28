@@ -18,7 +18,7 @@
  const openQuery=query=>/\b(abiert[oa]s?|ahora|open|now)\b/.test(normalize(query));
  const published=p=>p&&p.active!==false&&(!p.publicationStatus||p.publicationStatus==='published')&&!['hidden','draft','archived','inactive','deleted'].includes(p.status);
  const categoriesOf=p=>(Array.isArray(p.category)?p.category:[p.category]).map(normalize);
- const text=p=>normalize([p.title,p.titleEn,p.tag,p.tagEn,p.desc,p.descEn,p.dish,p.dishEn,p.category,p.address,p.services,p.keywords,canton(p),categoriesOf(p).map(c=>kinds[c]||'')].flat().join(' '));
+ const text=p=>normalize([p.title,p.titleEn,p.tag,p.tagEn,p.desc,p.descEn,p.description,p.addressEn,p.dish,p.dishEn,p.category,p.address,p.services,p.keywords,canton(p),categoriesOf(p).map(c=>kinds[c]||'')].flat().join(' '));
  const singulars=word=>[word,...(word.length>4&&word.endsWith('s')?[word.slice(0,-1)]:[]),...(word.length>5&&word.endsWith('es')?[word.slice(0,-2)]:[])];
  // Las palabras conocidas se buscan enteras («bar» no es «barrio»); las demás, desde el inicio de palabra mientras se escribe.
  function has(haystack,term){
@@ -67,6 +67,12 @@
   const haystack=text(p);
   return terms(q).every(term=>has(haystack,term));
  }
+ // Con «Abierto ahora»: cuántos lugares quedan fuera solo porque aún no tienen horario publicado.
+ function withoutHours(places,options={}){
+  if(!options.openOnly&&!openQuery(options.query))return 0;
+  const query=normalize(options.query).replace(/\b(abiert[oa]s?|ahora|open|now)\b/g,' ');
+  return places.filter(p=>!knownHours(p)&&matches(p,{...options,query,openOnly:false})).length;
+ }
  function score(p,query){
   const title=normalize(p.title),alternate=normalize(p.titleEn),q=normalize(query),words=terms(query);
   if(!words.length)return 0;
@@ -89,5 +95,5 @@
   }
   return candidates.filter(item=>item.title).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'es')).slice(0,3);
  }
- const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
+ const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,withoutHours,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
 })(typeof window==='object'?window:globalThis);

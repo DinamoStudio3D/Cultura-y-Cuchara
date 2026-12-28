@@ -15,3 +15,8 @@ test('cada búsqueda nueva desde la portada olvida la lista anterior',()=>{
  assert.match(html,/openFreshPlaces\(\);\s*runSmartSearch\(query\)/);assert.match(html,/function openCategoryList\(category\)\{openFreshPlaces\(\)/);
  assert.match(read('js/mobile-place-experience.js'),/function startFresh\(\) \{ snapshot = null; pendingRestore = null;/);
 });
+test('«Abierto ahora» explica cuántos lugares no tienen horario',()=>{
+ const list=[{title:'Parque Norte',category:'turismo'},{title:'Parque Sur',category:'turismo'},{title:'Café C',category:'cafe',hours:'Lun - Dom: 09:00 - 22:00'}];
+ assert.equal(M.withoutHours(list,{openOnly:true}),2);assert.equal(M.withoutHours(list,{query:'parque norte abierto ahora'}),1);
+ assert.equal(M.withoutHours(list,{openOnly:true,category:'cafe'}),0);assert.equal(M.withoutHours(list,{query:'parque'}),0);
+});
