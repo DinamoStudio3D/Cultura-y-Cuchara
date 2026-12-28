@@ -33,7 +33,7 @@
   'Sumar mi negocio':'Add my business',
   'Descubrir':'Discover',
   'Categorías turísticas':'Tourism categories',
-  'Rutas turísticas':'Tourist routes','Guías de viaje':'Travel guides (Spanish)','Mesa Turística':'Tourism Board','Espacio propuesto para ILE':'Space proposed for ILE','Convenio vigente':'Current agreement','Con el respaldo de la Mesa Turística de Loja':'Supported by the Loja Tourism Board','Une esfuerzos del sector turístico para promocionar Loja como destino.':'Bringing the tourism sector together to promote Loja as a destination.',
+  'Rutas turísticas':'Tourist routes','Guías de viaje':'Travel guides','Mesa Turística':'Tourism Board','Espacio propuesto para ILE':'Space proposed for ILE','Convenio vigente':'Current agreement','Con el respaldo de la Mesa Turística de Loja':'Supported by the Loja Tourism Board','Une esfuerzos del sector turístico para promocionar Loja como destino.':'Bringing the tourism sector together to promote Loja as a destination.',
   'Cantones de Loja':'Cantons of Loja',
   'Atractivos turísticos':'Tourist attractions',
   'Explorar':'Explore',

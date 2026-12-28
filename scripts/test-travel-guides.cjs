@@ -22,3 +22,14 @@ test('se sirven, se listan y siguen en pie si no cargan las fichas',async()=>{
  try{const ok=await call({guia:'el-cisne'});assert.equal(ok.code,200);assert.match(ok.headers['Cache-Control'],/s-maxage=60$/);assert.equal((await call({guia:'no-existe'})).code,404);const all=await call({guia:''});for(const g of M.GUIDES)assert(all.body.includes('/guias/'+g.id));}finally{global.fetch=old;console.error=log;}
  assert(JSON.parse(read('vercel.json')).rewrites.some(r=>r.source==='/guias/:guia'));assert.equal((read('index.html').match(/href="\/guias"/g)||[]).length,3);assert.match(read('api/sitemap.js'),/travel-guides/);
 });
+test('el inglés tiene la misma estructura, sus propias direcciones y vuelve a su par en español',async()=>{
+ const spanish=/[¿¡]|\b(guía|lugares|antes|cómo|desde|también|hasta)\b/i;
+ for(const g of M.GUIDES){const en=M.ENGLISH[g.id];assert(en,g.id);assert.equal(en.links.length,g.links.length);assert(en.description.length<=160,g.id);assert.equal(en.sections.length,g.sections.length);
+  g.sections.forEach((s,i)=>{for(const k of ['rows','items'])assert.equal(en.sections[i][k]?.length,s[k]?.length,g.id+' '+s.title);assert.equal(Boolean(en.sections[i].note),Boolean(s.note));});
+  assert.doesNotMatch(JSON.stringify({...en,links:[]}),spanish,g.id);
+  const html=M.detail(g.id,[],'en');assert.match(html,/<html lang="en">/);assert(html.includes('hreflang="es" href="https://www.visitaloja.com/guias/'+g.id+'"'));assert(html.includes('rel="canonical" href="https://www.visitaloja.com/en/guides/'+en.slug+'"'));assert(M.detail(g.id).includes('hreflang="en" href="https://www.visitaloja.com/en/guides/'+en.slug+'"'));
+  assert.doesNotMatch(html,/href="\/(guias|rutas|[a-z-]+-en-loja)[/"](?![^>]*hreflang="es")/);assert.equal(M.idOf(en.slug,'en'),g.id);
+ }
+ assert.deepEqual(Object.keys(M.LABELS.en),Object.keys(M.LABELS.es));assert.equal((await call({guia:'que-comer-en-loja',lang:'en'})).code,404);
+ const all=JSON.parse(read('vercel.json')).rewrites.map(r=>r.source);assert(all.indexOf('/en/guides')>=0&&all.indexOf('/en/guides')<all.indexOf('/en/:categoria'));
+});
