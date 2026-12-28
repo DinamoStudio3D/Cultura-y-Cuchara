@@ -30,3 +30,16 @@ body.admin-panel::before { display:none; }
 .admin-panel main .video-admin-list ~ button:not(:disabled), .admin-panel main button.video-save { color:#fff !important; background:#075bb2 !important; }
 .admin-panel #adminSidebar .nav-items > button[data-nav-item]:not([aria-current="page"]) { background:none !important; }
 .admin-panel #adminSidebar .nav-items > button[data-nav-item]:not([aria-current="page"]):hover { background:#eef5fc !important; }
+/* Historias preparadas */
+#preparedStories { background:#eef5fc; border:1px solid #cfe0ef; border-radius:16px; padding:18px; margin-bottom:24px; color:#22384f; }
+#preparedStories h3 { margin:0 0 4px; font-size:18px; font-weight:800; color:#123b66; }
+#preparedStories > p { margin:0 0 12px; font-size:14px; line-height:1.55; color:#465f77; }
+#preparedStories details { background:#fff; border:1px solid #cfe0ef; border-radius:12px; margin-top:8px; padding:0 14px; }
+#preparedStories summary { min-height:48px; padding:13px 0; font-weight:700; color:#123b66; cursor:pointer; }
+#preparedStories img { width:100%; max-width:320px; aspect-ratio:3/2; object-fit:cover; border-radius:10px; }
+#preparedStories .prepared-story-body { white-space:pre-line; margin:12px 0; font-size:15px; line-height:1.65; }
+#preparedStories small { display:block; padding-bottom:14px; font-size:13px; color:#465f77; }
+#preparedStories > button { min-height:48px; margin-top:14px; padding:12px 20px; border:0; border-radius:12px; background:#075bb2; color:#fff; font-weight:800; }
+#preparedStories > button:disabled { opacity:.6; }
+#preparedStories .prepared-story-notice { margin:12px 0 0; font-weight:700; }
+#preparedStories .prepared-story-notice:empty { display:none; }

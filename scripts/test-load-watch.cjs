@@ -1,0 +1,4 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+test('pages that wait for data offer a retry, loaded before the data library',()=>{for(const [f,s] of [['negocio','#loading'],['fidelidad','#loading'],['opiniones','#loading'],['tienda','#status'],['planes','#plansGrid']]){const h=read(f+'.html'),i=h.indexOf(`load-watch.js?v=1" data-watch="${s}"`);assert.ok(i>0&&i<h.indexOf('firebase-app-compat.js'),f);assert.ok(h.includes(`id="${s.slice(1)}"`),f);}});
+test('an empty offline copy never erases the saved agenda',()=>{const h=read('index.html'),a=h.indexOf("doc('events').onSnapshot"),g=h.indexOf('snapshot.metadata?.fromCache && !snapshot.exists',a),w=h.indexOf("localStorage.setItem('cyc_dynamic_events'",a);assert.ok(a>0&&g>a&&g<w);});
