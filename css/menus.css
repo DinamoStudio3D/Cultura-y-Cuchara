@@ -67,3 +67,19 @@ html body#body-content #patrocinadores#patrocinadores article p:last-child { fon
   @layer vl-layout { html.vl-section-portal:not(.vl-portal-home) body#body-content :is(#webMascot#webMascot, #webMascotRestore#webMascotRestore) { display: none !important; } }
 }
 @media (min-width: 1024px) { @layer vl-layout { html body#body-content #patrocinadores#patrocinadores .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } } }
+
+/* Resultado de la ruta y avisos. */
+@layer vl-layout {
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteSummary { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; font-size: 18px !important; line-height: 1.4 !important; }
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteResults { scroll-margin-top: 0 !important; }
+html body#body-content #smartRouteModal#smartRouteModal button[onclick^="addSmartRoute"], html body#body-content #smartRouteModal#smartRouteModal button[onclick^="shareSmart"] { min-height: 44px !important; padding: 10px 16px !important; border-radius: 12px !important; font-size: 14px !important; }
+html body#body-content #smartRouteModal#smartRouteModal button[onclick^="addSmartRoute"] { background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #smartRouteModal#smartRouteModal button[onclick^="addSmartRoute"] i { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteStops > button { border: 1px solid #cfe0ef !important; border-radius: 14px !important; box-shadow: none !important; }
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteStops > button > span:first-child { width: 58px !important; height: 34px !important; border-radius: 10px !important; font-size: 14px !important; }
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteStops > button b { font-size: 16px !important; }
+html body#body-content #smartRouteModal#smartRouteModal #smartRouteStops > button > span:not(:first-child), html body#body-content #smartRouteModal#smartRouteModal #smartRouteStops > button span span { font-size: 13px !important; }
+html body#body-content #smartRouteModal#smartRouteModal #eventDayAnchor { background: #123b66 !important; box-shadow: none !important; border-radius: 14px !important; }
+html body#body-content #toastMessage#toastMessage { z-index: 2147483000 !important; background: #123b66 !important; border: 1px solid rgba(255, 255, 255, .35) !important; border-radius: 14px !important; box-shadow: 0 6px 24px rgba(8, 45, 81, .28) !important; }
+html body#body-content #toastMessage#toastMessage i[hidden] { display: none !important; }
+}
