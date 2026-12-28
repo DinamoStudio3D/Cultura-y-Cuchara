@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+test('public information pages have their own preview when shared',()=>{for(const file of ['terminos.html','privacidad.html','estado-solicitud.html','creditos-fotos.html','planes.html']){const html=read(file);assert.equal(html.match(/<meta property="og:title"/g)?.length,1,file);assert.match(html,/<meta property="og:image" content="https:\/\/www\.visitaloja\.com\//,file);assert.ok(html.includes('rel="canonical" href="https://www.visitaloja.com/'+file+'"'),file);}});
