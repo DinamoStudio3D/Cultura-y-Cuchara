@@ -16,19 +16,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
-        :root { color-scheme: dark; }
+        :root { color-scheme: light; }
         html { scroll-behavior:smooth; }
-        body { background:radial-gradient(circle at 10% 0,#3a1b08 0,transparent 28%),radial-gradient(circle at 90% 12%,#0b3140 0,transparent 26%),#07090c; }
-        .field { width:100%; border:1px solid #374151; background:#0d1420; border-radius:.8rem; padding:.75rem .9rem; color:white; outline:none; transition:border-color .2s,box-shadow .2s,background .2s; }
-        .field:hover { border-color:#4b5563; }
-        .field:focus { border-color:#f59e0b; background:#111827; box-shadow:0 0 0 3px rgba(245,158,11,.15); }
-        .panel { background:linear-gradient(145deg,rgba(18,22,28,.97),rgba(10,12,16,.96)); border:1px solid rgba(255,255,255,.09); box-shadow:0 20px 60px rgba(0,0,0,.3); }
-        .admin-sidebar { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#374151 transparent; }
+        body { background:radial-gradient(circle at 10% 0,#ffffff 0,transparent 28%),radial-gradient(circle at 90% 12%,#f5f8fc 0,transparent 26%),#ffffff; }
+        .field { width:100%; border:1px solid #cfe0ef; background:#ffffff; border-radius:.8rem; padding:.75rem .9rem; color:#22384f; outline:none; transition:border-color .2s,box-shadow .2s,background .2s; }
+        .field:hover { border-color:#cfe0ef; }
+        .field:focus { border-color:#075bb2; background:#ffffff; box-shadow:0 0 0 3px #075bb2; }
+        .panel { background:linear-gradient(145deg,#ffffff,#ffffff); border:1px solid #cfe0ef; box-shadow:0 20px 60px rgba(18,59,102,.08); }
+        .admin-sidebar { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#9bb6cf transparent; }
         .admin-sidebar button { transition:background .18s,color .18s,transform .18s; }
         .admin-sidebar button:hover { transform:translateX(2px); }
-        .nav-group { border-top:1px solid rgba(255,255,255,.07); padding-top:.7rem; margin-top:.7rem; }
+        .nav-group { border-top:1px solid #cfe0ef; padding-top:.7rem; margin-top:.7rem; }
         .nav-group:first-of-type { border-top:0; padding-top:0; margin-top:0; }
-        .nav-group-title { padding:.45rem 1rem; color:#9ca3af; font-size:.68rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; border-radius:.7rem; } .nav-group-title:hover{background:rgba(255,255,255,.05);color:#f3f4f6}.nav-group-title i{transition:transform .2s}.nav-group.collapsed .nav-group-title i{transform:rotate(-90deg)}.nav-group.collapsed .nav-items{display:none}.nav-items>[data-nav-item]{margin-top:.2rem}
+        .nav-group-title { padding:.45rem 1rem; color:#465f77; font-size:.68rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; border-radius:.7rem; } .nav-group-title:hover{background:rgba(7,91,178,.05);color:#22384f}.nav-group-title i{transition:transform .2s}.nav-group.collapsed .nav-group-title i{transform:rotate(-90deg)}.nav-group.collapsed .nav-items{display:none}.nav-items>[data-nav-item]{margin-top:.2rem}
         .admin-content > section { animation:admin-in .22s ease-out; }
         @keyframes admin-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
         @media(max-width:1023px){.admin-sidebar{position:static;max-height:none}.admin-sidebar.mobile-closed{display:none}}
@@ -47,7 +47,7 @@
             #mobileAdminNavToggle{min-height:44px;padding-left:.7rem;padding-right:.7rem}
             #logoutBtn{min-width:44px;min-height:44px;padding-left:.65rem;padding-right:.65rem}
             main{padding:1rem .75rem 2rem!important}
-            .admin-sidebar{position:fixed!important;inset:calc(4.2rem + env(safe-area-inset-top)) .75rem auto .75rem!important;z-index:60;max-height:calc(100dvh - 5rem - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+            .admin-sidebar{position:fixed!important;inset:calc(4.2rem + env(safe-area-inset-top)) .75rem auto .75rem!important;z-index:60;max-height:calc(100dvh - 5rem - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 70px rgba(18,59,102,.08)}
             .admin-sidebar:not(.mobile-closed){display:block}
             .admin-content>section,.panel{min-width:0}
             .admin-content>section{border-radius:1rem}
@@ -77,45 +77,45 @@
         }
 
 </style>
-    <link rel="stylesheet" href="css/admin-v2.css?v=places2">
+    <link rel="stylesheet" href="css/admin-v2.css?v=light1">
 <style>.home-editor-preview{margin-top:20px;background:#fff;color:#172d45;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home-editor-preview img{width:100%;height:auto;object-fit:contain;align-self:center}.home-editor-preview div{padding:20px;overflow-wrap:anywhere}.home-editor-preview strong{font-size:22px}.home-editor-preview p{margin-top:10px;font-size:14px;line-height:1.6}.home-editor-preview:not(:has(img)){display:block}@media(max-width:600px){.home-editor-preview{grid-template-columns:1fr}}</style>
-<script src="js/merchant-access.js?v=82"></script><script src="js/admin-access-check.js?v=85"></script><link rel="stylesheet" href="css/admin-workspace-v220.css">
-<link rel="stylesheet" href="css/admin-business-workflow-v222.css">
-<link rel="stylesheet" href="css/admin-business-journey.css?v=1">
+<script src="js/merchant-access.js?v=82"></script><script src="js/admin-access-check.js?v=85"></script><link rel="stylesheet" href="css/admin-workspace-v220.css?v=2">
+<link rel="stylesheet" href="css/admin-business-workflow-v222.css?v=2">
+<link rel="stylesheet" href="css/admin-business-journey.css?v=2">
 <script src="js/place-video.js?v=1"></script><link rel="stylesheet" href="css/place-video.css?v=2">
 <script src="/js/plan-offer.js?v=1"></script>
 <script src="/js/place-digital-menu.js?v=1"></script>
 <script src="/js/admin-place-directory.js?v=1"></script>
 <script src="/js/popup-schedule.js?v=2"></script>
-<link rel="stylesheet" href="/css/admin-announcements.css?v=1"><link rel="stylesheet" href="css/existing-rewards.css?v=3"><style>
-#financeOverview{margin:16px 0 24px;padding:clamp(12px,2vw,22px);border-radius:18px;border:1px solid #385779;background:linear-gradient(120deg,#0d2541,#101a2d);color:#f4f9ff}
+<link rel="stylesheet" href="/css/admin-announcements.css?v=2"><link rel="stylesheet" href="css/existing-rewards.css?v=3"><style>
+#financeOverview{margin:16px 0 24px;padding:clamp(12px,2vw,22px);border-radius:18px;border:1px solid #cfe0ef;background:linear-gradient(120deg,#f5f8fc,#ffffff);color:#22384f}
 #financeOverview .fin-head,#financeOverview .fin-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 #financeOverview h3{font-size:19px;font-weight:800}
-#financeOverview label,#financeOverview p,#financeOverview small{font-size:13px;color:#c6d8ec;line-height:1.5}
-#financeOverview input{background:#10223a;border:1px solid #547394;border-radius:9px;padding:8px;color:white;max-width:100%;color-scheme:dark}
+#financeOverview label,#financeOverview p,#financeOverview small{font-size:13px;color:#075bb2;line-height:1.5}
+#financeOverview input{background:#f5f8fc;border:1px solid #cfe0ef;border-radius:9px;padding:8px;color:#22384f;max-width:100%;color-scheme:light}
 #financeOverview .fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:10px;margin:14px 0}
-#financeOverview .fin-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;text-align:left;min-width:0;padding:14px;border:1px solid #385779;border-radius:14px;background:#142e4c;font-size:14px;overflow-wrap:anywhere}
-#financeOverview .fin-item:first-child{background:#0d4685}
+#financeOverview .fin-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;text-align:left;min-width:0;padding:14px;border:1px solid #cfe0ef;border-radius:14px;background:#eef5fc;font-size:14px;overflow-wrap:anywhere}
+#financeOverview .fin-item:first-child{background:#e8f2fc}
 #financeOverview strong{font-size:clamp(20px,2vw,27px);font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
-#financeOverview .fin-head button,#financeOverview summary{color:#a5d9ff;cursor:pointer;font-weight:700;font-size:14px;padding:12px 0}
-#financeOverview button:hover,#financeOverview summary:hover{color:white;text-decoration:underline}
-#financeOverview details{border-block:1px solid #385779;margin-bottom:12px}
-#financeOverview .fin-row{padding:10px 0;font-size:14px;overflow-wrap:anywhere;border-top:1px solid #385779}
+#financeOverview .fin-head button,#financeOverview summary{color:#075bb2;cursor:pointer;font-weight:700;font-size:14px;padding:12px 0}
+#financeOverview button:hover,#financeOverview summary:hover{color:#22384f;text-decoration:underline}
+#financeOverview details{border-block:1px solid #cfe0ef;margin-bottom:12px}
+#financeOverview .fin-row{padding:10px 0;font-size:14px;overflow-wrap:anywhere;border-top:1px solid #cfe0ef}
 #finRows{max-height:300px;overflow:auto}
-#financeOverview #finNote{color:#ffd18b}
+#financeOverview #finNote{color:#075bb2}
 </style><style>
-:is(#renewPreview,#followDialog){margin:auto;width:min(480px,94vw);max-height:90dvh;padding:18px;box-sizing:border-box;background:#101e34;color:#f8fafc;border:1px solid #39597b;border-radius:18px;overflow:auto;overflow-wrap:anywhere}
-:is(#renewPreview,#followDialog)::backdrop{background:#030c1acc}
+:is(#renewPreview,#followDialog){margin:auto;width:min(480px,94vw);max-height:90dvh;padding:18px;box-sizing:border-box;background:#f5f8fc;color:#22384f;border:1px solid #cfe0ef;border-radius:18px;overflow:auto;overflow-wrap:anywhere}
+:is(#renewPreview,#followDialog)::backdrop{background:#ffffff}
 :is(#renewPreview,#followDialog) h3{font-size:1.2rem;font-weight:800;margin:0}
-:is(#renewPreview,#followDialog) p,:is(#renewPreview,#followDialog) small,:is(#renewPreview,#followDialog) [role=status]{color:#bad8fc;font-size:.86rem;margin:6px 0}
+:is(#renewPreview,#followDialog) p,:is(#renewPreview,#followDialog) small,:is(#renewPreview,#followDialog) [role=status]{color:#075bb2;font-size:.86rem;margin:6px 0}
 :is(#renewPreview,#followDialog) label{display:block;margin-top:12px;font-weight:600}
-:is(#renewPreview,#followDialog) input,:is(#renewPreview,#followDialog) textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;background:#091528;color:white;border:1px solid #466381;border-radius:9px;font:400 16px/1.4 system-ui}
+:is(#renewPreview,#followDialog) input,:is(#renewPreview,#followDialog) textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;background:#ffffff;color:#22384f;border:1px solid #cfe0ef;border-radius:9px;font:400 16px/1.4 system-ui}
 :is(#renewPreview,#followDialog) footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:static}
-:is(#renewPreview,#followDialog) button{border-radius:9px;border:1px solid #527097;background:#1b314f;color:white;padding:10px;min-height:44px;cursor:pointer}
+:is(#renewPreview,#followDialog) button{border-radius:9px;border:1px solid #cfe0ef;background:#eef5fc;color:#22384f;padding:10px;min-height:44px;cursor:pointer}
 :is(#renewPreview,#followDialog) button:last-child{background:#1463cd;flex:auto}
 :is(#renewPreview,#followDialog) button:disabled{opacity:.5;cursor:default}
-</style><style>#followDialog select{width:100%;background:#091528;color:white;padding:10px;font-size:16px}#followDialog h4{margin-top:16px;font-weight:bold}#followDialog section p{padding:8px 0;border-top:1px solid #39597b}</style><link rel="stylesheet" href="/css/pages/admin.css?v=1"></head>
-<body class="min-h-screen text-white antialiased">
+</style><style>#followDialog select{width:100%;background:#ffffff;color:#22384f;padding:10px;font-size:16px}#followDialog h4{margin-top:16px;font-weight:bold}#followDialog section p{padding:8px 0;border-top:1px solid #cfe0ef}</style><link rel="stylesheet" href="/css/pages/admin.css?v=1"><link rel="stylesheet" href="/css/merchant-light.css?v=1"><link rel="stylesheet" href="/css/admin-light.css?v=1"><link rel="stylesheet" href="/css/admin-panel-light.css?v=1"></head>
+<body class="merchant-light admin-light admin-panel min-h-screen text-white antialiased">
     <header class="sticky top-0 z-50 border-b border-white/10 bg-[#080b10]/90 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3"><div class="w-11 h-11 shrink-0 rounded-full border border-amber-500/50 bg-white p-1 shadow-lg shadow-orange-950/40 overflow-hidden"><img src="assets/brand/visitaloja-official.webp" alt="Logo de Visita Loja" width="44" height="44" class="w-full h-full object-contain" decoding="async"></div><div><p class="text-amber-400 text-[10px] font-black uppercase tracking-[.2em]">Visita Loja</p><h1 class="text-lg sm:text-xl font-black leading-tight">Centro de administración</h1></div></div>
@@ -161,7 +161,7 @@
 <button data-nav-item id="placesNavBtn" type="button" onclick="showAdminModule('places')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-location-dot w-6"></i>Paradas y negocios</button>
 <button data-nav-item id="merchantsNavBtn" type="button" onclick="showAdminModule('merchants')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-store w-6"></i>Cuentas de negocios</button>
 <button data-nav-item id="applicationsNavBtn" type="button" onclick="showAdminModule('applications')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-inbox w-6"></i>Solicitudes nuevas <span id="applicationsNavCount" class="hidden float-right bg-rose-500 text-white text-[10px] rounded-full min-w-5 h-5 px-1.5 items-center justify-center">0</span></button>
-<button type="button" id="openServiceCatalog" style="display:block;text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:#17385e;color:white"><i class="fa-solid fa-book-open w-6"></i>Catálogo de servicios</button>
+<button type="button" id="openServiceCatalog" style="display:block;text-align:left;width:100%;padding:12px 16px;font-weight:800;border-radius:12px;background:none;color:#465f77"><i class="fa-solid fa-book-open w-6"></i>Catálogo de servicios</button>
 <button data-nav-item id="subscriptionsNavBtn" type="button" onclick="showAdminModule('subscriptions')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-handshake w-6"></i>Planes, pagos y vencimientos</button>
 <button data-nav-item id="cantonsNavBtn" type="button" onclick="showAdminModule('cantons')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-map-location-dot w-6"></i>Cantones</button>
 <button data-nav-item id="entrepreneursNavBtn" type="button" onclick="showAdminModule('entrepreneurs')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-store w-6"></i>Emprendedores</button>
@@ -376,7 +376,7 @@
                         <div><p class="text-fuchsia-400 text-xs font-bold uppercase tracking-widest">Comunicación especial</p><h2 class="text-2xl font-black mt-1">Centro de campañas</h2><p class="text-sm text-gray-400 mt-1">Controla campañas, fechas, apariencia, cuenta regresiva y el mensaje que aparecerá al finalizar.</p></div>
                         <span id="festivalSaveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Sin cambios</span>
                     </div>
-<nav class="admin-campaign-nav" aria-label="Tipos de campaña"><button type="button" onclick="const desk=document.getElementById('adDesk');desk.open=true;desk.scrollIntoView({block:'start'})">Publicidad y monetización</button><button type="button" onclick="document.getElementById('festivalForm').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i><strong>Artes Vivas</strong><span>Festival y actividades</span></button><button type="button" onclick="document.getElementById('tourismCampaignForm').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><strong>Día del Turismo</strong><span>Celebración y mensajes</span></button><button type="button" onclick="document.getElementById('customCampaignSearch').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('customCampaignSearch').focus({preventScroll:true})"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><strong>Campañas propias</strong><span>Temporadas y promociones</span></button></nav>                    <div class="bg-fuchsia-500/10 border border-fuchsia-500/25 rounded-2xl p-4 mb-5"><p class="font-black text-fuchsia-200"><i class="fa-solid fa-masks-theater mr-2"></i>Festival Internacional de Artes Vivas</p><p class="text-xs text-gray-400 mt-1">Conserva la agenda cultural y permite personalizar toda la presentación.</p></div>
+<nav class="admin-campaign-nav" aria-label="Tipos de campaña"><button type="button" onclick="const desk=document.getElementById('adDesk');desk.open=true;desk.scrollIntoView({block:'start'})"><i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i><strong>Publicidad</strong><span>Anuncios y pagos</span></button><button type="button" onclick="document.getElementById('festivalForm').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i><strong>Artes Vivas</strong><span>Festival y actividades</span></button><button type="button" onclick="document.getElementById('tourismCampaignForm').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-earth-americas" aria-hidden="true"></i><strong>Día del Turismo</strong><span>Celebración y mensajes</span></button><button type="button" onclick="document.getElementById('customCampaignSearch').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('customCampaignSearch').focus({preventScroll:true})"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><strong>Campañas propias</strong><span>Temporadas y promociones</span></button></nav>                    <div class="bg-fuchsia-500/10 border border-fuchsia-500/25 rounded-2xl p-4 mb-5"><p class="font-black text-fuchsia-200"><i class="fa-solid fa-masks-theater mr-2"></i>Festival Internacional de Artes Vivas</p><p class="text-xs text-gray-400 mt-1">Conserva la agenda cultural y permite personalizar toda la presentación.</p></div>
                     <form id="festivalForm" class="space-y-5">
                         <label class="flex items-center justify-between gap-4 bg-black/35 rounded-xl p-4 border border-gray-800"><span><strong class="block">Activar Modo Festival</strong><span class="text-xs text-gray-400">Oculta o muestra toda la experiencia.</span></span><input id="festivalActive" class="w-5 h-5 accent-fuchsia-500" type="checkbox" checked></label>
                         <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título</span><input id="festivalTitle" class="field" maxlength="100" value="Loja se convierte en escenario"></label><label><span class="text-sm font-semibold block mb-2">Texto breve</span><input id="festivalSubtitle" class="field" maxlength="220" value="Descubre qué sucede ahora y organiza tu experiencia durante el Festival Internacional de Artes Vivas."></label></div>
@@ -451,23 +451,23 @@
                         </div>
                     </div>
                     <style>
-#adDesk{background:#0b1b32;color:#f7faff;border:1px solid #43658c;border-radius:18px;padding:18px;margin:18px 0;overflow-wrap:anywhere}
-#adDesk summary{color:#ffcf86;cursor:pointer;font-weight:800;font-size:19px}
+#adDesk{background:#ffffff;color:#22384f;border:1px solid #cfe0ef;border-radius:18px;padding:18px;margin:18px 0;overflow-wrap:anywhere}
+#adDesk summary{color:#075bb2;cursor:pointer;font-weight:800;font-size:19px}
 #adDesk .adRow{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
-#adDesk :is(label,.adTile){display:block;flex:1 1 145px;min-width:0;font-size:14px;color:#dae8fa}
-#adDesk :is(button,input,select){border:1px solid #53759c;padding:10px;border-radius:10px;min-height:44px;font:inherit}
-#adDesk :is(input,select){display:block;width:100%;margin-top:5px;background:#102846!important;color:white!important;color-scheme:dark}
-#adDesk button{background:#ffcb82!important;color:#0b1b32!important;font-weight:750;cursor:pointer}
+#adDesk :is(label,.adTile){display:block;flex:1 1 145px;min-width:0;font-size:14px;color:#22384f}
+#adDesk :is(button,input,select){border:1px solid #cfe0ef;padding:10px;border-radius:10px;min-height:44px;font:inherit}
+#adDesk :is(input,select){display:block;width:100%;margin-top:5px;background:#f5f8fc!important;color:#22384f!important;color-scheme:light}
+#adDesk button{background:#075bb2!important;color:#ffffff!important;font-weight:750;cursor:pointer}
 #adDesk button:disabled{opacity:.65;cursor:default}
 #adDesk h4{font-size:18px;font-weight:bold;margin:18px 0 8px}
-#adDesk .adTile{background:#163456;padding:12px;border-radius:12px}
-#adDesk strong{display:block;font-size:20px;color:white}
-#adDesk p{font-size:14px;color:#d2e5ff;margin:8px 0}
-#adDesk #adMsg{color:#ffd089}
+#adDesk .adTile{background:#eef5fc;padding:12px;border-radius:12px}
+#adDesk strong{display:block;font-size:20px;color:#22384f}
+#adDesk p{font-size:14px;color:#22384f;margin:8px 0}
+#adDesk #adMsg{color:#075bb2}
 #adDesk .adScroll{overflow:auto;max-height:320px}
-#adDesk table{width:100%;min-width:460px;text-align:left;font-size:14px;color:white}
-#adDesk :is(td,th){padding:8px;border-bottom:1px solid #43658c;text-align:left}
-#adDesk td i{display:block;min-height:5px;background:#ffcb82;border-radius:4px}
+#adDesk table{width:100%;min-width:460px;text-align:left;font-size:14px;color:#22384f}
+#adDesk :is(td,th){padding:8px;border-bottom:1px solid #cfe0ef;text-align:left}
+#adDesk td i{display:block;min-height:5px;background:#075bb2;border-radius:4px}
 </style>
 <details id="adDesk"><summary>Publicidad y monetización</summary>
 <p>Selecciona un patrocinio de portada o crea uno con «Nuevo patrocinio». DINAMO aparece cuando no hay campañas vigentes.</p>
@@ -527,10 +527,10 @@
                     <form id="customCampaignForm" class="hidden mt-6 bg-cyan-500/[.06] border border-cyan-500/25 rounded-2xl p-4 sm:p-6 space-y-5">
                         <div class="flex items-start justify-between gap-4"><div><p class="text-cyan-300 text-xs font-black uppercase tracking-widest">Editor</p><h4 id="customCampaignEditorTitle" class="text-xl font-black mt-1">Nueva campaña</h4></div><button type="button" onclick="closeCustomCampaignEditor()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10" aria-label="Cerrar editor"><i class="fa-solid fa-xmark"></i></button></div>
                         <input id="customCampaignEditingId" type="hidden">
-                        <fieldset style="background:#102b49;color:white;border:1px solid #678bad;border-radius:16px;padding:16px">
-                            <label style="display:flex;gap:10px;align-items:center;color:white;font-weight:800"><input type="checkbox" id="sponsoredHome" style="width:21px;height:21px">Patrocinado en portada</label>
-                            <p style="color:#e6f1ff;font-size:14px;margin:8px 0">Muestra solo el título, la descripción, la imagen y el botón principal durante las fechas contratadas. Publica y activa la campaña para mostrarla. El orden define quién aparece primero. Esta opción no realiza cobros.</p>
-                            <label style="color:white" id="sponsorImageField" hidden>Imagen horizontal opcional (enlace HTTPS). Centra el producto en la foto y evita texto en los bordes.<input type="url" id="sponsorImage" maxlength="1200" class="field" placeholder="https://…" disabled></label>
+                        <fieldset style="background:#eef5fc;color:#22384f;border:1px solid #cfe0ef;border-radius:16px;padding:16px">
+                            <label style="display:flex;gap:10px;align-items:center;color:#123b66;font-weight:800"><input type="checkbox" id="sponsoredHome" style="width:21px;height:21px">Patrocinado en portada</label>
+                            <p style="color:#465f77;font-size:14px;margin:8px 0">Muestra solo el título, la descripción, la imagen y el botón principal durante las fechas contratadas. Publica y activa la campaña para mostrarla. El orden define quién aparece primero. Esta opción no realiza cobros.</p>
+                            <label style="color:#123b66" id="sponsorImageField" hidden>Imagen horizontal opcional (enlace HTTPS). Centra el producto en la foto y evita texto en los bordes.<input type="url" id="sponsorImage" maxlength="1200" class="field" placeholder="https://…" disabled></label>
                         </fieldset>
                         <div class="grid md:grid-cols-3 gap-4">
                             <label><span class="text-sm font-semibold block mb-2">Estado</span><select id="customCampaignStatus" class="field"><option value="draft">Borrador</option><option value="published">Publicada</option></select></label>
@@ -845,7 +845,7 @@
 
                 <section id="subscriptionsModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6"><div><p class="text-teal-400 text-xs font-bold uppercase tracking-widest">Módulo comercial</p><h2 class="text-2xl font-black mt-1">Planes y Suscripciones</h2><p class="text-sm text-gray-400 mt-1">Administra la página que verán los propietarios de las paradas.</p></div><div class="flex items-center gap-3"><span id="subscriptionsSaveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Sin cambios</span><a href="planes.html" target="_blank" class="border border-teal-400/40 text-teal-200 rounded-xl px-4 py-2 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Ver página</a></div></div>
-                    <nav class="admin-passport-navigation" aria-label="Secciones comerciales"><a href="#subscriptionManagement">Negocios y vencimientos</a><a href="#subscriptionCatalogue">Planes de la web</a></nav><div id="subscriptionManagement" class="bg-black/25 border border-teal-500/25 rounded-2xl p-4 sm:p-5 mb-6"><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4"><div><p class="text-teal-300 text-xs font-black uppercase tracking-widest">Control de clientes</p><h3 class="text-xl font-black mt-1">Centro comercial de suscripciones</h3><p class="text-xs text-gray-400 mt-1">Revisa cobros, vencimientos y prepara recordatorios sin enviar nada automáticamente.</p></div><div class="grid sm:grid-cols-2 gap-3 w-full lg:max-w-xl"><label><span class="text-xs font-semibold block mb-1">Buscar negocio</span><input id="subscriptionCenterSearch" type="search" class="field" placeholder="Nombre o contacto" oninput="renderSubscriptionCenter()"></label><label><span class="text-xs font-semibold block mb-1">Estado</span><select id="subscriptionCenterFilter" class="field" onchange="renderSubscriptionCenter()"><option value="all">Todos los planes de pago</option><option value="invalid">Revisar fechas</option><option value="scheduled">Programados</option><option value="active">Activos</option><option value="expiring">Próximos a vencer</option><option value="expired">Vencidos</option><option value="pending">Pendientes de pago</option><option value="paused">Suspendidos</option></select></label></div></div><div class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-4"><div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3"><strong id="subscriptionCenterActive" class="block text-2xl text-emerald-200">0</strong><span class="text-xs text-gray-400">Activos</span></div><div class="bg-orange-500/10 border border-orange-500/25 rounded-xl p-3"><strong id="subscriptionCenterExpiring" class="block text-2xl text-orange-200">0</strong><span class="text-xs text-gray-400">Vencen pronto</span></div><div class="bg-red-500/10 border border-red-500/25 rounded-xl p-3"><strong id="subscriptionCenterExpired" class="block text-2xl text-red-200">0</strong><span class="text-xs text-gray-400">Vencidos</span></div><div class="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3"><strong id="subscriptionCenterPending" class="block text-2xl text-amber-200">0</strong><span class="text-xs text-gray-400">Pendientes</span></div><div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl p-3"><strong id="subscriptionCenterIncome" class="block text-2xl text-indigo-200">$0.00</strong><span class="text-xs text-gray-400">Valor mensual de planes activos</span></div></div><p id="subscriptionExtraCounts" class="text-xs text-gray-300 mb-2"></p><div class="flex flex-wrap gap-2 items-center mb-3"><button type="button" id="followLoad" onclick="loadFollow()" class="rounded-lg bg-blue-700 text-white px-3 py-2">Consultar seguimiento comercial</button><select id="followFilter" disabled aria-label="Estado del seguimiento" onchange="renderSubscriptionCenter()" style="max-width:100%;color:white;background:#101e34;padding:10px;border-radius:9px"><option value="all">Todos los seguimientos</option><option value="none">Sin registro</option><option value="waiting">Esperando respuesta</option><option value="answered">Respondió</option><option value="closed">Cerrado</option></select><small id="followStatus" role="status"></small></div><p id="subscriptionFilteredCount" role="status" class="admin-users-filter-count"></p><div id="subscriptionCenterList" class="space-y-3"><p class="text-sm text-gray-500">Cargando suscripciones...</p></div></div><div id="subscriptionCatalogue" class="admin-subscription-catalogue-heading"><h3>Planes y contenido de la página comercial</h3><p>Edita aquí la oferta que verán los negocios interesados.</p></div><form id="subscriptionsForm" class="space-y-6">
+                    <nav class="admin-passport-navigation" aria-label="Secciones comerciales"><a href="#subscriptionManagement">Negocios y vencimientos</a><a href="#subscriptionCatalogue">Planes de la web</a></nav><div id="subscriptionManagement" class="bg-black/25 border border-teal-500/25 rounded-2xl p-4 sm:p-5 mb-6"><div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4"><div><p class="text-teal-300 text-xs font-black uppercase tracking-widest">Control de clientes</p><h3 class="text-xl font-black mt-1">Centro comercial de suscripciones</h3><p class="text-xs text-gray-400 mt-1">Revisa cobros, vencimientos y prepara recordatorios sin enviar nada automáticamente.</p></div><div class="grid sm:grid-cols-2 gap-3 w-full lg:max-w-xl"><label><span class="text-xs font-semibold block mb-1">Buscar negocio</span><input id="subscriptionCenterSearch" type="search" class="field" placeholder="Nombre o contacto" oninput="renderSubscriptionCenter()"></label><label><span class="text-xs font-semibold block mb-1">Estado</span><select id="subscriptionCenterFilter" class="field" onchange="renderSubscriptionCenter()"><option value="all">Todos los planes de pago</option><option value="invalid">Revisar fechas</option><option value="scheduled">Programados</option><option value="active">Activos</option><option value="expiring">Próximos a vencer</option><option value="expired">Vencidos</option><option value="pending">Pendientes de pago</option><option value="paused">Suspendidos</option></select></label></div></div><div class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-4"><div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3"><strong id="subscriptionCenterActive" class="block text-2xl text-emerald-200">0</strong><span class="text-xs text-gray-400">Activos</span></div><div class="bg-orange-500/10 border border-orange-500/25 rounded-xl p-3"><strong id="subscriptionCenterExpiring" class="block text-2xl text-orange-200">0</strong><span class="text-xs text-gray-400">Vencen pronto</span></div><div class="bg-red-500/10 border border-red-500/25 rounded-xl p-3"><strong id="subscriptionCenterExpired" class="block text-2xl text-red-200">0</strong><span class="text-xs text-gray-400">Vencidos</span></div><div class="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3"><strong id="subscriptionCenterPending" class="block text-2xl text-amber-200">0</strong><span class="text-xs text-gray-400">Pendientes</span></div><div class="bg-indigo-500/10 border border-indigo-500/25 rounded-xl p-3"><strong id="subscriptionCenterIncome" class="block text-2xl text-indigo-200">$0.00</strong><span class="text-xs text-gray-400">Valor mensual de planes activos</span></div></div><p id="subscriptionExtraCounts" class="text-xs text-gray-300 mb-2"></p><div class="flex flex-wrap gap-2 items-center mb-3"><button type="button" id="followLoad" onclick="loadFollow()" class="rounded-lg bg-blue-700 text-white px-3 py-2">Consultar seguimiento comercial</button><select id="followFilter" disabled aria-label="Estado del seguimiento" onchange="renderSubscriptionCenter()" style="max-width:100%;color:#22384f;background:#fff;padding:10px;border-radius:9px"><option value="all">Todos los seguimientos</option><option value="none">Sin registro</option><option value="waiting">Esperando respuesta</option><option value="answered">Respondió</option><option value="closed">Cerrado</option></select><small id="followStatus" role="status"></small></div><p id="subscriptionFilteredCount" role="status" class="admin-users-filter-count"></p><div id="subscriptionCenterList" class="space-y-3"><p class="text-sm text-gray-500">Cargando suscripciones...</p></div></div><div id="subscriptionCatalogue" class="admin-subscription-catalogue-heading"><h3>Planes y contenido de la página comercial</h3><p>Edita aquí la oferta que verán los negocios interesados.</p></div><form id="subscriptionsForm" class="space-y-6">
                         <div class="bg-teal-500/10 border border-teal-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
                             <label class="flex items-center justify-between gap-4"><span><strong class="block text-teal-200">Aceptar solicitudes de planes</strong><span class="text-xs text-gray-400">Al desactivarlo, se oculta el acceso público y la página informa que las inscripciones están cerradas.</span></span><input id="subscriptionsActive" class="w-6 h-6 accent-teal-500" type="checkbox" checked></label>
                             <label class="flex items-center justify-between gap-4 bg-black/25 border border-teal-500/20 rounded-xl p-4"><span><strong class="block">Mostrar botón “Sumar mi negocio”</strong><span class="text-xs text-gray-400">Controla el botón del menú principal en computadoras y celulares. La página de planes seguirá disponible mediante su enlace directo.</span></span><input id="subscriptionsShowBusinessSignup" class="w-5 h-5 accent-teal-500" type="checkbox" checked></label>
@@ -3694,17 +3694,17 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/admin-business-workflow-v222.js"></script>
 <script src="js/admin-business-journey.js?v=1"></script>
 <script src="js/admin-account-management-v224.js?v=2"></script>
-<link rel="stylesheet" href="css/photo-manager.css?v=5">
+<link rel="stylesheet" href="css/photo-manager.css?v=6">
 <script src="js/photo-library-model.js?v=4"></script>
 <script src="js/admin-photo-manager.js?v=6"></script>
 <link rel="stylesheet" href="css/registered-brands.css?v=7">
-<link rel="stylesheet" href="css/admin-brands.css?v=2">
+<link rel="stylesheet" href="css/admin-brands.css?v=3">
 <script src="js/brands-config.js?v=6"></script>
 
 <script src="js/registered-brands.js?v=9"></script>
 <script src="js/admin-brands.js?v=5"></script>
 <link rel="stylesheet" href="css/video-gallery.css?v=1">
-<link rel="stylesheet" href="css/admin-video-gallery.css?v=1">
+<link rel="stylesheet" href="css/admin-video-gallery.css?v=2">
 <script src="js/video-gallery-model.js?v=1"></script>
 <script src="js/video-gallery.js?v=1"></script>
 <script src="js/admin-video-gallery.js?v=2"></script>
