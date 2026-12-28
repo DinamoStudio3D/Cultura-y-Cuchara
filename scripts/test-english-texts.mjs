@@ -9,7 +9,7 @@ test('fixed phrases are translated and unknown text or names are left alone',()=
  for(const value of ['Mar 5 estrellas','a 10 minutos','Dinamo Studio','Hotel Carrión Loja','constructor','__proto__','',null,undefined])assert.equal(M.translate(value),'');
 });
 test('every entry has a real translation without markup',()=>{for(const [es,en] of Object.entries({...M.text,...M.attributes})){assert(en.trim()&&es.trim());assert.notEqual(es,en);assert(!/[<>]/.test(en),en);assert.equal(es,es.replace(/\s+/g,' ').trim());}});
-test('Spanish visitors never download the English texts',()=>{for(const page of ['index.html','negocio.html']){const html=read(page);assert.match(html,/\/js\/english-texts\.js\?v=12/);assert.doesNotMatch(html,/<script[^>]*src="[^"]*english-texts/);}assert.match(read('index.html'),/if \(currentLang === 'en'\) requestEnglishTexts\(\)/);assert.match(read('negocio.html'),/if\(lang!=='en'/);});
+test('Spanish visitors never download the English texts',()=>{for(const page of ['index.html','negocio.html']){const html=read(page);assert.match(html,/\/js\/english-texts\.js\?v=13/);assert.doesNotMatch(html,/<script[^>]*src="[^"]*english-texts/);}assert.match(read('index.html'),/if \(currentLang === 'en'\) requestEnglishTexts\(\)/);assert.match(read('negocio.html'),/if\(lang!=='en'/);});
 test('canton sentences keep the canton and place names',()=>{
  assert.equal(M.translate('1 lugar publicado en Saraguro.'),'1 published place in Saraguro.');
  assert.equal(M.translate('Saraguro: lugares y turismo | Visita Loja'),'Saraguro: places and tourism | Visita Loja');

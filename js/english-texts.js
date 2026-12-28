@@ -32,6 +32,7 @@
   'Contáctanos':'Contact us',
   'Sumar mi negocio':'Add my business',
   'Descubrir':'Discover',
+  'Una decisión rápida para este momento: dinos qué buscas y Chabaquito elegirá la mejor opción abierta, cercana y útil para tu pasaporte.':'A quick decision for right now: tell us what you’re looking for and Chabaquito will pick the best option that is open, nearby and useful for your passport.',
   'Paradas':'Places','Agenda':'Events','Pasaporte':'Passport','Guías':'Guides','Fotos y videos':'Photos and videos','Buscar por tipo':'Browse by type','Más experiencias':'More experiences','Mi cuenta':'My account','Ajustes':'Settings','Idioma':'Language','Suma tu negocio':'Add your business','Tienda':'Shop','Come y descansa':'Eat and stay','Planifica':'Plan your trip','Misiones de Chabaquito':'Chabaquito’s missions',
   'Categorías turísticas':'Tourism categories',
   'Rutas turísticas':'Tourist routes','Guías de viaje':'Travel guides','Mesa Turística':'Tourism Board','Espacio propuesto para ILE':'Space proposed for ILE','Convenio vigente':'Current agreement','Con el respaldo de la Mesa Turística de Loja':'Supported by the Loja Tourism Board','Une esfuerzos del sector turístico para promocionar Loja como destino.':'Bringing the tourism sector together to promote Loja as a destination.',
