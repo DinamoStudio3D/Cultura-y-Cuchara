@@ -1442,16 +1442,6 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
             <div id="mapCanvasShell" class="lg:col-span-2 rounded-2xl h-[460px] md:h-[500px] lg:h-[520px] shadow-warm-glow border border-gray-300 overflow-hidden relative">
                 <div id="lojaMap" class="w-full h-full bg-gray-200"></div>
-                <div id="mapSpotlightIndicator" class="absolute top-4 left-4 right-4 sm:right-auto z-[900] bg-brandDark/90 backdrop-blur border border-brandGold text-white px-4 py-2 rounded-2xl shadow-xl flex items-center justify-between gap-3 hidden">
-                    <div class="flex items-center gap-2 truncate">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brandGold animate-ping flex-shrink-0"></span>
-                        <span class="text-xs font-bold text-gray-200 truncate">Punto: <strong id="mapSpotlightText" class="text-brandGold"></strong></span>
-                    </div>
-                    <button type="button" onclick="clearSpotlightPin()" class="text-gray-400 hover:text-white text-xs bg-white/10 hover:bg-white/20 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" title="Cerrar indicador">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
                 <div class="vl-map-controls absolute bottom-4 left-4 z-[900]" role="group" aria-label="Controles del mapa">
                     <button type="button" onclick="locateUserGPS()" class="bg-brandDark text-brandGold px-4 py-2.5 rounded-full shadow-xl hover:bg-black transition text-xs font-bold flex items-center gap-2 border border-brandGold/40">
                         <i class="fa-solid fa-street-view text-sm text-brandGold animate-bounce"></i> <span data-i18n="btnGps">Cerca de mí</span>
@@ -4856,26 +4846,40 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
                 map.removeLayer(spotlightMarker);
                 spotlightMarker = null;
             }
-            const indicator = document.getElementById('mapSpotlightIndicator');
-            if (indicator) indicator.classList.add('hidden');
         }
 
         function showSpotlightPinOnMap({ lat, lng, title, tag, subtext, icon, type }) {
-            if (!map || !lat || !lng) return;
+            if (!map || !Number(lat) || !Number(lng)) { showToast(currentLang==='en'?'This place has no map location yet':'Este lugar todavía no tiene ubicación en el mapa'); return; }
+            const place=document.getElementById('mapa');
+            // El mapa se abre primero: mientras está escondido no tiene tamaño y no se puede centrar.
+            place.classList.remove('show-place');
+            window.VisitaLojaMobileBrowse?.open('mapa');
+            const request=++spotlightRequest,started=performance.now();
+            const whenVisible=()=>{
+                if(request!==spotlightRequest)return;
+                if(!document.getElementById('lojaMap').clientHeight){if(performance.now()-started<4000)setTimeout(whenVisible,60);return;}
+                map.invalidateSize({pan:false});
+                drawSpotlightPin({lat:Number(lat),lng:Number(lng),title,tag,subtext,icon,type});
+                document.getElementById('lojaMap').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+                showToast(`${currentLang==='en'?'Showing on map':'Mostrando en el mapa'}: ${title}`);
+            };
+            setTimeout(whenVisible,60);
+        }
+        let spotlightRequest = 0;
+        function drawSpotlightPin({ lat, lng, title, tag, subtext, icon, type }) {
 
             clearSpotlightPin();
 
             const isHistoric = type === 'historic';
-            const pinBg = isHistoric ? 'bg-amber-600' : 'bg-brandGold';
             const pinIcon = icon || (isHistoric ? 'fa-landmark' : 'fa-calendar-days');
 
             const customIcon = L.divIcon({
                 className: 'custom-leaflet-icon',
                 html: `
                     <div class="relative flex items-center justify-center pointer-events-auto" style="touch-action: none;">
-                        <span class="absolute w-12 h-12 rounded-full ${pinBg} opacity-75 animate-ping"></span>
-                        <div class="${pinBg} text-white w-12 h-12 rounded-full border-4 border-white shadow-2xl flex items-center justify-center relative z-10 hover:scale-110 transition-transform">
-                            <i class="fa-solid ${pinIcon} text-lg pointer-events-none"></i>
+                        <span class="absolute w-12 h-12 rounded-full opacity-75 animate-ping" style="background:#075bb2"></span>
+                        <div style="background:#075bb2" class="text-white w-12 h-12 rounded-full border-4 border-white shadow-2xl flex items-center justify-center relative z-10 hover:scale-110 transition-transform">
+                            <i class="fa-solid ${pinIcon} text-lg pointer-events-none" style="color:#fff!important;-webkit-text-fill-color:#fff"></i>
                         </div>
                     </div>
                 `,
@@ -4885,34 +4889,22 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
             });
 
             const popupHtml = `
-                <div class="text-center p-1.5 min-w-[190px]">
-                    <span class="bg-brandGold text-white text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow inline-block mb-1">${tag || 'Punto Destacado'}</span>
-                    <b class="text-brandDark text-xs sm:text-sm block font-black leading-tight my-1">${title}</b>
-                    ${subtext ? `<p class="text-[11px] text-gray-600 mb-2 leading-snug">${subtext}</p>` : ''}
-                    <div class="flex gap-1.5 justify-center mt-2 pt-2 border-t border-gray-100">
-                        <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener noreferrer" class="bg-brandDark text-brandGold px-2.5 py-1 rounded-lg text-[10px] font-bold hover:bg-black transition">
-                            <i class="fa-solid fa-diamond-turn-right mr-1"></i> Cómo llegar
-                        </a>
-                        <button type="button" onclick="clearSpotlightPin()" class="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg text-[10px] font-bold hover:bg-gray-200 transition">
-                            Cerrar
-                        </button>
-                    </div>
+                <div style="min-width:200px;text-align:center">
+                    <span style="display:block;color:#075bb2;font-size:12px;font-weight:700">${escapeHTML(tag || 'Punto destacado')}</span>
+                    <b style="display:block;margin:4px 0;color:#123b66;font-size:16px;line-height:1.3">${escapeHTML(title || '')}</b>
+                    ${subtext ? `<p style="margin:0 0 10px;color:#465f77;font-size:13px">${escapeHTML(subtext)}</p>` : ''}
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:#075bb2;color:#fff!important;-webkit-text-fill-color:#fff;font-size:14px;font-weight:700;text-decoration:none">${currentLang==='en'?'Get directions':'Cómo llegar'}</a>
                 </div>
             `;
 
             spotlightMarker = L.marker([lat, lng], { icon: customIcon, zIndexOffset: 1000 }).addTo(map);
-            spotlightMarker.bindPopup(popupHtml, { autoClose: false, closeOnClick: false }).openPopup();
+            spotlightMarker.bindPopup(popupHtml, { autoClose: false, closeOnClick: false });
+            map.setView([lat, lng], 17, { animate: false });
+            spotlightMarker.openPopup();
 
-            map.flyTo([lat, lng], 17, { duration: 1.2 });
-
-            const indicator = document.getElementById('mapSpotlightIndicator');
-            const indicatorText = document.getElementById('mapSpotlightText');
-            if (indicator && indicatorText) {
-                indicatorText.innerText = title;
-                indicator.classList.remove('hidden');
-            }
-
-            window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa').scrollIntoView({ behavior: 'smooth' });
+            // Al cerrar el cuadro se retira también el punto.
+            const shownPin = spotlightMarker;
+            shownPin.on('popupclose', () => setTimeout(() => { if (spotlightMarker === shownPin) clearSpotlightPin(); }, 0));
         }
         try {
             map = L.map('lojaMap', { 
@@ -5526,7 +5518,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
             shareButton.onclick = () => shareAgendaEvent(event.id);
             document.getElementById('upcomingEventMapButton').onclick = () => {
                 closeUpcomingEventsModal();
-                focusEventOnMap(Number(event.lat) || -3.9931, Number(event.lng) || -79.2042, title, event.date || '', event.location || '', event.type || '');
+                focusEventOnMap(Number(event.lat), Number(event.lng), title, event.date || '', event.location || '', event.type || '');
             };
         }
         document.addEventListener('keydown', event => {
@@ -5621,7 +5613,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
             const title = currentLang === 'en' && next.titleEn ? next.titleEn : next.title;
             const date = new Date(next.date + 'T12:00:00-05:00').toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-EC', {day:'numeric',month:'short',timeZone:'America/Guayaquil'});
             textEl.textContent = [title, date, next.time || '', next.location || ''].filter(Boolean).join(' · ');
-            btnEl.onclick = () => focusEventOnMap(Number(next.lat) || -3.9931, Number(next.lng) || -79.2042, title || '', next.date || '', next.location || '', next.type || '');
+            btnEl.onclick = () => focusEventOnMap(Number(next.lat), Number(next.lng), title || '', next.date || '', next.location || '', next.type || '');
         }
 
 function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===id);if(index<0)return;selectLocation(index);window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa')?.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -6672,15 +6664,14 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const tagText = eventType || (currentLang === 'en' ? 'Cultural Event' : 'Evento Cultural');
             const subtext = (eventDate ? `📅 ${eventDate}` : '') + (eventLoc ? ` • 📍 ${eventLoc}` : '');
             showSpotlightPinOnMap({
-                lat: lat || -3.9931,
-                lng: lng || -79.2042,
+                lat,
+                lng,
                 title: eventTitle,
                 tag: tagText,
                 subtext: subtext,
                 icon: 'fa-calendar-days',
                 type: 'event'
             });
-            showToast(`${currentLang==='en'?'Showing on map':'Mostrando en mapa'}: ${eventTitle}`);
         }
 
         function renderEmprendedoresUI() {
@@ -6867,15 +6858,14 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const tagText = currentLang === 'en' ? 'Living Heritage' : 'Loja en el Tiempo';
             
             showSpotlightPinOnMap({
-                lat: spot.lat || -3.9931,
-                lng: spot.lng || -79.2042,
+                lat: spot.lat,
+                lng: spot.lng,
                 title: titleText,
                 tag: tagText,
                 subtext: `${spot.labelPast || 'Ayer'} ➔ ${spot.labelPresent || 'Hoy'}`,
                 icon: 'fa-landmark',
                 type: 'historic'
             });
-            showToast(`Mostrando en mapa: ${titleText}`);
         }
 
         // Manejo táctil y de ratón para el deslizador Antes/Después
