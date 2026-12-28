@@ -609,3 +609,14 @@
     html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content > div:has(> .local-title) { margin-bottom: 6px !important; }
   }
 }
+
+/* Tablet y computadora: tarjetas de la misma altura, con los botones alineados abajo. */
+@layer vl-layout {
+  @media (min-width:768px) {
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid { align-items: stretch !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item { align-self: stretch !important; height: auto !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail { display: flex !important; flex-direction: column !important; flex: 1 1 auto !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content { flex: 1 1 auto !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .discovery-card-links { margin-top: auto !important; }
+  }
+}
