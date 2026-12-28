@@ -175,6 +175,5 @@ html body#body-content .vl-site-footer a:is([href*="privacidad"], [href*="termin
 @media (max-width: 767px) {
   html body#body-content .vl-site-footer .vl-geovanny-credit { background: #1b3e63 !important; border-color: #40648a !important; box-shadow: none !important; }
   html body#body-content .vl-site-footer .vl-geovanny-credit-icon { background: #35567a !important; }
-  html body#body-content .vl-site-footer .vl-photographer-credits { margin-top: 20px !important; }
 }
-@media (max-width: 767px) { html body#body-content .vl-site-footer #contacto.vl-footer-contact { margin-bottom: 20px !important; } }
+@layer vl-layout { @media (max-width: 767px) { html.vl-alive-preview body#body-content .vl-footer-disclosure > .vl-photographer-credits { margin-top: 20px !important; } } }
