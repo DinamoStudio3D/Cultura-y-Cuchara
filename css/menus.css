@@ -267,3 +267,16 @@ html body#body-content #inicio#inicio #eventsBillboard :is(.vb-arrow) { width: 4
 html body#body-content #inicio#inicio #eventsBillboard :is(.vb-counter, .vb-pause) { font-size: 13px !important; }
 html body#body-content #inicio#inicio #eventsBillboard:not(.vb-is-empty) { margin-bottom: 16px !important; }
 @media (max-width: 767px) { html body#body-content #inicio#inicio #eventsBillboard .vb-stage { aspect-ratio: auto !important; width: 100% !important; height: 120px !important; min-height: 0 !important; } }
+/* Comparador y podcast en azul; tarjeta de Emprendedores sin sombra */
+html body#body-content #loja-tiempo#loja-tiempo #timeSliderHandle { background: #fff !important; box-shadow: none !important; }
+html body#body-content #loja-tiempo#loja-tiempo #timeSliderHandle > * { background: #075bb2 !important; border-color: #fff !important; box-shadow: none !important; color: #fff !important; }
+html body#body-content #loja-tiempo#loja-tiempo #timeSliderHandle i { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #loja-tiempo#loja-tiempo :is(#timeLabelBefore, #timeLabelAfter) { background: #123b66 !important; border-color: transparent !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: 13px !important; letter-spacing: 0 !important; }
+html body#body-content #podcast#podcast span:has(> .fa-microphone), html body#body-content #podcast#podcast span:has(> .fa-microphone) * { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
+html body#body-content #podcast#podcast div:has(> .fa-music) { background: #075bb2 !important; border-color: #075bb2 !important; color: #fff !important; }
+html body#body-content #podcast#podcast .fa-music { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #podcast#podcast :is(h2, h3) { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+@layer vl-colors {
+  html body#body-content #loja-tiempo#loja-tiempo :is(#timeLabelBefore#timeLabelBefore, #timeLabelAfter#timeLabelAfter) { background: #123b66 !important; background-color: #123b66 !important; border-color: transparent !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html body#body-content #podcast#podcast#podcast :is(h2, h3), html body#body-content #emprendedores#emprendedores#emprendedores h2 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+}
