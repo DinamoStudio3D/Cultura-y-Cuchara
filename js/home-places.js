@@ -26,11 +26,13 @@
     :host{display:block!important;min-width:0;max-width:100%;color:#123b66;font-family:inherit;text-align:left}
     *{box-sizing:border-box}a{color:inherit;text-decoration:none}
     a:focus-visible,.places:focus-visible{outline:3px solid #ffad42;outline-offset:3px}
-    .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 14px}
     h2{font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
-    .head a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:#075bb2;font-weight:700;font-size:15px}
+    h2::before{content:"";display:block;width:32px;height:3px;margin:0 0 12px;border-radius:3px;background:#d9962e}
+    .band{padding:36px 0 22px;background:#f8f4ec;box-shadow:0 0 0 100vmax #f8f4ec;clip-path:inset(0 -100vmax)}
+    .head a{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-9px;color:#075bb2;font-weight:700;font-size:15px}
     .head a:hover{text-decoration:underline;text-underline-offset:4px}
-    .places{display:flex;gap:12px;margin:0 0 26px;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
+    .places{display:flex;gap:12px;margin:0 0 36px;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
     .places::-webkit-scrollbar{display:none}
     .places li{flex:0 0 min(68%,250px);scroll-snap-align:start}
     .place{position:relative;display:block;height:300px;border-radius:20px;overflow:hidden;background:#123b66;color:#fff}
@@ -42,7 +44,7 @@
     .place b{display:block;font-size:20px;line-height:1.2;font-weight:800}.place small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#e9f2fd}
     .routes{display:flex;gap:12px;margin:0;padding:0 0 2px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
     .routes::-webkit-scrollbar{display:none}.routes li{flex:0 0 min(80%,300px);scroll-snap-align:start}
-    .route{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #d5e3ef;border-radius:20px;overflow:hidden}
+    .route{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid #ebe3d4;border-radius:20px;overflow:hidden}
     .route:focus-visible{outline-offset:-4px}
     .route:hover{border-color:#075bb2}
     .route img{flex:none;width:100%;height:158px;object-fit:cover;background:#e4edf6;transition:transform .4s}.route>i{display:block;overflow:hidden}
@@ -50,14 +52,14 @@
     .route b{display:block;font-size:17px;line-height:1.25;font-weight:800}.route small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .head.stories{margin-top:26px}
     .events{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-    .event{display:flex;align-items:center;gap:14px;height:100%;min-height:92px;padding:14px;background:#fff;border:1px solid #d5e3ef;border-radius:20px}
+    .event{display:flex;align-items:center;gap:14px;height:100%;min-height:92px;padding:14px;background:#fff;border:1px solid #ebe3d4;border-radius:20px}
     .event:hover{border-color:#075bb2}
     .event time{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:14px;background:#e8f2fc;font-size:14px;font-weight:700;line-height:1.1}
     .event time b{font-size:24px;font-weight:800}
     .event span{min-width:0}.event span b{display:block;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
     .event small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .credits{display:flex;align-items:center;width:fit-content;min-height:44px;margin:0 0 0 auto;font-size:13px;color:#465f77;text-decoration:underline;text-underline-offset:3px}
-    @media(min-width:768px){.events{grid-template-columns:repeat(3,minmax(0,1fr))}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
+    @media(min-width:768px){.places{margin-bottom:56px}.band{padding:56px 0 40px}.events{grid-template-columns:repeat(3,minmax(0,1fr))}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
     @media(min-width:1100px){.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.place b{font-size:18px}}
     @media(hover:hover){.place:hover img,.route:hover img{transform:scale(1.05)}}
     @media(prefers-reduced-motion:reduce){.place img,.route img{transition:none}.place:hover img,.route:hover img{transform:none}}`;
@@ -89,9 +91,9 @@
     root.innerHTML = `<style>${css}</style>
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
       <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
-      <div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
+      <div class="band"><div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
       <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>${eventRow(w, lang)}${storyRow(w, lang, img)}
-      <a class="credits" href="/creditos-fotos.html">${w.credits}</a>`;
+      <a class="credits" href="/creditos-fotos.html">${w.credits}</a></div>`;
   }
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
