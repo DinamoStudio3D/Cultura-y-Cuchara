@@ -4592,10 +4592,14 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
         // Wait for a confirmed Firestore snapshot.
 
+        let agendaUnavailable = !db; // Los eventos no pudieron cargarse.
         let agendaSynced = false; // La agenda vacía solo se anuncia cuando el servidor lo confirma.
         let eventsList = safeReadJSON('cyc_dynamic_events', []).filter(isPublicContent).filter(event => !String(event.id || '').startsWith('sample_') && event.id !== 'ev_1');
         if (db) {
             db.collection('siteContent').doc('events').onSnapshot(snapshot => {
+                // Sin conexión llega una copia vacía: no borrar lo guardado ni anunciar que no hay eventos.
+                if (snapshot.metadata?.fromCache && !snapshot.exists) { agendaUnavailable = true; renderEverything(); return; }
+                agendaUnavailable = false;
                 const sourceEvents = snapshot.exists && Array.isArray(snapshot.data().events) ? snapshot.data().events : [];
                 const syncedEvents = sourceEvents.map(event => ({ ...event })).filter(isPublicContent);
                 eventsList = syncedEvents;
@@ -4604,7 +4608,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 renderEverything();
                 checkLiveEventsBanner();
                 renderGeneralEventMarkers();
-            }, error => console.warn('No se pudo sincronizar la agenda pública:', error));
+            }, error => { console.warn('No se pudo sincronizar la agenda pública:', error); agendaUnavailable = !agendaSynced; renderEverything(); });
         }
 
         let entrepreneursSynced = false; // La sección vacía solo se anuncia cuando el servidor lo confirma.
@@ -6480,6 +6484,12 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if (!visibleItems.length && baseItems.length) {
                 agendaContainer.innerHTML=mobileAgenda?.empty() || `<p class="vl-agenda-filter-empty">${currentLang==='en'?'No events match these filters. Try another date or search.':'No hay eventos con estos filtros. Prueba otra fecha o búsqueda.'}</p>`;
                 renderAdminEventsList();return;
+            }
+            if (typeof agendaUnavailable !== 'undefined' && agendaUnavailable && agendaViewMode === 'all' && !baseItems.length) {
+                const en = currentLang === 'en';
+                agendaContainer.innerHTML = `<div class="vl-agenda-offline" role="status"><h3>${en ? 'We could not load the events' : 'No pudimos cargar los eventos'}</h3><p>${en ? 'Check your connection and try again.' : 'Revisa tu conexión y vuelve a intentarlo.'}</p><button type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important" onclick="location.reload()">${en ? 'Try again' : 'Reintentar'}</button></div>` + (window.VisitaLojaYearlyDates?.html(en) || '');
+                renderAdminEventsList();
+                return;
             }
             if (!visibleItems.length && mobileAgenda?.empty()) {
                 agendaContainer.innerHTML = mobileAgenda.empty();
