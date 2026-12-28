@@ -512,7 +512,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=19"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=1">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -1585,11 +1585,11 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         <div class="max-w-7xl mx-auto">
             <div class="vl52-spice-feature"><div class="vl52-spice-photo"><img src="assets/photos/repe-lojano.webp" width="734" height="581" alt="Repe lojano con quesillo y cilantro" loading="lazy" decoding="async"><span><i class="fa-solid fa-utensils"></i> REPE LOJANO</span></div><div class="vl52-spice-copy"><div class="text-center mb-12">
                 <span class="text-brandGold font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-leaf mr-1"></i> <span data-i18n="ileSub">Tradición y Sabor</span></span>
-                <h2 class="text-3xl lg:text-4xl font-black mt-2 mb-3" data-i18n="ileTitle">Secretos de Cocina con ILE</h2>
+                <h2 class="text-3xl lg:text-4xl font-black mt-2 mb-3" data-i18n="ileTitle">Secretos de la cocina lojana</h2>
                 <p class="text-gray-400 text-sm max-w-xl mx-auto" data-i18n="ileDesc">
-                    El alma de la gastronomía lojana reside en sus adobos, hierbas aromáticas y el toque inconfundible de Industria Lojana de Especerías, avalado por la Mesa Turística.
+                    El alma de la gastronomía lojana está en sus adobos, sus hierbas aromáticas y el sabor propio de cada receta.
                 </p>
-            <div data-sponsor-experience="ile" class="vl53-ile-partner" aria-label="Sabores de Loja con el apoyo de ILE"><img src="ile.png" alt="Logo de ILE" loading="lazy" decoding="async"><span>SABORES DE LOJA · CON EL APOYO DE <strong>ILE</strong></span></div></div>
+            <a href="/ile.html" class="vl53-ile-partner"><img src="ile.png" alt="" loading="lazy" decoding="async"><span>Espacio propuesto para ILE</span></a></div>
             </div></div><div class="vl52-spice-cards-heading"><strong>Tres sabores, muchas historias</strong><span>Conoce los ingredientes que forman parte de nuestra cocina.</span></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                 <div class="vl52-spice-card bg-white border border-[#dce6ef] p-6 rounded-2xl flex flex-col justify-between">
                     <div>
@@ -2060,7 +2060,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         <div class="bg-brandCream text-brandDark w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border-4 border-brandGold relative flex flex-col max-h-[85vh]">
             <div class="bg-brandDark text-white p-5 flex justify-between items-center border-b border-brandGold/40">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-mug-hot text-brandGold text-xl"></i>
+                    <i class="fa-solid fa-route text-brandGold text-xl"></i>
                     <h3 class="text-lg font-black uppercase tracking-wider text-brandGold" data-i18n="modalItineraryTitle">Mi Ruta Organizada</h3>
                 </div>
                 <button type="button" onclick="closeModal('itineraryModal')" aria-label="Cerrar mi ruta" style="min-width:44px;min-height:44px" class="text-gray-400 hover:text-white transition text-xl w-8 h-8 flex items-center justify-center rounded-full bg-white/10">
@@ -2972,8 +2972,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 btnSharePostcard: "Compartir",
                 postcardHint: "💡 Lista para publicar en tus estados de WhatsApp o Stories de Instagram.",
                 ileSub: "Tradición y Sabor",
-                ileTitle: "Secretos de Cocina con ILE",
-                ileDesc: "El alma de la gastronomía lojana reside en sus adobos, hierbas aromáticas y el toque inconfundible de Industria Lojana de Especerías, avalado por la Mesa Turística.",
+                ileTitle: "Secretos de la cocina lojana",
+                ileDesc: "El alma de la gastronomía lojana está en sus adobos, sus hierbas aromáticas y el sabor propio de cada receta.",
                 ileCard1Title: "El Adobo Lojano",
                 ileCard1Desc: "Mezcla magistral de comino, achiote y ajo que impregna la cecina antes de ser asada al carbón de leña.",
                 ileCard1Tag: "Ideal para: Cecina y Secos",
@@ -3182,8 +3182,8 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 btnSharePostcard: "Share",
                 postcardHint: "💡 Ready to post directly to your WhatsApp status or Instagram Stories.",
                 ileSub: "Tradition & Flavor",
-                ileTitle: "Kitchen Secrets with ILE",
-                ileDesc: "The soul of Loja gastronomy lies in its marinades, aromatic herbs and the unmistakable touch of Industria Lojana de Especerías, endorsed by the Tourism Board.",
+                ileTitle: "Secrets of Loja cooking",
+                ileDesc: "The soul of Loja cuisine lies in its marinades, aromatic herbs and the distinct flavor of every recipe.",
                 ileCard1Title: "Loja Marinade",
                 ileCard1Desc: "Masterful blend of cumin, achiote and garlic that infuses cecina before being grilled over firewood coals.",
                 ileCard1Tag: "Ideal for: Cecina & Stews",
@@ -9692,7 +9692,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
     <script src="js/chabaquito-guide.js?v=1" defer></script>
     <script src="js/welcome-settings.js?v=78" defer></script>
-    <script src="js/homepage-content.js?v=88" defer></script>
+    <script src="js/homepage-content.js?v=89" defer></script>
 <script src="js/mobile-ui.js?v=68" defer></script>
 
 <script id="visitaloja-dropdown-navigation-js-v29">

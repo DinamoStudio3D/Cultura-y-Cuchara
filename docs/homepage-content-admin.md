@@ -7,7 +7,7 @@ En **Apariencia y Marca → Contenido de la portada**, el administrador puede ed
 - Portada móvil: título y descripción en español e inglés, visibilidad.
 - Tu próxima experiencia: foto, descripción accesible, crédito, textos y etiqueta en ambos idiomas, dos botones y sus destinos, visibilidad.
 - Hecho en Loja: foto, descripción accesible, crédito, textos y etiqueta en ambos idiomas, botón y destino, visibilidad del encabezado editorial.
-- Secretos de Cocina con ILE: foto, descripción accesible, crédito, título, descripción y etiqueta en ambos idiomas, visibilidad del encabezado editorial.
+- Secretos de la cocina lojana: foto, descripción accesible, crédito, título, descripción y etiqueta en ambos idiomas, visibilidad del encabezado editorial.
 - Correo de contacto del pie de página.
 
 La vista previa es local y **Publicar contenido de portada** guarda únicamente `homepageContent` en `settings/main`, mediante `merge:true`. No sobrescribe carrusel, negocios, campañas, misiones ni configuración de pasaporte. El formulario general existente ahora incorpora título y descripción de escritorio en inglés. Cambiar estos datos no requiere despliegue. El listener público de `settings/main` aplica los cambios en una página abierta.
