@@ -26,3 +26,44 @@ html body#body-content :is(#accountModal#accountModal, #itineraryModal#itinerary
 html body#body-content #accountModal#accountModal .account-device-favorites { margin-top: 12px !important; min-height: 48px !important; }
 html body#body-content #especias#especias a.vl53-ile-partner { font-size: 14px !important; letter-spacing: 0 !important; font-weight: 700 !important; text-decoration: none !important; }
 }
+
+/* Ruta de Chabaquito, ¿Qué hacer ahora?, pasaporte y próximos eventos. */
+@layer vl-layout {
+html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div { background: #f5f8fc !important; border: 1px solid #cfe0ef !important; border-radius: 20px !important; }
+html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div > div:first-child { background: #082d51 !important; border: 0 !important; gap: 14px !important; }
+html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div > div:first-child :is(h3, p, i) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div > div:first-child h3 { font-size: 20px !important; line-height: 1.25 !important; }
+html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div > div:first-child p { margin-top: 3px !important; font-size: 13px !important; line-height: 1.4 !important; }
+:is(html body#body-content :is(#smartRouteModal#smartRouteModal, #whatToDoNowModal#whatToDoNowModal) > div > div:first-child, html body#body-content #upcomingEventsModal#upcomingEventsModal > div > div:first-child) button { flex: none !important; width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; border-radius: 50% !important; background: rgba(255, 255, 255, .14) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #pasaporteModal#pasaporteModal > div { background: #f5f8fc !important; border: 1px solid #cfe0ef !important; border-radius: 20px !important; }
+html body#body-content #pasaporteModal#pasaporteModal > div > button { width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; border-radius: 50% !important; background: #fff !important; color: #123b66 !important; }
+html body#body-content #pasaporteModal#pasaporteModal .vl-passport-modal-cover { background: #082d51 !important; border: 0 !important; }
+html body#body-content #pasaporteModal#pasaporteModal #passportModalTitle { font-family: inherit !important; font-weight: 800 !important; font-size: 26px !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #pasaporteModal#pasaporteModal #passportRuleDesc { background: #e8f2fc !important; border-color: #cfe0ef !important; color: #123b66 !important; }
+html body#body-content #pasaporteModal#pasaporteModal .vl-passport-pending { background: #fff !important; border: 1px dashed #9bb6cf !important; }
+html body#body-content #pasaporteModal#pasaporteModal .vl-passport-pending > i { color: #075bb2 !important; }
+html body#body-content #pasaporteModal#pasaporteModal .vl-passport-pending :is(.vl-passport-stamp-number, .vl-passport-stamp-state) { color: #465f77 !important; }
+html body#body-content #pasaporteModal#pasaporteModal .vl-passport-stamp-state { font-size: 12px !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal > div { background: #fff !important; border: 1px solid #cfe0ef !important; border-radius: 20px !important; color: #22384f !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal > div > div:first-child { background: #082d51 !important; border: 0 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal > div > div:first-child :is(h2, p, span, i) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal #upcomingEventCounter { white-space: nowrap !important; background: rgba(255, 255, 255, .14) !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal #upcomingEventPoster { background: #e8f0f8 !important; border-radius: 14px !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal #upcomingEventTitle { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal :is(#upcomingEventDate, #upcomingEventPlace) { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; letter-spacing: 0 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal #upcomingEventDescription { color: #465f77 !important; -webkit-text-fill-color: #465f77 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal button[onclick^="stepUpcomingEvent"]:not([hidden]) { background: #e8f2fc !important; color: #123b66 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal button[onclick^="stepUpcomingEvent"] i { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+html body#body-content #upcomingEventsModal#upcomingEventsModal button[hidden] { display: none !important; }
+/* Alianzas: textos y tarjetas alineados. */
+html body#body-content #patrocinadores#patrocinadores > div > :is(p, h3) { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+html body#body-content #patrocinadores#patrocinadores article { border: 1px solid #cfe0ef !important; border-radius: 20px !important; box-shadow: none !important; background: #fff !important; }
+html body#body-content #patrocinadores#patrocinadores article h4 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+html body#body-content #patrocinadores#patrocinadores article p:last-child { font-size: 15px !important; }
+}
+/* El Chabaquito flotante tapaba textos y controles: solo aparece si hay margen libre. */
+@media (max-width: 1699px) {
+  html.vl-section-portal:not(.vl-portal-home) body#body-content :is(#webMascot#webMascot, #webMascotRestore#webMascotRestore) { display: none !important; }
+  @layer vl-layout { html.vl-section-portal:not(.vl-portal-home) body#body-content :is(#webMascot#webMascot, #webMascotRestore#webMascotRestore) { display: none !important; } }
+}
+@media (min-width: 1024px) { @layer vl-layout { html body#body-content #patrocinadores#patrocinadores .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } } }
