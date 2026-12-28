@@ -14,8 +14,8 @@
       bodyEn: 'The devotion began in the late 16th century in the parish of El Cisne. The image is attributed to the sculptor Diego de Robles, who carved it at the request of the local people. They lovingly call her “La Churonita”.\n\nIn 1829, after the wars of Independence, Simón Bolívar decreed that the image should travel to Loja every year and that the city should hold a fair to revive its economy.\n\nThe tradition is still alive. On August 17 the image leaves its sanctuary and passes through San Pedro de la Bendita and Catamayo. The whole route is more than 70 kilometers long. On August 20 it enters Loja, and it stays in the Cathedral until early November, when it returns to El Cisne.\n\nIf you want to experience it, check that year’s official schedule first: times and road closures can change.'
     },
     {
-      id: 'historia-luz-electrica', category: 'historia', era: '1899', cover: photo('atardecer-loja'),
-      source: 'Banco Interamericano de Desarrollo y archivo histórico del IEEE (ETHW). Foto: Geovanny Muñoz',
+      id: 'historia-luz-electrica', category: 'historia', era: '1899', cover: photo('sol-eolicas'),
+      source: 'Banco Interamericano de Desarrollo y archivo histórico del IEEE (ETHW). Foto del Villonaco: Geovanny Muñoz',
       relatedPlaceIds: ['loc_turismo-villonaco'],
       title: 'La noche en que Loja se encendió', titleEn: 'The night Loja lit up',
       intro: 'El 1 de abril de 1899, Loja vio sus calles iluminadas con electricidad. Es reconocida como pionera en el Ecuador.',
