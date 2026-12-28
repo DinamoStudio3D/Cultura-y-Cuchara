@@ -214,6 +214,7 @@
   'negocios y otras paradas':'businesses and other stops',
   'Negocios y otras paradas':'Businesses and other stops',
   'Limpiar búsqueda':'Clear search',
+  'Ver cómo llegar a cada lugar':'Directions to each place',
   'Cargando lugares publicados…':'Loading published places…',
   'Volver a intentar':'Try again',
   'Ubica tu próxima parada':'Locate your next stop',
