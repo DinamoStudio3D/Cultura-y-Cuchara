@@ -36,3 +36,19 @@
   body.reviews-page>main>section:last-child { grid-column:2 !important; grid-row:1/span 5 !important; }
  }
 }
+
+/* Fidelidad: arena para lo informativo y letras legibles. */
+@layer vl-layout {
+html body.visitor-page.visitor-page.visitor-page.visitor-page .customer-pane-heading { background: #f6ecd9 !important; border-color: #e6dccb !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page .text-center[class*="bg-black/25"] { background: #f6ecd9 !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page :is([class*="text-[10px]"], #customerPaneState, .loyalty-reward span, .loyalty-reward__state, .loyalty-pass__eyebrow, .loyalty-pass__reward-label, .loyalty-pass span) { font-size: 12px !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page .loyalty-pass .loyalty-stamp { font-size: 15px !important; }
+}
+@layer vl-colors {
+html body.visitor-page.visitor-page.visitor-page.visitor-page .customer-pane-heading { background: #f6ecd9 !important; border-color: #e6dccb !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page div[class*="bg-black/25"].text-center { background: #f6ecd9 !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page .loyalty-reward:has(details) .loyalty-reward__state { background: #ffcf8f !important; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page .loyalty-pass .loyalty-stamp.is-earned { background: #ffe3b8 !important; color: #123b66 !important; }
+html body.visitor-page.visitor-page.visitor-page.visitor-page code { background: #f6ecd9 !important; }
+}
+@layer vl-layout { html body.visitor-page.visitor-page.visitor-page.visitor-page button small { font-size: 12px !important; } }
