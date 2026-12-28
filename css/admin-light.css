@@ -1,0 +1,45 @@
+/* Páginas de gestión: completan css/merchant-light.css. */
+.admin-light > header .admin-light-logo, .admin-light > header img { background:none; }
+.admin-light main :is([class*="text-violet-"], [class*="text-purple-"], [class*="text-indigo-"]) { color:#075bb2 !important; }
+.admin-light main :is([class*="text-orange-"]) { color:#075bb2 !important; }
+.admin-light main .panel { background:#fff !important; border:1px solid #cfe0ef !important; border-radius:20px !important; }
+.admin-light main .mini { background:#eef5fc !important; border:1px solid #cfe0ef !important; }
+.admin-light main .tab { background:#fff; border-color:#cfe0ef !important; color:#123b66 !important; }
+.admin-light main .tab.active { background:#075bb2 !important; border-color:#075bb2 !important; color:#fff !important; }
+.admin-light main :is([class*="bg-violet-500/"], [class*="bg-orange-500/"], [class*="bg-indigo-500/"], [class*="bg-gray-900"], [class*="bg-gray-800"], [class*="bg-[#"]) { background:#eef5fc !important; }
+.admin-light main :is([class*="border-violet-"], [class*="border-orange-"], [class*="border-gray-"]) { border-color:#cfe0ef !important; }
+.admin-light main :is(a, button):is([class~="bg-violet-400"], [class~="bg-orange-500"], [class~="bg-emerald-500"], [class~="bg-cyan-500"], [class~="bg-amber-500"]),
+.admin-light main :is(a, button):is([class~="bg-violet-400"], [class~="bg-orange-500"], [class~="bg-emerald-500"], [class~="bg-cyan-500"], [class~="bg-amber-500"]) * { background-color:#075bb2 !important; color:#fff !important; }
+.admin-light .sticky.bottom-4, .admin-light main [class*="sticky bottom"] { background:#fff !important; border-color:#cfe0ef !important; }
+/* Fidelidad */
+.admin-light #adminFidelityNav { background:#fff; border-color:#cfe0ef; border-radius:20px; }
+.admin-light #adminFidelityNav button strong { color:#123b66; }
+.admin-light #adminFidelityNav button span { color:#465f77; font-size:12px; }
+.admin-light #adminFidelityNav button:hover { background:#eef5fc; }
+.admin-light #adminFidelityNav button[aria-pressed=true] { background:#075bb2; box-shadow:none; }
+.admin-light #adminFidelityNav button[aria-pressed=true] :is(strong, span) { color:#fff !important; }
+.admin-light .fidelity-pane-heading { background:#eef5fc; border-color:#cfe0ef; }
+.admin-light #fidelityPaneTitle:focus { outline:none; }
+.admin-light #fidelityPaneState { color:#075bb2; font-size:12px; }
+.admin-light :is(#fidelityPaneDescription, .fidelity-history-actions p) { color:#465f77; }
+.admin-light #programCardPreviewPanel { background:#fff; border-color:#cfe0ef; }
+.admin-light #programCardPreviewPanel > summary { color:#123b66 !important; }
+/* La tarjeta de muestra conserva los colores que verá el cliente. */
+.admin-light main .loyalty-pass :is(h1, h2, h3, h4, b, strong, p, span) { color:inherit !important; }
+.admin-light :is(.existing-season-editor, .existing-choice-editor) { border-color:#cfe0ef; }
+.admin-light :is(.existing-season-editor, .existing-choice-editor) :is(h3, h4, label, legend) { color:#123b66 !important; }
+.admin-light :is(.existing-season-editor, .existing-choice-editor) p { color:#465f77 !important; }
+.admin-light :is(.existing-season-editor fieldset, .existing-choice-card) { background:#f5f8fc !important; border-color:#cfe0ef !important; }
+@media (max-width:900px) {
+  .admin-light #adminFidelityNav { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); overflow:visible; }
+  .admin-light #adminFidelityNav button { align-items:center; justify-content:center; min-height:56px; padding:8px 4px; text-align:center; }
+  .admin-light #adminFidelityNav button strong { font-size:13px; }
+  .admin-light #adminFidelityNav button span { display:none; }
+}
+.admin-light main .loyalty-pass :is(summary, i, small, div) { color:inherit !important; }
+.admin-light main .loyalty-pass { color:#fff !important; }
+.admin-light main .loyalty-pass :is(.loyalty-stamp.is-earned, .loyalty-stamp.is-earned *, .loyalty-pass__fallback, .loyalty-pass__fallback *) { color:#14416b !important; }
+/* El resumen del premio conserva su fondo azul: textos blancos. */
+.admin-light main .existing-benefit-summary.existing-benefit-summary :is(h3, h4, strong, b, p, small, span, article) { color:#fff !important; }
+.admin-light main .existing-benefit-help { color:#465f77 !important; }
+.admin-light main .existing-passport-selector button { background:#eef5fc !important; border-color:#9bb6cf !important; color:#123b66 !important; }

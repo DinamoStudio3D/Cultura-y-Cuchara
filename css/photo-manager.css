@@ -1,6 +1,6 @@
 #vl-photo-admin-launch{position:fixed;right:20px;bottom:20px;z-index:90;border:2px solid #fff;border-radius:14px;background:#124e78;color:#fff;padding:14px 20px;font-weight:800;box-shadow:0 8px 28px #0004;cursor:pointer}
 #vl-photo-admin-modal{width:min(1240px,96vw);max-height:94vh;padding:0;border:0;border-radius:22px;background:#f3f6fa;color:#172d45;box-shadow:0 24px 100px #0007}
-#vl-photo-admin-modal::backdrop{background:#06192cce}
+#vl-photo-admin-modal::backdrop{background:#ffffff}
 #vl-photo-admin-panel{padding:clamp(18px,3vw,32px)}
 #vl-photo-admin-panel *{box-sizing:border-box}
 #vl-photo-admin-panel header{display:flex;justify-content:space-between;align-items:start;gap:18px}
@@ -11,7 +11,7 @@
 #vl-photo-admin-panel input,#vl-photo-admin-panel select,#vl-photo-admin-panel textarea{width:100%;min-width:0;padding:11px;border:1px solid #9eb2c4;border-radius:9px;color:#172d45;background:white;font:inherit;min-height:44px}
 #vl-photo-admin-panel button{padding:10px 14px;min-height:44px;border:1px solid #9eb2c4;border-radius:10px;background:white;color:#123f61;font-weight:750;cursor:pointer}
 #vl-photo-admin-panel button:disabled{opacity:.45;cursor:default}
-#vl-photo-admin-panel :is(button,input,select,textarea):focus-visible{outline:3px solid #287eb7;outline-offset:3px}
+#vl-photo-admin-panel :is(button,input,select,textarea):focus-visible{outline:3px solid #ffad42;outline-offset:3px}
 #vl-photo-admin-panel .photo-notice{padding:14px 18px;border:1px solid #bad6e9;background:#e6f1f9;border-radius:12px;margin:18px 0}
 #vl-photo-admin-panel .photo-toolbar{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:16px}
 #vl-photo-admin-panel .photo-toolbar button{margin-bottom:12px}
@@ -28,13 +28,13 @@
 #vl-photo-admin-panel .photo-check input{width:20px;min-height:20px}
 #photo-preview{margin:16px 0;background:#edf2f6;border-radius:12px;padding:12px;color:#405b73}
 #photo-preview img{width:100%;max-height:260px;object-fit:contain}
-#vl-photo-admin-panel footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid #cbd8e3;padding-top:20px;margin-top:24px}
+#vl-photo-admin-panel footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid #cfe0ef;padding-top:20px;margin-top:24px}
 #photo-status{flex:1 1 340px;margin:0}
 #vl-photo-admin-panel #photo-publish,#vl-photo-admin-panel #photo-stage{background:#124e78;color:white;border-color:#124e78}
 @media(max-width:900px){#vl-photo-admin-panel .photo-workspace{grid-template-columns:minmax(0,1fr)}#vl-photo-admin-panel .photo-toolbar{grid-template-columns:1fr 1fr}#vl-photo-admin-panel .photo-toolbar>button{grid-column:1/-1}}
 @media(max-width:550px){#vl-photo-admin-panel .photo-toolbar{grid-template-columns:1fr}#vl-photo-admin-panel .photo-item{grid-template-columns:72px minmax(0,1fr);padding:12px;gap:12px}#vl-photo-admin-panel .photo-item>img{width:72px;height:72px}#vl-photo-admin-panel h2{font-size:25px}#vl-photo-admin-launch{right:12px;bottom:12px;font-size:12px}}
 #photo-section-picker,#photo-destination-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-#vl-photo-admin-panel .photo-section-card{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;border:2px solid #cbd8e3;white-space:normal}
+#vl-photo-admin-panel .photo-section-card{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;border:2px solid #cfe0ef;white-space:normal}
 #vl-photo-admin-panel .photo-section-card[aria-pressed=true]{border-color:#124e78;background:#e7f2fb;box-shadow:0 0 0 2px #124e7820}
 #vl-photo-admin-panel .photo-section-card img{width:100%;height:92px;object-fit:cover}
 #vl-photo-admin-panel .photo-section-card strong{display:block;font-size:15px;padding:12px 12px 4px;color:#172d45}
@@ -46,13 +46,13 @@
 #vl-photo-admin-panel #photo-destination-picker :is(strong,span,small){padding-left:0}
 #photo-destination-help{font-size:13px}
 #vl-photo-admin-panel .photo-web-link{display:inline-flex;align-items:center;min-height:44px;color:#124e78;text-decoration:underline;font-size:13px;padding:8px}
-#vl-photo-admin-panel .photo-reuse{margin-top:12px;border-top:1px solid #d5e0e8;padding-top:10px}
+#vl-photo-admin-panel .photo-reuse{margin-top:12px;border-top:1px solid #cfe0ef;padding-top:10px}
 #vl-photo-admin-panel .photo-reuse summary{cursor:pointer;color:#124e78;font-weight:750;padding-block:8px}
 #vl-photo-admin-panel .photo-reuse button{margin:6px 6px 0 0;font-size:12px}
 #vl-photo-admin-panel .photo-drag-handle{font-size:12px;margin:0 0 10px;touch-action:none;cursor:grab;color:#405b73}
 #vl-photo-admin-panel .photo-dragging{opacity:.65}
-#vl-photo-admin-panel .photo-drop-target{outline:3px solid #287eb7;outline-offset:2px}
-#photo-framing{border:1px solid #cbd8e3;padding:14px;border-radius:12px;margin-top:18px;min-width:0}
+#vl-photo-admin-panel .photo-drop-target{outline:3px solid #ffad42;outline-offset:2px}
+#photo-framing{border:1px solid #cfe0ef;padding:14px;border-radius:12px;margin-top:18px;min-width:0}
 #photo-framing[hidden]{display:none}
 #photo-framing legend{font-weight:800;padding:0 5px;color:#172d45}
 #photo-framing p{font-size:12px}
@@ -76,9 +76,9 @@
 #vl-photo-admin-panel .photo-location-page{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;background:white;height:100%;padding:12px;border-radius:8px;align-content:start}
 #vl-photo-admin-panel .photo-location-page>span{grid-column:1/-1;padding:0 0 8px;font-size:9px;font-weight:900;letter-spacing:.15em;color:#173d5b}
 #vl-photo-admin-panel .photo-location-page i{display:block;background:#e2e9ef;height:32px;border-radius:3px}
-#vl-photo-admin-panel .photo-location-image{position:absolute;left:24px;right:24px;top:47px;height:92px;overflow:hidden;border:3px solid #287eb7;border-radius:6px;background:#123b58}
+#vl-photo-admin-panel .photo-location-image{position:absolute;left:24px;right:24px;top:47px;height:92px;overflow:hidden;border:3px solid #cfe0ef;border-radius:6px;background:#eef5fc}
 #vl-photo-admin-panel .photo-location-image img{height:100%;width:100%;object-fit:cover}
-#vl-photo-admin-panel .photo-location-overlay{position:absolute;inset:auto 0 0;display:block;background:#08243ce8;color:white!important;padding:6px!important;font-size:11px;font-weight:800;text-align:center}
+#vl-photo-admin-panel .photo-location-overlay{position:absolute;inset:auto 0 0;display:block;background:#f5f8fc;color:#22384f!important;padding:6px!important;font-size:11px;font-weight:800;text-align:center}
 #vl-photo-admin-panel .photo-location-loja-miradas .photo-location-image{top:76px;right:50%;height:72px}
 #vl-photo-admin-panel .photo-location-loja-miradas .photo-location-page:after{content:'FONDO DEL INICIO';grid-column:1/-1;grid-row:2;height:26px;background:#e2e9ef;font-size:8px;text-align:center;padding:7px;color:#405b73}
 #vl-photo-admin-panel .photo-location-loja-en-imagenes .photo-location-image{top:106px;height:50px;right:30%}
@@ -91,7 +91,7 @@
 #vl-photo-admin-panel #photo-workspace{grid-template-columns:minmax(0,1fr)}
 #vl-photo-admin-panel #photo-workspace.photo-is-editing{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}
 #vl-photo-admin-panel .photo-form-destination{padding:12px;border-radius:9px;background:#e7f2fb;color:#123f61;font-size:15px;font-weight:800}
-#vl-photo-admin-panel #photo-change-place{margin:14px 0;padding:12px;border:1px solid #cbd8e3;border-radius:9px}
+#vl-photo-admin-panel #photo-change-place{margin:14px 0;padding:12px;border:1px solid #cfe0ef;border-radius:9px}
 #vl-photo-admin-panel #photo-change-place summary{color:#405b73;font-size:13px;cursor:pointer}
 @media(max-width:900px){#vl-photo-admin-panel #photo-workspace.photo-is-editing{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){#vl-photo-admin-panel #photo-section-picker .photo-section-card{display:flex}#vl-photo-admin-panel .photo-location-mock{height:160px}#vl-photo-admin-panel #photo-section-picker img{height:100%}#vl-photo-admin-panel #photo-toolbar{grid-template-columns:minmax(0,1fr)}}
