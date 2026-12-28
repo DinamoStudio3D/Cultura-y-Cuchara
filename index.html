@@ -495,7 +495,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=5"></script>
+<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=6"></script>
 <link rel="stylesheet" href="css/place-search-suggestions.css?v=1">
 <script src="js/place-search-suggestions.js?v=1"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
@@ -505,7 +505,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="stylesheet" href="css/mobile-browse.css?v=4">
     
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
-    <script defer src="js/mobile-place-experience.js?v=3"></script>
+    <script defer src="js/mobile-place-experience.js?v=4"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
     <script defer src="js/mobile-agenda.js?v=1"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=35">
@@ -518,7 +518,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=20"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=8">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=9">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -1172,7 +1172,9 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 
 
 <script id="vl-visible-photo-carousel-script">
-(()=>{'use strict';const init=()=>{const root=document.querySelector('#inicio'),layer=root?.querySelector('.vl-visible-photo-carousel'),counter=root?.querySelector('#vl-photo-counter'),credit=root?.querySelector('.vl-photo-credit');if(!layer)return;let index=0,paused=false;const pause=root.querySelector('#vl-photo-pause');const fallback=[...layer.querySelectorAll('img')].map(img=>img.getAttribute('src'));let urls=fallback,focusApplied=false;const show=()=>{const images=[...layer.querySelectorAll('img')];images.forEach((img,i)=>{img.classList.toggle('is-current',i===index);if(i===index){img.loading='eager';img.fetchPriority='high'}});if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');if(credit){const original=document.querySelectorAll('#heroSlidesContainer img.hero-slide')[index];const match=original?.alt?.match(/(?:por|Fotografía:)\s+(.+)$/i);credit.textContent='Foto: '+(match?.[1]||'Geovanny Muñoz')}};const sync=()=>{const originals=[...document.querySelectorAll('#heroSlidesContainer img.hero-slide')];const next=originals.map(img=>img.getAttribute('src')||img.src).filter(Boolean);if(!next.length){if(layer.hidden){urls=[];layer.replaceChildren()}return}const focusId=new URLSearchParams(location.search).get('foto');const focused=originals.findIndex(img=>img.dataset.photoId===focusId);if(!focusApplied&&focused>=0){index=focused;focusApplied=true}if(next.join('|')===urls.join('|')){show();return;}urls=next;layer.replaceChildren(...urls.map(src=>{const img=document.createElement('img');img.loading='lazy';img.fetchPriority='low';img.decoding='async';if(window.VisitaLojaResponsivePhotos)window.VisitaLojaResponsivePhotos.set(img,src);else img.src=src;img.alt='';img.addEventListener('error',()=>{img.src='/assets/photos/centro-loja-torre-reloj.webp'},{once:true});return img}));index=Math.min(index,urls.length-1);show()};const step=n=>{sync();const count=layer.querySelectorAll('img').length;if(!count)return;index=(index+n+count)%count;show()};root.querySelector('#vl-photo-prev')?.addEventListener('click',()=>step(-1));root.querySelector('#vl-photo-next')?.addEventListener('click',()=>step(1));show();let timer;const configure=()=>{const s=window.__vlHeroCarouselSettings||{};const seconds=Math.max(2,Math.min(60,Number(s.interval)||6));const position=matchMedia('(max-width:800px)').matches&&s.mobilePosition&&s.mobilePosition!=='same'?s.mobilePosition:(s.position||'50% 50%');layer.style.setProperty('--vl-carousel-position',position);clearInterval(timer);if(!paused&&!document.documentElement.classList.contains('low-data-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{sync();if(!paused&&!root.hasAttribute('data-mobile-away')&&!document.hidden&&!document.documentElement.classList.contains('low-data-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)step(1)},seconds*1000);sync()};pause?.addEventListener('click',()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Reanudar fotografías':'Pausar fotografías');pause.firstElementChild.classList.toggle('is-paused',paused);configure()});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',configure);new MutationObserver(configure).observe(document.documentElement,{attributes:true,attributeFilter:['class']});window.addEventListener('vl-hero-settings-updated',configure);window.addEventListener('vl-photo-library-updated',()=>{sync();show()});configure();setInterval(sync,4000)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+(()=>{'use strict';const init=()=>{const root=document.querySelector('#inicio'),layer=root?.querySelector('.vl-visible-photo-carousel'),counter=root?.querySelector('#vl-photo-counter'),credit=root?.querySelector('.vl-photo-credit');if(!layer)return;let index=0,paused=false;const pause=root.querySelector('#vl-photo-pause');const fallback=[...layer.querySelectorAll('img')].map(img=>img.getAttribute('src'));let urls=fallback,focusApplied=false;const show=()=>{const images=[...layer.querySelectorAll('img')];images.forEach((img,i)=>{img.classList.toggle('is-current',i===index);if(i===index){img.loading='eager';img.fetchPriority='high'}});if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(images.length).padStart(2,'0');if(credit){const original=document.querySelectorAll('#heroSlidesContainer img.hero-slide')[index];const match=original?.alt?.match(/(?:por|Fotografía:)\s+(.+)$/i);credit.textContent='Foto: '+(match?.[1]||'Geovanny Muñoz')}};const sync=()=>{const originals=[...document.querySelectorAll('#heroSlidesContainer img.hero-slide')];const next=originals.map(img=>img.getAttribute('src')||img.src).filter(Boolean);if(!next.length){if(layer.hidden){urls=[];layer.replaceChildren()}return}const focusId=new URLSearchParams(location.search).get('foto');const focused=originals.findIndex(img=>img.dataset.photoId===focusId);if(!focusApplied&&focused>=0){index=focused;focusApplied=true}if(next.join('|')===urls.join('|')){show();return;}urls=next;layer.replaceChildren(...urls.map(src=>{const img=document.createElement('img');img.loading='lazy';img.fetchPriority='low';img.decoding='async';if(window.VisitaLojaResponsivePhotos)window.VisitaLojaResponsivePhotos.set(img,src);else img.src=src;img.alt='';img.addEventListener('error',()=>{img.src='/assets/photos/centro-loja-torre-reloj.webp'},{once:true});return img}));index=Math.min(index,urls.length-1);show()};let moving=0;const step=n=>{sync();const images=[...layer.querySelectorAll('img')],count=images.length;if(!count)return;const next=(index+n+count)%count,img=images[next],turn=++moving;const go=()=>{if(turn!==moving)return;index=next<layer.querySelectorAll('img').length?next:0;show()};
+// Esperar a que la foto esté cargada: así nunca queda el fondo vacío ni una firma que no corresponde.
+if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPriority='high';img.addEventListener('load',go,{once:true});img.addEventListener('error',go,{once:true})};root.querySelector('#vl-photo-prev')?.addEventListener('click',()=>step(-1));root.querySelector('#vl-photo-next')?.addEventListener('click',()=>step(1));show();let timer;const configure=()=>{const s=window.__vlHeroCarouselSettings||{};const seconds=Math.max(2,Math.min(60,Number(s.interval)||6));const position=matchMedia('(max-width:800px)').matches&&s.mobilePosition&&s.mobilePosition!=='same'?s.mobilePosition:(s.position||'50% 50%');layer.style.setProperty('--vl-carousel-position',position);clearInterval(timer);if(!paused&&!document.documentElement.classList.contains('low-data-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{sync();if(!paused&&!root.hasAttribute('data-mobile-away')&&!document.hidden&&!document.documentElement.classList.contains('low-data-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)step(1)},seconds*1000);sync()};pause?.addEventListener('click',()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Reanudar fotografías':'Pausar fotografías');pause.firstElementChild.classList.toggle('is-paused',paused);configure()});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',configure);new MutationObserver(configure).observe(document.documentElement,{attributes:true,attributeFilter:['class']});window.addEventListener('vl-hero-settings-updated',configure);window.addEventListener('vl-photo-library-updated',()=>{sync();show()});configure();setInterval(sync,4000)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
 </script>
 
     <aside id="mesaDestacada" aria-labelledby="mesaDestacadaTitle">
@@ -1440,16 +1442,6 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
             <div id="mapCanvasShell" class="lg:col-span-2 rounded-2xl h-[460px] md:h-[500px] lg:h-[520px] shadow-warm-glow border border-gray-300 overflow-hidden relative">
                 <div id="lojaMap" class="w-full h-full bg-gray-200"></div>
-                <div id="mapSpotlightIndicator" class="absolute top-4 left-4 right-4 sm:right-auto z-[900] bg-brandDark/90 backdrop-blur border border-brandGold text-white px-4 py-2 rounded-2xl shadow-xl flex items-center justify-between gap-3 hidden">
-                    <div class="flex items-center gap-2 truncate">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brandGold animate-ping flex-shrink-0"></span>
-                        <span class="text-xs font-bold text-gray-200 truncate">Punto: <strong id="mapSpotlightText" class="text-brandGold"></strong></span>
-                    </div>
-                    <button type="button" onclick="clearSpotlightPin()" class="text-gray-400 hover:text-white text-xs bg-white/10 hover:bg-white/20 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" title="Cerrar indicador">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
                 <div class="vl-map-controls absolute bottom-4 left-4 z-[900]" role="group" aria-label="Controles del mapa">
                     <button type="button" onclick="locateUserGPS()" class="bg-brandDark text-brandGold px-4 py-2.5 rounded-full shadow-xl hover:bg-black transition text-xs font-bold flex items-center gap-2 border border-brandGold/40">
                         <i class="fa-solid fa-street-view text-sm text-brandGold animate-bounce"></i> <span data-i18n="btnGps">Cerca de mí</span>
@@ -1829,12 +1821,12 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 #agenda .vl-agenda-card:first-of-type h3{font-size:24px}
 #agenda .vl-agenda-card:first-of-type .vl-agenda-media{min-height:0}
 </style>
-<div class="max-w-7xl mx-auto"><div data-vl-surface="dark" class="vl40-agenda-intro"><div data-vl-surface="light" class="vl40-agenda-icon"><i class="fa-solid fa-ticket"></i></div><div><strong>Tu próxima experiencia en Loja comienza aquí</strong><p>Descubre actividades culturales, guarda las que te interesan y consulta su ubicación desde la agenda.</p></div><a href="#mapa" data-vl-surface="light" class="vl40-agenda-map"><i class="fa-solid fa-map-location-dot"></i> Explorar mapa <i class="fa-solid fa-arrow-right"></i></a></div>
+<div class="max-w-7xl mx-auto">
             <div class="vl-agenda-legacy-header text-center mb-12">
                 <span class="text-brandGold font-bold uppercase tracking-widest text-xs"><i class="fa-solid fa-calendar-days mr-1"></i> <span data-i18n="agendaSub">Loja en Movimiento</span></span>
                 <h2 class="text-3xl lg:text-4xl font-black text-brandDark mt-2 mb-3" data-i18n="agendaTitle">Agenda Cultural y Eventos</h2>
                 <p class="text-gray-600 text-sm max-w-xl mx-auto" data-i18n="agendaDesc">
-                    Ferias, festivales y presentaciones artísticas respaldadas por la Mesa Turística. Haz clic en un evento para ubicarlo en el mapa.
+                    Ferias, festivales y presentaciones artísticas respaldadas por la Mesa Turística. Guarda los que te gusten, compártelos y mira cómo llegar.
                 </p>
             </div>
 
@@ -3018,7 +3010,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 agendaMapLink: "Explorar mapa",
                 agendaFestivalLink: "Programación FIAVL",
                 agendaTitle: "Agenda Cultural y Eventos",
-                agendaDesc: "Ferias, festivales y presentaciones artísticas respaldadas por la Mesa Turística. Haz clic en un evento para ubicarlo en el mapa.",
+                agendaDesc: "Ferias, festivales y presentaciones artísticas respaldadas por la Mesa Turística. Guarda los que te gusten, compártelos y mira cómo llegar.",
                 storySearchLabel: "Busca una historia",
                 agendaSearchLabel: "Busca un evento",
                 agendaDateFilterLabel: "Cuándo",
@@ -3228,7 +3220,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 agendaMapLink: "Explore map",
                 agendaFestivalLink: "FIAVL program",
                 agendaTitle: "Cultural Agenda & Events",
-                agendaDesc: "Fairs, festivals and artistic presentations backed by the Tourism Board. Click an event to locate it on the map.",
+                agendaDesc: "Fairs, festivals and artistic presentations backed by the Tourism Board. Save the ones you like, share them and see how to get there.",
                 storySearchLabel: "Find a story",
                 agendaSearchLabel: "Find an event",
                 agendaDateFilterLabel: "When",
@@ -3343,7 +3335,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             if (englishTextsRequested || window.VisitaLojaEnglish) return;
             englishTextsRequested = true;
             const script = document.createElement('script');
-            script.src = '/js/english-texts.js?v=8';
+            script.src = '/js/english-texts.js?v=9';
             script.onload = () => applyAutomaticUiLanguage(document.body);
             script.onerror = () => { englishTextsRequested = false; script.remove(); };
             document.head.appendChild(script);
@@ -4609,6 +4601,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 renderEverything();
                 checkLiveEventsBanner();
                 renderGeneralEventMarkers();
+                announceHomeEvents();
                 if (!snapshot.metadata?.fromCache) openEventFromUrl();
             }, error => { console.warn('No se pudo sincronizar la agenda pública:', error); agendaUnavailable = !agendaSynced; renderEverything(); });
         }
@@ -4853,26 +4846,40 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 map.removeLayer(spotlightMarker);
                 spotlightMarker = null;
             }
-            const indicator = document.getElementById('mapSpotlightIndicator');
-            if (indicator) indicator.classList.add('hidden');
         }
 
         function showSpotlightPinOnMap({ lat, lng, title, tag, subtext, icon, type }) {
-            if (!map || !lat || !lng) return;
+            if (!map || !Number(lat) || !Number(lng)) { showToast(currentLang==='en'?'This place has no map location yet':'Este lugar todavía no tiene ubicación en el mapa'); return; }
+            const place=document.getElementById('mapa');
+            // El mapa se abre primero: mientras está escondido no tiene tamaño y no se puede centrar.
+            place.classList.remove('show-place');
+            window.VisitaLojaMobileBrowse?.open('mapa');
+            const request=++spotlightRequest,started=performance.now();
+            const whenVisible=()=>{
+                if(request!==spotlightRequest)return;
+                if(!document.getElementById('lojaMap').clientHeight){if(performance.now()-started<4000)setTimeout(whenVisible,60);return;}
+                map.invalidateSize({pan:false});
+                drawSpotlightPin({lat:Number(lat),lng:Number(lng),title,tag,subtext,icon,type});
+                document.getElementById('lojaMap').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+                showToast(`${currentLang==='en'?'Showing on map':'Mostrando en el mapa'}: ${title}`);
+            };
+            setTimeout(whenVisible,60);
+        }
+        let spotlightRequest = 0;
+        function drawSpotlightPin({ lat, lng, title, tag, subtext, icon, type }) {
 
             clearSpotlightPin();
 
             const isHistoric = type === 'historic';
-            const pinBg = isHistoric ? 'bg-amber-600' : 'bg-brandGold';
             const pinIcon = icon || (isHistoric ? 'fa-landmark' : 'fa-calendar-days');
 
             const customIcon = L.divIcon({
                 className: 'custom-leaflet-icon',
                 html: `
                     <div class="relative flex items-center justify-center pointer-events-auto" style="touch-action: none;">
-                        <span class="absolute w-12 h-12 rounded-full ${pinBg} opacity-75 animate-ping"></span>
-                        <div class="${pinBg} text-white w-12 h-12 rounded-full border-4 border-white shadow-2xl flex items-center justify-center relative z-10 hover:scale-110 transition-transform">
-                            <i class="fa-solid ${pinIcon} text-lg pointer-events-none"></i>
+                        <span class="absolute w-12 h-12 rounded-full opacity-75 animate-ping" style="background:#075bb2"></span>
+                        <div style="background:#075bb2" class="text-white w-12 h-12 rounded-full border-4 border-white shadow-2xl flex items-center justify-center relative z-10 hover:scale-110 transition-transform">
+                            <i class="fa-solid ${pinIcon} text-lg pointer-events-none" style="color:#fff!important;-webkit-text-fill-color:#fff"></i>
                         </div>
                     </div>
                 `,
@@ -4882,34 +4889,22 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             });
 
             const popupHtml = `
-                <div class="text-center p-1.5 min-w-[190px]">
-                    <span class="bg-brandGold text-white text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow inline-block mb-1">${tag || 'Punto Destacado'}</span>
-                    <b class="text-brandDark text-xs sm:text-sm block font-black leading-tight my-1">${title}</b>
-                    ${subtext ? `<p class="text-[11px] text-gray-600 mb-2 leading-snug">${subtext}</p>` : ''}
-                    <div class="flex gap-1.5 justify-center mt-2 pt-2 border-t border-gray-100">
-                        <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lng}" target="_blank" rel="noopener noreferrer" class="bg-brandDark text-brandGold px-2.5 py-1 rounded-lg text-[10px] font-bold hover:bg-black transition">
-                            <i class="fa-solid fa-diamond-turn-right mr-1"></i> Cómo llegar
-                        </a>
-                        <button type="button" onclick="clearSpotlightPin()" class="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg text-[10px] font-bold hover:bg-gray-200 transition">
-                            Cerrar
-                        </button>
-                    </div>
+                <div style="min-width:200px;text-align:center">
+                    <span style="display:block;color:#075bb2;font-size:12px;font-weight:700">${escapeHTML(tag || 'Punto destacado')}</span>
+                    <b style="display:block;margin:4px 0;color:#123b66;font-size:16px;line-height:1.3">${escapeHTML(title || '')}</b>
+                    ${subtext ? `<p style="margin:0 0 10px;color:#465f77;font-size:13px">${escapeHTML(subtext)}</p>` : ''}
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:#075bb2;color:#fff!important;-webkit-text-fill-color:#fff;font-size:14px;font-weight:700;text-decoration:none">${currentLang==='en'?'Get directions':'Cómo llegar'}</a>
                 </div>
             `;
 
             spotlightMarker = L.marker([lat, lng], { icon: customIcon, zIndexOffset: 1000 }).addTo(map);
-            spotlightMarker.bindPopup(popupHtml, { autoClose: false, closeOnClick: false }).openPopup();
+            spotlightMarker.bindPopup(popupHtml, { autoClose: false, closeOnClick: false });
+            map.setView([lat, lng], 17, { animate: false });
+            spotlightMarker.openPopup();
 
-            map.flyTo([lat, lng], 17, { duration: 1.2 });
-
-            const indicator = document.getElementById('mapSpotlightIndicator');
-            const indicatorText = document.getElementById('mapSpotlightText');
-            if (indicator && indicatorText) {
-                indicatorText.innerText = title;
-                indicator.classList.remove('hidden');
-            }
-
-            window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa').scrollIntoView({ behavior: 'smooth' });
+            // Al cerrar el cuadro se retira también el punto.
+            const shownPin = spotlightMarker;
+            shownPin.on('popupclose', () => setTimeout(() => { if (spotlightMarker === shownPin) clearSpotlightPin(); }, 0));
         }
         try {
             map = L.map('lojaMap', { 
@@ -5410,6 +5405,15 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
                 else { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); showToast(currentLang === 'en' ? 'Event link copied' : 'Enlace del evento copiado'); }
             } catch (_) { /* La persona cerró la ventana de compartir. */ }
         }
+        let homeEventsKey = null;
+        function announceHomeEvents() {
+            const items = upcomingSortedEvents().filter(event => event.id).slice(0, 3).map(({ id, title, titleEn, date, time, location }) => ({ id, title: title || 'Evento en Loja', titleEn, date, time, location }));
+            const key = JSON.stringify(items);
+            if (key === homeEventsKey) return;
+            homeEventsKey = key;
+            window.VisitaLojaHomeEvents = items;
+            window.dispatchEvent(new Event('visitaloja:events'));
+        }
         let sharedEventHandled = false;
         function openEventFromUrl() {
             const url = new URL(location.href), id = url.searchParams.get('evento');
@@ -5514,7 +5518,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             shareButton.onclick = () => shareAgendaEvent(event.id);
             document.getElementById('upcomingEventMapButton').onclick = () => {
                 closeUpcomingEventsModal();
-                focusEventOnMap(Number(event.lat) || -3.9931, Number(event.lng) || -79.2042, title, event.date || '', event.location || '', event.type || '');
+                focusEventOnMap(Number(event.lat), Number(event.lng), title, event.date || '', event.location || '', event.type || '');
             };
         }
         document.addEventListener('keydown', event => {
@@ -5609,7 +5613,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             const title = currentLang === 'en' && next.titleEn ? next.titleEn : next.title;
             const date = new Date(next.date + 'T12:00:00-05:00').toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-EC', {day:'numeric',month:'short',timeZone:'America/Guayaquil'});
             textEl.textContent = [title, date, next.time || '', next.location || ''].filter(Boolean).join(' · ');
-            btnEl.onclick = () => focusEventOnMap(Number(next.lat) || -3.9931, Number(next.lng) || -79.2042, title || '', next.date || '', next.location || '', next.type || '');
+            btnEl.onclick = () => focusEventOnMap(Number(next.lat), Number(next.lng), title || '', next.date || '', next.location || '', next.type || '');
         }
 
 function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===id);if(index<0)return;selectLocation(index);window.VisitaLojaMobileBrowse?.open('mapa');document.getElementById('mapa')?.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -5782,7 +5786,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             if(category==='aliado')return{color:'#7c3aed',glow:'rgba(124,58,237,.30)'};
             return{color:'#f59e0b',glow:'rgba(245,158,11,.30)'};
         }
-        function openCategoryList(category){window.VisitaLojaMobileBrowse?.open('establecimientos');const button=[...document.querySelectorAll('.filter-btn')].find(item=>item.dataset.placeCategory===category)||null;filterItems(category,button);document.getElementById('establecimientos')?.scrollIntoView({behavior:'smooth',block:'start'});}
+        function openCategoryList(category){openFreshPlaces();const button=[...document.querySelectorAll('.filter-btn')].find(item=>item.dataset.placeCategory===category)||null;filterItems(category,button);document.getElementById('establecimientos')?.scrollIntoView({behavior:'smooth',block:'start'});}
 
         function filterMapGroup(group){activeMapGroup=group;document.querySelectorAll('.map-legend-option').forEach(button=>{const active=button.dataset.mapGroup===group;button.classList.toggle('bg-brandDark',active);button.classList.toggle('text-white',active);button.classList.toggle('text-gray-700',!active);button.setAttribute('aria-pressed',String(active));});if(markersLayer){markersLayer.clearLayers();locations.forEach(location=>{if(mapGroupMatches(location,group)&&markersMap[location.id])markersLayer.addLayer(markersMap[location.id]);});if(userMarkerInstance)userMarkerInstance.addTo(markersLayer);}document.querySelectorAll('.local-item').forEach(card=>{const location=locations.find(item=>String(item.id)===String(card.dataset.locationId));card.classList.toggle('hidden-item',!location||!mapGroupMatches(location,group));});const labels=currentLang==='en'?{all:'All points',food:'Food & dining',stay:'Accommodation',tourism:'Attractions',partners:'Partner brands'}:{all:'Todos los puntos',food:'Gastronomía',stay:'Hospedaje',tourism:'Atractivos',partners:'Marcas aliadas'},toggle=document.getElementById('mapLegendToggle');if(toggle)toggle.innerHTML=`<i class="fa-solid fa-layer-group text-brandGold"></i> ${labels[group]||labels.all}`;const legend=document.getElementById('mapLegendPanel');if(legend&&!legend.classList.contains('vl113-map-toolbar'))legend.classList.add('hidden');toggle?.setAttribute('aria-expanded','false');showToast(`Mapa: ${labels[group]||labels.all}`);}
 
@@ -6660,15 +6664,14 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const tagText = eventType || (currentLang === 'en' ? 'Cultural Event' : 'Evento Cultural');
             const subtext = (eventDate ? `📅 ${eventDate}` : '') + (eventLoc ? ` • 📍 ${eventLoc}` : '');
             showSpotlightPinOnMap({
-                lat: lat || -3.9931,
-                lng: lng || -79.2042,
+                lat,
+                lng,
                 title: eventTitle,
                 tag: tagText,
                 subtext: subtext,
                 icon: 'fa-calendar-days',
                 type: 'event'
             });
-            showToast(`${currentLang==='en'?'Showing on map':'Mostrando en mapa'}: ${eventTitle}`);
         }
 
         function renderEmprendedoresUI() {
@@ -6855,15 +6858,14 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const tagText = currentLang === 'en' ? 'Living Heritage' : 'Loja en el Tiempo';
             
             showSpotlightPinOnMap({
-                lat: spot.lat || -3.9931,
-                lng: spot.lng || -79.2042,
+                lat: spot.lat,
+                lng: spot.lng,
                 title: titleText,
                 tag: tagText,
                 subtext: `${spot.labelPast || 'Ayer'} ➔ ${spot.labelPresent || 'Hoy'}`,
                 icon: 'fa-landmark',
                 type: 'historic'
             });
-            showToast(`Mostrando en mapa: ${titleText}`);
         }
 
         // Manejo táctil y de ratón para el deslizador Antes/Después
@@ -8651,7 +8653,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         let placeNearRequest = 0;
         function togglePlacesOpenNow(){const field=document.getElementById('placeOpenFilter');field.checked=!field.checked;searchItems();}
         for(const canton of window.ChabaquitoPlaceConfig.CANTONS){const option=new Option(canton.name,canton.id);document.getElementById('placeCantonFilter').append(option);}
-        function openSavedPlaces(){window.VisitaLojaMobileBrowse?.open('establecimientos');clearAllPlaceFilters();document.getElementById('placeSavedFilter').checked=true;searchItems();document.getElementById('establecimientos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+        function openFreshPlaces(){window.VisitaLojaMobilePlaces?.startFresh?.();window.VisitaLojaMobileBrowse?.open('establecimientos');clearAllPlaceFilters();}
+        function openSavedPlaces(){openFreshPlaces();document.getElementById('placeSavedFilter').checked=true;searchItems();document.getElementById('establecimientos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
         document.addEventListener('visitaloja:mobile-place-filter', event => {
             const {action, filter, state} = event.detail || {};
             if (action === 'clear') {
@@ -8696,7 +8699,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function searchFromWelcome(event) {
             event.preventDefault();
             const query = document.getElementById('welcomeSearch').value.trim();
-            window.VisitaLojaMobileBrowse?.open('establecimientos');
+            openFreshPlaces();
             runSmartSearch(query);
             document.getElementById('establecimientos').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
         }
@@ -8733,7 +8736,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const savedCount=new Set(favoriteLocations.map(String)).size;document.getElementById('savedPlacesCount').textContent=String(savedCount);document.getElementById('savedPlacesRoute').hidden=savedCount===0;document.getElementById('savedPlacesHint').hidden=!savedOnly;
             const en=currentLang==='en',emptySaved=savedOnly&&savedCount===0;document.getElementById('placeEmptyTitle').textContent=emptySaved?(en?'No saved places yet':'Todavía no tienes lugares guardados'):(savedOnly?(en?'No favorites match these filters':'No hay favoritos que coincidan con estos filtros'):(en?'No results found for that search.':'No encontramos resultados para esa búsqueda.'));document.getElementById('placeEmptyHelp').textContent=emptySaved?(en?'Tap the leaf on a place card to save it and find it here.':'Toca la hoja en la tarjeta de un lugar para guardarlo y encontrarlo aquí.'):(en?'Try another canton, category or fewer search words.':'Prueba con otro cantón, una categoría diferente o menos palabras.');
             window.VisitaLojaSearchSuggestions?.render(locations,{query,category:placeDiscoveryCategory,cantonId,openOnly,savedOnly,savedIds:favoriteLocations},isLocOpenNow,visible,en);
-            const status=document.getElementById('smartSearchStatus');if(status)status.textContent=currentLang==='en'?`${visible} places match your filters.`:`${visible===1?'1 parada coincide':visible+' paradas coinciden'} con tu búsqueda y filtros.`;
+            const noHours=model.withoutHours?.(locations,{query,category:placeDiscoveryCategory,cantonId,openOnly,savedOnly,savedIds:favoriteLocations})||0;window.VisitaLojaHoursNote=noHours?(en?` ${noHours===1?'1 place has':noHours+' places have'} no published hours yet.`:` ${noHours===1?'1 lugar todavía no tiene':noHours+' lugares todavía no tienen'} horario publicado.`):'';
+            const status=document.getElementById('smartSearchStatus');if(status)status.textContent=(currentLang==='en'?`${visible} ${visible===1?'place matches':'places match'} your filters.`:`${visible===1?'1 parada coincide':visible+' paradas coinciden'} con tu búsqueda y filtros.`)+window.VisitaLojaHoursNote;
             document.getElementById('placesOpenNowButton')?.setAttribute('aria-pressed',String(openOnly));
             document.getElementById('placesNearMeButton')?.setAttribute('aria-pressed',String(placeNearOnly));
             window.VisitaLojaMobilePlaces?.filtersChanged({query,cantonId,openOnly,savedOnly,nearOnly:placeNearOnly,category:placeDiscoveryCategory});
@@ -9754,7 +9758,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 </script>
 
     <script src="js/photo-library-model.js?v=4" defer></script>
-    <script src="js/photo-library-public.js?v=8" defer></script>
+    <script src="js/photo-library-public.js?v=9" defer></script>
     <script src="js/chabaquito-runtime-config.js" defer></script>
     <script src="js/chabaquito-public-v2.js?v=233-70" defer></script>
     <link rel="stylesheet" href="css/chabaquito-guide.css?v=1">
@@ -9770,7 +9774,7 @@ document.addEventListener('click',function(e){if(e.target.closest('.vl29-dropdow
 document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMenus();});
 </script>
 <script src="js/events-spotlight.js?v=2"></script>
-<script src="js/events-billboard.js?v=5"></script>
+<script src="js/events-billboard.js?v=6"></script>
 <script src="js/brands-config.js?v=6"></script>
 <script src="js/registered-brands.js?v=9"></script>
 <script src="js/mobile-photo-layout-preview.js?v=1"></script>
@@ -10019,7 +10023,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         syncQuickFilters(en);
         const category=buttons.find(button=>button.dataset.category===directoryCategory)?.querySelector('strong')?.textContent||(en?'All places':'Todas las paradas');
         const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
-        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.');}
+        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.')+(window.VisitaLojaHoursNote||'');}
         const more=document.getElementById('directoryLoadMore');if(more){more.hidden=shown>=matches.length||pending||failed;more.textContent=en?'Show more places':'Mostrar más paradas';}
     }
     if(placeGrid&&directoryHost){
@@ -10225,7 +10229,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
 
 
 </script>
-<script src="js/home-places.js?v=3"></script>
+<script src="js/home-places.js?v=4"></script>
 <script src="js/map-list.js?v=1"></script>
 </body>
 </html>

@@ -8,8 +8,6 @@ const PAGES={
  aliados:{colors:{brandGold:'#f59e0b',brandDark:'#111827'}},
  'mesa-turistica':{},
  opiniones:{},
- privacidad:{},
- terminos:{},
  visita:{}
 };
 // Los paneles cargan módulos bajo demanda: se revisan todos los scripts para no perder clases.

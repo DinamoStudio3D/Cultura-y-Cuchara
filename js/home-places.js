@@ -19,8 +19,8 @@
     ['bosque-y-atardecer', R + 'atardecer-loja-640.webp', 'Del bosque nublado al atardecer', 'Un día · En auto', 'From cloud forest to sunset', 'A full day · By car']
   ];
   const words = {
-    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', stories: 'Historias de Loja', allStories: 'Ver todas', base: '/rutas', credits: 'Créditos de las fotos' },
-    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', stories: 'Stories of Loja', allStories: 'See all', base: '/en/routes', credits: 'Photo credits' }
+    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', events: 'Próximos eventos', agenda: 'Ver agenda', stories: 'Historias de Loja', allStories: 'Ver todas', base: '/rutas', credits: 'Créditos de las fotos' },
+    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', events: 'Upcoming events', agenda: 'See agenda', stories: 'Stories of Loja', allStories: 'See all', base: '/en/routes', credits: 'Photo credits' }
   };
   const css = `
     :host{display:block!important;min-width:0;max-width:100%;color:#123b66;font-family:inherit;text-align:left}
@@ -49,8 +49,15 @@
     .route span{display:block;padding:14px 16px 16px}
     .route b{display:block;font-size:17px;line-height:1.25;font-weight:800}.route small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .head.stories{margin-top:26px}
+    .events{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .event{display:flex;align-items:center;gap:14px;height:100%;min-height:92px;padding:14px;background:#fff;border:1px solid #d5e3ef;border-radius:20px}
+    .event:hover{border-color:#075bb2}
+    .event time{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:14px;background:#e8f2fc;font-size:14px;font-weight:700;line-height:1.1}
+    .event time b{font-size:24px;font-weight:800}
+    .event span{min-width:0}.event span b{display:block;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+    .event small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .credits{display:flex;align-items:center;width:fit-content;min-height:44px;margin:0 0 0 auto;font-size:13px;color:#465f77;text-decoration:underline;text-underline-offset:3px}
-    @media(min-width:768px){.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
+    @media(min-width:768px){.events{grid-template-columns:repeat(3,minmax(0,1fr))}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
     @media(min-width:1100px){.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.place b{font-size:18px}}
     @media(hover:hover){.place:hover img,.route:hover img{transform:scale(1.05)}}
     @media(prefers-reduced-motion:reduce){.place img,.route img{transition:none}.place:hover img,.route:hover img{transform:none}}`;
@@ -58,9 +65,16 @@
   host.id = 'homePlaces';
   host.setAttribute('role', 'region');
   const root = host.attachShadow({ mode: 'open' });
-  let shown = '', stories = [];
+  let shown = '', stories = [], events = [];
   const safe = value => String(value || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const small = src => /^\/assets\/photos\/(atardecer-loja|loja-centro|loja-puerta|lugar-[a-z-]+)\.webp$/.test(src) ? src.replace(P, R).replace('.webp', '-640.webp') : src;
+  // Solo aparece cuando hay eventos próximos cargados en el panel.
+  const eventRow = (w, lang) => !events.length ? '' : `
+      <div class="head stories"><h2>${w.events}</h2><a href="#agenda">${w.agenda}</a></div>
+      <ul class="events" role="list">${events.map(e => {
+        const day = new Date(e.date + 'T12:00:00-05:00'), format = options => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-EC', { ...options, timeZone: 'America/Guayaquil' }).format(day);
+        return `<li><a class="event" data-event="${safe(e.id)}" href="/?evento=${encodeURIComponent(e.id)}#agenda"><time datetime="${safe(e.date)}"><b>${format({ day: 'numeric' })}</b>${safe(format({ month: 'short' }).replace('.', ''))}</time><span><b>${safe((lang === 'en' && e.titleEn) || e.title)}</b><small>${safe([e.time, e.location].filter(Boolean).join(' · '))}</small></span></a></li>`;
+      }).join('')}</ul>`;
   // Solo aparece cuando hay historias publicadas; la portada avisa con el evento de abajo.
   const storyRow = (w, lang, img) => !stories.length ? '' : `
       <div class="head stories"><h2>${w.stories}</h2><a href="#historias">${w.allStories}</a></div>
@@ -76,7 +90,7 @@
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
       <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
       <div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
-      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>${storyRow(w, lang, img)}
+      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>${eventRow(w, lang)}${storyRow(w, lang, img)}
       <a class="credits" href="/creditos-fotos.html">${w.credits}</a>`;
   }
   render();
@@ -84,7 +98,16 @@
   const load = () => { stories = window.VisitaLojaHomeStories || []; shown = ''; render(); };
   window.addEventListener('visitaloja:stories', load);
   if (window.VisitaLojaHomeStories) load();
+  const loadEvents = () => { events = window.VisitaLojaHomeEvents || []; shown = ''; render(); };
+  window.addEventListener('visitaloja:events', loadEvents);
+  if (window.VisitaLojaHomeEvents) loadEvents();
   root.addEventListener('click', event => {
+    const chosen = event.target.closest('[data-event]');
+    if (chosen && !event.ctrlKey && !event.metaKey && !event.shiftKey && typeof window.openAgendaEvent === 'function') {
+      event.preventDefault();
+      window.openAgendaEvent(chosen.dataset.event);
+      return;
+    }
     const link = event.target.closest('[data-story]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || typeof window.openStory !== 'function') return;
     event.preventDefault();

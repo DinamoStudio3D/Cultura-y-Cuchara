@@ -94,6 +94,8 @@
             restoring = false;
         }));
     }
+    // Una búsqueda nueva empieza limpia: no se recupera la lista anterior.
+    function startFresh() { snapshot = null; pendingRestore = null; pendingScroll = false; cardAnchor = null; }
     function beforeSectionChange(previous, next) {
         if (previous === 'establecimientos' && next !== previous) persist();
         lastSection = next;
@@ -136,7 +138,7 @@
     document.addEventListener('click', event => {
         if (event.target.closest('#vl-install-close, #vl-install-later, #promoPopupModal button')) pauseNotices();
     });
-    window.VisitaLojaMobilePlaces = { filtersChanged, beforeSectionChange, afterSectionChange, selection, canShowNotice };
+    window.VisitaLojaMobilePlaces = { startFresh, filtersChanged, beforeSectionChange, afterSectionChange, selection, canShowNotice };
     window.addEventListener('languagechange', () => {
         command('refresh');
     });

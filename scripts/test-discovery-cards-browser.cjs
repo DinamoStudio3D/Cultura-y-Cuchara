@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),out=process.env.VISITALOJA_QA_OUTPUT||'/
 const source=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const categories=source.slice(source.indexOf('        function renderCategoriesUI()'),source.indexOf('        function renderTrendingUI()'));
 const places=source.slice(source.indexOf('        function renderMapAndGrid()'),source.indexOf('        function openQrClaimModal(e,'));
-const categoryOpen=source.match(/        function openCategoryList\(category\).*\n/)[0];
+const categoryOpen='function openFreshPlaces(){}\n'+source.match(/        function openCategoryList\(category\).*\n/)[0];
 const css=fs.readFileSync('/tmp/visitaloja-tailwind.css','utf8')+['css/mobile-ui.css','css/public-layout.css','css/public-colors.css','css/discovery-cards.css'].map(p=>fs.readFileSync(path.join(root,p),'utf8')).join('\n');
 (async()=>{
  fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.VISITALOJA_QA_BROWSER||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});const report=[];

@@ -6,13 +6,26 @@
  const ignored=new Set(['de','en','un','una','para','con','que','quiero','busco','lugar','abierto','abierta','abiertos','ahora','open','now','cerca','near','mi','me','ubicacion','location','pasaporte','passport','sello','stamp']);
  Object.assign(aliases,{cafes:aliases.cafeteria,alojamiento:aliases.hotel,alojamientos:aliases.hotel,hostales:aliases.hotel,hospedajes:aliases.hotel,comer:aliases.comida,panaderias:['panaderia','pan'],helados:['heladeria','helado'],heladerias:['heladeria','helado'],bares:['bar','bares']});
  ['el','la','los','las','del','al','y','a','abiertas'].forEach(word=>ignored.add(word));
+ ['donde','lugares','sitio','sitios','cosas','hacer','ver','ir','the','where','places','place','to','in'].forEach(word=>ignored.add(word));
+ const visit=['turismo','turistico'],sleep=aliases.hotel,sweet=['postre','dulce','pastel','pasteleria','torta','helado'],burger=['hamburguesa','burger'],local=['lojana','lojano'];
+ Object.assign(aliases,{cafe:aliases.cafeteria,restaurant:aliases.restaurante,dormir:sleep,hostal:sleep,sleep,turismo:visit,turistico:visit,turistica:visit,atractivo:visit,visitar:visit,visit,postre:sweet,dulce:sweet,torta:sweet,pastel:sweet,dessert:sweet,hamburguesa:burger,burger,lojana:local,lojano:local,bar:['bar'],park:['park','parque'],repe:['repe']});
+ // Lo que cada categoría ofrece, dicho como lo escribe la gente.
+ const kinds={hotel:'hotel hospedaje',hostal:'hostal hospedaje',cafe:'cafeteria comida',panaderia:'panaderia postre dulce comida',heladeria:'heladeria helado comida',urbana:'comida',hueca:'comida',restaurante:'comida',asadero:'comida',cevicheria:'comida',turismo:'turismo turistico'};
  const cantons=['loja','calvas','catamayo','celica','chaguarpamba','espindola','gonzanama','macara','olmedo','paltas','pindal','puyango','quilanga','saraguro','sozoranga','zapotillo'];
  const terms=query=>normalize(query).split(' ').filter(term=>term.length>1&&!ignored.has(term));
  const cantonPatterns=cantons.map(id=>[id,new RegExp('\\ben '+id+'\\b')]);
  const queryCanton=query=>{const value=normalize(query);return cantonPatterns.find(([,pattern])=>pattern.test(value))?.[0]||'';};
  const openQuery=query=>/\b(abiert[oa]s?|ahora|open|now)\b/.test(normalize(query));
  const published=p=>p&&p.active!==false&&(!p.publicationStatus||p.publicationStatus==='published')&&!['hidden','draft','archived','inactive','deleted'].includes(p.status);
- const text=p=>normalize([p.title,p.titleEn,p.tag,p.tagEn,p.desc,p.descEn,p.dish,p.dishEn,p.category,p.address,p.services,p.keywords,canton(p)].flat().join(' '));
+ const categoriesOf=p=>(Array.isArray(p.category)?p.category:[p.category]).map(normalize);
+ const text=p=>normalize([p.title,p.titleEn,p.tag,p.tagEn,p.desc,p.descEn,p.description,p.addressEn,p.dish,p.dishEn,p.category,p.address,p.services,p.keywords,canton(p),categoriesOf(p).map(c=>kinds[c]||'')].flat().join(' '));
+ const singulars=word=>[word,...(word.length>4&&word.endsWith('s')?[word.slice(0,-1)]:[]),...(word.length>5&&word.endsWith('es')?[word.slice(0,-2)]:[])];
+ // Las palabras conocidas se buscan enteras («bar» no es «barrio»); las demás, desde el inicio de palabra mientras se escribe.
+ function has(haystack,term){
+  const forms=singulars(term),known=forms.find(word=>aliases[word]),padded=' '+haystack+' ';
+  if(known)return [known,...aliases[known]].some(word=>[word,word+'s',word+'es'].some(form=>padded.includes(' '+form+' ')));
+  return forms.some(word=>padded.includes(' '+word));
+ }
  const canton=p=>normalize(p.cantonId||'loja');
  const DAYS={dom:0,domingo:0,domingos:0,sun:0,sunday:0,lun:1,lunes:1,mon:1,monday:1,mar:2,martes:2,tue:2,tuesday:2,mie:3,miercoles:3,wed:3,wednesday:3,jue:4,jueves:4,thu:4,thursday:4,vie:5,viernes:5,fri:5,friday:5,sab:6,sabado:6,sabados:6,sat:6,saturday:6};
  const DAY='(?:'+Object.keys(DAYS).sort((a,b)=>b.length-a.length).join('|')+')\\b\\.?',TIME='\\d{1,2}(?:[:h.]\\d{2})?\\s*(?:am|pm)?(?:\\s*h(?:rs?)?\\b)?';
@@ -52,12 +65,18 @@
   const requestedCanton=queryCanton(query);if(requestedCanton&&canton(p)!==requestedCanton)return false;
   const q=normalize(query);if((openOnly||/\b(abiert[oa]s?|ahora|open|now)\b/.test(q))&&(!knownHours(p)||!isOpen(p)))return false;
   const haystack=text(p);
-  return terms(q).every(t=>(aliases[t]||[t]).some(word=>haystack.includes(word)));
+  return terms(q).every(term=>has(haystack,term));
+ }
+ // Con «Abierto ahora»: cuántos lugares quedan fuera solo porque aún no tienen horario publicado.
+ function withoutHours(places,options={}){
+  if(!options.openOnly&&!openQuery(options.query))return 0;
+  const query=normalize(options.query).replace(/\b(abiert[oa]s?|ahora|open|now)\b/g,' ');
+  return places.filter(p=>!knownHours(p)&&matches(p,{...options,query,openOnly:false})).length;
  }
  function score(p,query){
   const title=normalize(p.title),alternate=normalize(p.titleEn),q=normalize(query),words=terms(query);
   if(!words.length)return 0;
-  return (title===q||alternate===q?1000:0)+(title.startsWith(q)||alternate.startsWith(q)?200:0)+words.reduce((sum,word)=>sum+(title.includes(word)||alternate.includes(word)?30:0),0);
+  return (title===q||alternate===q?1000:0)+(title.startsWith(q)||alternate.startsWith(q)?200:0)+words.reduce((sum,word)=>sum+(title.includes(word)||alternate.includes(word)?30:0)+(has(categoriesOf(p).map(c=>c+' '+(kinds[c]||'')).join(' '),word)?40:0),0);
  }
  function oneEdit(a,b){
   if(a===b)return false;if(a.length<4||Math.abs(a.length-b.length)>1)return false;
@@ -71,10 +90,10 @@
    if(!matches(place,{...options,query:'',cantonId:options.cantonId||requested,openOnly:options.openOnly||openQuery(options.query)},isOpen))continue;
    const categoryWords=(Array.isArray(place.category)?place.category:[place.category]).map(normalize),vocabulary=normalize([place.title,place.titleEn,categoryWords,canton(place),Object.keys(aliases).filter(key=>aliases[key].some(value=>categoryWords.includes(value)))].flat().join(' ')).split(' ');
    let corrected=false;const haystack=text(place);
-   const possible=words.every(word=>{if((aliases[word]||[word]).some(value=>haystack.includes(value)))return true;if(vocabulary.some(value=>oneEdit(word,value))){corrected=true;return true;}return false;});
+   const possible=words.every(word=>{if(has(haystack,word))return true;if(vocabulary.some(value=>oneEdit(word,value))){corrected=true;return true;}return false;});
    if(possible&&corrected){const title=String(place.title||place.titleEn||'');candidates.push({id:place.id,title,query:title+(requested?' en '+requested:'')+(openQuery(options.query)?' abierto':''),score:score(place,options.query)});}
   }
   return candidates.filter(item=>item.title).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'es')).slice(0,3);
  }
- const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
+ const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,withoutHours,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
 })(typeof window==='object'?window:globalThis);

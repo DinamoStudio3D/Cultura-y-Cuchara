@@ -14,7 +14,7 @@ function harness(){
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  vm.runInNewContext(html.slice(html.indexOf('function searchItems()'),html.indexOf('function filterItems(')),context);
  context.filterItems=cat=>{context.placeDiscoveryCategory=cat;context.searchItems();};
- vm.runInNewContext(html.slice(html.indexOf('function openSavedPlaces()'),html.indexOf('function searchFromWelcome(')),context);
+ vm.runInNewContext(html.slice(html.indexOf('function openFreshPlaces()'),html.indexOf('function searchFromWelcome(')),context);
  return{context,node,cards};
 }
 test('favorites access resets competing filters without altering any saved IDs',()=>{
