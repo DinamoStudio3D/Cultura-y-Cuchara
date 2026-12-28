@@ -19,8 +19,8 @@
     ['bosque-y-atardecer', R + 'atardecer-loja-640.webp', 'Del bosque nublado al atardecer', 'Un día · En auto', 'From cloud forest to sunset', 'A full day · By car']
   ];
   const words = {
-    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', base: '/rutas', credits: 'Créditos de las fotos' },
-    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', base: '/en/routes', credits: 'Photo credits' }
+    es: { label: 'Lugares y rutas de Loja', places: 'Lugares que enamoran', all: 'Ver todos', allHref: '/que-hacer-en-loja', routes: 'Rutas listas para salir', more: 'Ver rutas', stories: 'Historias de Loja', allStories: 'Ver todas', base: '/rutas', credits: 'Créditos de las fotos' },
+    en: { label: 'Places and routes in Loja', places: 'Places to fall for', all: 'See all', allHref: '/en/things-to-do-in-loja', routes: 'Ready-made routes', more: 'See routes', stories: 'Stories of Loja', allStories: 'See all', base: '/en/routes', credits: 'Photo credits' }
   };
   const css = `
     :host{display:block!important;min-width:0;max-width:100%;color:#123b66;font-family:inherit;text-align:left}
@@ -48,6 +48,7 @@
     .route img{flex:none;width:100%;height:158px;object-fit:cover;background:#e4edf6;transition:transform .4s}.route>i{display:block;overflow:hidden}
     .route span{display:block;padding:14px 16px 16px}
     .route b{display:block;font-size:17px;line-height:1.25;font-weight:800}.route small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
+    .head.stories{margin-top:26px}
     .credits{display:flex;align-items:center;width:fit-content;min-height:44px;margin:0 0 0 auto;font-size:13px;color:#465f77;text-decoration:underline;text-underline-offset:3px}
     @media(min-width:768px){.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
     @media(min-width:1100px){.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.place b{font-size:18px}}
@@ -57,7 +58,13 @@
   host.id = 'homePlaces';
   host.setAttribute('role', 'region');
   const root = host.attachShadow({ mode: 'open' });
-  let shown = '';
+  let shown = '', stories = [];
+  const safe = value => String(value || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const small = src => /^\/assets\/photos\/(atardecer-loja|loja-centro|loja-puerta|lugar-[a-z-]+)\.webp$/.test(src) ? src.replace(P, R).replace('.webp', '-640.webp') : src;
+  // Solo aparece cuando hay historias publicadas; la portada avisa con el evento de abajo.
+  const storyRow = (w, lang, img) => !stories.length ? '' : `
+      <div class="head stories"><h2>${w.stories}</h2><a href="#historias">${w.allStories}</a></div>
+      <ul class="routes" role="list">${stories.slice(0, 3).map(s => `<li><a class="route" data-story="${safe(s.id)}" href="/?historia=${encodeURIComponent(s.id)}#historias"><i>${img(safe(small(s.cover)), 300, 158)}</i><span><b>${safe((lang === 'en' && s.titleEn) || s.title)}</b><small>${safe((lang === 'en' && s.introEn) || s.intro)}</small></span></a></li>`).join('')}</ul>`;
   function render() {
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     if (lang === shown) return;
@@ -69,10 +76,19 @@
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
       <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
       <div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
-      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>
+      <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>${storyRow(w, lang, img)}
       <a class="credits" href="/creditos-fotos.html">${w.credits}</a>`;
   }
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  const load = () => { stories = window.VisitaLojaHomeStories || []; shown = ''; render(); };
+  window.addEventListener('visitaloja:stories', load);
+  if (window.VisitaLojaHomeStories) load();
+  root.addEventListener('click', event => {
+    const link = event.target.closest('[data-story]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || typeof window.openStory !== 'function') return;
+    event.preventDefault();
+    window.openStory(link.dataset.story);
+  });
   slot.before(host);
 })();

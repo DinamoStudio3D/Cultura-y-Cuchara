@@ -5018,7 +5018,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
             window.addEventListener('offline',()=>setLocationsSyncStatus('offline'));
             window.addEventListener('online',()=>setLocationsSyncStatus('loading','Conexión recuperada · sincronizando…'));
 
-            db.collection("siteContent").doc("stories").onSnapshot(doc=>{if(doc.exists){const data=doc.data();publicStoriesSettings={...publicStoriesSettings,...(data.settings||{})};publicStories=Array.isArray(data.items)?data.items:[];}renderStoriesUI();openStoryFromUrl();},()=>{renderStoriesUI();});
+            db.collection("siteContent").doc("stories").onSnapshot(doc=>{if(doc.exists){const data=doc.data();publicStoriesSettings={...publicStoriesSettings,...(data.settings||{})};publicStories=Array.isArray(data.items)?data.items:[];}renderStoriesUI();openStoryFromUrl();announceHomeStories();},()=>{renderStoriesUI();});
 
             db.collection("settings").doc("main").get().then((doc) => {
                 if (doc.exists) {
@@ -5569,6 +5569,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         function updateNextStory(){const button=document.getElementById('storyNext');if(!button||!currentStory)return;const items=publicStoryItems(),index=items.findIndex(item=>item.id===currentStory.id),next=index>=0&&items.length>1?items[(index+1)%items.length]:null,en=currentLang==='en';button.classList.toggle('hidden',!next);button.dataset.story=next?next.id:'';button.textContent=next?`${en?'Next story':'Siguiente historia'}: ${(en&&next.titleEn)||next.title}`:'';}
         function openNextStory(){const id=document.getElementById('storyNext').dataset.story;if(!id)return;openStory(id);document.querySelector('#storyModal .overflow-y-auto').scrollTop=0;document.getElementById('storyAudioBtn').focus({preventScroll:true});}
         // Un enlace compartido (?historia=…) abre esa historia una sola vez, cuando ya cargaron los lugares relacionados.
+        function announceHomeStories(){window.VisitaLojaHomeStories=publicStoriesSettings.active===false?[]:publicStoryItems().map(({id,title,titleEn,intro,introEn,cover})=>({id,title,titleEn,intro,introEn,cover:window.VisitaLojaPodcastMedia.safeMediaUrl(String(cover||''))||'/assets/photos/photo-unavailable.svg'}));window.dispatchEvent(new Event('visitaloja:stories'));}
         let sharedStoryHandled=false;
         function openStoryFromUrl(tries=0){const url=new URL(location.href),id=url.searchParams.get('historia');if(!id||sharedStoryHandled||!publicStoryItems().some(item=>item.id===id)||publicStoriesSettings.active===false)return;if(!locations.length&&tries<16){setTimeout(()=>openStoryFromUrl(tries+1),250);return;}sharedStoryHandled=true;url.searchParams.delete('historia');history.replaceState(history.state,'',url);openStory(id);}
         function closeStoryModal(){stopStoryNarration();document.getElementById('storyModal').classList.add('hidden');document.body.classList.remove('overflow-hidden');}
@@ -10120,7 +10121,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
 
 
 </script>
-<script src="js/home-places.js?v=2"></script>
+<script src="js/home-places.js?v=3"></script>
 <script src="js/map-list.js?v=1"></script>
 </body>
 </html>
