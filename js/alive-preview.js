@@ -84,7 +84,7 @@
   const layout=()=>{details.open=wide.matches;copy();};wide.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
  }
  const main=document.getElementById('main-content'),brands=document.getElementById('registeredBrands'),sponsors=document.getElementById('banco-de-loja-destacado');
- if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);group.append(brands,sponsors);}
+ if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);const mesa=document.getElementById('mesaDestacada');group.append(...(mesa?[mesa]:[]),brands,sponsors);}
 })();
 
 /* Reveal fragment destinations inside collapsed home/footer content. */

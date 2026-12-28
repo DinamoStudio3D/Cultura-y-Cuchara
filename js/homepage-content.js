@@ -155,7 +155,7 @@
     },
     {
       id: "cooking",
-      name: "Secretos de Cocina con ILE",
+      name: "Secretos de la cocina lojana",
       selector: ".vl52-spice-feature",
       image: ".vl52-spice-photo img",
       imageUrl: "assets/photos/repe-lojano.webp",
@@ -165,15 +165,15 @@
           "title",
           "Título",
           ".vl52-spice-copy h2",
-          "Secretos de Cocina con ILE",
-          "Cooking secrets with ILE",
+          "Secretos de la cocina lojana",
+          "Secrets of Loja cooking",
         ],
         [
           "description",
           "Descripción",
           ".vl52-spice-copy p",
-          "El alma de la gastronomía lojana reside en sus adobos, hierbas aromáticas y el toque inconfundible de Industria Lojana de Especerías, avalado por la Mesa Turística.",
-          "The soul of Loja cuisine lies in its seasonings, aromatic herbs and the distinctive touch of Industria Lojana de Especerías, supported by the Tourism Board.",
+          "El alma de la gastronomía lojana está en sus adobos, sus hierbas aromáticas y el sabor propio de cada receta.",
+          "The soul of Loja cuisine lies in its marinades, aromatic herbs and the distinct flavor of every recipe.",
         ],
         [
           "imageLabel",
@@ -1141,8 +1141,16 @@
     }
     return result;
   }
+  // Textos guardados que presentaban a ILE como apoyo confirmado: todavía es una propuesta.
+  const outdated = new Map([
+    ["Secretos de Cocina con ILE", "Secretos de la cocina lojana"],
+    ["Cooking secrets with ILE", "Secrets of Loja cooking"],
+    ["El alma de la gastronomía lojana reside en sus adobos, hierbas aromáticas y el toque inconfundible de Industria Lojana de Especerías, avalado por la Mesa Turística.", "El alma de la gastronomía lojana está en sus adobos, sus hierbas aromáticas y el sabor propio de cada receta."],
+    ["The soul of Loja cuisine lies in its seasonings, aromatic herbs and the distinctive touch of Industria Lojana de Especerías, supported by the Tourism Board.", "The soul of Loja cuisine lies in its marinades, aromatic herbs and the distinct flavor of every recipe."],
+  ]);
   function setText(element, value) {
     if (!element) return;
+    value = outdated.get(value) || value;
     if (element.dataset.i18n === "postcardDesc" && /fiavl/i.test(value)) {
       value = document.documentElement.lang === "en" ? "Choose a frame and create your own Loja postcard." : "Elige un marco y crea tu propia postal de Loja.";
     }
@@ -1203,8 +1211,16 @@
           image.alt = saved.imageAlt;
           image.dataset.homeManaged = "true";
           image.onerror = () => {
-            image.onerror = null;
-            image.removeAttribute('srcset');image.removeAttribute('sizes');image.src = placeholder;
+            const unavailable = () => {
+              image.onerror = null;
+              image.removeAttribute('srcset');image.removeAttribute('sizes');image.src = placeholder;
+            };
+            // Si la foto guardada ya no existe, usa la foto propia de ese bloque.
+            if (saved.imageUrl === block.imageUrl) return unavailable();
+            image.onerror = unavailable;
+            image.alt = block.imageAlt;
+            if (window.VisitaLojaResponsivePhotos) window.VisitaLojaResponsivePhotos.set(image, block.imageUrl, '(max-width: 700px) 100vw, 50vw');
+            else { image.removeAttribute('srcset');image.removeAttribute('sizes');image.src = block.imageUrl; }
           };
         }
         let credit = element.querySelector(".vl-home-image-credit");
