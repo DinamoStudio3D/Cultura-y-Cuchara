@@ -188,7 +188,7 @@ html body#body-content .vl-site-footer a:is([href*="privacidad"], [href*="termin
 @layer vl-colors { html body#body-content #sectionEmptyNotice a:first-child { color: #fff !important; -webkit-text-fill-color: #fff !important; } }
 
 /* Dentro de una sección, el pie empieza abajo aunque el contenido tarde en llegar */
-html.vl-mobile-browse:not(.vl-portal-home) body#body-content > main { min-height: 100vh; }
+html.vl-mobile-browse:not(.vl-portal-home) body#body-content:not(:has(> section.active)) > main { min-height: 100vh; }
 
 /* Agenda sin eventos: fechas de cada año */
 #agenda .vl-yearly { width: 100%; grid-column: 1 / -1; margin-top: 28px; text-align: left; }
@@ -345,4 +345,27 @@ html.vl-alive-preview body#body-content #restaurantMenuModal#restaurantMenuModal
 html.vl-alive-preview body#body-content #restaurantMenuModal#restaurantMenuModal#restaurantMenuModal > div > footer * { font-size: 12px !important; }
 html.vl-alive-preview body#body-content #accountModal#accountModal#accountModal #expiringBenefitsList :is(span, p, small) { font-size: 12px !important; }
 html.vl-alive-preview body#body-content #accountModal#accountModal#accountModal #visitorProfileForm .bg-orange-50 { background: #f8f4ec !important; }
+}
+
+/* Historias: filas completas en la computadora y tarjetas compactas en el celular. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #historias#historias#historias #storiesPublicCount { align-self: flex-start !important; width: auto !important; }
+  @media (min-width:1000px) {
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card:first-child:nth-last-child(3n) { grid-column: auto !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card:first-child:nth-last-child(3n) button { display: flex !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card:first-child:nth-last-child(3n) button > div:first-child { height: auto !important; min-height: 0 !important; aspect-ratio: 4/3 !important; }
+  }
+  @media (max-width:767px) {
+    html.vl-alive-preview body#body-content #historias#historias#historias #storiesPublicGrid { gap: 10px !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card { border-radius: 18px !important; box-shadow: none !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card button { display: grid !important; grid-template-columns: 120px minmax(0, 1fr) !important; min-height: 160px !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card button > div:first-child { position: relative !important; width: 120px !important; height: 100% !important; min-height: 0 !important; aspect-ratio: auto !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card button > div:first-child img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card button > div:first-child > span { top: 8px !important; left: 8px !important; padding: 3px 8px !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card button > div:last-child { align-self: center !important; padding: 14px !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 { margin-top: 2px !important; font-size: 17px !important; line-height: 1.25 !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card p { font-size: 14px !important; line-height: 1.45 !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 + p { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; overflow: hidden !important; margin-top: 4px !important; }
+    html.vl-alive-preview body#body-content #historias#historias#historias .vl-public-story-card h3 ~ span { margin-top: 8px !important; font-size: 13px !important; }
+  }
 }
