@@ -512,7 +512,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=1">
 <script defer src="js/alive-preview.js?v=19"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=1">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=2">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -5374,6 +5374,10 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
         }
         function openUpcomingEventsModal() {
             const items = upcomingSortedEvents();
+            // Fuera de la portada para que la cabecera no tape la ventana.
+            const dialog = document.getElementById('upcomingEventsModal');
+            if (dialog && dialog.parentElement !== document.body) document.body.append(dialog);
+            dialog?.querySelectorAll('[onclick^="stepUpcomingEvent"]').forEach(button => { button.hidden = items.length < 2; });
             if (!items.length) {
                 const modal = document.getElementById('upcomingEventsModal');
                 if (!modal) return;
@@ -9825,6 +9829,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     const back = document.createElement('div');
     back.className = 'vl-mobile-section-back';
     back.innerHTML = '<a href="#inicio"><span aria-hidden="true">‹</span> Volver al inicio</a><span></span>';
+    // Los títulos en dos líneas necesitan un espacio al mostrarse en una sola.
+    const headingText = section => [...(section?.querySelector('h2,h3')?.childNodes || [])].map(node => node.textContent).join(' ').replace(/\s+/g, ' ').replace(/ ([.,!?])/g, '$1').trim();
     main.prepend(back);
     // La invitación vive en esta franja para no tapar el contenido; el título sigue siendo el último hijo.
     const invite = document.getElementById('accountFloatingInvite');
@@ -9888,7 +9894,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         }
     }
     window.addEventListener('languagechange', translateMobile);
-    window.addEventListener('languagechange', () => { back.lastElementChild.textContent = rootFor(current)?.querySelector('h2')?.textContent?.trim() || ''; });
+    window.addEventListener('languagechange', () => { back.lastElementChild.textContent = headingText(rootFor(current)); });
     document.getElementById('langSelectorMobile')?.addEventListener('change', () => requestAnimationFrame(translateMobile));
     document.getElementById('langSelector')?.addEventListener('change', () => requestAnimationFrame(translateMobile));
 
@@ -9981,7 +9987,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         }
         hub.hidden = !home;
         back.hidden = home;
-        back.lastElementChild.textContent = selected?.querySelector('h2')?.textContent?.trim() || '';
+        back.lastElementChild.textContent = headingText(selected);
         for (const link of bar.querySelectorAll('a')) {
             const selectedLink = link.hash === '#' + (home ? 'inicio' : selected?.id === 'establecimientos' ? 'categorias' : selected?.id);
             if (selectedLink) link.setAttribute('aria-current', 'page');
