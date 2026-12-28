@@ -451,3 +451,24 @@
     }
   }
 }
+
+/* Secretos de la cocina: tarjetas informativas, sin azul de enlace y compactas en el celular. */
+@layer vl-colors {
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card h3 { color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card p { color: #465f77 !important; -webkit-text-fill-color: #465f77 !important; }
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card > span { background: #f6ecd9 !important; color: #6b4a12 !important; -webkit-text-fill-color: #6b4a12 !important; }
+}
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card { box-shadow: none !important; border-color: #e6dccb !important; }
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card p { font-size: 15px !important; line-height: 1.5 !important; }
+  html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card > span { align-self: flex-start !important; margin-top: 14px !important; padding: 6px 11px !important; border-radius: 20px !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
+  @media (max-width:767px) {
+    html.vl-alive-preview body#body-content #especias#especias#especias .grid:has(> .vl52-spice-card) { gap: 10px !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card { min-height: 0 !important; height: auto !important; padding: 16px !important; border-radius: 18px !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card > div { display: grid !important; grid-template-columns: 48px minmax(0, 1fr) !important; column-gap: 14px !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card > div > div { grid-row: 1 / span 2 !important; margin: 0 !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card h3 { margin: 0 0 2px !important; font-size: 17px !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card p { margin: 0 !important; }
+    html.vl-alive-preview body#body-content #especias#especias#especias .vl52-spice-card > span { margin: 10px 0 0 62px !important; }
+  }
+}

@@ -74,7 +74,7 @@ const facts=(route,L)=>`<ul class="route-facts"><li>${esc(route.time)}</li><li>$
 /* Foto principal: la de la parada `cover` o la primera que haya. */
 const cover=route=>photo(route.stops.find(s=>s.place.id===T(route.cover))?.place||{})||route.stops.map(s=>photo(s.place)).find(Boolean);
 function card(route,L){
- return `<a class="route-card" href="${L.base}/${route.id}">${image(cover(route),'','(max-width:700px) 100vw, 610px')}<div class="route-copy"><span class="route-who">${esc(route.who)}</span><h2>${esc(route.title)}</h2><p>${esc(route.lead)}</p>${facts(route,L)}</div></a>`;
+ return `<a class="route-card" href="${L.base}/${route.id}">${image(cover(route),'','(max-width:699px) 240px, 610px')}<div class="route-copy"><span class="route-who">${esc(route.who)}</span><h2>${esc(route.title)}</h2><p>${esc(route.lead)}</p>${facts(route,L)}</div></a>`;
 }
 function shell({title,description,id='',image:cover,schema,body,head='',L}){
  const tail=id&&'/'+id,url=BASE+L.base+tail,other=L.code==='en'?LABELS.es:LABELS.en;
