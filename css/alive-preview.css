@@ -471,7 +471,7 @@
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview{background:#f5f8fc!important}
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-mobile-business,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub>.vl-home-more,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview>section{background:#fff!important;color:#173b60!important}
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business-icon,html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-home-more>summary>span{background:#e8f2fc!important;color:#0866b4!important}
- html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business small{color:#647b91!important}
+ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business small{color:#526a81!important}
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business strong{color:#15466f!important}
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-business>span:nth-child(2)>span{color:#536f86!important}
  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview h2{color:#173b60!important}
@@ -759,3 +759,6 @@
 
 /* Título de «Fotos y videos»: fuera de las capas, para que el estilo base de h2 no lo anule. */
 html.vl-alive-preview.vl-section-portal body .vl-portal-media>h2{font-size:clamp(26px,7vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:0 0 18px}
+/* Reserva el alto de los seis accesos hasta que se crean, para que la portada no salte al cargar. */
+html.vl-alive-preview.vl-screen-portal body #inicio .vl-welcome-shell:not(:has(.vl-portal-grid))::after{content:"";display:block;flex:none;width:100%;height:266px;order:5}
+@media(max-width:767px){html.vl-alive-preview.vl-screen-portal body #inicio .vl-welcome-shell:not(:has(.vl-portal-grid))::after{height:308px}}

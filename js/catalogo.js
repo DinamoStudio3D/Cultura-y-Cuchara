@@ -66,7 +66,7 @@ const make=(tag,value='',cls='')=>{const e=document.createElement(tag);e.textCon
 const sample=(key,title)=>{
  const box=make('div','','preview');
  const img=(url,cls='')=>{const e=make('img','',cls);e.alt='';e.loading='lazy';e.src=url;box.append(e)};
- if(key==='portada')img('/images/dinamo-jipiro-expo.svg','trophy');
+ if(key==='portada')img('/images/dinamo-jipiro-expo.webp','trophy');
  else if(['bienvenida','premio','galeria','productos','menu','promocion'].includes(key))img('/assets/photos/repe-lojano.webp');
  else if(['ficha','logo','produccion','video','rutas','campanas'].includes(key))img('/assets/photos/responsive/centro-loja-torre-reloj-640.webp');
  box.append(make('small',key==='portada'?'DINAMO · MARCA DESTACADA':'MUESTRA ILUSTRATIVA'));

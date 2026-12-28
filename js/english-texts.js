@@ -264,7 +264,7 @@
   'Las presentaciones no pudieron cargarse. Puedes seguir escogiendo un cantón.':'The introductions could not be loaded. You can still choose a canton.',
   'Cantones de Loja | Visita Loja':'Cantons of Loja | Visita Loja'
  };
- const attributes={
+ const attributes={'Marcas con propuesta de patrocinio':'Brands with a sponsorship proposal','Lugares y rutas de Loja':'Places and routes in Loja','Lugares en el mapa':'Places on the map',
   'Café, hotel, comida lojana…':'Coffee, hotel, Loja food…','Nombre o historia del lugar':'Place name or story',
   'Cargando Visita Loja':'Loading Visita Loja','Ir al inicio de Visita Loja':'Go to the Visita Loja home page','Ingresar o abrir mi cuenta':'Sign in or open my account','Marcas y negocios de VisitaLoja':'VisitaLoja brands and businesses','Espacios de patrocinio':'Sponsorship spaces','Invitación de Chabaquito para instalar VisitaLoja':'Chabaquito’s invitation to install VisitaLoja','Hablar con Chabaquito':'Talk to Chabaquito','Filtros rápidos de paradas':'Quick stop filters','Provincia y tienda':'Province and shop','Filtrar puntos del mapa':'Filter map points','Controles del mapa':'Map controls','Filtrar paradas':'Filter stops','Sabores de Loja con el apoyo de ILE':'Flavors of Loja supported by ILE','Cómo participar':'How to take part','Pausar música':'Pause music','Quitar de mi ruta':'Remove from my route','Ver fotografías del lugar':'View photos of the place','Compartir esta ficha':'Share this page','Ruta de navegación':'Breadcrumb','Información legal':'Legal information',
   'Navegación principal':'Main navigation',
