@@ -17,7 +17,7 @@
  function title(){titles.last=next(titles.last,doc.title);if(doc.title!==titles.last.shown)doc.title=titles.last.shown;}
  const observer=new MutationObserver(changes=>{if(lang!=='en'||!root.VisitaLojaEnglish)return;for(const change of changes){if(change.type==='childList')change.addedNodes.forEach(translate);else if(change.type==='attributes')attribute(change.target,change.attributeName);else text(change.target);}title();});
  observer.observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRIBUTES});
- function load(){if(root.VisitaLojaEnglish||doc.getElementById('englishTexts'))return;const script=doc.createElement('script');script.id='englishTexts';script.src='/js/english-texts.js?v=11';script.onload=apply;script.onerror=()=>script.remove();doc.head.append(script);}
+ function load(){if(root.VisitaLojaEnglish||doc.getElementById('englishTexts'))return;const script=doc.createElement('script');script.id='englishTexts';script.src='/js/english-texts.js?v=12';script.onload=apply;script.onerror=()=>script.remove();doc.head.append(script);}
  function apply(){doc.documentElement.lang=lang;if(select)select.value=lang;if(lang==='en')load();translate(doc.body);title();}
  // Datos de cada parada: usa el texto en inglés que guardó el panel, si existe.
  function pick(place,key){return lang==='en'&&place[key+'En']||place[key];}
