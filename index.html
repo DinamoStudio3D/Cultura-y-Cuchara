@@ -516,7 +516,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/places.css?v=3">
 <link rel="stylesheet" href="css/local-experiences.css?v=2">
 <link rel="stylesheet" href="css/journey.css?v=1">
-<script defer src="js/alive-preview.js?v=20"></script>
+<script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=20"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
 <link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=7">
 <style id="mobile-map-repair">
@@ -6473,7 +6473,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const en = currentLang === 'en';
                 const label = document.querySelector('#agenda:not([data-mobile-away])') && document.querySelector('.vl-mobile-section-back > span:last-child');
                 if (label) label.textContent = 'Agenda';
-                agendaContainer.innerHTML = `<div class="vl-agenda-rest"><img src="assets/photos/responsive/loja-centro-640.webp" alt="" loading="lazy" decoding="async"><div><h3>${en ? 'New plans are on their way' : 'Pronto habrá nuevos planes'}</h3><p>${en ? 'There are no events scheduled right now. Meanwhile, Loja is always worth a visit.' : 'Por ahora no hay eventos programados. Mientras tanto, Loja siempre tiene un lugar por descubrir.'}</p><div class="vl-agenda-rest-links"><a href="#establecimientos">${en ? 'See places to visit' : 'Ver paradas'}</a><a href="#mapa">${en ? 'Open the map' : 'Abrir el mapa'}</a></div></div></div>`;
+                agendaContainer.innerHTML = `<div class="vl-agenda-rest"><img src="assets/photos/responsive/loja-centro-640.webp" alt="" loading="lazy" decoding="async"><div><h3>${en ? 'New plans are on their way' : 'Pronto habrá nuevos planes'}</h3><p>${en ? 'There are no events scheduled right now. Meanwhile, Loja is always worth a visit.' : 'Por ahora no hay eventos programados. Mientras tanto, Loja siempre tiene un lugar por descubrir.'}</p><div class="vl-agenda-rest-links"><a href="#establecimientos">${en ? 'See places to visit' : 'Ver paradas'}</a><a href="#mapa">${en ? 'Open the map' : 'Abrir el mapa'}</a></div></div></div>` + (window.VisitaLojaYearlyDates?.html(en) || '');
                 renderAdminEventsList();
                 return;
             }

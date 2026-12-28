@@ -189,3 +189,15 @@ html body#body-content .vl-site-footer a:is([href*="privacidad"], [href*="termin
 
 /* Dentro de una sección, el pie empieza abajo aunque el contenido tarde en llegar */
 html.vl-mobile-browse:not(.vl-portal-home) body#body-content > main { min-height: 100vh; }
+
+/* Agenda sin eventos: fechas de cada año */
+#agenda .vl-yearly { width: 100%; grid-column: 1 / -1; margin-top: 28px; text-align: left; }
+#agenda .vl-yearly h3 { margin: 0 0 14px; font-size: 24px; font-weight: 800; line-height: 1.2; color: #123b66 !important; }
+#agenda .vl-yearly ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+#agenda .vl-yearly li { display: flex; flex-direction: column; padding: 18px 20px; border: 1px solid #cfe0ef; border-radius: 20px; background: #fff; }
+#agenda .vl-yearly li > span { font-size: 14px; font-weight: 700; color: #075bb2 !important; }
+#agenda .vl-yearly strong { margin-top: 4px; font-size: 18px; font-weight: 800; line-height: 1.25; color: #123b66 !important; }
+#agenda .vl-yearly li p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #465f77 !important; }
+#agenda .vl-yearly a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin-top: auto; font-size: 15px; font-weight: 700; color: #075bb2 !important; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) { #agenda .vl-yearly ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { #agenda .vl-yearly ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
