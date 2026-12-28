@@ -37,7 +37,7 @@
     text-wrap: wrap !important;
     min-height: 62px !important;
     background: #fff !important;
-    border: 1px solid #cfe0ef !important;
+    border: 1px solid #e6dccb !important;
     box-shadow: none !important;
   }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-home-more > :is(.vl-mobile-more, .vl-mobile-secondary-links) > :is([data-mobile-route], [data-mobile-guide]) {
@@ -66,7 +66,7 @@
     margin: 0 !important;
     padding: 20px !important;
     background: #fff !important;
-    border: 1px solid #cfe0ef !important;
+    border: 1px solid #e6dccb !important;
     box-shadow: none !important;
   }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) > #registeredBrands:not([hidden]) {
@@ -80,7 +80,7 @@
   }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) > #registeredBrands:is([hidden], .hidden) + #banco-de-loja-destacado {
     border-radius: 20px !important;
-    border-top: 1px solid #cfe0ef !important;
+    border-top: 1px solid #e6dccb !important;
   }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) .vl-sponsor-showcase__heading,
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) h2 {
@@ -142,7 +142,7 @@
   html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-bottom: 28px !important; }
 
   /* Publica tu negocio: se ve que lleva a algún lado. */
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business { background: #fff !important; box-shadow: none !important; border: 1px solid #cfe0ef !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business { background: #fff !important; box-shadow: none !important; border: 1px solid #e6dccb !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]) > .vl-mobile-business > b {
     display: grid !important; place-items: center !important; flex: 0 0 44px !important; height: 44px !important;
     border-radius: 50% !important; background: #075bb2 !important; color: #fff !important; font-size: 19px !important; transition: transform .2s !important;
@@ -260,4 +260,10 @@ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #home
   /* Las secciones interiores comparten el mismo arena. */
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#establecimientos#establecimientos#establecimientos, #emprendedores#emprendedores#emprendedores, #especias#especias#especias, #pasaporte#pasaporte#pasaporte, #misiones#misiones#misiones, #postales#postales#postales, #agenda#agenda#agenda, #podcast#podcast#podcast, #patrocinadores#patrocinadores#patrocinadores, #historias#historias#historias, #tendencia#tendencia#tendencia, #promociones#promociones#promociones) { background: #f8f4ec !important; }
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-mobile-section-back.vl-mobile-section-back:not([hidden]) { background: #fff !important; border-bottom: 1px solid #ebe3d4 !important; }
+
+  /* Detalles informativos en tono arena; el azul queda para lo que se toca o está activo. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#podcast .w-44.h-44, #podcast#podcast#podcast #podcastSampleCard, .vl-mobile-business-icon.vl-mobile-business-icon) { background: #f6ecd9 !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #podcast#podcast#podcast #podcastSampleCard { border-color: #e6dccb !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #agenda#agenda#agenda :is(.vl-mobile-agenda-days button:not([aria-pressed="true"], .active), .vl-agenda-saved-bar) { background: #fff !important; border-color: #e6dccb !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#categorias#categorias#categorias, #mapa#mapa#mapa, #multimedia#multimedia#multimedia) h2:is(.vl-page-title, #multimedia > h2)::before { content: "" !important; display: block !important; width: 32px !important; height: 3px !important; margin: 0 0 10px !important; border-radius: 3px !important; background: #d9962e !important; }
 }

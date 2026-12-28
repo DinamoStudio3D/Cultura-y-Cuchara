@@ -3,15 +3,15 @@
 @layer vl-colors, vl-layout;
 @layer vl-colors {
  body.vl-light { background:#f8f4ec !important; color:#172d45 !important; }
- body.vl-light :is([class*="border-white/"],[class*="border-brandGold/"]) { border-color:#d5e3ef !important; }
- body.vl-light>header { background:#fff !important; border-bottom:1px solid #d5e3ef !important; --vl-text:#123b66; --vl-muted:#465f77; --vl-accent:#075bb2; }
+ body.vl-light :is([class*="border-white/"],[class*="border-brandGold/"]) { border-color:#e6dccb !important; }
+ body.vl-light>header { background:#fff !important; border-bottom:1px solid #e6dccb !important; --vl-text:#123b66; --vl-muted:#465f77; --vl-accent:#075bb2; }
  body.vl-light>header h1 { color:#123b66 !important; }
- body.vl-light :is(.card,.glass) { background:#fff !important; border:1px solid #d5e3ef !important; box-shadow:0 8px 24px #123b660d; }
+ body.vl-light :is(.card,.glass) { background:#fff !important; border:1px solid #e6dccb !important; box-shadow:0 8px 24px #123b660d; }
  body.vl-light :is(h1,h2,h3):not(.vl-navy *,.loyalty-pass *,.loyalty-reward *) { color:#123b66 !important; }
  body.vl-light :is(.text-orange-300,.text-emerald-300,.text-emerald-400,.text-cyan-300,.text-brandGold):not(.vl-navy *) { color:#075bb2 !important; }
  body.vl-light :is([class*="bg-black/"],[class~="bg-white/10"],[class*="bg-emerald-500/"],[class*="bg-cyan-500/"],[class*="bg-orange-500/"],[class*="bg-brandGold/"]) { --vl-text:#172d45; --vl-muted:#465f77; --vl-accent:#075bb2; background-color:#eef5fc !important; }
  body.vl-light :is([class*="border-emerald-500/"],[class*="border-cyan-400/"],[class*="border-orange-400/"],[class*="border-amber-500/"]) { border-color:#bcd6ee !important; }
- body.vl-light #placeProgress [class~="bg-white/10"] { background-color:#d5e3ef !important; }
+ body.vl-light #placeProgress [class~="bg-white/10"] { background-color:#e6dccb !important; }
  body.vl-light #placeProgressBar { background:#075bb2 !important; }
  body.vl-light button[class~="bg-white"] { border:1px solid #8093a8 !important; }
  body.vl-light :is(button,a):is([class~="bg-emerald-400"],[class~="bg-emerald-500"],[class~="bg-orange-500"]) { --vl-text:#fff; --vl-muted:#fff; --vl-accent:#fff; background:#075bb2 !important; color:#fff !important; }
@@ -24,11 +24,11 @@
  /* Tarjetas de fidelidad: la tarjeta sigue siendo azul; lo que la rodea es claro. */
  body.vl-light :is(.loyalty-pass,.loyalty-reward) { --vl-text:#fff; --vl-muted:#e0eaf5; --vl-accent:#c2e8ff; }
  body.vl-light :is(.loyalty-stamp.is-earned,.loyalty-pass__fallback,.loyalty-reward--available .loyalty-reward__state,.loyalty-reward__code code) { --vl-text:#14416b; --vl-muted:#14416b; --vl-accent:#14416b; color:#14416b !important; }
- body.vl-light #customerWorkspaceNav { background:#fff !important; border-color:#d5e3ef !important; }
+ body.vl-light #customerWorkspaceNav { background:#fff !important; border-color:#e6dccb !important; }
  body.vl-light #customerWorkspaceNav button { --vl-text:#123b66; --vl-muted:#465f77; --vl-accent:#075bb2; }
  body.vl-light #customerWorkspaceNav button[aria-pressed=true] { --vl-text:#fff; --vl-muted:#fff; --vl-accent:#fff; background:#075bb2 !important; box-shadow:none; }
  body.vl-light #customerWorkspaceNav button i { color:var(--vl-accent) !important; }
- body.vl-light .customer-pane-heading { background:#eef5fc !important; border-color:#d5e3ef !important; }
+ body.vl-light .customer-pane-heading { background:#eef5fc !important; border-color:#e6dccb !important; }
  body.vl-light .customer-empty { border-color:#a9c4dc !important; }
  body.vl-light .customer-login #customerLoginSubmit { --vl-text:#fff; background:#075bb2 !important; color:#fff !important; }
  body.vl-light .customer-login .customer-account-actions button { --vl-text:#123b66; background:#eef5fc !important; border-color:#bcd6ee !important; color:#123b66 !important; }
@@ -36,7 +36,7 @@
  body.vl-light .customer-privacy-link { color:#075bb2 !important; }
  body.vl-light #wallet .loyalty-wallet-tools :is(input,select) { color:#172d45 !important; background:#fff !important; border-color:#8093a8 !important; }
  body.vl-light :is(#loyaltyCardSearch,.loyalty-points input,.loyalty-points textarea)::placeholder { color:#5b6f84 !important; }
- body.vl-light .loyalty-points { --vl-text:#172d45; --vl-muted:#465f77; --vl-accent:#075bb2; background:#fff !important; border-color:#d5e3ef !important; }
+ body.vl-light .loyalty-points { --vl-text:#172d45; --vl-muted:#465f77; --vl-accent:#075bb2; background:#fff !important; border-color:#e6dccb !important; }
  body.vl-light .loyalty-points :is(.lp-card,.lp-note,.lp-benefit) { background:#eef5fc !important; border-color:#bcd6ee !important; }
  body.vl-light .loyalty-points :is(input,select,textarea,select option) { --vl-text:#172d45; --vl-muted:#465f77; color:#172d45 !important; background:#fff !important; border-color:#8093a8 !important; }
  body.vl-light .loyalty-points :is(.lp-balance,.lp-kicker,.lp-status) { color:#075bb2 !important; }

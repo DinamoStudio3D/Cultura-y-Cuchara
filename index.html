@@ -377,7 +377,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 
 
 
-<link rel="stylesheet" href="css/preview-core.css?v=2">
+<link rel="stylesheet" href="css/preview-core.css?v=3">
 <script src="js/public-color-contract.js?v=55"></script>
 <link rel="stylesheet" href="css/site-spacing-v105.css?v=105"><link rel="stylesheet" href="/css/public-brand-blue-v202.css">
 <link rel="stylesheet" href="css/photo-credits.css?v=4"><link rel="stylesheet" href="css/mobile-welcome.css?v=3">
@@ -510,15 +510,15 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <script defer src="js/mobile-agenda.js?v=1"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=36">
 <link rel="stylesheet" href="css/home-hero.css?v=1">
-<link rel="stylesheet" href="css/home-sections.css?v=8">
-<link rel="stylesheet" href="css/gallery.css?v=2">
-<link rel="stylesheet" href="css/agenda-map.css?v=3">
-<link rel="stylesheet" href="css/places.css?v=3">
-<link rel="stylesheet" href="css/local-experiences.css?v=3">
-<link rel="stylesheet" href="css/journey.css?v=1">
+<link rel="stylesheet" href="css/home-sections.css?v=9">
+<link rel="stylesheet" href="css/gallery.css?v=3">
+<link rel="stylesheet" href="css/agenda-map.css?v=4">
+<link rel="stylesheet" href="css/places.css?v=4">
+<link rel="stylesheet" href="css/local-experiences.css?v=4">
+<link rel="stylesheet" href="css/journey.css?v=2">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=20"></script>
-<link rel="stylesheet" href="css/place-sheet.css?v=1"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=10">
+<link rel="stylesheet" href="css/place-sheet.css?v=2"><script defer src="js/place-detail-preview.js?v=2"></script>
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=11">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -1310,7 +1310,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
                 <div>
                     <p class="text-brandGold text-[11px] font-black uppercase tracking-[.22em] mb-2">¿Qué quieres descubrir?</p>
-                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Paradas de VisitaLoja</h2>
+                    <h2 class="vl-page-title text-3xl sm:text-4xl font-black tracking-tight">Paradas de VisitaLoja</h2>
                     <p class="text-gray-400 text-sm mt-2">Encuentra dónde comer, descansar y descubrir Loja.</p>
                 </div>
 
@@ -1429,7 +1429,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
 
     <section id="mapa" data-vl-surface="light" class="py-16 px-4 md:px-8 lg:px-12 max-w-7xl mx-auto reveal">
         <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brandDark mb-2" data-i18n="mapTitle">Mapa Interactivo de Loja</h2>
+            <h2 class="vl-page-title text-2xl sm:text-3xl lg:text-4xl font-black text-brandDark mb-2" data-i18n="mapTitle">Mapa Interactivo de Loja</h2>
             <p class="text-gray-600 text-sm max-w-xl mx-auto" data-i18n="mapDesc">Toca un marcador para ver la parada.</p><div id="mapLegendPanel" class="vl113-map-toolbar" role="group" aria-label="Filtrar puntos del mapa">
                         <button type="button" aria-pressed="true" data-map-group="all" onclick="filterMapGroup('all')" class="map-legend-option w-full flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold bg-brandDark text-white"><span class="w-7 h-7 rounded-full bg-brandDark text-brandGold grid place-items-center"><i class="fa-solid fa-border-all"></i></span><span data-i18n="mapAllPoints">Todos los puntos</span> <b id="mapCountAll" class="ml-auto bg-white/15 rounded-full px-2 py-0.5">0</b></button>
                         <button type="button" aria-pressed="false" data-map-group="food" onclick="filterMapGroup('food')" class="map-legend-option w-full flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-gray-700 hover:bg-orange-50"><span class="w-7 h-7 rounded-full bg-orange-100 text-orange-600 grid place-items-center"><i class="fa-solid fa-utensils"></i></span><span data-i18n="mapFood">Gastronomía</span> <b id="mapCountFood" class="ml-auto bg-orange-100 text-orange-700 rounded-full px-2 py-0.5">0</b></button>
@@ -1830,7 +1830,7 @@ if(img.complete&&img.naturalWidth){go();return}img.loading='eager';img.fetchPrio
                 </p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-7 p-2.5 bg-orange-50 border border-orange-100 rounded-2xl">
+            <div class="vl-agenda-saved-bar flex flex-col sm:flex-row items-center justify-between gap-3 mb-7 p-2.5 bg-orange-50 border border-orange-100 rounded-2xl">
                 <div class="flex items-center gap-2" role="group" aria-label="Filtrar agenda">
                     <button id="agendaAllButton" type="button" onclick="setAgendaView('all')" class="px-4 py-2 rounded-xl text-xs font-black transition">
                         <i class="fa-solid fa-calendar-days mr-1.5"></i><span data-i18n="agendaAll">Todos</span>
@@ -10229,7 +10229,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
 
 
 </script>
-<script src="js/home-places.js?v=5"></script>
+<script src="js/home-places.js?v=6"></script>
 <script src="js/map-list.js?v=1"></script>
 </body>
 </html>
