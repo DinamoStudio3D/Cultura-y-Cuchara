@@ -81,7 +81,9 @@
   for(const child of [...footer.children])if(child!==brand&&child.tagName!=='STYLE')details.append(child);
   footer.append(details);
   const copy=()=>summary.textContent=document.getElementById('langSelector')?.value==='en'?'Information, contact and credits':'Información, contacto y créditos';
-  const layout=()=>{details.open=wide.matches;copy();};wide.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
+  /* En celular las redes quedan a la vista, fuera del desplegable. */
+  const social=footer.querySelector('.vl-footer-social'),slot=social?.nextElementSibling;
+  const layout=()=>{details.open=wide.matches;if(social){if(wide.matches)slot?.before(social);else details.before(social);}copy();};wide.addEventListener('change',layout);window.addEventListener('languagechange',copy);layout();
  }
  const main=document.getElementById('main-content'),brands=document.getElementById('registeredBrands'),sponsors=document.getElementById('banco-de-loja-destacado');
  if(main&&brands&&sponsors){const group=document.createElement('section');group.id='homeBrandsOverview';group.setAttribute('aria-label','Marcas y negocios de VisitaLoja');brands.before(group);const mesa=document.getElementById('mesaDestacada');group.append(...(mesa?[mesa]:[]),brands,sponsors);}
@@ -120,7 +122,7 @@
   for(const [target,es,en] of [['welcomeMusicToggle','Música de bienvenida','Welcome music'],['vl-photo-next','Cambiar fotografía de portada','Next cover photo'],['vl-photo-pause','Pausar o reanudar fotografías','Pause or resume photos']]){
    const button=document.createElement('button');button.type='button';button.textContent=es;button.addEventListener('click',()=>document.getElementById(target)?.click());button.dataset.screenEs=es;button.dataset.screenEn=en;utilities.append(button);
   }
-  menu.append(utilities);
+  (menu.querySelector('.vl-menu-settings>div')||menu).append(utilities);
   const copy=()=>{const en=document.getElementById('langSelector')?.value==='en';for(const button of utilities.children)button.textContent=en?button.dataset.screenEn:button.dataset.screenEs;};copy();window.addEventListener('languagechange',copy);
  }
  window.dispatchEvent(new HashChangeEvent('hashchange'));

@@ -1,6 +1,7 @@
 /* Aliados y Mesa Turística: mismo aspecto que la portada (cabecera azul, bloques compactos y alineados). */
 @layer vl-colors {
- body.vl-light.support-page>header, body.vl-light.support-page>footer { background:#082d51 !important; border:0 !important; --vl-text:#fff; --vl-muted:#e6dccb; --vl-accent:#fff; color:#fff !important; }
+ body.vl-light.support-page>header, body.vl-light.support-page>footer { background:#082d51 !important; border:0 solid #d9962e !important; --vl-text:#fff; --vl-muted:#e6dccb; --vl-accent:#fff; color:#fff !important; }
+ body.vl-light.support-page>footer.border-t { border-top-width:3px !important; }
  body.vl-light.support-page>:is(header,footer) :is(a,span,i) { color:#fff !important; -webkit-text-fill-color:#fff !important; }
  body.vl-light.support-page>header small { color:#e6dccb !important; -webkit-text-fill-color:#e6dccb !important; }
  body.vl-light.support-page>header .vl-light-logo { box-sizing:border-box !important; width:46px !important; height:46px !important; padding:4px !important; border-radius:50% !important; background:#fff !important; object-fit:contain !important; }
@@ -54,7 +55,7 @@
  body.support-page .mesa-facts i { font-size:24px !important; }
  body.support-page #institutionsSection~section .text-center, body.support-page main>section>.text-center { text-align:left !important; }
  body.support-page>footer { padding:20px var(--vl-gutter) !important; text-align:left !important; }
- body.support-page>footer>div { max-width:none !important; padding:0 !important; }
+ body.support-page>footer>div { max-width:none !important; margin:0 !important; padding:0 !important; }
  @media (min-width:768px) { body.support-page { --vl-gutter:max(24px,calc((100vw - 1240px)/2)); } }
  @media (max-width:767px) {
   body.support-page .partner-list article { display:grid !important; grid-template-columns:112px minmax(0,1fr) !important; }
@@ -67,3 +68,7 @@
   body.support-page .mesa-facts h2 { margin:0 !important; }
  }
 }
+/* Línea dorada del pie, igual en toda la web. */
+body > footer.border-t.border-t { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+body > footer.border-t nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+body > footer.border-t nav a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 14px; }
