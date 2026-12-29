@@ -28,7 +28,7 @@
   // Loja es la capital: siempre resaltada y con sus lugares a un toque.
   const CAPITAL = [['catedral-de-loja', 'Catedral', 'Cathedral'], ['parque-recreacional-jipiro', 'Jipiro', 'Jipiro'], ['puerta-de-la-ciudad', 'Puerta de la Ciudad', 'City Gate'], ['vilcabamba', 'Vilcabamba', 'Vilcabamba']];
   // Nombres de los cantones: [x, y]; los más pequeños llevan el nombre afuera con una línea hasta su pieza.
-  const LABELS = { saraguro: [815, 138], paltas: [492, 490], zapotillo: [128, 590], puyango: [318, 432], calvas: [620, 752], espindola: [742, 905], macara: [402, 746], gonzanama: [702, 596], celica: [340, 600], catamayo: [752, 398], olmedo: [638, 452], quilanga: [776, 738], chaguarpamba: [420, 235, 566, 372], pindal: [92, 425, 238, 540], sozoranga: [420, 915, 506, 745] };
+  const LABELS = { saraguro: [815, 142], paltas: [505, 482], zapotillo: [122, 592], puyango: [318, 436], calvas: [618, 762], espindola: [742, 912], gonzanama: [674, 604], celica: [345, 602], catamayo: [745, 402], chaguarpamba: [330, 215, 566, 372], olmedo: [560, 150, 640, 425], pindal: [80, 400, 238, 540], macara: [215, 850, 395, 740], sozoranga: [350, 935, 506, 745], quilanga: [560, 1000, 752, 725] };
   const photo = (id, width) => `/assets/photos/cantones/${id}-${width}.webp`;
   const en = () => document.documentElement.lang === 'en', say = (es, english) => en() ? english : es;
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -52,7 +52,7 @@
     .piece.capital{transform:scale(1.08);filter:drop-shadow(0 6px 12px #123b6673)}.piece.capital.on{transform:scale(1.13)}.piece.capital .edge,.piece.capital.on .edge{fill:none;stroke:#d9962e;stroke-width:13}
     .names .out{fill:#123b66;stroke:#f8f4ec}.names path{stroke:#123b66;stroke-width:4;fill:none}.names circle{fill:#123b66;stroke:#fff;stroke-width:4}
     .names .big{font-size:60px;font-weight:800;stroke-width:11px}.names .star{font-size:33px;fill:#ffcf85}
-    .names{pointer-events:none}.names text{font:700 35px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#062b50cc;stroke-width:9px;stroke-linejoin:round}
+    .names{pointer-events:none}.names text{font:800 41px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#062b50cc;stroke-width:9px;stroke-linejoin:round}
     .card{display:flex;align-items:stretch;margin:0 0 14px;border:1px solid #e6dccb;border-radius:18px;background:#fff;overflow:hidden}
     .open{flex:1;min-width:0;display:flex;color:inherit;text-decoration:none}
     .pic{flex:none;width:96px;height:0;min-height:100%;background:#c79a45;object-fit:cover;display:block}
@@ -76,7 +76,7 @@
       .hint{grid-area:3/1;margin:10px 0 22px;font-size:18px}.card{grid-area:4/1}.row{grid-area:5/1;margin:0;padding:0;flex-wrap:wrap;min-height:52px;align-content:flex-start}
       .map{grid-area:1/2/8/3;width:100%;max-height:min(84svh,740px);margin:0 auto}}
     @media(min-width:1101px){.pic{width:140px}.text span{min-height:41px}}
-    @media(min-width:1101px){.names text{font-size:28px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:26px}}
+    @media(min-width:1101px){.names text{font-size:33px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:26px}}
     @media(prefers-reduced-motion:no-preference){.wait .piece,.wait .names{opacity:0}.go .piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.go .names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
     @media(prefers-reduced-motion:reduce){.piece{transition:none}}
   </style><div class="wrap"><div class="head"><h2></h2><a class="all"></a></div><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" loading="lazy" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div></div>`;
