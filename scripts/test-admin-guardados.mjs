@@ -57,3 +57,8 @@ test('campaigns and QR open by sections and every QR button opens the editor it 
  const order=['id="qrList"','id="qrEditorSection"','id="qrSubscriptionsSection"','id="qrStatsSection"'].map(x=>admin.indexOf(x));assert.deepEqual([...order].sort((a,b)=>a-b),order);assert(order[0]>0);
  assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
 });
+test('place cards keep edit and view at hand and every other action inside one menu',()=>{
+ const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=visiblePlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
+ for(const action of ['prepareStopQr','copyAdminPlaceLink','deleteAdminPlace',"'merchants'","'subscriptions'","'fidelity'"]){assert(menu.includes(action),action);assert.equal(card.split(action).length,2,action);}
+ assert(!menu.includes('editAdminPlace'));assert(card.includes("editAdminPlace("));assert.match(read('js/admin-business-journey.js'),/VisitaLojaAdminFold\?\.open\('adminJourneySection'\)/);
+});

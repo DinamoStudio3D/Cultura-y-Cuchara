@@ -15,6 +15,7 @@
   ['subscriptionsAccessSection','Solicitudes y WhatsApp','Abrir o cerrar inscripciones y número de contacto'],
   ['subscriptionsTextSection','Textos de la página de planes','Títulos, descripción y promoción'],
   ['subscriptionsFaqSection','Preguntas frecuentes','Cuatro preguntas con su respuesta'],
+  ['adminJourneySection','Preparar un negocio paso a paso','Ficha, cuenta del dueño, beneficios y plan'],
   ['festivalForm','Festival de Artes Vivas','Encendido, fechas, textos y actividades'],
   ['festivalEventsSection','Actividades del festival','Horarios, lugares y ubicación'],
   ['tourismCampaignForm','Día Mundial del Turismo','La celebración del 27 de septiembre'],

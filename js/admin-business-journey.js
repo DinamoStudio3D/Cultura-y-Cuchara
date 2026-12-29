@@ -52,7 +52,7 @@
   else if(action==='benefits')openPlaceManagement(selected.id,'fidelity');
  }));
  document.getElementById('adminJourneyNew').addEventListener('click',()=>{if(permitEditor()){selected=null;render();resetPlaceForm();}});
- document.getElementById('adminJourneyBack').addEventListener('click',()=>{if(showAdminModule('places')===false)return;document.getElementById('adminJourneyTitle').scrollIntoView({block:'start',behavior:'auto'});select.focus();});
+ document.getElementById('adminJourneyBack').addEventListener('click',()=>{if(showAdminModule('places')===false)return;root.VisitaLojaAdminFold?.open('adminJourneySection');document.getElementById('adminJourneyTitle').scrollIntoView({block:'start',behavior:'auto'});select.focus();});
  root.VisitaLojaAdminBusinessJourney={update,select:choose,clear(){selected=null;render();},moduleChanged(name){moduleName=name;render();}};
  render();
 })(window);
