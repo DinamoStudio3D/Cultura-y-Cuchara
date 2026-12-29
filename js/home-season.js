@@ -1,7 +1,7 @@
 /* Portada: franja de temporada de los guayacanes. Aparece y se retira sola según la fecha de Ecuador. */
 (() => {
   'use strict';
-  // Del 15 de diciembre al 10 de febrero: la floración suele ser en enero, según las lluvias.
+  // Del 15 de diciembre al 10 de febrero: la floración suele caer en esos meses, pero depende de las lluvias (en 2026 también hubo una en septiembre).
   const FROM = 1215, TO = 210;
   const inSeason = time => { const d = new Date(time - 18000000), day = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); return day >= FROM || day <= TO; };
   const slot = document.getElementById('vlPaidHome');
@@ -29,7 +29,7 @@
       :focus-visible{outline:3px solid #ffad42;outline-offset:3px}
       @media(hover:hover){.main:hover{background:#ffc266}}
       @media(min-width:768px){article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}img{height:100%;min-height:340px;aspect-ratio:auto}.text{align-self:center;padding:36px 40px}h2{font-size:clamp(32px,3.2vw,42px)}p{font-size:17px}}
-    </style><article><img src="${P}" srcset="${S} 640w, ${P} 720w" sizes="(min-width:768px) 560px, 92vw" width="720" height="402" loading="lazy" decoding="async" alt="${say('Guayacanes en flor en Mangahurco, Zapotillo', 'Guayacán trees in bloom in Mangahurco, Zapotillo')}"><div class="text"><p class="when">${say('Suele ser en enero', 'Usually in January')}</p><h2>${say('El bosque está por pintarse de amarillo.', 'The forest is about to turn yellow.')}</h2><p>${say('Con las primeras lluvias florecen los guayacanes de Mangahurco, en Zapotillo. Dura pocos días y no tiene fecha fija: confírmala antes de viajar.', 'With the first rains, the guayacán trees of Mangahurco, in Zapotillo, burst into bloom. It lasts only a few days and has no fixed date: confirm it before you travel.')}</p><div class="links"><a class="main" href="/parada/guayacanes-de-mangahurco">${say('Planear el viaje', 'Plan the trip')}</a><a href="/canton/zapotillo">${say('Conocer Zapotillo', 'Discover Zapotillo')}</a></div></div></article>`;
+    </style><article><img src="${P}" srcset="${S} 640w, ${P} 720w" sizes="(min-width:768px) 560px, 92vw" width="720" height="402" loading="lazy" decoding="async" alt="${say('Guayacanes en flor en Mangahurco, Zapotillo', 'Guayacán trees in bloom in Mangahurco, Zapotillo')}"><div class="text"><p class="when">${say('Depende de las lluvias', 'It depends on the rains')}</p><h2>${say('¿Irás a ver los guayacanes?', 'Going to see the guayacán bloom?')}</h2><p>${say('El bosque seco de Mangahurco suele pintarse de amarillo entre diciembre y febrero, pero no tiene fecha fija: en 2026 también floreció en septiembre. Pregunta al Municipio de Zapotillo antes de viajar.', 'The dry forest of Mangahurco usually turns yellow between December and February, but the bloom has no fixed date: in 2026 it also bloomed in September. Ask the Municipality of Zapotillo before you travel.')}</p><div class="links"><a class="main" href="/parada/guayacanes-de-mangahurco">${say('Planear el viaje', 'Plan the trip')}</a><a href="/canton/zapotillo">${say('Conocer Zapotillo', 'Discover Zapotillo')}</a></div></div></article>`;
   };
   render();
   slot.before(host);
