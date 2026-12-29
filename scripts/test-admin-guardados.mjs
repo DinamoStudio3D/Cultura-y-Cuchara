@@ -69,3 +69,8 @@ test('every create form stays folded and opens from its own new and edit buttons
  assert.match(read('js/admin-events-workspace.js'),/VisitaLojaAdminFold\?\.open\('generalEventForm'\)/);
  assert.match(admin,/function message\(element, text, success = false\) \{\s+window\.VisitaLojaAdminFold\?\.notice/);
 });
+
+test('home starts with pending work and payments open by themselves when something is due',()=>{
+ const admin=read('admin.html');assert(admin.indexOf('admin-dashboard-attention"')<admin.indexOf('id="financeOverview"'));
+ assert.match(admin,/if\(!financeShown&&\(d\.pending\|\|d\.expiring\|\|d\.expired\)\)/);
+});

@@ -36,7 +36,15 @@
   ['missionsCampaignSection','Campaña de recompensa','Patrocinador, premio, fechas y cantidad'],
   ['missionsResultsSection','Resultados de la recompensa','Códigos generados y entregados'],
   ['missionsAccessSection','Accesos de negocios','Quién puede validar y entregar'],
-  ['missionsWinnersSection','Ganadores y códigos','Buscar un código y ver su estado']
+  ['missionsWinnersSection','Ganadores y códigos','Buscar un código y ver su estado'],
+  ['financeOverview','Pagos y planes','Lo cobrado, lo pendiente y lo que vence pronto'],
+  ['dashboardHealthSection','Salud de paradas','Fichas completas y datos que faltan'],
+  ['dashboardBackupSection','Copia de seguridad','Descargar todo el contenido en un archivo'],
+  ['brandsPartnersSection','Aliados sin parada','Agregar instituciones o marcas con su logo'],
+  ['brandsLookSection','Textos y movimiento','Título, tamaño de los logos y velocidad'],
+  ['brandsOrderSection','Paradas y orden','Elegir qué negocios salen y en qué orden'],
+  ['postcardsSettingsForm','Textos y marcos de Visita Loja','Marca inferior, frase inicial y colores'],
+  ['postcardFrameForm','Agregar un marco','Subir un marco nuevo en PNG']
  ];
  const toggles=new Map(),notices=new Map();
  function set(id,open){
