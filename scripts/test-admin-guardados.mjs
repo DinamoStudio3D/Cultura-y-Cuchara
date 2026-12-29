@@ -31,3 +31,8 @@ test('damaged missions offer a single repair button and the result stays on scre
  assert.match(html,/state\?\.scrollIntoView/);
  assert.match(read('js/admin-brands.js'),/justSaved\?'✓ Configuración guardada/);
 });
+test('section texts stay folded above the daily tools and keep their own form',()=>{
+ const editor=read('js/homepage-editor.js');
+ assert.match(editor,/createElement\("details"\);\s*panel\.id = prefix \+ "-panel"/);assert.match(editor,/panel\.append\(title, form\)/);
+ assert.doesNotMatch(editor,/panel\.open\s*=\s*true/);assert.match(read('css/admin-workspace-v220.css'),/\.section-presentation>summary\{/);
+});

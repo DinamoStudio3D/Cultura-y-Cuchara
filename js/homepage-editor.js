@@ -554,13 +554,16 @@
       form = document.createElement("form");
     form.id = prefix + "-form";
     form.className =
-      "space-y-4 mt-8 mb-6 rounded-2xl border border-sky-500/30 p-4 sm:p-6";
-    const title = document.createElement("h3");
-    title.className = "font-black text-xl text-sky-200";
+      "space-y-4 p-4 sm:p-6";
+    // Plegado: al abrir la sección se ve primero lo que se administra a diario.
+    const panel = document.createElement("details");
+    panel.id = prefix + "-panel";
+    panel.className = "section-presentation mt-6 mb-6";
+    const title = document.createElement("summary");
     title.textContent =
       moduleName === "settings"
         ? "Ingredientes y sabores de ILE"
-        : "Presentación de esta sección en la web";
+        : "Cambiar los títulos y textos de esta sección en la web";
     const help = document.createElement("p");
     help.className = "text-sm text-gray-300";
     help.textContent =
@@ -587,10 +590,11 @@
     status.className = "text-sm text-gray-200";
     status.textContent = "Sin cambios pendientes";
     actions.append(publish, discard, status);
-    form.append(title, help, container, actions);
+    form.append(help, container, actions);
+    panel.append(title, form);
     if (moduleName === "settings")
-      module.insertBefore(form, document.getElementById("settingsForm"));
-    else module.insertBefore(form, module.children[1] || null);
+      module.insertBefore(panel, document.getElementById("settingsForm"));
+    else module.insertBefore(panel, module.children[1] || null);
     editors.push(
       createEditor(
         form,

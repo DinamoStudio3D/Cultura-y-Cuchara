@@ -33,3 +33,13 @@
  .admin-current-bar>div:last-child{flex:none}
  .admin-current-bar #currentModuleName{font-size:1rem;line-height:1.25}
 }
+
+/* Textos de cada sección en la web: plegados para llegar directo a lo que se administra. */
+.section-presentation{border:1px solid #e6dccb;border-radius:16px;background:#fff}
+.section-presentation>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;border-radius:16px;color:#075bb2;font-size:.95rem;line-height:1.35;font-weight:700;cursor:pointer;list-style:none}
+.section-presentation>summary::-webkit-details-marker{display:none}
+.section-presentation>summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid #123b66;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.section-presentation[open]>summary::after{transform:rotate(45deg)}
+.section-presentation>summary:focus-visible{outline:3px solid #ffad42;outline-offset:3px}
+@media(hover:hover){.section-presentation>summary:hover{background:#f8f4ec}}
+@media(prefers-reduced-motion:reduce){.section-presentation>summary::after{transition:none}}
