@@ -16,3 +16,20 @@
 #adminModuleState{grid-column:2;grid-row:1/3;max-width:220px;border:1px solid #e6dccb;background:#f6ecd9;color:#22384f;font-size:12px;letter-spacing:.04em;line-height:1.5;font-weight:800;padding:7px 11px;border-radius:9px}
 @media(max-width:640px){.admin-module-context{padding:13px 15px;grid-template-columns:1fr;gap:7px}#adminModuleState{grid-column:1;grid-row:auto;justify-self:start;max-width:100%}#adminSidebar [data-nav-item]{min-height:48px;font-size:.9rem}}
 #adminSidebar [data-nav-item].hidden{display:none}
+
+/* Menú corto: títulos de grupo claros, cabecera con botón de cierre y barra fija en celular. */
+#adminSidebar .nav-group-title{min-height:46px;font-size:.88rem!important;letter-spacing:0!important;font-weight:800;color:#123b66!important}
+#adminSidebar .nav-group:first-of-type .nav-group-title{color:#465f77!important;font-size:.8rem!important}
+#adminSidebar .nav-group{margin-top:.3rem!important;padding-top:.3rem!important}
+.admin-sidebar-head{display:none}
+@media(max-width:1023px){
+ .admin-sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 10px;font-size:1.15rem;color:#123b66}
+ .admin-sidebar-head button{min-height:44px;padding:0 14px;border-radius:12px;background:#e8f2fc;color:#075bb2;font-size:.9rem;font-weight:700}
+ .admin-current-bar{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:45;box-shadow:0 6px 18px rgba(18,59,102,.1)}
+ body #adminSidebar:not(.mobile-closed){top:calc(.55rem + env(safe-area-inset-top))!important;max-height:calc(100dvh - 1.1rem - env(safe-area-inset-top))!important}
+ body.admin-panel>header{position:relative!important}
+ .admin-current-bar{flex-wrap:nowrap!important;padding:8px 12px!important}
+ .admin-current-bar>div:first-child{flex:1;min-width:0}
+ .admin-current-bar>div:last-child{flex:none}
+ .admin-current-bar #currentModuleName{font-size:1rem;line-height:1.25}
+}
