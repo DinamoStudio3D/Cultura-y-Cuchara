@@ -38,3 +38,8 @@ test('short food lists also show the other published food places, never other bu
  assert.match(html,/También para comer y tomar algo/);assert.match(html,/"numberOfItems":1/);assert.match(html,/1 lugar para descubrir/);assert.match(html,/class="summary">Rico y cerca \. Desde 1990</);
  assert.match(render('restaurantes-en-loja',own,Object.keys(CONFIG),'en',[all[1]]),/More places to eat and drink/);assert.doesNotMatch(render('restaurantes-en-loja',own,Object.keys(CONFIG)),/También para comer/);
 });
+test('partner brands show their logo and other businesses show a photo of the place',()=>{
+ const {render,CONFIG}=require('../api/categoria-seo.js')._test,logo='https://res.cloudinary.com/x/image/upload/v1/logo.png',photo='https://res.cloudinary.com/x/image/upload/v1/foto.png';
+ const view=(key,category)=>render(key,[{id:'a',title:'A',category,customLogoUrl:logo,gallery:[{img:photo}]}],Object.keys(CONFIG)).match(/class="place-media([^"]*)"><img src="([^"]+)"/).slice(1);
+ assert.deepEqual(view('marcas-aliadas-en-loja','aliado'),[' is-logo',logo]);assert.deepEqual(view('hoteles-en-loja','hotel'),['',photo]);
+});
