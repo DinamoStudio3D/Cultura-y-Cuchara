@@ -1,21 +1,13 @@
-/* Portada para deslizar. Solo actúa cuando js/home-swipe.js pudo prepararla (html.vl-home-swipe). */
-#homeSwipe { display: none; }
+/* Foto de portada para deslizar. Solo actúa cuando js/home-swipe.js pudo prepararla (html.vl-home-swipe). */
 @layer vl-layout {
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio { --swipe: clamp(500px, calc(100svh - 150px), 760px); position: relative !important; }
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio > #homeSwipe { display: block !important; height: var(--swipe) !important; width: 100% !important; }
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio :is(.vl-visible-photo-carousel, #mobilePhotoFrame, .vl-photo-carousel-ui, .vl-managed-photo-credit, .vl-photo-credit, .vl-welcome-eyebrow, #heroSubtitle, .vl-welcome-visual) { display: none !important; }
-  /* El título principal se conserva para buscadores y lectores de pantalla. */
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio #heroTitle { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; overflow: hidden !important; clip-path: inset(50%) !important; }
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { position: static !important; padding-top: 6px !important; }
-  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-search { position: absolute !important; top: 14px !important; left: 16px !important; right: 16px !important; width: auto !important; max-width: none !important; margin: 0 !important; z-index: 20 !important; }
+  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio { --side: max(32px, calc((100vw - 1240px) / 2)); position: relative !important; }
+  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio > #homeSwipe { display: block !important; position: absolute !important; inset: 0 0 auto 0 !important; width: 100% !important; height: clamp(250px, 40svh, 380px) !important; z-index: 0 !important; }
+  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio :is(.vl-visible-photo-carousel, #mobilePhotoFrame, .vl-photo-carousel-ui, .vl-managed-photo-credit, .vl-photo-credit, .vl-welcome-visual) { display: none !important; }
+  /* El texto queda sobre la foto sin impedir que se deslice o se toque. */
+  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { position: relative !important; z-index: 1 !important; pointer-events: none !important; padding-top: clamp(170px, 31svh, 300px) !important; }
+  html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-copy > :is(form, .vl-portal-grid, section, a, nav, details, div) { pointer-events: auto !important; }
   @media (min-width: 768px) {
-    html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-search { top: 24px !important; right: auto !important; left: max(32px, calc((100vw - 1240px) / 2)) !important; width: 520px !important; }
-    html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-top: 20px !important; }
-  }
-}
-/* La música baja un poco para no tapar el buscador. */
-@layer vl-layout {
-  @media (max-width: 767px) {
-    html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { top: 172px !important; bottom: auto !important; right: 23px !important; }
+    html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio > #homeSwipe { height: 100% !important; }
+    html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-top: clamp(56px, 10vh, 130px) !important; }
   }
 }
