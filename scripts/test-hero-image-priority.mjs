@@ -19,3 +19,14 @@ test('initial carousel prioritizes its visible photo and removes obsolete extern
  assert.doesNotMatch(html,/<link[^>]+rel="preload"[^>]+href="https:\/\/i.imgur.com\/0QSbhqQ/);
  assert.match(html,/<link[^>]+rel="preload"[^>]+href="assets\/photos\/loja-puerta.webp"/);
 });
+test('copies start without a loaded photo so hidden sections wait until opened',()=>{
+ const mold=vm.runInNewContext('('+library.match(/function mold\(node\)\{.*\}/)[0]+')');
+ const node=(attrs,kids=[])=>({attrs,removeAttribute(n){delete attrs[n]},querySelectorAll:()=>kids,cloneNode(){return node({...attrs},kids.map(k=>k.cloneNode()))}});
+ const original=node({},[node({src:'/a.webp',srcset:'/a 1w',sizes:'1px',loading:'lazy'})]),copy=mold(original);
+ assert.deepEqual({...copy.querySelectorAll()[0].attrs},{loading:'lazy'});assert.equal(original.querySelectorAll()[0].attrs.src,'/a.webp');assert.equal(mold(null),undefined);
+ for(const name of ['storyTemplate','galleryTemplate','heroTemplate'])assert(library.includes(name+'||=mold('));
+});
+test('each welcome photo is downloaded when its turn comes',()=>{
+ assert.match(html,/\.vl-visible-photo-carousel img:not\(\.is-current\):not\(\[data-ready\]\)[^{]*\{display:none!important\}/);
+ assert.equal((html.match(/img\.dataset\.ready=''/g)||[]).length,2);
+});

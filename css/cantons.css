@@ -80,7 +80,7 @@ body .canton-footer.canton-footer.canton-footer-full { border-top: 3px solid #d9
   body.canton-detail-page #cantones :is(#cantonMapSection, #cantonRoutesSection, .canton-about) { padding: 20px !important; border: 1px solid #e6dccb !important; border-radius: 20px !important; }
   body.canton-detail-page #cantones .canton-about p { max-width: 75ch !important; margin: 0 !important; font-size: 15px !important; line-height: 1.65 !important; }
   body.canton-detail-page #cantones .canton-about h3 { margin: 18px 0 8px !important; font-size: 18px !important; }
-  body.canton-detail-page #cantones #cantonContentStatus:empty { display: none !important; }
+  body.canton-detail-page #cantones :is(#cantonContentStatus:empty, #cantonResults[hidden], .canton-shortcuts a[hidden]) { display: none !important; }
 
   body.canton-detail-page #cantones .canton-guide:not([hidden]) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin: 0 !important; }
   body.canton-detail-page #cantones .canton-guide-block { padding: 0 !important; border-radius: 16px !important; }
@@ -148,5 +148,22 @@ body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { di
   @media (min-width:768px) {
     body.canton-detail-page #cantones .canton-place .canton-place-copy > p:not(.canton-place-address) { -webkit-line-clamp: 2 !important; margin-bottom: 8px !important; }
     body.canton-detail-page #cantones .canton-place .canton-place-address { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+  }
+}
+
+/* Cantones vecinos al final de cada cantón. */
+@layer vl-layout {
+  body.canton-detail-page #cantones #cantonAbout.canton-about:not([hidden]) { margin: 0 0 14px !important; }
+  body.canton-detail-page #cantones .canton-neighbors:not([hidden]) { margin: 28px 0 0 !important; }
+  body.canton-detail-page #cantones .canton-neighbors ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+  body.canton-detail-page #cantones .canton-neighbors li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  body.canton-detail-page #cantones .canton-neighbors a { position: relative !important; display: block !important; height: 124px !important; border-radius: 16px !important; overflow: hidden !important; background: #123b66 !important; }
+  body.canton-detail-page #cantones .canton-neighbors img { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+  body.canton-detail-page #cantones .canton-neighbors strong { position: absolute !important; inset: 0 !important; display: flex !important; align-items: flex-end !important; padding: 12px 14px !important; background: linear-gradient(transparent 30%, #041d3beb) !important; color: #fff !important; font-size: 18px !important; letter-spacing: -.02em !important; }
+  body.canton-detail-page #cantones .canton-neighbors a:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 2px !important; }
+  @media (min-width:768px) {
+    body.canton-detail-page #cantones .canton-neighbors ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+    body.canton-detail-page #cantones .canton-neighbors li:last-child:nth-child(odd) { grid-column: auto !important; }
+    body.canton-detail-page #cantones .canton-neighbors a { height: 170px !important; }
   }
 }

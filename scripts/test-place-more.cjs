@@ -20,3 +20,9 @@ test('nearby suggestions are sorted by real distance, need a photo and never pro
  assert.ok(Math.abs(distance({lat:-4,lng:-79.2},{lat:-4.01,lng:-79.2})-1.112)<.01);
  for(const name of ['hY6PInw','yerXQfl','xm4pFZp']){const file=thumb('https://www.visitaloja.com/assets/photos/negocios/'+name+'.webp');assert.match(file,/\/mini\//);assert(fs.existsSync(path.join(root,file)),file);}
 });
+test('each place links to its own canton',()=>{
+ const {metadata}=require('../api/parada.js')._test;
+ assert.match(metadata({id:'b',title:'Bosque',category:'turismo',cantonId:'puyango'}),/<a href="\/canton\/puyango" data-es="Más de Puyango →" data-en="More of Puyango →">Más de Puyango →<\/a>/);
+ assert.match(metadata({id:'c',title:'Café',category:'cafe'}),/href="\/canton\/loja"/);
+ assert.match(metadata({id:'d',title:'Otro',category:'cafe',cantonId:'otro'}),/href="\/cantones\.html" data-es="Los 16 cantones/);
+});

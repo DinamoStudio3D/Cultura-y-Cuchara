@@ -141,7 +141,7 @@
   show(0);
   host.setAttribute('role', 'region');
   if (page) {
-    window.VisitaLojaCantonMap = { places(list) { places = list; show(current); }, pick(id) { const index = cantons.findIndex(item => item[0] === id); if (index >= 0 && index !== current) pick(index); } };
+    window.VisitaLojaCantonMap = { phrase(id) { const item = cantons.find(canton => canton[0] === id); return item ? say(item[2], item[3]) : ''; }, places(list) { places = list; show(current); }, pick(id) { const index = cantons.findIndex(item => item[0] === id); if (index >= 0 && index !== current) pick(index); } };
     return;
   }
   slot.before(host);

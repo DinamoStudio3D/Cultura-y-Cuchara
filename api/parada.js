@@ -111,7 +111,8 @@ function metadata(x,all=[]){
  .replace(/<(?:link|meta) id="(seo\w+)"[^>]+>/g,(tag,key)=>values[key]?tag.replace(/(href|content)="[^"]*"/,(_,attr)=>attr+'="'+esc(values[key])+'"'):tag)
  .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>');
  const near=nearby(x,all);
- return content(near.length?html.replace('<script src="/js/place-more.js',()=>'<script id="nearbyPlaces" type="application/json">'+JSON.stringify(near).replace(/</g,"\\u003c")+'</script><script src="/js/place-more.js'):html,x,title);
+ const canton=CANTONS.find(c=>c.id===(x.cantonId||"loja"));
+ return content(near.length?html.replace('<script src="/js/place-more.js',()=>'<script id="nearbyPlaces" type="application/json">'+JSON.stringify(near).replace(/</g,"\\u003c")+'</script><script src="/js/place-more.js'):html,x,title).replace(/<a href="\/cantones\.html" data-es="Los 16 cantones[^>]*>[^<]*<\/a>/,link=>canton?'<a href="/canton/'+canton.id+'" data-es="Más de '+esc(canton.name)+' →" data-en="More of '+esc(canton.name)+' →">Más de '+esc(canton.name)+' →</a>':link);
 }
 module.exports=async function handler(req,res){
  try{
@@ -122,4 +123,4 @@ module.exports=async function handler(req,res){
   res.status(200).send(metadata(found.place,found.all));
  }catch(e){console.error("business page",e);res.status(500).send("No se pudo cargar la parada.")}
 };
-module.exports._test={nearby,thumb,distance};
+module.exports._test={nearby,thumb,distance,metadata};
