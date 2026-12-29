@@ -23,3 +23,9 @@ test('things to do lists the city first and distant places last, in named groups
  assert(order.every((x,i)=>x>0&&(!i||x>order[i-1])),order.join());
  assert.doesNotMatch(render('cafeterias-en-loja',[at('Café',-4,-79.2)],Object.keys(CONFIG)),/class="places-group"/);
 });
+test('cards offer a light version of every local photo and that file exists',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{render,CONFIG}=require('../api/categoria-seo.js')._test,at=(title,img)=>({id:title,title,category:'turismo',lat:-4,lng:-79.2,gallery:[{img:'https://www.visitaloja.com/assets/photos/'+img}]});
+ const html=render('que-hacer-en-loja',[at('a','lugar-catedral-torre.webp'),at('b','cantones/macara-720.webp'),at('c','negocios/hY6PInw.webp')],Object.keys(CONFIG));
+ const sets=[...html.matchAll(/<div class="place-media[^>]*><img[^>]* srcset="(\S+) /g)].map(x=>x[1]);assert.equal(sets.length,3);
+ for(const file of sets)assert(fs.existsSync(path.join(__dirname,'..',file)),file);
+});
