@@ -5,10 +5,9 @@ const responsive = require('./responsive-photos.js');
 // Las tarjetas son pequeñas: el navegador elige la versión liviana y conserva la original como respaldo.
 const SIZES = '(max-width:767px) 130px, (max-width:1100px) 45vw, 400px';
 function lighter(src) {
-  const small = src.match(/^https:\/\/www\.visitaloja\.com\/assets\/photos\/negocios\/(hY6PInw|yerXQfl|xm4pFZp)\.webp$/);
   const canton = src.match(/^https:\/\/www\.visitaloja\.com(\/assets\/photos\/cantones\/[a-z]+)-720\.webp$/);
   if (canton) return ` srcset="${canton[1]}-320.webp 320w, ${canton[1]}-720.webp 720w" sizes="${SIZES}"`;
-  return small ? ` srcset="/assets/photos/negocios/mini/${small[1]}.webp 640w, ${esc(src)} 1280w" sizes="${SIZES}"` : responsive.attrs(src, SIZES);
+  return responsive.attrs(src, SIZES);
 }
 const css = fs.readFileSync(require.resolve('../css/category-guides.css'), 'utf8');
 const lookCSS = fs.readFileSync(require.resolve('../css/category-look.css'), 'utf8');
