@@ -296,7 +296,7 @@
  const amount=k=>Math.round(Number(el(k).value)*100);
  bind('Price',()=>({action:'rate',amount:amount('Rate')}),()=>'¿Publicar una mensualidad de '+money(amount('Rate'))+'?');
  bind('Account',()=>({action:'account',name:el('Name').value,contact:el('Contact').value,renew:el('Renew').value}),()=>'¿Guardar el contacto y la renovación de esta campaña?');
- bind('Payment',()=>({action:'payment',amount:amount('Amount'),date:el('Date').value,reference:el('Ref').value}),()=>'¿Confirmas que recibiste '+money(amount('Amount'))+' por '+selected()?.title+'?');
+ bind('Payment',()=>({action:'payment',amount:amount('Amount'),date:el('Date').value,reference:el('Ref').value}),()=>'¿Confirmas que recibiste '+money(amount('Amount'))+' por '+(selected()?.title||el('Pick').selectedOptions[0]?.textContent||'esta campaña')+'?');
  el('Export').onclick=()=>{
   const csv=[['Fecha Loja','Vistas','Clics','Sesiones con clic','WhatsApp'],...rows].map(r=>r.join(',')).join('\r\n');
   const a=node('a','');a.download='publicidad-'+current()+'-'+range.from+'-'+range.to+'.csv';
