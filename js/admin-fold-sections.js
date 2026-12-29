@@ -21,12 +21,35 @@
   ['tourismCampaignForm','Día Mundial del Turismo','La celebración del 27 de septiembre'],
   ['qrEditorSection','Crear o editar un código','También se abre con «Nuevo», «Editar» y «Ver QR»'],
   ['qrSubscriptionsSection','Suscripciones de menús','Planes, beneficios y vencimientos'],
-  ['qrStatsSection','Estadísticas de menús','Cuántas veces se abrió cada menú']
+  ['qrStatsSection','Estadísticas de menús','Cuántas veces se abrió cada menú'],
+  ['eventsHelpSection','Cómo funciona la cartelera','Dónde sale cada evento y cuándo se retira'],
+  ['generalEventForm','Crear o editar un evento','También se abre con «Nuevo evento» y «Editar evento»'],
+  ['timeForm','Crear o editar un punto histórico','También se abre con «Nuevo punto» y «Editar lugar»'],
+  ['storiesSettingsForm','Título de la sección','Título y presentación en español e inglés'],
+  ['storyForm','Crear o editar una historia','También se abre con «Nueva historia» y «Editar»'],
+  ['adminPassportCampaign','Campaña del pasaporte','Encendido, nombre, fechas y mensaje'],
+  ['passportPrizesSection','Premios','Lo que gana el turista y el lojano'],
+  ['adminPassportDelivery','Entrega en negocios','Quién entrega cada premio'],
+  ['chabaquitoMessagesSection','Lo que dice Chabaquito','Un mensaje para cada parte de la web'],
+  ['missionsTextSection','Misiones','Encendido, textos y premio'],
+  ['missionsCertificateSection','Certificado de Explorador','Título, reconocimiento y firma'],
+  ['missionsCampaignSection','Campaña de recompensa','Patrocinador, premio, fechas y cantidad'],
+  ['missionsResultsSection','Resultados de la recompensa','Códigos generados y entregados'],
+  ['missionsAccessSection','Accesos de negocios','Quién puede validar y entregar'],
+  ['missionsWinnersSection','Ganadores y códigos','Buscar un código y ver su estado']
  ];
- const toggles=new Map();
+ const toggles=new Map(),notices=new Map();
  function set(id,open){
   const section=document.getElementById(id),toggle=toggles.get(id);if(!section||!toggle)return false;
-  section.classList.toggle(CLOSED,!open);toggle.setAttribute('aria-expanded',String(open));return true;
+  section.classList.toggle(CLOSED,!open);toggle.setAttribute('aria-expanded',String(open));
+  if(open){notices.get(id)?.remove();notices.delete(id);if(section.querySelector('.leaflet-container'))root.dispatchEvent(new Event('resize'));}
+  return true;
+ }
+ // Si el aviso queda dentro de una sección cerrada, se copia afuera para que siempre se vea.
+ function notice(element,text,success){
+  const section=element?.closest?.('.'+CLOSED);if(!section||!text)return;
+  let note=notices.get(section.id);if(!note){note=document.createElement('p');note.setAttribute('role','status');notices.set(section.id,note);toggles.get(section.id)?.before(note);}
+  note.className='admin-fold-notice'+(success?' is-ok':'');note.textContent=text;note.scrollIntoView?.({block:'nearest'});
  }
  function build(id,title,hint){
   const section=document.getElementById(id);if(!section||toggles.has(id))return;
@@ -71,8 +94,9 @@
   SECTIONS.forEach(section=>build(...section));
   const editor=document.getElementById('subscriptionPlansEditor');
   if(editor){plans();new MutationObserver(plans).observe(editor,{childList:true});editor.addEventListener('input',event=>{const card=[...editor.children].find(item=>item.contains(event.target));if(card)refreshPrice(card);});}
+  document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]'),target=link&&link.hash.length>1&&document.getElementById(link.hash.slice(1));if(target)reveal(target);});
   document.addEventListener('invalid',event=>reveal(event.target),true);
  }
- root.VisitaLojaAdminFold={open:id=>set(id,true),close:id=>set(id,false),reveal};
+ root.VisitaLojaAdminFold={open:id=>set(id,true),close:id=>set(id,false),reveal,notice};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mount):mount();
 })(window);

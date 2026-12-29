@@ -62,3 +62,10 @@ test('place cards keep edit and view at hand and every other action inside one m
  for(const action of ['prepareStopQr','copyAdminPlaceLink','deleteAdminPlace',"'merchants'","'subscriptions'","'fidelity'"]){assert(menu.includes(action),action);assert.equal(card.split(action).length,2,action);}
  assert(!menu.includes('editAdminPlace'));assert(card.includes("editAdminPlace("));assert.match(read('js/admin-business-journey.js'),/VisitaLojaAdminFold\?\.open\('adminJourneySection'\)/);
 });
+
+test('every create form stays folded and opens from its own new and edit buttons',()=>{
+ const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
+ for(const [id,times] of [['storyForm',2],['timeForm',2],['generalEventForm',1]]){assert(fold.includes("['"+id+"'"),id);assert.equal(admin.split("VisitaLojaAdminFold?.open('"+id+"')").length-1,times,id);}
+ assert.match(read('js/admin-events-workspace.js'),/VisitaLojaAdminFold\?\.open\('generalEventForm'\)/);
+ assert.match(admin,/function message\(element, text, success = false\) \{\s+window\.VisitaLojaAdminFold\?\.notice/);
+});
