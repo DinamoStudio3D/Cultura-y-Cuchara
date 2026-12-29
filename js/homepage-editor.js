@@ -117,6 +117,7 @@
         publicLink.rel = "noopener";
         publicLink.className =
           "inline-flex items-center gap-2 text-sm font-bold text-sky-200 underline underline-offset-4 my-3";
+        publicLink.style.minHeight = "44px";
         publicLink.textContent = "Ver esta sección en la web ↗";
         publicLink.setAttribute(
           "aria-label",

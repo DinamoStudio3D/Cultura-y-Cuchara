@@ -50,3 +50,27 @@ test('settings and plans stay folded without moving fields and open when a hidde
  assert.match(read('js/agenda-comercial.js'),/VisitaLojaAdminFold\?\.open\('settingsPopupSection'\)/);
  assert.match(read('css/admin-workspace-v220.css'),/\.admin-fold-closed,\.admin-plan-closed>:not\(:first-child\)\{display:none!important\}/);
 });
+test('campaigns and QR open by sections and every QR button opens the editor it needs',()=>{
+ const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
+ for(const id of ['festivalForm','festivalEventsSection','tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
+ assert.equal(admin.split("VisitaLojaAdminFold?.open('qrEditorSection')").length-1,4);
+ const order=['id="qrList"','id="qrEditorSection"','id="qrSubscriptionsSection"','id="qrStatsSection"'].map(x=>admin.indexOf(x));assert.deepEqual([...order].sort((a,b)=>a-b),order);assert(order[0]>0);
+ assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
+});
+test('place cards keep edit and view at hand and every other action inside one menu',()=>{
+ const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=visiblePlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
+ for(const action of ['prepareStopQr','copyAdminPlaceLink','deleteAdminPlace',"'merchants'","'subscriptions'","'fidelity'"]){assert(menu.includes(action),action);assert.equal(card.split(action).length,2,action);}
+ assert(!menu.includes('editAdminPlace'));assert(card.includes("editAdminPlace("));assert.match(read('js/admin-business-journey.js'),/VisitaLojaAdminFold\?\.open\('adminJourneySection'\)/);
+});
+
+test('every create form stays folded and opens from its own new and edit buttons',()=>{
+ const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
+ for(const [id,times] of [['storyForm',2],['timeForm',2],['generalEventForm',1]]){assert(fold.includes("['"+id+"'"),id);assert.equal(admin.split("VisitaLojaAdminFold?.open('"+id+"')").length-1,times,id);}
+ assert.match(read('js/admin-events-workspace.js'),/VisitaLojaAdminFold\?\.open\('generalEventForm'\)/);
+ assert.match(admin,/function message\(element, text, success = false\) \{\s+window\.VisitaLojaAdminFold\?\.notice/);
+});
+
+test('home starts with pending work and payments open by themselves when something is due',()=>{
+ const admin=read('admin.html');assert(admin.indexOf('admin-dashboard-attention"')<admin.indexOf('id="financeOverview"'));
+ assert.match(admin,/if\(!financeShown&&\(d\.pending\|\|d\.expiring\|\|d\.expired\)\)/);
+});

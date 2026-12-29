@@ -450,3 +450,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .admin-place-icon-grid button[aria-pressed="true"]{background:#e8f2fc;border:2px solid #e6dccb;color:#22384f}
 @media(max-width:900px){#placesModule .admin-place-directory{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.admin-place-icon-layout{grid-template-columns:minmax(0,1fr)}.admin-place-tabs button{flex:1 1 44%;font-size:12px;padding:10px}.admin-place-savebar{position:static}.admin-place-iconbox{padding:14px}}
+
+/* Lugares: tarjeta corta. Editar y Ver a mano; lo demás dentro de «Más». */
+#placesModule .admin-place-directory{align-items:start}
+.admin-place-more{flex:1 1 70px;min-width:0}.admin-place-more[open]{flex-basis:100%}
+.admin-place-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#075bb2;font-size:14px;font-weight:700;cursor:pointer;list-style:none}
+.admin-place-more>summary::-webkit-details-marker{display:none}.admin-place-more>summary::after{content:"";width:7px;height:7px;margin:-3px 0 0 9px;border:solid #075bb2;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.admin-place-more[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.admin-place-more>summary:focus-visible,.admin-places-filter-toggle:focus-visible{outline:3px solid #ffad42;outline-offset:2px}
+.admin-place-more-actions{margin-top:8px}
+.admin-places-filter-toggle{display:none}
+@media(max-width:600px){.admin-places-filter-toggle{display:block;min-height:44px;padding:0 14px;border:1px solid #e6dccb;border-radius:12px;background:#fff;color:#075bb2;font-size:14px;font-weight:700}
+#placesModule .admin-places-filters:not(.is-open)>.admin-places-filter:nth-of-type(n+2){display:none}#placesModule .admin-place-directory>*{padding:12px!important}#placesModule .admin-place-directory>*>div{gap:10px!important}}
