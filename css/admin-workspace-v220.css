@@ -57,3 +57,5 @@
 .admin-plan-toggle{order:4;min-height:44px;padding:8px 18px;border:1px solid #e6dccb;border-radius:10px;background:#e8f2fc;color:#075bb2;font-weight:750;font-size:.88rem}
 @media(hover:hover){.admin-fold-toggle:hover{background:#f8f4ec}.admin-plan-toggle:hover{background:#d3e5f8}}
 @media(prefers-reduced-motion:reduce){.admin-fold-toggle::after{transition:none}}
+/* QR: los datos del menú digital solo aparecen cuando se activa. */
+#qrMenuPanel:has(#qrMenuEnabled:not(:checked))>*:nth-child(n+3){display:none!important}

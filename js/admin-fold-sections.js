@@ -14,7 +14,13 @@
   ['settingsSupportSection','Apoyos y patrocinadores','Lo que aparece al final de la página'],
   ['subscriptionsAccessSection','Solicitudes y WhatsApp','Abrir o cerrar inscripciones y número de contacto'],
   ['subscriptionsTextSection','Textos de la página de planes','Títulos, descripción y promoción'],
-  ['subscriptionsFaqSection','Preguntas frecuentes','Cuatro preguntas con su respuesta']
+  ['subscriptionsFaqSection','Preguntas frecuentes','Cuatro preguntas con su respuesta'],
+  ['festivalForm','Festival de Artes Vivas','Encendido, fechas, textos y actividades'],
+  ['festivalEventsSection','Actividades del festival','Horarios, lugares y ubicación'],
+  ['tourismCampaignForm','Día Mundial del Turismo','La celebración del 27 de septiembre'],
+  ['qrEditorSection','Crear o editar un código','También se abre con «Nuevo», «Editar» y «Ver QR»'],
+  ['qrSubscriptionsSection','Suscripciones de menús','Planes, beneficios y vencimientos'],
+  ['qrStatsSection','Estadísticas de menús','Cuántas veces se abrió cada menú']
  ];
  const toggles=new Map();
  function set(id,open){
@@ -58,7 +64,7 @@
   if(!target?.closest)return;
   for(let box=target.closest('details:not([open])');box;box=box.parentElement?.closest('details:not([open])'))box.open=true;
   const card=target.closest('.admin-plan-closed');if(card&&!card.firstElementChild.contains(target))setPlan(card,true);
-  const section=target.closest('.'+CLOSED);if(section)set(section.id,true);
+  for(let section=target.closest('.'+CLOSED);section;section=target.closest('.'+CLOSED))if(!set(section.id,true))break;
  }
  function mount(){
   SECTIONS.forEach(section=>build(...section));

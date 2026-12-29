@@ -50,3 +50,10 @@ test('settings and plans stay folded without moving fields and open when a hidde
  assert.match(read('js/agenda-comercial.js'),/VisitaLojaAdminFold\?\.open\('settingsPopupSection'\)/);
  assert.match(read('css/admin-workspace-v220.css'),/\.admin-fold-closed,\.admin-plan-closed>:not\(:first-child\)\{display:none!important\}/);
 });
+test('campaigns and QR open by sections and every QR button opens the editor it needs',()=>{
+ const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
+ for(const id of ['festivalForm','festivalEventsSection','tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
+ assert.equal(admin.split("VisitaLojaAdminFold?.open('qrEditorSection')").length-1,4);
+ const order=['id="qrList"','id="qrEditorSection"','id="qrSubscriptionsSection"','id="qrStatsSection"'].map(x=>admin.indexOf(x));assert.deepEqual([...order].sort((a,b)=>a-b),order);assert(order[0]>0);
+ assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
+});
