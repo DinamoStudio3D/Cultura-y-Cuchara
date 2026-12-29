@@ -44,7 +44,10 @@
   ['brandsLookSection','Textos y movimiento','Título, tamaño de los logos y velocidad'],
   ['brandsOrderSection','Paradas y orden','Elegir qué negocios salen y en qué orden'],
   ['postcardsSettingsForm','Textos y marcos de Visita Loja','Marca inferior, frase inicial y colores'],
-  ['postcardFrameForm','Agregar un marco','Subir un marco nuevo en PNG']
+  ['postcardFrameForm','Agregar un marco','Subir un marco nuevo en PNG'],
+  ['adminCantonForm','Textos y foto del cantón','Presentación, guía, inglés, rutas y enlaces'],
+  ['subscriptionPlansSection','Tus planes y precios','Cuánto cuesta cada plan y qué incluye'],
+  ['chabaquitoV2MissionForm','Crear o editar una misión','También se abre con «Editar» en cada misión']
  ];
  const toggles=new Map(),notices=new Map();
  function set(id,open){

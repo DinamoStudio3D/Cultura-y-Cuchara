@@ -81,3 +81,8 @@ test('stamp PINs are never a shared default and an unread PIN is kept as it was'
  for(const pin of ['1234','0000','4321','123456','777777'])assert.equal(weak(pin),true,pin);for(const pin of ['4827','1243','908172'])assert.equal(weak(pin),false,pin);
  assert.match(admin,/if\(keepPin\)\{[^}]*\}else if\(passportEligible\)batch\.set\(passportPinsRef/);assert.match(admin,/catch\(_\)\{pinUnread=true;\}/);
 });
+
+test('both mission lists open the folded editor and removing is only offered while editing',()=>{
+ for(const file of ['admin.html','js/admin-chabaquito-missions-v2.js'])assert.equal(read(file).split("VisitaLojaAdminFold?.open('chabaquitoV2MissionForm')").length,2,file);
+ assert.match(read('css/admin-workspace-v220.css'),/#chabaquitoV2MissionForm:not\(:has\(#chabaquitoV2MissionId:read-only\)\) :is\(#chabaquitoV2MissionArchive,#chabaquitoV2MissionDelete\)\{display:none\}/);
+});

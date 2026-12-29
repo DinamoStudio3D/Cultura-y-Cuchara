@@ -71,3 +71,6 @@
 .control-group-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:12px}
 #controlList article .control-group-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:none;min-height:44px;padding:8px 14px;border:1px solid #e6dccb;border-radius:10px;background:#f8f4ec;color:#123b66}
 .control-group-list button:hover{background:#e8f2fc!important}.control-group-list button:focus-visible{outline:3px solid #ffad42;outline-offset:2px}.control-group-list strong{font-size:14px}.control-group-list small{display:block;font-size:12px;color:#465f77}.control-group-list i{color:#075bb2;font-size:12px}
+
+#chabaquitoV2MissionForm:not(:has(#chabaquitoV2MissionId:read-only)) :is(#chabaquitoV2MissionArchive,#chabaquitoV2MissionDelete){display:none}
+#chabaquitoV2MissionCount{flex:none;white-space:nowrap}
