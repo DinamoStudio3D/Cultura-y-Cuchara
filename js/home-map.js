@@ -1,9 +1,10 @@
-/* Portada: la provincia de Loja como mapa que se toca, en su propia franja debajo de los accesos.
+/* Portada y página de cantones: la provincia de Loja como mapa que se toca, en su propia franja debajo de los accesos.
    Cada pieza es un cantón con su foto publicada en Visita Loja.
    Límites de los cantones: ec-atlas 0.0.7 (licencia MIT), simplificados para la pantalla. */
 (() => {
   'use strict';
-  const slot = document.getElementById('vlPaidHome');
+  // En /cantones el mapa es lo principal de la página: título propio, foto grande y los lugares de cada cantón.
+  const page = document.getElementById('provinceMap'), slot = page || document.getElementById('vlPaidHome');
   if (!slot || document.getElementById('homeMap')) return;
   // [cantón, nombre, frase, frase en inglés, silueta]
   const cantons = [
@@ -33,8 +34,8 @@
   const en = () => document.documentElement.lang === 'en', say = (es, english) => en() ? english : es;
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const box = d => { const n = d.match(/\d+/g).map(Number), x = n.filter((_, i) => i % 2 === 0), y = n.filter((_, i) => i % 2), a = Math.min(...x), b = Math.min(...y); return [a, b, Math.max(...x) - a, Math.max(...y) - b]; };
-  const host = document.createElement('div');
-  host.id = 'homeMap';
+  const host = page || document.createElement('div');
+  if (page) host.classList.add('page'); else host.id = 'homeMap';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
     :host{display:block!important;min-width:0;max-width:100%;padding:36px 0 30px!important;margin:var(--join,0px) 0 8px!important;background:#f8f4ec!important;box-shadow:0 0 0 100vmax #f8f4ec!important;clip-path:inset(0 -100vmax)!important;color:#123b66!important;font-family:Inter,system-ui,sans-serif;text-align:left}
@@ -77,11 +78,18 @@
       .map{grid-area:1/2/8/3;width:100%;max-height:min(84svh,740px);margin:0 auto}}
     @media(min-width:1101px){.pic{width:140px}.text span{min-height:41px}}
     @media(min-width:1101px){.names text{font-size:33px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:26px}}
+    :host(.page){padding:0 0 28px!important;margin:0!important}:host(.page) .all{display:none}:host(.page) .pic{width:120px}
+    ::slotted([slot=title]){margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.035em;text-wrap:balance}::slotted([slot=hint]){margin:8px 0 10px;font-size:17px;line-height:1.4;color:#465f77}
+    @media(min-width:768px){
+      :host(.page){padding:12px 0 40px!important}::slotted([slot=title]){grid-area:2/1}::slotted([slot=hint]){grid-area:3/1;margin:12px 0 20px;font-size:18px}
+      :host(.page) .card,:host(.page) .open{display:block;position:relative}:host(.page) .pic{width:100%;height:auto;min-height:0;aspect-ratio:3/2;max-height:36svh}
+      :host(.page) .text{padding:16px}:host(.page) b{font-size:24px}:host(.page) .text span{min-height:0;font-size:16px}
+      :host(.page) .move{position:absolute;right:12px;top:12px;display:flex;gap:8px;width:auto;border:0}:host(.page) .move button{width:44px;border:0;border-radius:50%;box-shadow:0 2px 8px #123b664d}}
     @media(prefers-reduced-motion:no-preference){.wait .piece,.wait .names{opacity:0}.go .piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.go .names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
     @media(prefers-reduced-motion:reduce){.piece{transition:none}}
-  </style><div class="wrap"><div class="head"><h2></h2><a class="all"></a></div><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" loading="lazy" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div></div>`;
+  </style><div class="wrap"><div class="head"><slot name="title"><h2></h2></slot><a class="all"></a></div><slot name="hint"><p class="hint"></p></slot><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" loading="lazy" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row"><button class="home" type="button" hidden></button></div></div>`;
   const $ = selector => root.querySelector(selector), pieces = $('.pieces');
-  let current = 0;
+  let current = 0, places = {};
   $('defs').innerHTML = cantons.map(([id, , , , d]) => `<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('');
   pieces.innerHTML = cantons.map(([id, , , , d], i) => {
     const [x, y, w, h] = box(d);
@@ -96,15 +104,18 @@
     root.querySelectorAll('.piece').forEach(piece => piece.classList.toggle('on', Number(piece.dataset.i) === current));
     host.setAttribute('aria-label', say('Mapa de los cantones de Loja', 'Map of the cantons of Loja'));
     $('.open').href = '/canton/' + id;
-    if (NO_PHOTO.includes(id)) pic.removeAttribute('src'); else pic.src = photo(id, 320);
+    if (NO_PHOTO.includes(id)) pic.removeAttribute('src'); else pic.src = photo(id, page ? 720 : 320);
     $('b').innerHTML = current ? name : name + '<i class="tag"></i>';
     if (!current) $('.tag').textContent = '★ Capital';
-    root.querySelectorAll('.row a').forEach((link, i) => { link.hidden = current > 0; link.textContent = say(CAPITAL[i][1], CAPITAL[i][2]); });
+    root.querySelectorAll('.row a').forEach(link => link.remove());
+    (current ? places[id] || [] : CAPITAL).forEach(([slug, es, english]) => { const link = document.createElement('a'); link.href = '/parada/' + encodeURIComponent(slug); link.textContent = say(es, english || es); $('.row').append(link); });
+    $('.row').scrollLeft = 0;
     $('.home').hidden = current === 0;
     $('.home').textContent = say('★ Volver a Loja, la capital', '★ Back to Loja, the capital');
     $('.text span').textContent = say(tagline, taglineEn);
     $('.text em').textContent = say('Conocer el cantón', 'Explore this canton');
     $('small').textContent = AUTHORS[id] ? say('Foto: ', 'Photo: ') + AUTHORS[id] : '';
+    if (page) { page.querySelector('[slot=title]').textContent = say('Toca un cantón y descubre Loja.', 'Tap a canton and discover Loja.'); page.querySelector('[slot=hint]').textContent = say('Son 16, y cada uno tiene sus lugares, su mesa y su historia.', 'There are 16, each with its own places, food and history.'); }
     $('h2').textContent = say('Toca la provincia', 'Tap the province');
     $('.all').textContent = say('Ver los 16 cantones', 'See all 16 cantons');
     $('.all').href = '/cantones';
@@ -129,6 +140,10 @@
   new MutationObserver(() => show(current)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   show(0);
   host.setAttribute('role', 'region');
+  if (page) {
+    window.VisitaLojaCantonMap = { places(list) { places = list; show(current); }, pick(id) { const index = cantons.findIndex(item => item[0] === id); if (index >= 0 && index !== current) pick(index); } };
+    return;
+  }
   slot.before(host);
   // Se une a la portada sin dejar una franja blanca en medio.
   const join = () => { host.style.removeProperty('--join'); const hero = document.getElementById('inicio'), gap = hero ? host.getBoundingClientRect().top - hero.getBoundingClientRect().bottom : 0; if (gap > 0 && gap < 120) host.style.setProperty('--join', `-${gap}px`); };

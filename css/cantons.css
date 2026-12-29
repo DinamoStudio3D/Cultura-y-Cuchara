@@ -28,14 +28,9 @@
 
   body.canton-directory-page #cantones { min-height: 0 !important; padding: 16px var(--vl-gutter) 36px !important; }
   body.canton-directory-page #cantones .canton-layout { max-width: none !important; }
-  body.canton-directory-page #cantones .canton-hero { display: flex !important; align-items: flex-end !important; min-height: 330px !important; margin: 0 0 24px !important; border-radius: 20px !important; }
-  body.canton-directory-page #cantones .canton-hero::after { background: linear-gradient(transparent 5%, #041d3bbf 50%, #041d3bf2) !important; }
-  body.canton-directory-page #cantones .canton-hero > img { object-position: 60% 25% !important; max-height: none !important; }
-  body.canton-directory-page #cantones .canton-hero > div { box-sizing: border-box !important; width: 100% !important; max-width: none !important; padding: 20px 16px 16px !important; }
-  body.canton-directory-page #cantones .canton-hero h1 { margin: 0 !important; font-size: 32px !important; line-height: 1.1 !important; letter-spacing: -.03em !important; }
-  body.canton-directory-page #cantones .canton-hero p { max-width: 520px !important; margin: 8px 0 14px !important; font-size: 15px !important; line-height: 1.45 !important; }
-  body.canton-directory-page #cantones .canton-hero .hero-credit { top: 10px !important; right: 10px !important; bottom: auto !important; max-width: calc(100% - 20px) !important; font-size: 10px !important; }
-  body.canton-directory-page #cantones .canton-search { display: flex !important; align-items: center !important; gap: 10px !important; box-sizing: border-box !important; width: 100% !important; max-width: 460px !important; min-width: 0 !important; margin: 0 !important; padding: 0 16px !important; border: 0 !important; border-radius: 14px !important; }
+  body.canton-directory-page #cantones #provinceMap h1 { margin: 0 !important; color: #123b66 !important; font-size: clamp(28px, 3.4vw, 44px) !important; line-height: 1.08 !important; letter-spacing: -.035em !important; }
+  body.canton-directory-page #cantones #provinceMap p { max-width: 460px !important; color: #465f77 !important; font-size: 17px !important; line-height: 1.4 !important; }
+  body.canton-directory-page #cantones .canton-search { display: flex !important; align-items: center !important; gap: 10px !important; box-sizing: border-box !important; width: 100% !important; max-width: 460px !important; min-width: 0 !important; margin: 8px 0 4px !important; padding: 0 16px !important; border: 1px solid #e6dccb !important; border-radius: 14px !important; }
   body.canton-directory-page #cantones .canton-search > svg { flex: none !important; }
   body.canton-directory-page #cantones #cantonSearch { flex: 1 !important; min-width: 0 !important; min-height: 50px !important; padding: 0 !important; font-size: 16px !important; }
   body.canton-directory-page #cantones .canton-search:focus-within { outline: 3px solid #ffad42 !important; outline-offset: 2px !important; }
@@ -56,13 +51,6 @@
   @media (min-width:768px) {
     body:is(.canton-directory-page, .canton-detail-page) { --vl-gutter: max(24px, calc((100vw - 1240px) / 2)); }
     body.canton-directory-page #cantones { padding-top: 20px !important; }
-    body.canton-directory-page #cantones .canton-hero { min-height: 340px !important; margin-bottom: 28px !important; }
-    body.canton-directory-page #cantones .canton-hero::after { background: linear-gradient(90deg, #041d3be0, #041d3b80 50%, #041d3b1a) !important; }
-    body.canton-directory-page #cantones .canton-hero > img { object-position: center 42% !important; }
-    body.canton-directory-page #cantones .canton-hero > div { padding: 36px !important; }
-    body.canton-directory-page #cantones .canton-hero h1 { font-size: 46px !important; }
-    body.canton-directory-page #cantones .canton-hero p { font-size: 17px !important; margin: 12px 0 20px !important; }
-    body.canton-directory-page #cantones .canton-hero .hero-credit { top: auto !important; bottom: 12px !important; right: 12px !important; font-size: 11px !important; }
     body.canton-directory-page #cantones .canton-heading h2 { font-size: 26px !important; }
     body.canton-directory-page #cantones #cantonGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
     body.canton-directory-page #cantones #cantonGrid > .canton-card.canton-card { border-radius: 20px !important; }
