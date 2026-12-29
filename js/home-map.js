@@ -24,9 +24,11 @@
     ['olmedo', 'Olmedo', 'Pequeño en tamaño, grande en café.', 'Small in size, big on coffee.', 'M668 397L643 411L639 419L621 411L611 415L598 414L590 407L589 421L581 433L585 441L591 441L595 446L595 452L606 463L609 461L625 454L655 465L667 459L671 461L673 466L693 479L681 454L685 429L675 418L678 411Z'],
     ['chaguarpamba', 'Chaguarpamba', 'Aroma a café entre la Sierra y la Costa.', 'The aroma of coffee between the highlands and the coast.', 'M550 360L547 360L510 364L502 370L492 368L485 374L496 382L511 424L524 424L537 420L540 409L549 413L550 422L556 423L560 445L577 433L581 433L589 421L590 407L598 414L611 415L621 411L639 419L643 411L668 397L654 367L649 364L658 340L654 334L630 302L624 302L604 315L595 319L593 316L578 325L576 335L561 354Z']
   ];
-  const NO_PHOTO = ['espindola'], AUTHORS = { loja: 'Juanjo Visuals', catamayo: 'Geovanny Muñoz' };
+  const NO_PHOTO = ['espindola'], AUTHORS = { loja: 'Martín Vasco (CC BY-SA 4.0)', catamayo: 'Geovanny Muñoz' };
+  // Loja es la capital: siempre resaltada y con sus lugares a un toque.
+  const CAPITAL = [['catedral-de-loja', 'Catedral', 'Cathedral'], ['parque-recreacional-jipiro', 'Jipiro', 'Jipiro'], ['puerta-de-la-ciudad', 'Puerta de la Ciudad', 'City Gate'], ['vilcabamba', 'Vilcabamba', 'Vilcabamba']];
   // Nombres que caben sobre su pieza: [x, y]
-  const LABELS = { loja: [888, 680], saraguro: [815, 138], paltas: [505, 482], zapotillo: [140, 590], puyango: [325, 425], calvas: [622, 752], espindola: [742, 905], macara: [425, 742], gonzanama: [704, 590], celica: [345, 592] };
+  const LABELS = { saraguro: [815, 138], paltas: [505, 482], zapotillo: [140, 590], puyango: [325, 425], calvas: [622, 752], espindola: [742, 905], macara: [425, 742], gonzanama: [704, 590], celica: [345, 592] };
   const photo = (id, width) => `/assets/photos/cantones/${id}-${width}.webp`;
   const en = () => document.documentElement.lang === 'en', say = (es, english) => en() ? english : es;
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -40,42 +42,54 @@
     .hint{margin:0 0 6px;font-size:17px;line-height:1.4;color:#465f77}
     .map{display:block;width:100%;max-height:max(44svh,320px);margin:0 auto 16px;overflow:visible;filter:drop-shadow(0 8px 10px #123b6629);-webkit-tap-highlight-color:transparent}
     .piece{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
-    .piece .base{fill:#c79a45}.piece.plain .edge{fill:none}.piece .edge{pointer-events:all;fill:#062b5024;stroke:#fffdf8;stroke-width:7;stroke-linejoin:round;transition:fill .2s}
-    .piece:hover .edge{fill:#062b5000}
-    .piece.on{transform:scale(1.09)}.piece.on .edge{fill:none;stroke:#d9962e;stroke-width:11}
+    .piece .base{fill:#c79a45}.piece.plain .edge{fill:none}.piece .edge{pointer-events:all;fill:#f8f4ec47;stroke:#fffdf8;stroke-width:7;stroke-linejoin:round;transition:fill .2s}
+    .piece:hover .edge{fill:#f8f4ec00}
+    .piece.on{transform:scale(1.09)}.piece.on .edge{fill:none;stroke:#075bb2;stroke-width:11}
+    .piece.capital{transform:scale(1.08);filter:drop-shadow(0 6px 12px #123b6673)}.piece.capital.on{transform:scale(1.13)}.piece.capital .edge,.piece.capital.on .edge{fill:none;stroke:#d9962e;stroke-width:13}
+    .names .big{font-size:60px;font-weight:800;stroke-width:11px}.names .star{font-size:33px;fill:#ffcf85}
     .names{pointer-events:none}.names text{font:700 38px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#062b50cc;stroke-width:9px;stroke-linejoin:round}
     .card{display:flex;align-items:stretch;margin:0 0 14px;border:1px solid #e6dccb;border-radius:18px;background:#fff;overflow:hidden}
     .open{flex:1;min-width:0;display:flex;color:inherit;text-decoration:none}
-    .pic{flex:none;width:112px;min-height:124px;background:#c79a45;object-fit:cover;display:block}
-    .text{min-width:0;padding:14px 4px 14px 14px}
+    .pic{flex:none;width:96px;height:0;min-height:100%;background:#c79a45;object-fit:cover;display:block}
+    .text{min-width:0;padding:12px 4px 12px 12px}
     b{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
     .text span{display:block;min-height:61px;margin:4px 0 6px;font-size:15px;line-height:1.35;color:#465f77}
     .text em{font-style:normal;font-size:15px;font-weight:700;color:#075bb2}.open:hover em{text-decoration:underline;text-underline-offset:4px}
-    small{display:block;min-height:16px;line-height:16px;margin-top:4px;font-size:12px;color:#465f77}
+    small{display:block;letter-spacing:-.01em;min-height:16px;line-height:16px;margin-top:4px;font-size:12px;color:#465f77}
     .move{flex:none;display:grid;width:48px;border-left:1px solid #e6dccb}
     .move button{display:grid;place-items:center;min-height:44px;padding:0;border:0;background:#fff;color:#075bb2;cursor:pointer}
     .move button+button{border-top:1px solid #e6dccb}.move button:hover{background:#e8f2fc}
+    .tag{font-style:normal;display:inline-block;margin-left:8px;padding:4px 8px;letter-spacing:0;vertical-align:3px;border-radius:7px;background:#f6ecd9;color:#7a4d0c;font-size:12px;line-height:1.3;font-weight:700}
+    .row{display:flex;gap:8px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+    .row a,.row button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#e8f2fc;color:#075bb2;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+    .row a:hover,.row button:hover{background:#d3e6fa}.row [hidden]{display:none}
     :focus-visible{outline:3px solid #ffad42;outline-offset:-3px}
-    @media(min-width:768px){.map{max-height:min(62svh,600px);margin-bottom:18px}.hint{display:none}.card{max-width:520px;margin:0 auto}.pic{width:140px}.text span{min-height:41px}}
-    @media(min-width:1101px){.names text{font-size:29px;stroke-width:7px}}
+    @media(min-width:768px){.map{max-height:min(56svh,600px);margin-bottom:18px}.hint{display:none}.card{max-width:520px;margin:0 auto 12px}.row{max-width:520px;margin:0 auto;padding:0;flex-wrap:nowrap}.pic{width:140px}.text span{min-height:41px}}
+    @media(min-width:1101px){.names text{font-size:29px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:27px}}
     @media(prefers-reduced-motion:no-preference){.piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
     @media(prefers-reduced-motion:reduce){.piece{transition:none}}
-  </style><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div>`;
+  </style><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div>`;
   const $ = selector => root.querySelector(selector), pieces = $('.pieces');
   let current = 0;
   $('defs').innerHTML = cantons.map(([id, , , , d]) => `<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('');
   pieces.innerHTML = cantons.map(([id, , , , d], i) => {
     const [x, y, w, h] = box(d);
-    return `<g class="piece${NO_PHOTO.includes(id) ? ' plain' : ''}" data-i="${i}" style="animation-delay:${i * 45}ms"><path class="base" d="${d}"/>${NO_PHOTO.includes(id) ? '' : `<image data-src="${photo(id, 320)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`}<path class="edge" d="${d}"/></g>`;
+    return `<g class="piece${i ? '' : ' capital'}${NO_PHOTO.includes(id) ? ' plain' : ''}" data-i="${i}" style="animation-delay:${i ? i * 45 : 850}ms"><path class="base" d="${d}"/>${NO_PHOTO.includes(id) ? '' : `<image data-src="${photo(id, 320)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`}<path class="edge" d="${d}"/></g>`;
   }).join('');
-  $('.names').innerHTML = cantons.filter(([id]) => LABELS[id]).map(([id, name]) => `<text x="${LABELS[id][0]}" y="${LABELS[id][1]}">${name}</text>`).join('');
+  const capital = pieces.firstElementChild;
+  pieces.append(capital);
+  $('.names').innerHTML = cantons.filter(([id]) => LABELS[id]).map(([id, name]) => `<text x="${LABELS[id][0]}" y="${LABELS[id][1]}">${name}</text>`).join('') + '<text class="big" x="888" y="690">Loja</text><text class="star" x="888" y="732">★ Capital</text>';
   function show(index) {
     current = (index + cantons.length) % cantons.length;
     const [id, name, tagline, taglineEn] = cantons[current], pic = $('.pic');
     root.querySelectorAll('.piece').forEach(piece => piece.classList.toggle('on', Number(piece.dataset.i) === current));
     $('.open').href = '/canton/' + id;
     if (NO_PHOTO.includes(id)) pic.removeAttribute('src'); else pic.src = photo(id, 320);
-    $('b').textContent = name;
+    $('b').innerHTML = current ? name : name + '<i class="tag"></i>';
+    if (!current) $('.tag').textContent = '★ Capital';
+    root.querySelectorAll('.row a').forEach((link, i) => { link.hidden = current > 0; link.textContent = say(CAPITAL[i][1], CAPITAL[i][2]); });
+    $('.home').hidden = current === 0;
+    $('.home').textContent = say('★ Volver a Loja, la capital', '★ Back to Loja, the capital');
     $('.text span').textContent = say(tagline, taglineEn);
     $('.text em').textContent = say('Conocer el cantón', 'Explore this canton');
     $('small').textContent = AUTHORS[id] ? say('Foto: ', 'Photo: ') + AUTHORS[id] : '';
@@ -83,14 +97,11 @@
     $('.prev').setAttribute('aria-label', say('Cantón anterior', 'Previous canton'));
     $('.next').setAttribute('aria-label', say('Cantón siguiente', 'Next canton'));
   }
-  pieces.addEventListener('click', event => {
-    const piece = event.target.closest('.piece');
-    if (!piece) return;
-    pieces.querySelectorAll('.piece').forEach(item => { item.style.animation = 'none'; });
-    pieces.append(piece);
-    show(Number(piece.dataset.i));
-  });
-  const step = by => { show(current + by); const piece = pieces.querySelector(`[data-i="${current}"]`); pieces.querySelectorAll('.piece').forEach(item => { item.style.animation = 'none'; }); pieces.append(piece); };
+  // La capital queda siempre por encima; solo el cantón elegido puede taparla.
+  const pick = index => { show(index); pieces.querySelectorAll('.piece').forEach(item => { item.style.animation = 'none'; }); pieces.append(capital, pieces.querySelector(`[data-i="${current}"]`)); };
+  pieces.addEventListener('click', event => { const piece = event.target.closest('.piece'); if (piece) pick(Number(piece.dataset.i)); });
+  $('.home').addEventListener('click', () => { pick(0); $('.open').focus({ preventScroll: true }); });
+  const step = by => pick(current + by);
   $('.prev').addEventListener('click', () => step(-1));
   $('.next').addEventListener('click', () => step(1));
   // Las piezas aparecen primero en arena; las fotos llegan después para no frenar la portada.
@@ -98,6 +109,6 @@
   if (document.readyState === 'complete') photos(); else addEventListener('load', photos, { once: true });
   new MutationObserver(() => show(current)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   show(0);
-  before.before(host);
+  before.after(host);
   document.documentElement.classList.add('vl-home-map');
 })();
