@@ -7,7 +7,31 @@ const localMedia=require("../js/local-media.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
-async function findPlace(wanted){let token="";do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;if(slug(x.slug||x.title||x.id)===slug(wanted))return localMedia.withPhotos(x)}token=j.nextPageToken||""}while(token);return null}
+async function findPlace(wanted){let token="",found=null;const all=[];do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;const place=localMedia.withPhotos(x);all.push(place);if(!found&&slug(x.slug||x.title||x.id)===slug(wanted))found=place}token=j.nextPageToken||""}while(token);return found&&{place:found,all}}
+const thumbs=new Map(require("../assets/photos/responsive/manifest.json").filter(item=>item.width===640).map(item=>["/"+item.original,"/"+item.file]));
+for(const name of ["hY6PInw","yerXQfl","xm4pFZp"])thumbs.set("/assets/photos/negocios/"+name+".webp","/assets/photos/negocios/mini/"+name+".webp");
+// Miniatura liviana: la copia de 640 px del sitio o la que prepara Cloudinary.
+function thumb(src){
+ const path=src.startsWith(BASE+"/")?src.slice(BASE.length):"";
+ return thumbs.get(path)||path||src.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,"$1c_limit,f_auto,q_auto,w_640/");
+}
+const located=x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&!!(x.lat||x.lng);
+// Distancia en línea recta; dentro de la provincia basta esta aproximación.
+function distance(a,b){const r=Math.PI/180;return 6371*Math.hypot((b.lng-a.lng)*r*Math.cos((a.lat+b.lat)/2*r),(b.lat-a.lat)*r)}
+const FOOD=/^(hueca|urbana|restaurante|cafe|cafeteria|heladeria|panaderia|bar)$/,kind=x=>FOOD.test(slug(x.category))?"comida":slug(x.category);
+const NEARBY_KM=60;
+// Los más cercanos con foto. En la ficha de un negocio no se recomienda a su competencia.
+function nearby(place,all){
+ if(!located(place))return[];
+ return all.filter(x=>x.id!==place.id&&located(x)&&slug(x.category)!=="aliado"&&(place.category==="turismo"||kind(x)!==kind(place)))
+ .map(x=>({x,km:distance(place,x)})).filter(item=>item.km<=NEARBY_KM).sort((a,b)=>a.km-b.km)
+ .map(({x,km})=>{
+  const photos=(Array.isArray(x.gallery)?x.gallery:[]).map(g=>safeImage(g?.img)).filter(Boolean);
+  const {src,contain}=localMedia.hero({cover:safeImage(x.heroImage)||safeImage(x.image),gallery:photos});
+  const title=clean(pick(x,"title"))||x.id,spot=x.category==="turismo",dish=clean(x.dish),dishEn=clean(x.dishEn);
+  return{href:"/parada/"+encodeURIComponent(slug(x.slug||x.title||x.id)),img:src&&!contain?thumb(src):"",title,titleEn:clean(x.titleEn)||title,text:spot&&dish.length<=60?dish:clean(x.tag),textEn:spot&&dishEn.length<=60?dishEn:clean(x.tagEn)||"",km:Math.round(km*10)/10};
+ }).filter(item=>item.img).slice(0,4);
+}
 function pick(x,k){return x[k+"_es"]||x[k]||""}
 
 const groups=[
@@ -58,7 +82,7 @@ function content(html,x,title){
  setHidden("loading",true);setHidden("content",false);
  return html;
 }
-function metadata(x){
+function metadata(x,all=[]){
  const title=clean(pick(x,"title"))||x.id;
  const category=slug(x.category);
  const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
@@ -86,14 +110,16 @@ function metadata(x){
  .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">')
  .replace(/<(?:link|meta) id="(seo\w+)"[^>]+>/g,(tag,key)=>values[key]?tag.replace(/(href|content)="[^"]*"/,(_,attr)=>attr+'="'+esc(values[key])+'"'):tag)
  .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>');
- return content(html,x,title);
+ const near=nearby(x,all);
+ return content(near.length?html.replace('<script src="/js/place-more.js',()=>'<script id="nearbyPlaces" type="application/json">'+JSON.stringify(near).replace(/</g,"\\u003c")+'</script><script src="/js/place-more.js'):html,x,title);
 }
 module.exports=async function handler(req,res){
  try{
-  const x=await findPlace(String(req.query.slug||""));
-  if(!x){res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.status(404).send(notFound);}
+  const found=await findPlace(String(req.query.slug||""));
+  if(!found){res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.status(404).send(notFound);}
   res.setHeader("Content-Type","text/html; charset=utf-8");
   res.setHeader("Cache-Control","no-store");
-  res.status(200).send(metadata(x));
+  res.status(200).send(metadata(found.place,found.all));
  }catch(e){console.error("business page",e);res.status(500).send("No se pudo cargar la parada.")}
 };
+module.exports._test={nearby,thumb,distance};
