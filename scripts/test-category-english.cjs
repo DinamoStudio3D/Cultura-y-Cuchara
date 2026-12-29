@@ -29,3 +29,12 @@ test('cards offer a light version of every local photo and that file exists',()=
  const sets=[...html.matchAll(/<div class="place-media[^>]*><img[^>]* srcset="(\S+) /g)].map(x=>x[1]);assert.equal(sets.length,3);
  for(const file of sets)assert(fs.existsSync(path.join(__dirname,'..',file)),file);
 });
+test('short food lists also show the other published food places, never other businesses',()=>{
+ const {render,alsoFood,CONFIG}=require('../api/categoria-seo.js')._test,at=(id,category)=>({id,title:id,category,desc:'🍔🏆 Rico ☕️ y cerca 👨‍🍳. Desde 1990'});
+ const all=[at('Burger','restaurante'),at('Tren','cafeteria'),at('Dulce','panaderia'),at('Hotel','hotel'),at('Trofeos','aliado'),at('Bar','bar')],own=[all[0]];
+ assert.deepEqual(alsoFood('restaurantes-en-loja',own,all).map(x=>x.id),['Dulce','Tren']);assert.deepEqual(alsoFood('heladerias-en-loja',[],all).map(x=>x.id),['Burger','Dulce','Tren']);
+ assert.deepEqual(alsoFood('hoteles-en-loja',[all[3]],all),[]);assert.deepEqual(alsoFood('restaurantes-en-loja',[1,2,3,4].map(n=>at('r'+n,'restaurante')),all),[]);
+ const html=render('restaurantes-en-loja',own,Object.keys(CONFIG),'es',alsoFood('restaurantes-en-loja',own,all));
+ assert.match(html,/También para comer y tomar algo/);assert.match(html,/"numberOfItems":1/);assert.match(html,/1 lugar para descubrir/);assert.match(html,/class="summary">Rico y cerca \. Desde 1990</);
+ assert.match(render('restaurantes-en-loja',own,Object.keys(CONFIG),'en',[all[1]]),/More places to eat and drink/);assert.doesNotMatch(render('restaurantes-en-loja',own,Object.keys(CONFIG)),/También para comer/);
+});
