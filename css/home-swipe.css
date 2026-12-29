@@ -13,8 +13,8 @@
     html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #inicio#inicio#inicio .vl-welcome-shell { padding-top: 20px !important; }
   }
 }
-/* La música va en la primera capa para ganar a su posición anterior. */
-@layer vl-colors {
+/* La música baja un poco para no tapar el buscador. */
+@layer vl-layout {
   @media (max-width: 767px) {
     html.vl-home-swipe.vl-alive-preview.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { top: 172px !important; bottom: auto !important; right: 23px !important; }
   }
