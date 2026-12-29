@@ -37,7 +37,7 @@
     .band{padding:36px 0 22px;background:#f8f4ec;box-shadow:0 0 0 100vmax #f8f4ec;clip-path:inset(0 -100vmax)}
     .head a{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-9px;color:#075bb2;font-weight:700;font-size:15px}
     .head a:hover{text-decoration:underline;text-underline-offset:4px}
-    .places{display:flex;gap:12px;margin:0 0 36px;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
+    .places{display:flex;gap:12px;margin:0 0 6px;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:20px}
     .places::-webkit-scrollbar{display:none}
     .places li{flex:0 0 min(68%,250px);scroll-snap-align:start}
     .place{position:relative;display:block;height:300px;border-radius:20px;overflow:hidden;background:#123b66;color:#fff}
@@ -64,7 +64,7 @@
     .event span{min-width:0}.event span b{display:block;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
     .event small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#465f77}
     .credits{display:flex;align-items:center;width:fit-content;min-height:44px;margin:0 0 0 auto;font-size:13px;color:#465f77;text-decoration:underline;text-underline-offset:3px}
-    @media(min-width:768px){.places{margin-bottom:56px}.band{padding:56px 0 40px}.events{grid-template-columns:repeat(3,minmax(0,1fr))}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
+    @media(min-width:768px){.places{margin-bottom:10px}.band{padding:56px 0 40px}.events{grid-template-columns:repeat(3,minmax(0,1fr))}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.route img{height:clamp(150px,16vw,210px)}.places li{flex-basis:250px}}
     @media(min-width:1100px){.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.place b{font-size:18px}}
     @media(hover:hover){.place:hover img,.route:hover img{transform:scale(1.05)}}
     @media(prefers-reduced-motion:reduce){.place img,.route img{transition:none}.place:hover img,.route:hover img{transform:none}}`;
@@ -72,6 +72,11 @@
   host.id = 'homePlaces';
   host.setAttribute('role', 'region');
   const root = host.attachShadow({ mode: 'open' });
+  // Rutas y guías van aparte para que la publicidad y las marcas queden más arriba.
+  const plan = document.createElement('div');
+  plan.id = 'homePlan';
+  plan.setAttribute('role', 'region');
+  const planRoot = plan.attachShadow({ mode: 'open' });
   let shown = '', stories = [], events = [];
   const safe = value => String(value || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const small = src => /^\/assets\/photos\/(atardecer-loja|loja-centro|loja-puerta|lugar-[a-z-]+)\.webp$/.test(src) ? src.replace(P, R).replace('.webp', '-640.webp') : src;
@@ -95,7 +100,9 @@
     host.setAttribute('aria-label', w.label);
     root.innerHTML = `<style>${css}</style>
       <div class="head"><h2>${w.places}</h2><a href="${w.allHref}">${w.all}</a></div>
-      <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>
+      <ul class="places" role="list">${places.map(p => `<li><a class="place" href="${p[0]}">${img(p[1], 250, 300)}<span><b>${p[at]}</b><small>${p[at + 1]}</small></span></a></li>`).join('')}</ul>`;
+    plan.setAttribute('aria-label', w.routes);
+    planRoot.innerHTML = `<style>${css}</style>
       <div class="band"><div class="head"><h2>${w.routes}</h2><a href="${w.base}">${w.more}</a></div>
       <ul class="routes" role="list">${routes.map(r => `<li><a class="route" href="${w.base}/${r[0]}"><i>${img(r[1], 300, 158)}</i><span><b>${r[at]}</b><small>${r[at + 1]}</small></span></a></li>`).join('')}</ul>
       <div class="head stories"><h2>${w.guides}</h2><a href="${w.guideBase}">${w.moreGuides}</a></div>
@@ -110,7 +117,7 @@
   const loadEvents = () => { events = window.VisitaLojaHomeEvents || []; shown = ''; render(); };
   window.addEventListener('visitaloja:events', loadEvents);
   if (window.VisitaLojaHomeEvents) loadEvents();
-  root.addEventListener('click', event => {
+  [root, planRoot].forEach(part => part.addEventListener('click', event => {
     const chosen = event.target.closest('[data-event]');
     if (chosen && !event.ctrlKey && !event.metaKey && !event.shiftKey && typeof window.openAgendaEvent === 'function') {
       event.preventDefault();
@@ -121,6 +128,11 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || typeof window.openStory !== 'function') return;
     event.preventDefault();
     window.openStory(link.dataset.story);
-  });
-  slot.before(host);
+  }));
+  // Orden de la portada: publicidad, lugares, marcas y después rutas y guías.
+  slot.after(host, plan);
+  const brands = () => { const group = document.getElementById('homeBrandsOverview'); if (group && group.previousElementSibling !== host) host.after(group); };
+  brands();
+  document.addEventListener('DOMContentLoaded', brands);
+  addEventListener('load', brands);
 })();
