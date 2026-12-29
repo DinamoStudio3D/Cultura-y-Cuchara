@@ -6,7 +6,7 @@ const tick=()=>new Promise(r=>setTimeout(r,5));
 // Página mínima con Firebase simulado; `state.fail` hace fallar lecturas o escrituras.
 function open(file,{docs={},uid='w8XIIfEJyMcvh959jc38puUQRjP2'}={}){
  const nodes={},alerts=[],writes=[],state={fail:null};let onAuth;
- const node=()=>{const hidden=new Set();return{value:'',textContent:'',innerHTML:'',className:'',dataset:{},checked:false,disabled:false,required:false,hidden,classList:{toggle(c,on){on?hidden.add(c):hidden.delete(c)},add(c){hidden.add(c)},remove(c){hidden.delete(c)}},querySelector:()=>node(),reset(){}}};
+ const node=()=>{const hidden=new Set();return{value:'',textContent:'',innerHTML:'',className:'',dataset:{},checked:false,disabled:false,required:false,hidden,classList:{toggle(c,on){on?hidden.add(c):hidden.delete(c)},add(c){hidden.add(c)},remove(c){hidden.delete(c)}},querySelector:()=>node(),addEventListener(){},reset(){}}};
  const boom=kind=>{if(state.fail===kind)throw Object.assign(Error('x'),{code:'unavailable'})};
  const ref=p=>({id:'n1',get:async()=>{boom('read');return{exists:!!docs[p],data:()=>docs[p]}},set:async d=>{boom('write');writes.push([p,d])},update:async d=>{boom('write');writes.push([p,d])},delete:async()=>{boom('write');writes.push([p,null])}});
  const db={collection:c=>({doc:i=>ref(c+'/'+(i||'n1')),get:async()=>{boom('read');return{docs:[]}}})};
@@ -14,7 +14,7 @@ function open(file,{docs={},uid='w8XIIfEJyMcvh959jc38puUQRjP2'}={}){
  const auth={currentUser:user,onAuthStateChanged(cb){onAuth=cb},setPersistence:async()=>{},signOut(){}},authFn=()=>auth;authFn.Auth={Persistence:{SESSION:'s'}};
  const fsFn=()=>db;fsFn.FieldValue={serverTimestamp:()=>'now'};
  const app={auth:()=>auth,firestore:()=>db};
- const c={document:{getElementById:id=>nodes[id]??=node(),querySelectorAll:()=>[],addEventListener(){}},firebase:{initializeApp:()=>app,auth:authFn,firestore:fsFn},alert:m=>alerts.push(m),confirm:()=>true,scrollTo(){},console:{error(){}},location:{reload(){}}};
+ const c={document:{getElementById:id=>nodes[id]??=node(),querySelectorAll:()=>[],addEventListener(){}},firebase:{initializeApp:()=>app,auth:authFn,firestore:fsFn},alert:m=>alerts.push(m),confirm:()=>true,scrollTo(){},addEventListener(){},console:{error(){}},location:{reload(){}}};
  c.window=c;vm.createContext(c);vm.runInContext(read('js/admin-access-check.js'),c);vm.runInContext(inline(file),c);
  return{c,nodes,alerts,writes,state,el:c.document.getElementById,enter:()=>onAuth(user)};
 }
@@ -45,7 +45,7 @@ test('admin panel: notices survive the reset and failed saves restore the previo
  const html=read('admin.html');
  assert.match(html,/resetStoryForm\(\);message\(document\.getElementById\('storyMessage'\),editId\?/);
  assert.match(html,/catch\(_\)\{adminStories=previous;renderStoriesAdmin\(\);message\([^)]*\),'No se pudo guardar el nuevo orden/);
- assert.equal((html.match(/catch\(error\)\{customCampaigns=previous;renderCustomCampaignsAdmin\(\);/g)||[]).length,3);
+ assert.equal((html.match(/catch\(error\)\{customCampaigns=previous;renderCustomCampaignsAdmin\(\);/g)||[]).length,4);
  assert.match(html,/if\(incompleteDish>=0\)/);
 });
 test('loyalty: refreshing after one assignment keeps the unsaved places of other businesses',()=>{
