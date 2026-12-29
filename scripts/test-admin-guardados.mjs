@@ -36,3 +36,10 @@ test('section texts stay folded above the daily tools and keep their own form',(
  assert.match(editor,/createElement\("details"\);\s*panel\.id = prefix \+ "-panel"/);assert.match(editor,/panel\.append\(title, form\)/);
  assert.doesNotMatch(editor,/panel\.open\s*=\s*true/);assert.match(read('css/admin-workspace-v220.css'),/\.section-presentation>summary\{/);
 });
+test('review list folds suggestions, keeps urgent items first and recognises the site own photos',()=>{
+ const admin=read('admin.html');
+ assert.match(admin,/VisitaLojaLocalMedia\.withPhotos\(place\)/);assert.match(admin,/<script src="js\/local-media\.js\?v=\d+"><\/script><script src="js\/canton-content/);
+ assert.match(admin,/id="controlLater" class="section-presentation"/);
+ assert.ok(admin.indexOf('id="controlList"')<admin.indexOf('id="controlAudioBoth"'));
+ assert.match(admin,/copyAdminPlaceLink\(id,button\)/);assert.match(admin,/<ol id="adminJourneySteps" hidden/);
+});

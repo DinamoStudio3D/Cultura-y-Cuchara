@@ -3,11 +3,12 @@
  'use strict';
  const select=document.getElementById('adminJourneyPlace');if(!select)return;
  const summary=document.getElementById('adminJourneySummary'),notice=document.getElementById('adminSelectedPlaceNotice'),context=document.getElementById('adminJourneyContextText');
- const buttons=[...document.querySelectorAll('[data-journey-action]')];
+ const buttons=[...document.querySelectorAll('[data-journey-action]')],steps=document.getElementById('adminJourneySteps');
  let places=[],selected=null,moduleName='dashboard';
  function render(){
   select.value=selected?.id||'';
   buttons.forEach(button=>button.disabled=!selected);
+  if(steps)steps.hidden=!selected;
   const state=selected?.publicationStatus||'published',labels={published:'Publicada',draft:'Borrador',hidden:'Oculta'};
   summary.textContent=selected?selected.title+' · '+(labels[state]||'Estado por revisar')+'. Cada paso se guarda en su propio formulario.':'Selecciona una parada o crea una nueva para comenzar.';
   context.textContent=selected?'Estás preparando: '+selected.title:'';
