@@ -1,0 +1,71 @@
+/* Pliega los formularios largos del panel. Solo cambia lo que se ve: los campos, sus ID y el guardado siguen igual. */
+(function(root){
+ 'use strict';
+ const CLOSED='admin-fold-closed';
+ const SECTIONS=[
+  ['homepageContentForm','Contenido de la portada','Fotos, textos y bloques del inicio'],
+  ['settingsPopupSection','Anuncios programados','El aviso que aparece al entrar a la web'],
+  ['videoGalleryAdmin','Galería de videos','Los videos de «Loja en video»'],
+  ['settingsIdentitySection','Portada e identidad','Logotipo, título principal y fotos del carrusel'],
+  ['settingsTrendingSection','Tendencias','Los tres lugares destacados de la semana'],
+  ['settingsStyleSection','Estilo visual','Diseño de la portada y de las tarjetas'],
+  ['settingsVideoSection','Video destacado','Título, enlace y miniatura'],
+  ['settingsMusicSection','Música de bienvenida','Canción, volumen y encendido'],
+  ['settingsSupportSection','Apoyos y patrocinadores','Lo que aparece al final de la página'],
+  ['subscriptionsAccessSection','Solicitudes y WhatsApp','Abrir o cerrar inscripciones y número de contacto'],
+  ['subscriptionsTextSection','Textos de la página de planes','Títulos, descripción y promoción'],
+  ['subscriptionsFaqSection','Preguntas frecuentes','Cuatro preguntas con su respuesta']
+ ];
+ const toggles=new Map();
+ function set(id,open){
+  const section=document.getElementById(id),toggle=toggles.get(id);if(!section||!toggle)return false;
+  section.classList.toggle(CLOSED,!open);toggle.setAttribute('aria-expanded',String(open));return true;
+ }
+ function build(id,title,hint){
+  const section=document.getElementById(id);if(!section||toggles.has(id))return;
+  const toggle=document.createElement('button'),text=document.createElement('span'),name=document.createElement('strong'),note=document.createElement('small');
+  toggle.type='button';toggle.className='admin-fold-toggle';toggle.setAttribute('aria-controls',id);
+  name.textContent=title;note.textContent=hint;text.append(name,note);toggle.append(text);
+  toggle.addEventListener('click',()=>set(id,toggle.getAttribute('aria-expanded')!=='true'));
+  section.before(toggle);toggles.set(id,toggle);set(id,false);
+ }
+ // Planes: la tarjeta conserva su lugar en la lista porque otros módulos la buscan por posición.
+ const openPlans=new Set();
+ function price(card){
+  const value=field=>Number(card.querySelector('[data-plan-field="'+field+'"]')?.value)||0,monthly=value('monthly'),annual=value('annual');
+  return monthly||annual?'$'+monthly+' al mes · $'+annual+' al año':'Sin costo';
+ }
+ function setPlan(card,open){
+  const index=[...card.parentElement.children].indexOf(card);open?openPlans.add(index):openPlans.delete(index);
+  card.classList.toggle('admin-plan-closed',!open);
+  const button=card.querySelector('[data-plan-toggle]');if(button){button.setAttribute('aria-expanded',String(open));button.textContent=open?'Cerrar':'Editar';}
+ }
+ function refreshPrice(card){const node=card.querySelector('[data-plan-price]'),text=price(card);if(node&&node.textContent!==text)node.textContent=text;}
+ function plans(){
+  const editor=document.getElementById('subscriptionPlansEditor');if(!editor)return;
+  [...editor.children].forEach((card,index)=>{
+   const head=card.firstElementChild;if(!head||card.querySelector('[data-plan-toggle]'))return;
+   const cost=document.createElement('span'),button=document.createElement('button');
+   cost.dataset.planPrice='';cost.className='admin-plan-price';
+   button.type='button';button.dataset.planToggle='';button.className='admin-plan-toggle';
+   const name=head.querySelector('strong')?.textContent||'plan '+(index+1);button.setAttribute('aria-label','Editar '+name);
+   button.addEventListener('click',()=>setPlan(card,card.classList.contains('admin-plan-closed')));
+   head.append(cost,button);refreshPrice(card);setPlan(card,openPlans.has(index));
+  });
+ }
+ // Si un campo cerrado tiene un error o recibe el foco, su sección se abre para poder verlo.
+ function reveal(target){
+  if(!target?.closest)return;
+  for(let box=target.closest('details:not([open])');box;box=box.parentElement?.closest('details:not([open])'))box.open=true;
+  const card=target.closest('.admin-plan-closed');if(card&&!card.firstElementChild.contains(target))setPlan(card,true);
+  const section=target.closest('.'+CLOSED);if(section)set(section.id,true);
+ }
+ function mount(){
+  SECTIONS.forEach(section=>build(...section));
+  const editor=document.getElementById('subscriptionPlansEditor');
+  if(editor){plans();new MutationObserver(plans).observe(editor,{childList:true});editor.addEventListener('input',event=>{const card=[...editor.children].find(item=>item.contains(event.target));if(card)refreshPrice(card);});}
+  document.addEventListener('invalid',event=>reveal(event.target),true);
+ }
+ root.VisitaLojaAdminFold={open:id=>set(id,true),close:id=>set(id,false),reveal};
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mount):mount();
+})(window);
