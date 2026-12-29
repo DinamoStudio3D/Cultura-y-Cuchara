@@ -3,7 +3,7 @@
    Límites de los cantones: ec-atlas 0.0.7 (licencia MIT), simplificados para la pantalla. */
 (() => {
   'use strict';
-  const slot = document.getElementById('homePlaces') || document.getElementById('vlPaidHome');
+  const slot = document.getElementById('vlPaidHome');
   if (!slot || document.getElementById('homeMap')) return;
   // [cantón, nombre, frase, frase en inglés, silueta]
   const cantons = [
@@ -27,8 +27,8 @@
   const NO_PHOTO = ['espindola'], AUTHORS = { loja: 'Martín Vasco (CC BY-SA 4.0)', catamayo: 'Geovanny Muñoz' };
   // Loja es la capital: siempre resaltada y con sus lugares a un toque.
   const CAPITAL = [['catedral-de-loja', 'Catedral', 'Cathedral'], ['parque-recreacional-jipiro', 'Jipiro', 'Jipiro'], ['puerta-de-la-ciudad', 'Puerta de la Ciudad', 'City Gate'], ['vilcabamba', 'Vilcabamba', 'Vilcabamba']];
-  // Nombres que caben sobre su pieza: [x, y]
-  const LABELS = { saraguro: [815, 138], paltas: [505, 482], zapotillo: [140, 590], puyango: [325, 425], calvas: [622, 752], espindola: [742, 905], macara: [425, 742], gonzanama: [704, 590], celica: [345, 592] };
+  // Nombres de los cantones: [x, y]; los más pequeños llevan el nombre afuera con una línea hasta su pieza.
+  const LABELS = { saraguro: [815, 138], paltas: [492, 490], zapotillo: [128, 590], puyango: [318, 432], calvas: [620, 752], espindola: [742, 905], macara: [402, 746], gonzanama: [702, 596], celica: [340, 600], catamayo: [752, 398], olmedo: [638, 452], quilanga: [776, 738], chaguarpamba: [420, 235, 566, 372], pindal: [92, 425, 238, 540], sozoranga: [420, 915, 506, 745] };
   const photo = (id, width) => `/assets/photos/cantones/${id}-${width}.webp`;
   const en = () => document.documentElement.lang === 'en', say = (es, english) => en() ? english : es;
   const icon = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -37,21 +37,22 @@
   host.id = 'homeMap';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
-    :host{display:block!important;min-width:0;max-width:100%;padding:36px 0 30px!important;margin:var(--join,0px) 0 36px!important;background:#f8f4ec!important;box-shadow:0 0 0 100vmax #f8f4ec!important;clip-path:inset(0 -100vmax)!important;color:#123b66!important;font-family:Inter,system-ui,sans-serif;text-align:left}
+    :host{display:block!important;min-width:0;max-width:100%;padding:36px 0 30px!important;margin:var(--join,0px) 0 8px!important;background:#f8f4ec!important;box-shadow:0 0 0 100vmax #f8f4ec!important;clip-path:inset(0 -100vmax)!important;color:#123b66!important;font-family:Inter,system-ui,sans-serif;text-align:left}
     *{box-sizing:border-box}
     .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
     h2{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
     h2::before{content:"";display:block;width:32px;height:3px;margin:0 0 12px;border-radius:3px;background:#d9962e}
     .all{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-9px;color:#075bb2;font-weight:700;font-size:15px;text-decoration:none}.all:hover{text-decoration:underline;text-underline-offset:4px}
     .hint{margin:8px 0 10px;font-size:17px;line-height:1.4;color:#465f77}
-    .map{display:block;width:100%;max-height:max(44svh,320px);margin:0 auto 16px;overflow:visible;filter:drop-shadow(0 8px 10px #123b6629);-webkit-tap-highlight-color:transparent}
+    .map{display:block;width:calc(100% + 20px);margin:0 -10px 18px;overflow:visible;filter:drop-shadow(0 8px 10px #123b6629);-webkit-tap-highlight-color:transparent}
     .piece{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
     .piece .base{fill:#c79a45}.piece.plain .edge{fill:none}.piece .edge{pointer-events:all;fill:#f8f4ec47;stroke:#fffdf8;stroke-width:7;stroke-linejoin:round;transition:fill .2s}
     .piece:hover .edge{fill:#f8f4ec00}
     .piece.on{transform:scale(1.09)}.piece.on .edge{fill:none;stroke:#075bb2;stroke-width:11}
     .piece.capital{transform:scale(1.08);filter:drop-shadow(0 6px 12px #123b6673)}.piece.capital.on{transform:scale(1.13)}.piece.capital .edge,.piece.capital.on .edge{fill:none;stroke:#d9962e;stroke-width:13}
+    .names .out{fill:#123b66;stroke:#f8f4ec}.names path{stroke:#123b66;stroke-width:4;fill:none}.names circle{fill:#123b66;stroke:#fff;stroke-width:4}
     .names .big{font-size:60px;font-weight:800;stroke-width:11px}.names .star{font-size:33px;fill:#ffcf85}
-    .names{pointer-events:none}.names text{font:700 38px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#062b50cc;stroke-width:9px;stroke-linejoin:round}
+    .names{pointer-events:none}.names text{font:700 35px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#062b50cc;stroke-width:9px;stroke-linejoin:round}
     .card{display:flex;align-items:stretch;margin:0 0 14px;border:1px solid #e6dccb;border-radius:18px;background:#fff;overflow:hidden}
     .open{flex:1;min-width:0;display:flex;color:inherit;text-decoration:none}
     .pic{flex:none;width:96px;height:0;min-height:100%;background:#c79a45;object-fit:cover;display:block}
@@ -69,13 +70,13 @@
     .row a:hover,.row button:hover{background:#d3e6fa}.row [hidden]{display:none}
     :focus-visible{outline:3px solid #ffad42;outline-offset:-3px}
     @media(min-width:768px){
-      :host{padding:56px 0!important;margin-bottom:56px!important}
-      .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:56px}
+      :host{padding:56px 0!important;margin-bottom:12px!important}
+      .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:40px}
       .head{display:contents}h2{grid-area:2/1;font-size:clamp(28px,3.4vw,44px)}.all{grid-area:6/1;justify-self:start;margin:0;font-size:16px}
       .hint{grid-area:3/1;margin:10px 0 22px;font-size:18px}.card{grid-area:4/1}.row{grid-area:5/1;margin:0;padding:0;flex-wrap:wrap;min-height:52px;align-content:flex-start}
-      .map{grid-area:1/2/8/3;max-height:min(74svh,600px);margin:0 auto}}
+      .map{grid-area:1/2/8/3;width:100%;max-height:min(84svh,740px);margin:0 auto}}
     @media(min-width:1101px){.pic{width:140px}.text span{min-height:41px}}
-    @media(min-width:1101px){.names text{font-size:29px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:27px}}
+    @media(min-width:1101px){.names text{font-size:28px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:26px}}
     @media(prefers-reduced-motion:no-preference){.wait .piece,.wait .names{opacity:0}.go .piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.go .names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
     @media(prefers-reduced-motion:reduce){.piece{transition:none}}
   </style><div class="wrap"><div class="head"><h2></h2><a class="all"></a></div><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" loading="lazy" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div></div>`;
@@ -88,7 +89,7 @@
   }).join('');
   const capital = pieces.firstElementChild;
   pieces.append(capital);
-  $('.names').innerHTML = cantons.filter(([id]) => LABELS[id]).map(([id, name]) => `<text x="${LABELS[id][0]}" y="${LABELS[id][1]}">${name}</text>`).join('') + '<text class="big" x="888" y="690">Loja</text><text class="star" x="888" y="732">★ Capital</text>';
+  $('.names').innerHTML = cantons.filter(([id]) => LABELS[id]).map(([id, name]) => { const [x, y, toX, toY] = LABELS[id]; return (toX ? `<path d="M${x + (toX - x) * .16} ${y + (toY > y ? 14 : -34)}L${toX} ${toY}"/><circle cx="${toX}" cy="${toY}" r="8"/>` : '') + `<text class="${toX ? 'out' : ''}" x="${x}" y="${y}">${name}</text>`; }).join('') + '<text class="big" x="894" y="608">Loja</text><text class="star" x="894" y="650">★ Capital</text>';
   function show(index) {
     current = (index + cantons.length) % cantons.length;
     const [id, name, tagline, taglineEn] = cantons[current], pic = $('.pic');

@@ -17,5 +17,5 @@ test('initial carousel prioritizes its visible photo and removes obsolete extern
  assert.match(images[0],/loading="eager" fetchpriority="high"/);
  for(const img of images.slice(1))assert.match(img,/loading="lazy" fetchpriority="low"/);
  assert.doesNotMatch(html,/<link[^>]+rel="preload"[^>]+href="https:\/\/i.imgur.com\/0QSbhqQ/);
- assert.match(html,/<link[^>]+rel="preload"[^>]+href="assets\/photos\/centro-loja-torre-reloj.webp"/);
+ assert.match(html,/<link[^>]+rel="preload"[^>]+href="assets\/photos\/loja-puerta.webp"/);
 });

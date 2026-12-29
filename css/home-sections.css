@@ -132,6 +132,9 @@
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub#mobileExploreHub#mobileExploreHub:not([hidden]),
   html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { max-width: none !important; padding-left: var(--vl-gutter) !important; padding-right: var(--vl-gutter) !important; }
 
+  /* Las marcas van dentro de la portada, después de los lugares. */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #mobileExploreHub > #homeBrandsOverview#homeBrandsOverview#homeBrandsOverview:not([data-mobile-away]) { width: 100% !important; margin: 0 0 8px !important; padding: 0 !important; }
+
   /* Música: siempre en el mismo sitio, sobre la foto y sin tapar accesos. */
   html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) {
     position: absolute !important; top: 116px !important; bottom: auto !important; right: var(--vl-gutter) !important;
