@@ -74,3 +74,10 @@ test('home starts with pending work and payments open by themselves when somethi
  const admin=read('admin.html');assert(admin.indexOf('admin-dashboard-attention"')<admin.indexOf('id="financeOverview"'));
  assert.match(admin,/if\(!financeShown&&\(d\.pending\|\|d\.expiring\|\|d\.expired\)\)/);
 });
+
+test('stamp PINs are never a shared default and an unread PIN is kept as it was',()=>{
+ const admin=read('admin.html');assert(!admin.includes("'1234'"));assert(!admin.includes('value="1234"'));
+ const weak=vm.runInNewContext('('+admin.match(/function isWeakPin\(pin\)\{.*\}/)[0]+')');
+ for(const pin of ['1234','0000','4321','123456','777777'])assert.equal(weak(pin),true,pin);for(const pin of ['4827','1243','908172'])assert.equal(weak(pin),false,pin);
+ assert.match(admin,/if\(keepPin\)\{[^}]*\}else if\(passportEligible\)batch\.set\(passportPinsRef/);assert.match(admin,/catch\(_\)\{pinUnread=true;\}/);
+});

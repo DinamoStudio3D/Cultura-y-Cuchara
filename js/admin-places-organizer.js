@@ -8,6 +8,7 @@ const valid=value=>/^fa-[a-z0-9-]{1,55}$/.test(value||'');
 let form,browser,tabButtons=new Map(),panels=new Map();
 function tab(id){for(const [key,panel] of panels)panel.hidden=key!==id;for(const [key,button] of tabButtons){button.setAttribute('aria-selected',String(key===id));button.tabIndex=key===id?0:-1;}}
 function open(){form.hidden=false;browser.hidden=true;tab('basic');$('newPlaceBtn').hidden=true;$('placeTitle').focus({preventScroll:true});form.scrollIntoView({behavior:'smooth',block:'start'});}
+function show(id){const field=$(id),entry=[...panels].find(([,panel])=>panel.contains(field));if(!entry||form.hidden)return false;tab(entry[0]);root.VisitaLojaAdminFold?.reveal(field);const seen=field.offsetParent?field:field.parentElement;seen.scrollIntoView({behavior:'auto',block:'center'});field.focus?.({preventScroll:true});return true;}
 function pending(){return root.VisitaLojaMediaGuard?.pending('placeForm')||$('placeSaveBtn').disabled;}
 function close(saved=false,detail=''){if(!saved&&pending())return false;if(!saved&&typeof adminUnsavedChanges!=='undefined'&&adminUnsavedChanges&&!confirm('Tienes cambios sin guardar. ¿Quieres descartarlos y volver al listado?'))return false;if(!saved){resetPlaceForm(false);setAdminUnsavedChanges(false);}form.hidden=true;browser.hidden=false;$('newPlaceBtn').hidden=false;if(saved){let notice=$('placeDirectoryNotice');if(!notice){notice=document.createElement('p');notice.id='placeDirectoryNotice';notice.setAttribute('role','status');notice.className='text-sm text-emerald-200 mb-4';browser.prepend(notice);}notice.textContent=detail||'Parada guardada. El listado muestra los datos actualizados.';}browser.scrollIntoView({behavior:'smooth',block:'start'});return true;}
 function startNew(){if(pending())return;if(typeof adminUnsavedChanges!=='undefined'&&adminUnsavedChanges&&!confirm('¿Descartar los cambios sin guardar y crear una parada nueva?'))return;resetPlaceForm();setAdminUnsavedChanges(false);}
@@ -38,6 +39,6 @@ function mount(){form=$('placeForm');if(!form||form.dataset.organized==='2')retu
  // Explain uploads with the current flow rather than the retired GitHub uploader.
  for(const id of ['placeAudioUrl','placeAudioUrlEn']){const field=$(id),note=field.parentElement.querySelector('p');if(note)note.textContent='Sube un audio para comprimirlo automáticamente o pega un enlace existente. Si queda vacío, se utiliza la voz automática.';}
 }
-root.VisitaLojaPlaceWorkspace={filters,open,close,startNew,loadIcon,iconValue:()=>valid($('placeMapIcon')?.value)?$('placeMapIcon').value:placeIcon($('placeCategory').value),markerStyle:()=>$('placeMarkerStyle')?.value==='icon'?'icon':'auto'};
+root.VisitaLojaPlaceWorkspace={filters,show,open,close,startNew,loadIcon,iconValue:()=>valid($('placeMapIcon')?.value)?$('placeMapIcon').value:placeIcon($('placeCategory').value),markerStyle:()=>$('placeMarkerStyle')?.value==='icon'?'icon':'auto'};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mount):mount();
 })(window);
