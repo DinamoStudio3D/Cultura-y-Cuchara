@@ -16,3 +16,10 @@ test('every guide has a complete English page paired with its Spanish one',()=>{
  }
 });
 test('unknown English guides are not found',async()=>{let code;await require('../api/categoria-seo.js')({query:{categoria:'hoteles-en-loja',lang:'en'}},{setHeader(){},status(n){code=n;return this},send(){return this}});assert.equal(code,404);});
+test('things to do lists the city first and distant places last, in named groups',()=>{
+ const {render,CONFIG}=require('../api/categoria-seo.js')._test,at=(title,lat,lng)=>({id:title,title,category:'turismo',lat,lng});
+ const html=render('que-hacer-en-loja',[at('Bosque lejano',-3.87,-80.08),at('Catedral',-3.9966,-79.2017),at('Valle',-4.26,-79.22),at('Sin punto','','')],Object.keys(CONFIG));
+ const order=['En la ciudad y muy cerca','<h3>Catedral','Para una escapada','<h3>Valle','Más lejos, en la provincia','<h3>Bosque lejano','<h3>Sin punto'].map(x=>html.indexOf(x));
+ assert(order.every((x,i)=>x>0&&(!i||x>order[i-1])),order.join());
+ assert.doesNotMatch(render('cafeterias-en-loja',[at('Café',-4,-79.2)],Object.keys(CONFIG)),/class="places-group"/);
+});
