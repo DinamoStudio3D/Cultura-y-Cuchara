@@ -1,10 +1,10 @@
-/* Portada: la provincia de Loja como mapa que se toca. Cada pieza es un cantón con su foto
-   publicada en Visita Loja. Si este archivo falla, la portada anterior sigue funcionando.
+/* Portada: la provincia de Loja como mapa que se toca, en su propia franja debajo de los accesos.
+   Cada pieza es un cantón con su foto publicada en Visita Loja.
    Límites de los cantones: ec-atlas 0.0.7 (licencia MIT), simplificados para la pantalla. */
 (() => {
   'use strict';
-  const copy = document.querySelector('#inicio .vl-welcome-copy'), before = copy?.querySelector('.vl-welcome-search');
-  if (!before || document.getElementById('homeMap')) return;
+  const slot = document.getElementById('homePlaces') || document.getElementById('vlPaidHome');
+  if (!slot || document.getElementById('homeMap')) return;
   // [cantón, nombre, frase, frase en inglés, silueta]
   const cantons = [
     ['loja', 'Loja', 'Música, historia y buena mesa en el sur del Ecuador.', 'Music, history and good food in southern Ecuador.', 'M834 278L833 265L828 261L817 262L811 252L800 251L800 252L792 266L770 284L778 303L775 330L763 332L755 343L746 347L729 339L715 338L709 330L702 333L697 329L676 336L698 362L733 375L743 394L737 404L746 404L751 398L762 404L783 425L780 400L806 397L810 404L815 399L821 407L820 416L832 415L840 437L837 448L828 457L854 474L876 473L880 476L887 495L898 506L907 526L904 550L908 561L907 568L899 577L892 578L885 587L875 586L865 596L855 598L846 610L835 616L833 643L823 655L832 678L830 681L831 685L835 689L830 700L833 710L838 713L830 729L837 736L840 735L845 750L840 769L847 805L841 810L850 816L846 819L845 839L841 845L835 845L841 846L865 823L873 822L881 832L890 829L907 835L910 844L918 848L931 823L937 829L942 823L948 823L955 807L964 801L966 793L984 786L989 772L986 760L991 744L986 727L990 721L982 702L988 694L991 684L986 673L991 672L993 666L992 653L992 646L996 631L993 624L991 614L972 597L960 597L954 592L955 574L952 564L953 549L959 529L968 522L970 507L964 494L966 463L960 455L968 445L966 436L959 432L965 421L966 411L976 401L975 394L964 377L968 371L965 353L953 348L953 341L943 335L942 329L940 312L932 304L928 284L923 273L912 271L912 264L901 251L891 254L887 247L875 250L868 259L861 255L848 265L840 281Z'],
@@ -37,9 +37,13 @@
   host.id = 'homeMap';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
-    :host{color:#123b66!important;font-family:Inter,system-ui,sans-serif;text-align:left}
+    :host{display:block!important;min-width:0;max-width:100%;padding:36px 0 30px!important;margin:var(--join,0px) 0 36px!important;background:#f8f4ec!important;box-shadow:0 0 0 100vmax #f8f4ec!important;clip-path:inset(0 -100vmax)!important;color:#123b66!important;font-family:Inter,system-ui,sans-serif;text-align:left}
     *{box-sizing:border-box}
-    .hint{margin:0 0 6px;font-size:17px;line-height:1.4;color:#465f77}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+    h2{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+    h2::before{content:"";display:block;width:32px;height:3px;margin:0 0 12px;border-radius:3px;background:#d9962e}
+    .all{flex:none;display:inline-flex;align-items:center;min-height:44px;margin-bottom:-9px;color:#075bb2;font-weight:700;font-size:15px;text-decoration:none}.all:hover{text-decoration:underline;text-underline-offset:4px}
+    .hint{margin:8px 0 10px;font-size:17px;line-height:1.4;color:#465f77}
     .map{display:block;width:100%;max-height:max(44svh,320px);margin:0 auto 16px;overflow:visible;filter:drop-shadow(0 8px 10px #123b6629);-webkit-tap-highlight-color:transparent}
     .piece{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
     .piece .base{fill:#c79a45}.piece.plain .edge{fill:none}.piece .edge{pointer-events:all;fill:#f8f4ec47;stroke:#fffdf8;stroke-width:7;stroke-linejoin:round;transition:fill .2s}
@@ -64,11 +68,17 @@
     .row a,.row button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#e8f2fc;color:#075bb2;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
     .row a:hover,.row button:hover{background:#d3e6fa}.row [hidden]{display:none}
     :focus-visible{outline:3px solid #ffad42;outline-offset:-3px}
-    @media(min-width:768px){.map{max-height:min(56svh,600px);margin-bottom:18px}.hint{display:none}.card{max-width:520px;margin:0 auto 12px}.row{max-width:520px;margin:0 auto;padding:0;flex-wrap:nowrap}.pic{width:140px}.text span{min-height:41px}}
+    @media(min-width:768px){
+      :host{padding:56px 0!important;margin-bottom:56px!important}
+      .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:56px}
+      .head{display:contents}h2{grid-area:2/1;font-size:clamp(28px,3.4vw,44px)}.all{grid-area:6/1;justify-self:start;margin:0;font-size:16px}
+      .hint{grid-area:3/1;margin:10px 0 22px;font-size:18px}.card{grid-area:4/1}.row{grid-area:5/1;margin:0;padding:0;flex-wrap:wrap;min-height:52px;align-content:flex-start}
+      .map{grid-area:1/2/8/3;max-height:min(74svh,600px);margin:0 auto}}
+    @media(min-width:1101px){.pic{width:140px}.text span{min-height:41px}}
     @media(min-width:1101px){.names text{font-size:29px;stroke-width:7px}.names .big{font-size:50px}.names .star{font-size:27px}}
-    @media(prefers-reduced-motion:no-preference){.piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
+    @media(prefers-reduced-motion:no-preference){.wait .piece,.wait .names{opacity:0}.go .piece{animation:in .5s backwards cubic-bezier(.2,.8,.3,1)}.go .names{animation:fade .4s 1s backwards}@keyframes in{from{opacity:0;transform:translateY(-34px) scale(.8)}}@keyframes fade{from{opacity:0}}}
     @media(prefers-reduced-motion:reduce){.piece{transition:none}}
-  </style><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div>`;
+  </style><div class="wrap"><div class="head"><h2></h2><a class="all"></a></div><p class="hint"></p><svg class="map" viewBox="-6 -6 1012 1026" aria-hidden="true"><defs></defs><g class="pieces"></g><g class="names"></g></svg><div class="card"><a class="open"><img class="pic" alt="" loading="lazy" decoding="async"><div class="text" aria-live="polite"><b></b><span></span><em></em><small></small></div></a><div class="move"><button class="prev" type="button">${icon('M15 5l-7 7 7 7')}</button><button class="next" type="button">${icon('M9 5l7 7-7 7')}</button></div></div><div class="row">${CAPITAL.map(([slug]) => `<a href="/parada/${slug}"></a>`).join('')}<button class="home" type="button" hidden></button></div></div>`;
   const $ = selector => root.querySelector(selector), pieces = $('.pieces');
   let current = 0;
   $('defs').innerHTML = cantons.map(([id, , , , d]) => `<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('');
@@ -83,6 +93,7 @@
     current = (index + cantons.length) % cantons.length;
     const [id, name, tagline, taglineEn] = cantons[current], pic = $('.pic');
     root.querySelectorAll('.piece').forEach(piece => piece.classList.toggle('on', Number(piece.dataset.i) === current));
+    host.setAttribute('aria-label', say('Mapa de los cantones de Loja', 'Map of the cantons of Loja'));
     $('.open').href = '/canton/' + id;
     if (NO_PHOTO.includes(id)) pic.removeAttribute('src'); else pic.src = photo(id, 320);
     $('b').innerHTML = current ? name : name + '<i class="tag"></i>';
@@ -93,22 +104,34 @@
     $('.text span').textContent = say(tagline, taglineEn);
     $('.text em').textContent = say('Conocer el cantón', 'Explore this canton');
     $('small').textContent = AUTHORS[id] ? say('Foto: ', 'Photo: ') + AUTHORS[id] : '';
-    $('.hint').textContent = say('Toca un cantón y empieza.', 'Tap a canton to begin.');
+    $('h2').textContent = say('Toca la provincia', 'Tap the province');
+    $('.all').textContent = say('Ver los 16 cantones', 'See all 16 cantons');
+    $('.all').href = '/cantones';
+    $('.hint').textContent = say('Cada pieza es un cantón con su propia historia.', 'Each piece is a canton with its own story.');
     $('.prev').setAttribute('aria-label', say('Cantón anterior', 'Previous canton'));
     $('.next').setAttribute('aria-label', say('Cantón siguiente', 'Next canton'));
   }
   // La capital queda siempre por encima; solo el cantón elegido puede taparla.
-  const pick = index => { show(index); pieces.querySelectorAll('.piece').forEach(item => { item.style.animation = 'none'; }); pieces.append(capital, pieces.querySelector(`[data-i="${current}"]`)); };
+  const pick = index => { show(index); map.classList.remove('wait'); pieces.querySelectorAll('.piece').forEach(item => { item.style.animation = 'none'; }); pieces.append(capital, pieces.querySelector(`[data-i="${current}"]`)); };
   pieces.addEventListener('click', event => { const piece = event.target.closest('.piece'); if (piece) pick(Number(piece.dataset.i)); });
   $('.home').addEventListener('click', () => { pick(0); $('.open').focus({ preventScroll: true }); });
   const step = by => pick(current + by);
   $('.prev').addEventListener('click', () => step(-1));
   $('.next').addEventListener('click', () => step(1));
-  // Las piezas aparecen primero en arena; las fotos llegan después para no frenar la portada.
+  // Las fotos y la animación esperan a que el mapa esté por aparecer en pantalla.
   const photos = () => root.querySelectorAll('image[data-src]').forEach(image => { image.setAttribute('href', image.dataset.src); image.removeAttribute('data-src'); });
-  if (document.readyState === 'complete') photos(); else addEventListener('load', photos, { once: true });
+  const map = $('.map'), near = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { near.disconnect(); photos(); $('.pic').loading = 'eager'; } }, { rootMargin: '500px' });
+  const seen = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { seen.disconnect(); map.classList.replace('wait', 'go'); } }, { threshold: .3 });
+  map.classList.add('wait');
+  near.observe(host);
+  seen.observe(map);
   new MutationObserver(() => show(current)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   show(0);
-  before.after(host);
-  document.documentElement.classList.add('vl-home-map');
+  host.setAttribute('role', 'region');
+  slot.before(host);
+  // Se une a la portada sin dejar una franja blanca en medio.
+  const join = () => { host.style.removeProperty('--join'); const hero = document.getElementById('inicio'), gap = hero ? host.getBoundingClientRect().top - hero.getBoundingClientRect().bottom : 0; if (gap > 0 && gap < 120) host.style.setProperty('--join', `-${gap}px`); };
+  addEventListener('load', join);
+  addEventListener('resize', join);
+  join();
 })();
