@@ -45,7 +45,7 @@ customElements.define('vl-agenda',class extends HTMLElement{
      root.host.closest('dialog').close();
      if(showAdminModule(popup?'settings':'festival')===false)return;
      const target=document.getElementById(popup?'settingsPopupSection':'adDesk');
-     if(!popup)target.open=true;
+     if(popup)window.VisitaLojaAdminFold?.open('settingsPopupSection');else target.open=true;
      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
     };
     if(!source)return;

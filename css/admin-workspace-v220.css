@@ -44,3 +44,16 @@
 @media(hover:hover){.section-presentation>summary:hover{background:#f8f4ec}}
 @media(prefers-reduced-motion:reduce){.section-presentation>summary::after{transition:none}}
 .admin-place-link{display:inline-flex;align-items:center;border-color:#e6dccb!important;background:#fff;color:#075bb2}
+
+/* Ajustes y Planes: cada formulario largo se abre con un toque. */
+.admin-fold-closed,.admin-plan-closed>:not(:first-child){display:none!important}
+.admin-fold-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:60px;margin:0 0 12px!important;padding:12px 18px;border:1px solid #e6dccb;border-radius:16px;background:#fff;color:#123b66;text-align:left;cursor:pointer}
+.admin-fold-toggle strong{display:block;font-size:1rem;line-height:1.35;color:#123b66}.admin-fold-toggle small{display:block;margin-top:2px;font-size:.82rem;line-height:1.45;color:#465f77}
+.admin-fold-toggle::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid #123b66;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.admin-fold-toggle[aria-expanded=true]{background:#f6ecd9}.admin-fold-toggle[aria-expanded=true]::after{transform:rotate(45deg)}
+.admin-fold-toggle:focus-visible,.admin-plan-toggle:focus-visible{outline:3px solid #ffad42;outline-offset:3px}
+.admin-fold-toggle+*{margin-top:0!important;margin-bottom:24px!important}
+.admin-plan-price{order:3;flex:1 1 55%;color:#465f77;font-size:.9rem}
+.admin-plan-toggle{order:4;min-height:44px;padding:8px 18px;border:1px solid #e6dccb;border-radius:10px;background:#e8f2fc;color:#075bb2;font-weight:750;font-size:.88rem}
+@media(hover:hover){.admin-fold-toggle:hover{background:#f8f4ec}.admin-plan-toggle:hover{background:#d3e5f8}}
+@media(prefers-reduced-motion:reduce){.admin-fold-toggle::after{transition:none}}

@@ -43,3 +43,10 @@ test('review list folds suggestions, keeps urgent items first and recognises the
  assert.ok(admin.indexOf('id="controlList"')<admin.indexOf('id="controlAudioBoth"'));
  assert.match(admin,/copyAdminPlaceLink\(id,button\)/);assert.match(admin,/<ol id="adminJourneySteps" hidden/);
 });
+test('settings and plans stay folded without moving fields and open when a hidden field needs attention',()=>{
+ const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
+ for(const [,id] of fold.matchAll(/^  \['([A-Za-z]+)',/gm))assert.equal(admin.split('id="'+id+'"').length,2,id);
+ assert.match(admin,/js\/admin-fold-sections\.js\?v=\d+/);assert.match(fold,/addEventListener\('invalid'/);
+ assert.match(read('js/agenda-comercial.js'),/VisitaLojaAdminFold\?\.open\('settingsPopupSection'\)/);
+ assert.match(read('css/admin-workspace-v220.css'),/\.admin-fold-closed,\.admin-plan-closed>:not\(:first-child\)\{display:none!important\}/);
+});
