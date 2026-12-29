@@ -1,0 +1,28 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');const html=read('admin.html');
+const cantons=['loja','calvas','catamayo','celica','chaguarpamba','espindola','gonzanama','macara','olmedo','paltas','pindal','puyango','quilanga','saraguro','sozoranga','zapotillo'];
+const start=html.indexOf('function chabaquitoMissionScope('),end=html.indexOf('let chabaquitoMissionListUnsubscribe',start);
+const context={window:{ChabaquitoPlaceConfig:{CANTONS:cantons.map(id=>({id}))}}};vm.runInNewContext(html.slice(start,end),context);
+const scope=m=>[...context.chabaquitoMissionScope(m)];
+test('mission scope is read by type and broken canton names are recovered',()=>{
+ const broken=[...new Set(cantons.flatMap(id=>id.split('n').filter(Boolean)))];
+ assert.deepEqual(scope({type:'canton_visits',placeIds:[],cantonIds:broken}),cantons);
+ assert.equal(context.chabaquitoMissionDamaged({type:'canton_visits',cantonIds:broken}),true);
+ assert.deepEqual(scope({type:'canton_visits',placeIds:[],cantonIds:['pindal','loja']}),['pindal','loja']);
+ assert.deepEqual(scope({type:'place_visits',placeIds:['loc_san'],cantonIds:[]}),['loc_san']);
+ assert.deepEqual(scope({type:'total_visits',placeIds:[]}),[]);
+});
+test('mission form splits by lines, never by the letter n',()=>{
+ const [,source]=html.match(/chabaquitoV2MissionScope'\)\.split\((\/.+?\/)\)/);const pattern=vm.runInNewContext(source);
+ assert.deepEqual([...'gonzanama\r\nquilanga, pindal'.split(pattern)].map(x=>x.trim()),['gonzanama','quilanga','pindal']);
+ assert.match(html,/Ya existe una misión con ese ID interno/);
+});
+test('QR menu accepts common Ecuadorian WhatsApp formats',()=>{
+ const [,code]=html.match(/menuWhatsapp=document\.getElementById\('qrMenuWhatsapp'\)\.value(\.replace.+?),menuInstagram/);
+ for(const value of ['+593 99 123 4567','0991234567','593991234567','991234567'])assert.equal(vm.runInNewContext('v'+code,{v:value}),'593991234567');
+ assert.equal(vm.runInNewContext('v'+code,{v:'12345'}),'12345');
+});
+test('failures and unsaved work are reported',()=>{
+ assert.match(html,/No se pudo eliminar la historia/);assert.match(html,/customCampaigns=previous;renderCustomCampaignsAdmin\(\);alert\('No se pudo cambiar el orden/);
+ for(const page of ['gestion-tienda.html','gestion-mesa-turistica.html'])assert.match(read(page),/beforeunload/);
+});
