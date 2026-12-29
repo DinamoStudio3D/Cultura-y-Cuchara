@@ -28,7 +28,7 @@
     .status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   </style><div class="status" role="status"></div><div class="box"></div>`;
   const box = root.querySelector('.box'), status = root.querySelector('.status');
-  form.style.setProperty('position', 'relative', 'important');
+  if (getComputedStyle(form).position === 'static') form.style.setProperty('position', 'relative', 'important');
   form.append(host);
   const english = () => document.documentElement.lang === 'en';
   const make = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
