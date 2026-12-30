@@ -6,8 +6,8 @@
   const jobs = new Map();
   // El podcast reutiliza esta subida, pero sin comprimir: puede ser música.
   const TIME = { prefix: "timeAudio", form: "timeForm", endpoint: "/api/sign-time-audio", folder: "visitaloja/time/audio", max: MAX, formats, minutes: 2,
-    hint: "Compresión automática de voz · entrada hasta 20 MB y 5 minutos · salida MP3 hasta 3 MB.",
-    done: "Escúchalo y pulsa Guardar punto para publicarlo.", removed: "Audio retirado del formulario. Guarda el punto para aplicar el cambio." };
+    hint: "Un audio de hasta 5 minutos. Elígelo y toca «Subir audio».",
+    done: "Escúchalo y toca «Guardar lugar».", removed: "Audio quitado. Toca «Guardar lugar» para aplicarlo." };
   const PODCAST = { prefix: "podcastAudio", form: "podcastForm", endpoint: "/api/sign-time-audio?purpose=podcast", folder: "visitaloja/podcast/audio", max: 40 * 1024 * 1024, formats: /\.(mp3|m4a)$/i, minutes: 10, direct: true,
     hint: "MP3 o M4A de hasta 40 MB. Elige el archivo y toca «Subir audio».",
     done: "Escúchalo y toca «Guardar y publicar».", removed: "Al guardar volverá la canción de muestra." };
@@ -301,8 +301,8 @@
     });
   }
   function init() {
-    mount("timeAudioUrl", "timeAudioPreviewEs", "Es");
-    mount("timeAudioUrlEn", "timeAudioPreviewEn", "En");
+    mount("timeAudioUrl", "timeAudioPreviewEs", "Es", TIME, "timeAudioUploadEs");
+    mount("timeAudioUrlEn", "timeAudioPreviewEn", "En", TIME, "timeAudioUploadEn");
     mount("podcastAudioUrl", "podcastAudioPreview", "", PODCAST, "podcastAudioPreview");
     // La duración se escribe sola al cargar el audio nuevo.
     $("podcastAudioPreview")?.addEventListener("loadedmetadata", (event) => {
@@ -318,7 +318,7 @@
         for (const language of jobs.keys())
           status(
             $("timeAudioStatus" + language),
-            "Espera a que termine la subida antes de guardar el punto.",
+            "Espera a que termine la subida antes de guardar.",
             true,
           );
       },
