@@ -244,13 +244,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:600px){.admin-event-directory{padding:14px}.admin-event-filters{grid-template-columns:minmax(0,1fr)}.admin-event-card{gap:14px;flex-wrap:wrap}.admin-event-card>img,.admin-event-placeholder{width:100%;height:180px;flex-basis:100%}.admin-event-copy{flex-basis:100%}#generalEventForm{padding:16px!important;scroll-margin-top:85px}}
 
 /* V122 — passport results and campaign workspace. */
+.admin-passport-navigation{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.admin-passport-navigation a{display:flex;align-items:center;min-height:44px;padding:10px 15px;border:1px solid #e6dccb;border-radius:10px;font-size:13px;font-weight:800;color:#14603a;background:#ffffff}.admin-passport-navigation a:hover{border-color:#075bb2;color:#075bb2}
+@media(max-width:600px){.admin-passport-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-passport-navigation a{padding:10px;text-align:left}}
 :is(#adminPassportResults,#adminPassportCampaign,#adminPassportRewards,#adminPassportDelivery){scroll-margin-top:150px}
 #adminPassportResults{margin-bottom:28px;background:#ffffff!important;border-color:#e6dccb!important;padding:24px!important}
 #passportForm{padding:0}#passportForm>div:not(.hidden){border-color:#e6dccb!important}.admin-passport-section-title{font-size:20px;font-weight:800;line-height:1.4;color:#075bb2}
 #adminPassportRewards{align-items:start;gap:18px!important}#adminPassportRewards fieldset{min-width:0;background:#ffffff!important;border-color:#e6dccb!important;padding:22px!important}#adminPassportRewards legend{font-size:18px;line-height:1.4}#passportForm label{min-width:0}#passportForm .field{min-height:44px;font-size:14px;line-height:1.5}#passportForm :is(p,small){line-height:1.6}
 
 /* V123 — community and administrative access. */
-.admin-access-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.admin-access-guide>div{padding:20px;background:#ffffff;border:1px solid #e6dccb;border-radius:15px;min-width:0}.admin-access-guide i{display:block;font-size:23px;color:#075bb2;margin-bottom:12px}.admin-access-guide strong{font-size:17px;line-height:1.4}.admin-access-guide p{font-size:13px;line-height:1.6;color:#465f77;margin-top:8px}.admin-access-guide button{min-height:44px;font-size:13px;font-weight:800;text-align:left;color:#075bb2;margin-top:8px}
 .admin-users-filter-count{font-size:13px;color:#465f77;margin:0 0 14px}
 #usersList,#adminsList{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:26px}#usersList>article,#adminsList>article{margin:0!important;background:#ffffff!important;border-color:#e6dccb!important;padding:20px!important;min-width:0}
 #usersList>article>div{display:block!important}#usersList article>div>div:last-child{min-width:0!important;margin-top:16px;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -259,7 +260,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #usersModule>.grid:first-of-type>div{min-width:0}#usersModule>.grid strong{font-size:30px;line-height:1.2}#usersModule>.grid span{font-size:13px;line-height:1.5}
 #adminCreateForm{background:#ffffff!important;border-color:#e6dccb!important;padding:24px!important}#adminCreateForm h3{font-size:20px;line-height:1.4;color:#075bb2}
 :is(#usersModule,#adminsModule) .field{font-size:14px;line-height:1.5;min-height:44px}#adminsList label{min-width:0;max-width:240px}#adminsList select{width:100%;white-space:normal}
-@media(max-width:850px){.admin-access-guide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#usersList article>div>div:last-child{grid-template-columns:minmax(0,1fr)!important}:is(#usersList,#adminsList)>article{padding:16px!important}#adminCreateForm{padding:16px!important}}
 
 /* V124 — application review workspace. */
@@ -476,3 +476,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .admin-owner-accounts strong{display:block;color:#123b66;font-size:16px}.admin-owner-accounts small{color:#465f77;font-size:13px;overflow-wrap:anywhere}.admin-owner-accounts li p{margin:2px 0 0;color:#465f77;font-size:14px}.admin-owner-accounts li p.is-warning{color:#8a4b00;font-weight:700}
 .admin-owner-accounts button,.admin-owner-send{display:inline-flex;flex:none;align-items:center;min-height:44px;padding:0 14px;border:1px solid #075bb2;border-radius:12px;background:#fff;color:#075bb2;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}.admin-owner-accounts button:focus-visible,.admin-owner-send:focus-visible{outline:3px solid #ffad42;outline-offset:2px}
 .admin-owner-requests{border:1px solid #f0cf96;border-radius:16px;background:#fff5e3}.admin-owner-requests p{margin:0;color:#123b66;font-weight:700}.admin-owner-empty{margin:0;padding:16px;border:1px dashed #e6dccb;border-radius:16px;color:#465f77}#merchantCreateSection{scroll-margin-top:150px}
+/* Usuarios registrados */
+.admin-users-counts{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 20px;padding:16px;border:1px solid #e6dccb;border-radius:16px;background:#f8f4ec}.admin-user-row p{overflow-wrap:anywhere}.admin-owner-accounts .admin-users-more{width:100%;justify-content:center;margin-top:12px;min-height:48px}
+@media(max-width:700px){.admin-users-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-owner-accounts .admin-user-row{display:block}}

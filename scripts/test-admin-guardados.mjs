@@ -122,3 +122,9 @@ test('owner accounts list which businesses still need an owner',()=>{
  assert.deepEqual(fn(places,[{active:true,placeIds:['a']},{active:false,placeIds:['b']},{active:true}]).map(p=>p.id),['b','e']);
  assert.match(html,/if\(select\)openOwnerForm\(placeId\)/);assert.match(html,/adminMerchantsState='error'/);assert.match(html,/event\.target\.reset\(\);renderMerchantCreatePlaces\(\[\]\)/);
 });
+test('user list builds valid contact links and a spreadsheet without formulas',()=>{
+ const pick=(name)=>{const start=html.indexOf('function '+name+'(');return html.slice(start,html.indexOf('\n',start));},link=Function(pick('userWhatsappLink')+';return userWhatsappLink')(),cell=Function(pick('csvCell')+';return csvCell')();
+ assert.equal(link({whatsapp:'+593991234567'}),'https://wa.me/593991234567');assert.equal(link({whatsappDisplay:'099 123 4567'}),'https://wa.me/593991234567');assert.equal(link({}),'');assert.equal(link({whatsapp:'123'}),'');
+ assert.equal(cell('=1+1'),'"\'=1+1"');assert.equal(cell('+593 99 123'),'"+593 99 123"');assert.equal(cell('+cmd'),'"\'+cmd"');assert.equal(cell('Ana "La" Loja'),'"Ana ""La"" Loja"');
+});
+test('every layout class of the admin panel that styles a menu still exists in the stylesheet',()=>{const css=read('css/admin-v2.css');for(const name of ['admin-passport-navigation','admin-users-filter-count','admin-owner-accounts','admin-link-actions'])if(html.includes('class="'+name))assert.ok(css.includes('.'+name),name);});
