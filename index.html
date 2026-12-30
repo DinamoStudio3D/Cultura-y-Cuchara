@@ -507,7 +507,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="stylesheet" href="css/mobile-place-experience.css?v=3">
     <script defer src="js/mobile-place-experience.js?v=4"></script>
     <link rel="stylesheet" href="css/mobile-agenda.css?v=1">
-    <script defer src="js/mobile-agenda.js?v=1"></script>
+    <script defer src="js/mobile-agenda.js?v=2"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=36">
 <link rel="stylesheet" href="css/home-hero.css?v=2">
 <link rel="stylesheet" href="css/home-sections.css?v=11">
@@ -5483,7 +5483,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             if (!event) return;
             const title = currentLang === 'en' && event.titleEn ? event.titleEn : event.title || 'Evento en Loja';
             const description = currentLang === 'en' && event.descEn ? event.descEn : event.desc || '';
-            const date = new Date(event.date + 'T12:00:00-05:00').toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-EC', {day:'numeric',month:'long',year:'numeric',timeZone:'America/Guayaquil'});
+            const date = window.VisitaLojaEventsSpotlight.dayRange(event, currentLang, {day:'numeric',month:'long',year:'numeric'});
             const image = /^https:\/\//.test(event.img || '') ? event.img : '';
             const poster = document.getElementById('upcomingEventPoster');
             poster.replaceChildren();
@@ -5502,7 +5502,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 poster.appendChild(placeholder);
             }
             document.getElementById('upcomingEventCounter').textContent = (upcomingEventModalIndex + 1) + ' / ' + items.length;
-            document.getElementById('upcomingEventDate').textContent = date + (event.time ? ' · ' + event.time : '');
+            document.getElementById('upcomingEventDate').textContent = date + (event.time ? ' · ' + event.time + (event.endTime ? ' – ' + event.endTime : '') : '');
             document.getElementById('upcomingEventTitle').textContent = title;
             document.getElementById('upcomingEventPlace').textContent = '📍 ' + (event.location || 'Loja');
             document.getElementById('upcomingEventDescription').textContent = description;
@@ -6433,7 +6433,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             // Con hora: evento a su hora de Ecuador (dos horas si no se indicó el final). Sin hora: todo el día.
             const clock = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '') ? new Date(`${ev.date}T${value}:00-05:00`) : null;
             const utc = moment => moment.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-            const starts = clock(ev.time), given = clock(ev.endTime);
+            const starts = clock(ev.time), dates = globalThis.VisitaLojaEventsSpotlight, given = dates && ev.endDate ? new Date(dates.endsAt(ev)) : clock(ev.endTime);
             const ends = starts && (given && given > starts ? given : new Date(starts.getTime() + 2 * 60 * 60 * 1000));
             const uid = encodeURIComponent(String(eventId)) + '@viveloja';
             const ics = [
@@ -6477,7 +6477,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const savedFestival = safeReadJSON('cyc_saved_festival_events', []).map(String);
             const allGeneralItems = eventsList
                 .map((event, index) => ({ kind: 'general', event, eventId: agendaEventKey(event, index) }));
-            const upcomingGeneralItems = allGeneralItems.filter(item => !item.event.date || item.event.date >= todayStr);
+            const lastDay = event => window.VisitaLojaEventsSpotlight?.lastDay(event) || event.date;
+            const upcomingGeneralItems = allGeneralItems.filter(item => !item.event.date || lastDay(item.event) >= todayStr);
             const festivalItems = (festivalConfig?.events || [])
                 .map(event => ({ kind: 'festival', event, eventId: String(event.id || '') }))
                 .filter(item => item.eventId);
@@ -6489,7 +6490,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const weekLimit = new Date(todayStr + 'T12:00:00-05:00');
             weekLimit.setDate(weekLimit.getDate() + 7);
             const weekLimitStr = weekLimit.toISOString().split('T')[0];
-            const itemGroup = item => !item.event.date ? 'undated' : item.event.date < todayStr ? 'past' : item.event.date === todayStr ? 'today' : item.event.date <= weekLimitStr ? 'week' : 'later';
+            const itemGroup = item => !item.event.date ? 'undated' : lastDay(item.event) < todayStr ? 'past' : item.event.date <= todayStr ? 'today' : item.event.date <= weekLimitStr ? 'week' : 'later';
             const generalKeys = new Set(fiavlPreviewEvents.length ? upcomingGeneralItems.map(item => festivalEventKey(item.event)) : []);
             const upcomingFestivalItems = fiavlPreviewEvents.length ? festivalItems.filter(({ event }) =>
                 event.date >= todayStr && !generalKeys.has(festivalEventKey(event))) : [];
@@ -6584,7 +6585,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 }
                 const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(ev.date || '') ? new Date(ev.date + 'T12:00:00-05:00') : null;
                 const displayDate = eventDate && Number.isFinite(eventDate.getTime())
-                    ? new Intl.DateTimeFormat(currentLang === 'en' ? 'en-US' : 'es-EC', { day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' }).format(eventDate)
+                    ? (window.VisitaLojaEventsSpotlight?.dayRange(ev, currentLang, { day: 'numeric', month: 'long' }) || new Intl.DateTimeFormat(currentLang === 'en' ? 'en-US' : 'es-EC', { day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' }).format(eventDate))
                     : (currentLang === 'en' ? 'Date to be confirmed' : 'Fecha por confirmar');
                 const isPast = group === 'past';
                 const isFestival = kind === 'festival';
@@ -9791,7 +9792,7 @@ function vl29ToggleMenu(button){var wasOpen=button.getAttribute('aria-expanded')
 document.addEventListener('click',function(e){if(e.target.closest('.vl29-dropdown a'))vl29CloseMenus();else if(!e.target.closest('.vl29-nav-group'))vl29CloseMenus();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMenus();});
 </script>
-<script src="js/events-spotlight.js?v=2"></script>
+<script src="js/events-spotlight.js?v=3"></script>
 <script src="js/events-billboard.js?v=6"></script>
 <script src="js/brands-config.js?v=6"></script>
 <script src="js/registered-brands.js?v=10"></script>
