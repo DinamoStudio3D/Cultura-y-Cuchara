@@ -229,6 +229,7 @@ const audio={name:'voice.wav',mimeType:'audio/wav',buffer:wave()};
   assert.equal(await page.evaluate(()=>fixture.writes.length),0);
   assert.match(await page.locator('#logoUrl').inputValue(),/old.webp$/);
   await page.locator('#logoFile').setInputFiles([]);
+  await page.locator('#logoUrl').evaluate(node=>{node.closest('details').open=true});
   await page.locator('#logoUrl').fill('https://res.cloudinary.com/fixture/image/upload/v1/visitaloja/places/place/logo/new.webp');
   await page.evaluate(()=>{fixture.mode='success';fixture.failSave=true;});
   const beforeDelete=requests.filter(x=>x.includes('/api/delete-merchant-image')).length;

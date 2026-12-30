@@ -137,3 +137,11 @@ body.merchant-light.merchant-light main :is(a, button):is([class*="bg-teal-500/"
 .merchant-fold>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-8px 0;font-weight:700;color:#075bb2;cursor:pointer;list-style:none}.merchant-fold>summary::-webkit-details-marker{display:none}
 .merchant-fold>summary::after{content:"";width:8px;height:8px;margin:0 4px;border:solid #075bb2;border-width:0 2px 2px 0;transform:rotate(45deg)}.merchant-fold[open]>summary::after{transform:rotate(225deg)}.merchant-fold>summary:focus-visible{outline:3px solid #ffad42;outline-offset:2px}
 @media(max-width:639px){.merchant-tools{display:grid!important;grid-template-columns:1fr 1fr}.merchant-tools>#placeFilter{grid-column:1/-1}.merchant-tools>button{font-size:14px;padding-inline:8px}}
+
+/* Mi negocio: botones grandes para subir fotos. */
+.merchant-back{display:inline-flex;align-items:center;min-height:44px}
+.file-pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border:1px solid #075bb2;border-radius:12px;background:#fff;font-weight:700;cursor:pointer}.file-pick>span{color:#075bb2}.file-pick:hover{background:#e8f2fc}
+.file-pick>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.file-pick:focus-within{outline:3px solid #ffad42;outline-offset:2px}.file-pick:has(input:disabled){opacity:.6}
+.file-picked{color:#14603a;overflow-wrap:anywhere}.file-picked:not(:empty){margin-top:6px}
+.link-fold>summary{margin:0}.link-fold[open]{padding-bottom:4px}
+.merchant-light main [data-remove-gallery]{width:44px;height:44px;background:#fff!important;border:1px solid #e6dccb;color:#a11d1d!important;font-size:22px;line-height:1}
