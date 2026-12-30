@@ -352,25 +352,25 @@
 
                 <section id="podcastModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
                     <div class="flex items-start justify-between gap-4 mb-6">
-                        <div><h2 class="text-2xl font-black mt-1">Audios y podcast</h2><p class="text-sm text-gray-400 mt-1">Los cambios guardados aparecerán en “El Podcast de Loja”.</p></div>
+                        <div><h2 class="text-2xl font-black mt-1">Audios y podcast</h2><p class="text-sm text-gray-400 mt-1">El audio que suena en la portada, en «El Podcast de Loja».</p></div>
                         <span id="saveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Sin cambios</span>
                     </div>
 
 <section id="adminPodcastSaved" class="admin-podcast-saved" aria-label="Audio guardado"><div id="adminPodcastCover" class="admin-podcast-cover"><i class="fa-solid fa-headphones" aria-hidden="true"></i></div><div class="admin-podcast-summary"><p>Contenido guardado</p><h3 id="adminPodcastTitle">Audio de muestra</h3><p id="adminPodcastMeta">Cargando configuración…</p><p id="adminPodcastVisibility" role="status"></p><div id="currentAudioWrap" class="hidden"><p>Escuchar el audio guardado</p><audio id="currentAudio" controls preload="none" class="w-full"></audio><p id="adminPodcastAudioError" hidden role="status">No se pudo cargar el audio. Revisa la ruta del archivo.</p></div></div></section>
                     <form id="podcastForm" class="space-y-5">
-                        <h3 class="admin-podcast-heading">Datos del contenido</h3>
-<div class="grid md:grid-cols-2 gap-4">
-                            <label><span class="text-sm font-semibold block mb-2">Etiqueta</span><input id="podcastLabel" class="field" maxlength="60" value="Canción de muestra"></label>
-                            <label><span class="text-sm font-semibold block mb-2">Duración</span><input id="podcastDuration" class="field" maxlength="20" placeholder="3:09"></label>
-                        </div>
+                        <h3 class="admin-podcast-heading">Cambiar el audio</h3>
+                        <div><audio id="podcastAudioPreview" controls class="hidden w-full" preload="metadata"></audio></div>
                         <label class="block"><span class="text-sm font-semibold block mb-2">Título</span><input id="podcastTitle" class="field" maxlength="120" required value="Visita Loja — El Podcast de Loja"></label>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Descripción administrativa</span><textarea id="podcastDescription" class="field min-h-24" maxlength="500" placeholder="Nota interna o descripción del episodio"></textarea></label>
-
-                        <h3 class="admin-podcast-heading">Audio y portada</h3><div class="grid md:grid-cols-2 gap-4">
-                            <label><span class="text-sm font-semibold block mb-2"><i class="fa-solid fa-file-audio text-amber-400 mr-2"></i>Archivo MP3 publicado</span><input id="podcastAudioUrl" class="field" value="cancion-muestra-vive-loja.mp3" placeholder="mi-cancion.mp3"></label>
-                            <label><span class="text-sm font-semibold block mb-2"><i class="fa-solid fa-image text-amber-400 mr-2"></i>Ruta o enlace de portada</span><input id="podcastCoverUrl" class="field" placeholder="https://... o assets/portada.png"></label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label><span class="text-sm font-semibold block mb-2">Qué es</span><input id="podcastLabel" class="field" maxlength="60" value="Canción de muestra" placeholder="Episodio 1"></label>
+                            <label><span class="text-sm font-semibold block mb-2">Duración</span><input id="podcastDuration" class="field" maxlength="20" placeholder="Se llena sola"></label>
                         </div>
-                        <p class="text-xs text-gray-400 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3"><i class="fa-solid fa-circle-info text-amber-400 mr-2"></i>Puedes usar una URL HTTPS de un archivo ya alojado o la ruta de un archivo incluido en la web. Cambiar estos enlaces no sube archivos. El audio de muestra actual ya está incluido.</p>
+                        <div><p class="text-sm font-semibold mb-2">Portada</p><div id="podcastCoverUpload"></div></div>
+                        <details class="admin-passport-advanced"><summary>Pegar enlaces o dejar una nota</summary>
+                            <label class="block"><span class="text-sm font-semibold block mb-2">Enlace del audio</span><input id="podcastAudioUrl" class="field" oninput="syncAdminAudioPreview('podcastAudioUrl','podcastAudioPreview')" value="cancion-muestra-vive-loja.mp3" placeholder="https://…"></label>
+                            <label class="block"><span class="text-sm font-semibold block mb-2">Enlace de la portada</span><input id="podcastCoverUrl" class="field" placeholder="https://…"></label>
+                            <label class="block"><span class="text-sm font-semibold block mb-2">Nota</span><textarea id="podcastDescription" class="field min-h-24" maxlength="500" placeholder="No se muestra en la web. No escribas datos privados."></textarea></label>
+                        </details>
 
                         <label class="flex items-center justify-between gap-4 bg-black/35 rounded-xl p-4 border border-gray-800">
                             <span><strong class="block">Mostrar en la web</strong><span class="text-xs text-gray-400">Puedes ocultarlo sin eliminar sus datos.</span></span>
@@ -379,7 +379,7 @@
 
 
                         <div id="formMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
-                        <button id="saveBtn" type="submit" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar y publicar contenido</button>
+                        <button id="saveBtn" type="submit" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar y publicar</button>
                     </form>
                 </section>
 
@@ -1094,7 +1094,7 @@
     <script src="js/admin-visit-qr-mode.js"></script>
     <script src="js/admin-media-guard.js?v=74" defer></script>
     <script src="js/admin-images.js?v=entrepreneurs-3" defer></script>
-    <script src="js/admin-time-audio.js?v=74" defer></script>
+    <script src="js/admin-time-audio.js?v=75" defer></script>
 <script src="js/podcast-media.js?v=80"></script>
 <script src="js/admin-module-loader.js?v=1"></script>
 <script>
@@ -3352,6 +3352,7 @@ auth.onAuthStateChanged(async user => {
             document.getElementById('podcastVisible').checked = currentData.visible !== false;
             document.getElementById('podcastAudioUrl').value = currentData.audioUrl || 'cancion-muestra-vive-loja.mp3';
             document.getElementById('podcastCoverUrl').value = currentData.coverUrl || '';
+            window.VisitaLojaAdminImages?.refresh('podcast');
 
         }
         renderAdminPodcastSaved(currentData);
@@ -3744,6 +3745,7 @@ document.getElementById('podcastForm').addEventListener('submit', async event =>
         await podcastRef.set(data, { merge: true });
         currentData = { ...currentData, ...data };
         renderAdminPodcastSaved(currentData);
+        document.getElementById('podcastAudioPreview').classList.add('hidden');
         saveState.textContent = 'Guardado';
         message(formMessage, 'Contenido actualizado correctamente. Ya puedes comprobarlo en la web.', true);
 

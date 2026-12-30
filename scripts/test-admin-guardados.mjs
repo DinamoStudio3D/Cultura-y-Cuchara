@@ -146,3 +146,12 @@ test('entrepreneurs never show or save an invented business, and the photo goes 
  assert.match(images,/purpose=entrepreneur'/);assert.match(signer,/entrepreneur:\{folder:'visitaloja\/entrepreneurs\/images'/);
  assert(read('js/admin-fold-sections.js').includes("['entrepreneurForm'"));assert.equal(admin.split("VisitaLojaAdminFold?.open('entrepreneurForm')").length-1,2);
 });
+
+test('podcast audio is uploaded to its own folder without voice compression',async()=>{
+ const {createRequire}=await import('node:module'),require=createRequire(import.meta.url),env={CLOUDINARY_CLOUD_NAME:'demo',CLOUDINARY_API_KEY:'1',CLOUDINARY_API_SECRET:'s'};
+ const call=async purpose=>{let code,body;await require('../api/sign-time-audio.js').createHandler({env,fetchImpl:async()=>({ok:true,json:async()=>({users:[{localId:'a',customAttributes:'{"admin":true}'}]})})})({method:'POST',headers:{authorization:'Bearer fixture'},query:{purpose}},{setHeader(){},status(n){code=n;return this},json(v){body=v;return this}});return [code,body];};
+ const [code,body]=await call('podcast');assert.equal(code,200);assert.equal(body.params.folder,'visitaloja/podcast/audio');
+ for(const bad of ['evil','__proto__',['podcast']])assert.equal((await call(bad))[0],400);
+ const source=read('js/admin-time-audio.js');assert.match(source,/options\.direct \? \{file: selected/);assert.match(source,/purpose=podcast/);
+ assert(!read('admin.html').includes('Cambiar estos enlaces no sube archivos'));
+});

@@ -94,6 +94,7 @@
     controls.set(id, {id, group, start, preview, notice, hint, file}); preview();
   }
   function init() {
+    mount({id:'podcastCoverFile',fieldId:'podcastCoverUrl',formId:'podcastForm',group:'podcast',endpoint:'/api/sign-homepage-image',anchorId:'podcastCoverUpload',targetId:'podcastForm',texts:{pick:'Elegir la portada del podcast',upload:'Subir portada',hint:'Opcional. Una imagen cuadrada se ve mejor.',done:'Portada lista. Ahora toca «Guardar y publicar».'}});
     mount({id:'entrepreneurPhotoFile',fieldId:'entrepreneurImage',formId:'entrepreneurForm',group:'entrepreneurs',endpoint:'/api/sign-time-image?purpose=entrepreneur',anchorId:'entrepreneurPhotoUpload',targetId:'entrepreneurEditId',texts:{pick:'Elegir la foto del emprendimiento',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Ahora toca «Guardar emprendimiento».'}});
     mount({id:'timePast',fieldId:'timeImagePast',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
     mount({id:'timePresent',fieldId:'timeImagePresent',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
