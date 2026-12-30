@@ -258,7 +258,6 @@
                         <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-4"><i class="fa-solid fa-clock-rotate-left text-amber-300"></i><strong id="dashboardTime" class="block text-3xl mt-2">—</strong><span class="text-xs text-gray-400">Puntos históricos</span></div>
                         <div class="bg-violet-500/10 border border-violet-500/25 rounded-2xl p-4"><i class="fa-solid fa-camera-retro text-violet-300"></i><strong id="dashboardFrames" class="block text-3xl mt-2">—</strong><span class="text-xs text-gray-400">Marcos</span></div>
                         <div class="bg-teal-500/10 border border-teal-500/25 rounded-2xl p-4"><i class="fa-solid fa-qrcode text-teal-300"></i><strong id="dashboardQrCodes" class="block text-3xl mt-2">—</strong><span class="text-xs text-gray-400">Códigos QR</span></div>
-                        <div class="bg-fuchsia-500/10 border border-fuchsia-500/25 rounded-2xl p-4"><i class="fa-solid fa-masks-theater text-fuchsia-300"></i><strong id="dashboardFestival" class="block text-lg mt-2">—</strong><span class="text-xs text-gray-400">Modo Festival</span></div>
                     </div>
 <section id="financeOverview" aria-labelledby="financeTitle">
  <div class="fin-head"><h3 id="financeTitle">Resumen financiero</h3><label>Mes de cobro <input id="finMonth" type="month" onchange="renderFinance()"></label></div>
@@ -385,75 +384,11 @@
 
                 <section id="festivalModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
                     <div class="flex items-start justify-between gap-4 mb-6">
-                        <div><p class="text-fuchsia-400 text-xs font-bold uppercase tracking-widest">Comunicación especial</p><h2 class="text-2xl font-black mt-1">Publicidad y campañas</h2><p class="text-sm text-gray-400 mt-1">Controla campañas, fechas, apariencia, cuenta regresiva y el mensaje que aparecerá al finalizar.</p></div>
+                        <div><h2 class="text-2xl font-black mt-1">Publicidad y campañas</h2><p class="text-sm text-gray-400 mt-1">Anuncios y celebraciones que salen en la portada por unos días.</p></div>
                         <span id="festivalSaveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Sin cambios</span>
                     </div>
-                    <form id="festivalForm" class="space-y-5">
-                        <label class="flex items-center justify-between gap-4 bg-black/35 rounded-xl p-4 border border-gray-800"><span><strong class="block">Activar Modo Festival</strong><span class="text-xs text-gray-400">Oculta o muestra toda la experiencia.</span></span><input id="festivalActive" class="w-5 h-5 accent-fuchsia-500" type="checkbox" checked></label>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título</span><input id="festivalTitle" class="field" maxlength="100" value="Loja se convierte en escenario"></label><label><span class="text-sm font-semibold block mb-2">Texto breve</span><input id="festivalSubtitle" class="field" maxlength="220" value="Descubre qué sucede ahora y organiza tu experiencia durante el Festival Internacional de Artes Vivas."></label></div>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Inicio del Festival</span><input id="festivalStart" class="field" type="datetime-local" value="2026-11-12T18:00"></label><label><span class="text-sm font-semibold block mb-2">Final del Festival</span><input id="festivalEnd" class="field" type="datetime-local" value="2026-11-22T23:59"></label></div>
-                        <label class="flex items-center justify-between gap-4 bg-fuchsia-500/10 rounded-xl p-4 border border-fuchsia-500/25"><span><strong class="block">Marcar como demostración</strong><span class="text-xs text-gray-400">Mantén esta opción activa hasta cargar la cartelera oficial.</span></span><input id="festivalDemo" class="w-5 h-5 accent-fuchsia-500" type="checkbox" checked></label>
-                        <details class="bg-black/25 border border-gray-800 rounded-2xl p-4">
-                            <summary class="font-black cursor-pointer"><i class="fa-solid fa-palette text-fuchsia-300 mr-2"></i>Apariencia y estados automáticos</summary>
-                            <div class="mt-4 space-y-4">
-                                <div class="grid md:grid-cols-3 gap-4">
-                                    <label><span class="text-sm font-semibold block mb-2">Texto antes de iniciar</span><input id="festivalBadgeBefore" class="field" maxlength="70" value="Próximo Festival"></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Texto durante la campaña</span><input id="festivalBadgeLive" class="field" maxlength="70" value="Festival en vivo"></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Texto después de finalizar</span><input id="festivalBadgeAfter" class="field" maxlength="70" value="Revive el Festival"></label>
-                                </div>
-                                <div class="grid md:grid-cols-2 gap-4">
-                                    <label><span class="text-sm font-semibold block mb-2">Título después de finalizar</span><input id="festivalAfterTitle" class="field" maxlength="120" value="Gracias por vivir el Festival en Loja"></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Mensaje después de finalizar</span><input id="festivalAfterSubtitle" class="field" maxlength="240" value="Muy pronto compartiremos nuevas experiencias culturales."></label>
-                                </div>
-                                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                    <label><span class="text-sm font-semibold block mb-2">Icono de fondo</span><select id="festivalIcon" class="field"><option value="fa-masks-theater">Máscaras</option><option value="fa-music">Música</option><option value="fa-landmark">Cultura</option><option value="fa-star">Estrella</option><option value="fa-palette">Arte</option></select></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Color principal</span><input id="festivalPrimaryColor" class="field h-12 p-1" type="color" value="#d946ef"></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Color secundario</span><input id="festivalSecondaryColor" class="field h-12 p-1" type="color" value="#06b6d4"></label>
-                                    <label><span class="text-sm font-semibold block mb-2">Color de fondo</span><input id="festivalBackgroundColor" class="field h-12 p-1" type="color" value="#090914"></label>
-                                </div>
-                                <p class="text-xs text-gray-500"><i class="fa-solid fa-clock mr-1"></i>Antes de iniciar contará hasta la fecha inicial; durante la campaña contará hasta la fecha final; después mostrará automáticamente el contenido final.</p>
-                            </div>
-                        </details>
-                        <div id="festivalEventsSection"><div class="flex items-center justify-between gap-3 mb-4"><div><h3 class="font-black text-lg">Actividades</h3><p class="text-xs text-gray-400">Agrega horarios, lugares y enlaces de ubicación.</p></div><button type="button" onclick="addFestivalEvent()" class="bg-fuchsia-600 hover:bg-fuchsia-500 rounded-xl px-4 py-2 text-sm font-bold"><i class="fa-solid fa-plus mr-1"></i>Agregar</button></div><div id="festivalEventsEditor" class="space-y-4"></div></div>
-                        <div id="festivalFormMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
-                        <button id="festivalSaveBtn" type="submit" class="w-full sm:w-auto bg-fuchsia-500 hover:bg-fuchsia-400 disabled:opacity-50 text-white font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar Artes Vivas</button>
-                    </form>
-
-                    <form id="tourismCampaignForm" class="space-y-5">
-                        <label class="flex items-center justify-between gap-4 bg-black/35 rounded-xl p-4 border border-gray-800"><span><strong class="block">Mostrar campaña en la portada</strong><span class="text-xs text-gray-400">Permite ocultarla sin borrar su configuración.</span></span><input id="tourismCampaignActive" class="w-5 h-5 accent-emerald-500" type="checkbox" checked></label>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Inicio de la campaña</span><input id="tourismCampaignStart" class="field" type="datetime-local" value="2026-09-27T00:00"></label><label><span class="text-sm font-semibold block mb-2">Finalización</span><input id="tourismCampaignEnd" class="field" type="datetime-local" value="2026-09-27T23:59"></label></div>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Etiqueta de fecha</span><input id="tourismCampaignDateLabel" class="field" maxlength="70" value="27 de septiembre"></label><label><span class="text-sm font-semibold block mb-2">Nombre de la celebración</span><input id="tourismCampaignName" class="field" maxlength="100" value="Día Mundial del Turismo"></label></div>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título principal</span><input id="tourismCampaignTitle" class="field" maxlength="120" value="Celebremos a Loja:"></label><label><span class="text-sm font-semibold block mb-2">Texto destacado</span><input id="tourismCampaignHighlight" class="field" maxlength="120" value="cada sabor cuenta una historia"></label></div>
-                        <label><span class="text-sm font-semibold block mb-2">Descripción</span><textarea id="tourismCampaignDescription" class="field min-h-24" maxlength="500">El turismo conecta personas, cultura, sabores y comunidades. Este 27 de septiembre te invitamos a recorrer Loja, apoyar a sus negocios locales y descubrir los lugares que hacen única a nuestra ciudad.</textarea></label>
-                        <label><span class="text-sm font-semibold block mb-2">Mensaje de Chabaquito</span><textarea id="tourismCampaignMessage" class="field min-h-20" maxlength="300">Celebremos nuestra identidad recorriendo, saboreando y cuidando Loja. ¡Te espero en la ruta!</textarea></label>
-                        <details class="bg-black/25 border border-gray-800 rounded-2xl p-4">
-                            <summary class="font-black cursor-pointer"><i class="fa-solid fa-icons text-emerald-300 mr-2"></i>Tarjetas y botones</summary>
-                            <div class="mt-4 space-y-4">
-                                <div class="grid md:grid-cols-3 gap-4">
-                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 1 · título</span><input id="tourismCard1Title" class="field" value="Saborea Loja" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard1Text" class="field" value="Visita cafeterías y restaurantes." maxlength="120"></label>
-                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 2 · título</span><input id="tourismCard2Title" class="field" value="Vive su cultura" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard2Text" class="field" value="Conoce historias y tradiciones." maxlength="120"></label>
-                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 3 · título</span><input id="tourismCard3Title" class="field" value="Apoya lo local" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard3Text" class="field" value="Elige emprendimientos lojanos." maxlength="120"></label>
-                                </div>
-                                <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Botón principal</span><input id="tourismPrimaryButtonLabel" class="field" value="Explorar Loja" maxlength="50"></label><label><span class="text-sm font-semibold block mb-2">Destino del botón</span><input id="tourismPrimaryButtonUrl" class="field" value="#mapa" maxlength="300"></label><label><span class="text-sm font-semibold block mb-2">Segundo botón</span><input id="tourismSecondaryButtonLabel" class="field" value="Iniciar mi Pasaporte" maxlength="50"></label><label><span class="text-sm font-semibold block mb-2">Destino del segundo botón</span><input id="tourismSecondaryButtonUrl" class="field" value="#pasaporte" maxlength="300"></label></div>
-                            </div>
-                        </details>
-                        <details class="bg-black/25 border border-gray-800 rounded-2xl p-4">
-                            <summary class="font-black cursor-pointer"><i class="fa-solid fa-palette text-emerald-300 mr-2"></i>Apariencia, contador y contenido final</summary>
-                            <div class="mt-4 space-y-4">
-                                <div class="grid md:grid-cols-3 gap-4"><label><span class="text-sm font-semibold block mb-2">Texto antes de iniciar</span><input id="tourismBadgeBefore" class="field" value="Faltan" maxlength="70"></label><label><span class="text-sm font-semibold block mb-2">Texto durante el día</span><input id="tourismBadgeLive" class="field" value="¡Hoy celebramos el turismo!" maxlength="90"></label><label><span class="text-sm font-semibold block mb-2">Texto después</span><input id="tourismBadgeAfter" class="field" value="Seguimos celebrando y viviendo Loja" maxlength="100"></label></div>
-                                <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título después de finalizar</span><input id="tourismAfterTitle" class="field" value="Loja se vive todo el año" maxlength="120"></label><label><span class="text-sm font-semibold block mb-2">Mensaje después de finalizar</span><input id="tourismAfterDescription" class="field" value="Continúa descubriendo sus sabores, cultura, emprendimientos y destinos." maxlength="260"></label></div>
-                                <label><span class="text-sm font-semibold block mb-2">Texto para compartir</span><textarea id="tourismShareText" class="field min-h-20" maxlength="350">Este 27 de septiembre celebremos el Día Mundial del Turismo recorriendo, saboreando y viviendo Loja con Visita Loja.</textarea></label>
-                                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><label><span class="text-sm font-semibold block mb-2">Icono de fondo</span><select id="tourismCampaignIcon" class="field"><option value="fa-earth-americas">Mundo</option><option value="fa-map-location-dot">Mapa</option><option value="fa-route">Ruta</option><option value="fa-mountain-sun">Naturaleza</option><option value="fa-camera-retro">Fotografía</option></select></label><label><span class="text-sm font-semibold block mb-2">Color principal</span><input id="tourismPrimaryColor" class="field h-12 p-1" type="color" value="#34d399"></label><label><span class="text-sm font-semibold block mb-2">Color secundario</span><input id="tourismSecondaryColor" class="field h-12 p-1" type="color" value="#f97316"></label><label><span class="text-sm font-semibold block mb-2">Color de fondo</span><input id="tourismBackgroundColor" class="field h-12 p-1" type="color" value="#071f1b"></label></div>
-                                <p class="text-xs text-gray-500"><i class="fa-solid fa-clock mr-1"></i>El contador llegará a la fecha de inicio. Durante la campaña mostrará el mensaje activo y, al finalizar, cambiará automáticamente al título y mensaje posteriores.</p>
-                            </div>
-                        </details>
-                        <div id="tourismCampaignMessageBox" class="hidden text-sm rounded-xl p-3" role="alert"></div>
-                        <button id="tourismCampaignSaveBtn" type="submit" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar Día del Turismo</button>
-                    </form>
-
-                    <div class="border-t border-gray-800 my-8"></div>
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
-                        <div><p class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Campañas adicionales</p><h3 class="text-xl font-black mt-1">Crea tus propias campañas</h3><p class="text-sm text-gray-400 mt-1">Publica temporadas, fiestas, aniversarios o promociones sin modificar el código.</p></div>
+                        <div><h3 class="text-xl font-black mt-1">Tus campañas</h3><p class="text-sm text-gray-400 mt-1">Para una fiesta, un festival o un aniversario usa «Nueva campaña». Si un negocio te paga por salir, usa «Nuevo patrocinio».</p></div>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" onclick="openNewHomeSponsor()" style="color:#102541!important;background:#ffbe70!important;border-radius:12px;padding:12px 18px;font-weight:800">Nuevo patrocinio</button>
                         <button type="button" onclick="openNewCustomCampaign()" class="bg-cyan-500 hover:bg-cyan-400 text-black font-black rounded-xl px-5 py-3 text-sm whitespace-nowrap"><i class="fa-solid fa-plus mr-2"></i>Nueva campaña</button>
@@ -531,7 +466,7 @@
 <p>Registra únicamente pagos ya recibidos. El sistema no realiza cargos.</p>
 </div></div></details>
 <div id="customCampaignsEmpty" class="hidden border border-dashed border-gray-700 rounded-2xl p-7 text-center text-sm text-gray-400">Todavía no existen campañas adicionales. Presiona <strong class="text-white">Nueva campaña</strong> para crear la primera.</div>
-<div class="admin-campaign-filters"><label for="customCampaignSearch">Buscar campaña<input id="customCampaignSearch" type="search" class="field" placeholder="Nombre, título o identificador" oninput="renderCustomCampaignsAdmin()"></label><label for="customCampaignFilter">Estado<select id="customCampaignFilter" class="field" onchange="renderCustomCampaignsAdmin()"><option value="all">Todas</option><option value="published">Publicadas</option><option value="hidden">Ocultas</option><option value="draft">Borradores</option></select></label><p id="customCampaignCount" role="status" aria-live="polite"></p></div><div id="customCampaignsList" class="admin-campaign-gallery"></div>
+<div id="customCampaignFilters" class="admin-campaign-filters" hidden><label for="customCampaignSearch">Buscar campaña<input id="customCampaignSearch" type="search" class="field" placeholder="Nombre, título o identificador" oninput="renderCustomCampaignsAdmin()"></label><label for="customCampaignFilter">Estado<select id="customCampaignFilter" class="field" onchange="renderCustomCampaignsAdmin()"><option value="all">Todas</option><option value="published">Publicadas</option><option value="hidden">Ocultas</option><option value="draft">Borradores</option></select></label><p id="customCampaignCount" role="status" aria-live="polite"></p></div><div id="customCampaignsList" class="admin-campaign-gallery"></div>
 
                     <form id="customCampaignForm" class="hidden mt-6 bg-cyan-500/[.06] border border-cyan-500/25 rounded-2xl p-4 sm:p-6 space-y-5">
                         <div class="flex items-start justify-between gap-4"><div><p class="text-cyan-300 text-xs font-black uppercase tracking-widest">Editor</p><h4 id="customCampaignEditorTitle" class="text-xl font-black mt-1">Nueva campaña</h4></div><button type="button" onclick="closeCustomCampaignEditor()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10" aria-label="Cerrar editor"><i class="fa-solid fa-xmark"></i></button></div>
@@ -579,6 +514,37 @@
                         </details>
                         <div id="customCampaignMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
                         <div class="flex flex-col sm:flex-row gap-3"><button id="customCampaignSaveBtn" type="submit" class="bg-cyan-500 hover:bg-cyan-400 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar campaña</button><button type="button" onclick="closeCustomCampaignEditor()" class="border border-gray-700 hover:bg-white/5 font-bold rounded-xl px-6 py-3">Cancelar</button></div>
+                    </form>
+                    <form id="tourismCampaignForm" class="space-y-5">
+                        <label class="flex items-center justify-between gap-4 bg-black/35 rounded-xl p-4 border border-gray-800"><span><strong class="block">Mostrar campaña en la portada</strong><span class="text-xs text-gray-400">Permite ocultarla sin borrar su configuración.</span></span><input id="tourismCampaignActive" class="w-5 h-5 accent-emerald-500" type="checkbox" checked></label>
+                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Inicio de la campaña</span><input id="tourismCampaignStart" class="field" type="datetime-local" value="2026-09-27T00:00"></label><label><span class="text-sm font-semibold block mb-2">Finalización</span><input id="tourismCampaignEnd" class="field" type="datetime-local" value="2026-09-27T23:59"></label></div>
+                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Etiqueta de fecha</span><input id="tourismCampaignDateLabel" class="field" maxlength="70" value="27 de septiembre"></label><label><span class="text-sm font-semibold block mb-2">Nombre de la celebración</span><input id="tourismCampaignName" class="field" maxlength="100" value="Día Mundial del Turismo"></label></div>
+                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título principal</span><input id="tourismCampaignTitle" class="field" maxlength="120" value="Celebremos a Loja:"></label><label><span class="text-sm font-semibold block mb-2">Texto destacado</span><input id="tourismCampaignHighlight" class="field" maxlength="120" value="cada sabor cuenta una historia"></label></div>
+                        <label><span class="text-sm font-semibold block mb-2">Descripción</span><textarea id="tourismCampaignDescription" class="field min-h-24" maxlength="500">El turismo conecta personas, cultura, sabores y comunidades. Este 27 de septiembre te invitamos a recorrer Loja, apoyar a sus negocios locales y descubrir los lugares que hacen única a nuestra ciudad.</textarea></label>
+                        <label><span class="text-sm font-semibold block mb-2">Mensaje de Chabaquito</span><textarea id="tourismCampaignMessage" class="field min-h-20" maxlength="300">Celebremos nuestra identidad recorriendo, saboreando y cuidando Loja. ¡Te espero en la ruta!</textarea></label>
+                        <details class="bg-black/25 border border-gray-800 rounded-2xl p-4">
+                            <summary class="font-black cursor-pointer"><i class="fa-solid fa-icons text-emerald-300 mr-2"></i>Tarjetas y botones</summary>
+                            <div class="mt-4 space-y-4">
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 1 · título</span><input id="tourismCard1Title" class="field" value="Saborea Loja" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard1Text" class="field" value="Visita cafeterías y restaurantes." maxlength="120"></label>
+                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 2 · título</span><input id="tourismCard2Title" class="field" value="Vive su cultura" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard2Text" class="field" value="Conoce historias y tradiciones." maxlength="120"></label>
+                                    <label><span class="text-xs text-gray-400 block mb-1">Tarjeta 3 · título</span><input id="tourismCard3Title" class="field" value="Apoya lo local" maxlength="70"><span class="text-xs text-gray-400 block mt-2 mb-1">Descripción</span><input id="tourismCard3Text" class="field" value="Elige emprendimientos lojanos." maxlength="120"></label>
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Botón principal</span><input id="tourismPrimaryButtonLabel" class="field" value="Explorar Loja" maxlength="50"></label><label><span class="text-sm font-semibold block mb-2">Destino del botón</span><input id="tourismPrimaryButtonUrl" class="field" value="#mapa" maxlength="300"></label><label><span class="text-sm font-semibold block mb-2">Segundo botón</span><input id="tourismSecondaryButtonLabel" class="field" value="Iniciar mi Pasaporte" maxlength="50"></label><label><span class="text-sm font-semibold block mb-2">Destino del segundo botón</span><input id="tourismSecondaryButtonUrl" class="field" value="#pasaporte" maxlength="300"></label></div>
+                            </div>
+                        </details>
+                        <details class="bg-black/25 border border-gray-800 rounded-2xl p-4">
+                            <summary class="font-black cursor-pointer"><i class="fa-solid fa-palette text-emerald-300 mr-2"></i>Apariencia, contador y contenido final</summary>
+                            <div class="mt-4 space-y-4">
+                                <div class="grid md:grid-cols-3 gap-4"><label><span class="text-sm font-semibold block mb-2">Texto antes de iniciar</span><input id="tourismBadgeBefore" class="field" value="Faltan" maxlength="70"></label><label><span class="text-sm font-semibold block mb-2">Texto durante el día</span><input id="tourismBadgeLive" class="field" value="¡Hoy celebramos el turismo!" maxlength="90"></label><label><span class="text-sm font-semibold block mb-2">Texto después</span><input id="tourismBadgeAfter" class="field" value="Seguimos celebrando y viviendo Loja" maxlength="100"></label></div>
+                                <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Título después de finalizar</span><input id="tourismAfterTitle" class="field" value="Loja se vive todo el año" maxlength="120"></label><label><span class="text-sm font-semibold block mb-2">Mensaje después de finalizar</span><input id="tourismAfterDescription" class="field" value="Continúa descubriendo sus sabores, cultura, emprendimientos y destinos." maxlength="260"></label></div>
+                                <label><span class="text-sm font-semibold block mb-2">Texto para compartir</span><textarea id="tourismShareText" class="field min-h-20" maxlength="350">Este 27 de septiembre celebremos el Día Mundial del Turismo recorriendo, saboreando y viviendo Loja con Visita Loja.</textarea></label>
+                                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><label><span class="text-sm font-semibold block mb-2">Icono de fondo</span><select id="tourismCampaignIcon" class="field"><option value="fa-earth-americas">Mundo</option><option value="fa-map-location-dot">Mapa</option><option value="fa-route">Ruta</option><option value="fa-mountain-sun">Naturaleza</option><option value="fa-camera-retro">Fotografía</option></select></label><label><span class="text-sm font-semibold block mb-2">Color principal</span><input id="tourismPrimaryColor" class="field h-12 p-1" type="color" value="#34d399"></label><label><span class="text-sm font-semibold block mb-2">Color secundario</span><input id="tourismSecondaryColor" class="field h-12 p-1" type="color" value="#f97316"></label><label><span class="text-sm font-semibold block mb-2">Color de fondo</span><input id="tourismBackgroundColor" class="field h-12 p-1" type="color" value="#071f1b"></label></div>
+                                <p class="text-xs text-gray-500"><i class="fa-solid fa-clock mr-1"></i>El contador llegará a la fecha de inicio. Durante la campaña mostrará el mensaje activo y, al finalizar, cambiará automáticamente al título y mensaje posteriores.</p>
+                            </div>
+                        </details>
+                        <div id="tourismCampaignMessageBox" class="hidden text-sm rounded-xl p-3" role="alert"></div>
+                        <button id="tourismCampaignSaveBtn" type="submit" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar Día del Turismo</button>
                     </form>
                 </section>
 
@@ -1286,7 +1252,6 @@ auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
 const loginView = document.getElementById('loginView');
 const adminView = document.getElementById('adminView');
 const podcastRef = db.collection('siteContent').doc('podcast');
-const festivalRef = db.collection('siteContent').doc('festival');
 const tourismDayRef = db.collection('siteContent').doc('tourismDay');
 const customCampaignsRef = db.collection('siteContent').doc('customCampaigns');
 const generalEventsRef = db.collection('siteContent').doc('events');
@@ -1317,7 +1282,6 @@ const userProfilesRef = db.collection('userProfiles');
 const adminUsersRef = db.collection('adminUsers');
 const adminAuditRef = db.collection('adminAudit');
 let currentData = {};
-let festivalDraftEvents = [];
 let customCampaigns = [];
 let adminPlaces = [];
 let placeMenuDraftDishes = [];
@@ -1347,22 +1311,10 @@ let adminUserProfiles=[];let userProfilesUnsubscribe=null;
 let adminAuditEntries=[];
 let adminAccessUsers=[];
 let subscriptionDraftPlans=[];let subscriptionDraftFaq=[];
-const DEFAULT_GENERAL_EVENTS = [{ id: 'ev_1', title: 'Feria de Altura Loja', titleEn: 'Loja High-Altitude Coffee Fair', date: '2026-09-20', type: 'Festival', location: 'Plaza de las Flores', desc: 'Catas abiertas al público y barismo profesional en vivo.', descEn: 'Open tastings for the public and barista shows.', img: 'assets/photos/photo-unavailable.svg', lat: -3.9910, lng: -79.2030 }];
 const DEFAULT_CHABAQUITO = { active: true, animated: true, imageUrl: 'mascota-vive-loja.png', missions:{active:true,title:'Retos digitales de Chabaquito',titleEn:"Chabaquito's digital challenges",description:'Explora las funciones de la web y obtén tu certificado digital.',descriptionEn:'Explore the website features and earn your digital certificate.',rewardTitle:'¡Insignia Explorador de Loja desbloqueada!',rewardTitleEn:'Loja Explorer badge unlocked!',rewardDescription:'Completaste las cinco misiones de Chabaquito.',rewardDescriptionEn:'You completed all five Chabaquito missions.'}, messages: { inicio: '¡Hola! Soy tu guía de Visita Loja. ¿Empezamos la ruta?', mapa: 'Toca los puntos del mapa y descubre nuevos sabores y destinos.', establecimientos: 'Aquí encontrarás huecas, cafeterías y hoteles para tu recorrido.', fiavl: '¡Loja se llena de color, teatro y alegría con el Festival de Artes Vivas!', postales: 'Crea una postal de tu visita y compártela con tus amigos.', pasaporte: 'Completa tu pasaporte y guarda cada parada de tu aventura.', misiones: '¡Acepta mis cinco misiones y conviértete en Explorador de Loja!', podcast: 'Escucha nuestra canción de muestra en El Podcast de Loja.' }, certificate: { active:true, title:'Explorador de Loja', text:'Por completar las Misiones de Chabaquito y descubrir los sabores, historias y destinos de nuestra ciudad.', signature:'Visita Loja' }, benefit:{active:false,campaignId:'misiones-2026',sponsorName:'',title:'Beneficio de Explorador',titleEn:'Explorer reward',description:'Presenta tu código para reclamar el beneficio disponible.',descriptionEn:'Show your code to claim the available reward.',startAt:'',endAt:'',stock:100,imageUrl:'',code:'EXPLORADOR',validity:'',buttonText:'Registrar y generar mi código',url:''} };
 const DEFAULT_PASSPORT={active:true,campaignName:'Pasaporte de Sabores de Loja',campaignId:'pasaporte-2026',startAt:'',endAt:'',introText:'Visita las paradas participantes, consigue seis sellos y desbloquea una recompensa especial.',tourist:{active:true,title:'Explorador de Sabores de Loja',description:'¡Completaste tu recorrido! Presenta este pasaporte para recibir la recompensa disponible.',imageUrl:'',code:'TURISTA-LOJA',buttonText:'Solicitar mi premio',url:''},local:{active:true,title:'Embajador de los Sabores Lojanos',description:'¡Redescubriste nuestra ciudad! Presenta este pasaporte para recibir la recompensa disponible.',imageUrl:'',code:'SOY-LOJANO',buttonText:'Solicitar mi premio',url:''}};
 const DEFAULT_SETTINGS = { premiumVisual:true,heroStyle:'cinematic',heroHeight:'immersive',cardStyle:'elevated',cornerStyle:'large',heroImageOpacity:55,premiumAnimations:true, title: 'Sabores, Historias y Destinos', subtitle: 'Descubre las huecas tradicionales, cafeterías de especialidad, hoteles y rincones turísticos imperdibles a través de nuestra ruta interactiva.', logoUrl: 'https://www.visitaloja.com/assets/brand/visitaloja-official-384.webp', fiavlImageUrl: 'https://i.imgur.com/wQwm8wX.png', showTrendingSection:false, trendingMode:'auto', trendingManualIds:[], trendingWeekly:[], heroBgUrls: ['https://i.imgur.com/0QSbhqQ.jpeg'], heroBgPosition: '50% 50%', heroIntervalSeconds: 6, showNowPlanner:true, showAccountFloatingButton:true, showSubscriptions:true, showBusinessSignup:true, subscriptionWhatsapp:'', latestYoutubeUrl: 'https://www.youtube.com/watch?v=n0BJGAkU9cg', latestYoutubeTitle: 'La Virgen del Cisne en Loja - Tradición y Fe', latestVideoThumbUrl: 'assets/photos/photo-unavailable.svg', popupActive: true, popupTitle: '¡Especial del Día de las Madres!', popupDesc: 'Hoy en Mamá Lola tenemos un plato especial.', popupImg: 'assets/photos/photo-unavailable.svg', popupWhatsapp: 'https://wa.me/593999999999' };
 const DEFAULT_SUBSCRIPTIONS={badge:'Convierte tu negocio en una Parada Oficial',title:'Que los turistas no solo te encuentren. Que elijan visitarte.',subtitle:'Visita Loja conecta cafeterías, huecas, restaurantes y hoteles con personas que buscan sabores, experiencias y lugares auténticos. Tu negocio puede convertirse en una parada dentro de sus recorridos.',promo:'Precios de lanzamiento. Puedes cambiar o cancelar tu plan sin perder la ficha de tu parada.',plansTitle:'Elige cuánto quieres impulsar tu parada',plansIntro:'Empieza gratis y pasa a un plan con más visibilidad cuando tu negocio lo necesite.',plans:[{id:'free',active:true,name:'Parada Presente',monthly:0,annual:0,description:'Lo esencial para aparecer en la guía turística de Visita Loja.',benefits:['Ficha básica en la guía','Ubicación en el mapa','Hasta 3 fotografías','Horarios y datos de contacto','QR para el Pasaporte de Paradas'],cta:'Quiero aparecer gratis',recommended:false},{id:'impulse',active:true,name:'Plan Impulso',monthly:15,annual:150,description:'Una ficha más completa para que el visitante conozca mejor tu propuesta.',benefits:['Todo lo incluido en Parada Presente','Logo del negocio dentro del pin del mapa','Distintivo de parada aliada','Hasta 10 fotografías','Menú o catálogo digital','Estadísticas básicas de visitas','Una actualización mensual'],cta:'Quiero impulsar mi parada',recommended:false},{id:'featured',active:true,name:'Plan Destacado',monthly:35,annual:350,description:'Más exposición para convertir búsquedas y recorridos en visitas reales.',benefits:['Todo lo incluido en Plan Impulso','Logo y pin diferenciado en el mapa','Prioridad en recomendaciones y rutas','Una promoción emergente al mes','Pieza gráfica promocional mensual','Reporte mensual de resultados'],cta:'Quiero destacar mi parada',recommended:true},{id:'premium',active:true,name:'Experiencia Premium',monthly:69,annual:690,description:'Contenido, campañas y presencia protagonista para marcas que quieren crecer.',benefits:['Todo lo incluido en Plan Destacado','Presencia especial en portada','Ruta temática patrocinada','Video promocional o experiencia audiovisual trimestral','Campaña estacional personalizada','Estadísticas completas y acompañamiento'],cta:'Quiero una experiencia Premium',recommended:false}],faqs:[{question:'¿Puedo aparecer gratis?',answer:'Sí. La ficha básica permite que negocios elegibles formen parte de la guía, el mapa y el Pasaporte de Paradas.'},{question:'¿Pierdo mi QR si cambio de plan?',answer:'No. Tu QR editable y el enlace de tu parada pueden conservarse, aunque actualices tu información o cambies de plan.'},{question:'¿El pago garantiza ventas?',answer:'Ninguna plataforma responsable puede garantizar ventas. Sí podemos darte mayor visibilidad, contenido, herramientas de contacto y datos para tomar mejores decisiones.'},{question:'¿Puedo cancelar o cambiar de plan?',answer:'Sí. Puedes cambiar de plan sin perder la ficha ni el historial de la parada.'}]};
-const DEFAULT_TIME_SPOTS = [
- { id:'time_puerta', title:'Puerta de la Ciudad', titleEn:'City Gate (Puerta de la Ciudad)', labelPast:'Ayer (1950)', labelPresent:'Hoy (2026)', imgPast:'assets/photos/photo-unavailable.svg', imgPresent:'assets/photos/photo-unavailable.svg', desc:'Antiguo puente y acceso fluvial sobre el río Malacatos, hoy símbolo monumental y centro de exposiciones de Loja.', descEn:'Historic fortified bridge over the Malacatos river, transformed into a cultural hub and iconic landmark.', lat:-3.9870, lng:-79.2052 },
- { id:'time_san_sebastian', title:'Plaza de San Sebastián', titleEn:'San Sebastián Historic Square', labelPast:'Ayer (1930)', labelPresent:'Hoy (2026)', imgPast:'assets/photos/photo-unavailable.svg', imgPresent:'assets/photos/photo-unavailable.svg', desc:'La torre del reloj de 32 metros y las tradicionales glorietas que han albergado tertulias, ferias y arte por generaciones.', descEn:'The 32-meter clock tower and shaded pergolas, heart of local gatherings, cafes and festival events.', lat:-3.9985, lng:-79.2045 },
- { id:'time_calle_lourdes', title:'Calle Lourdes Patrimonial', titleEn:'Lourdes Heritage Street', labelPast:'Ayer (1960)', labelPresent:'Hoy (2026)', imgPast:'assets/photos/photo-unavailable.svg', imgPresent:'assets/photos/photo-unavailable.svg', desc:'La calle colonial empedrada más famosa de la ciudad, donde las antiguas casonas cobijan hoy cafés de especialidad y artesanías.', descEn:'Loja’s most famous cobblestone street, whose adobe colonial houses now host artisan workshops and coffee bars.', lat:-3.9960, lng:-79.2030 }
-];
-const DEFAULT_ADMIN_FESTIVAL_EVENTS = [
-    { id: 'fiavl-demo-1', title: 'Desfile inaugural FIAVL 2026', date: '2026-11-12', time: '18:00', durationMinutes: 90, place: 'Centro de Loja', category: 'Inauguración', free: true, lat: -3.9967, lng: -79.2018, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Centro+de+Loja+Ecuador' },
-    { id: 'fiavl-demo-2', title: 'Teatro en las plazas', date: '2026-11-13', time: '17:00', durationMinutes: 90, place: 'Plaza de San Sebastián', category: 'Teatro', free: true, lat: -3.9985, lng: -79.2045, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+San+Sebastian+Loja' },
-    { id: 'fiavl-demo-3', title: 'Noche de danza y movimiento', date: '2026-11-13', time: '20:00', durationMinutes: 90, place: 'Escenario por confirmar', category: 'Danza', free: false, lat: '', lng: '', mapUrl: '' },
-    { id: 'fiavl-demo-4', title: 'Encuentro familiar con Chabaquito', date: '2026-11-14', time: '11:00', durationMinutes: 90, place: 'Parque Central', category: 'Familiar', free: true, lat: -3.9967, lng: -79.2018, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Parque+Central+Loja' }
-];
 
 function message(element, text, success = false) {
     window.VisitaLojaAdminFold?.notice(element, text, success);
@@ -1471,7 +1423,6 @@ function adminGlobalSearchItems(){
         ...adminEntrepreneurs.map(item=>({module:'entrepreneurs',label:item.name||'Emprendimiento sin nombre',type:'Emprendimiento',detail:item.category||''})),
         ...adminTimeSpots.map(item=>({module:'time',label:item.title||'Punto histórico',type:'Loja en el Tiempo',detail:[item.labelPast,item.labelPresent].filter(Boolean).join(' → ')})),
         ...adminPostcardFrames.map(item=>({module:'postcards',label:item.name||'Marco de postal',type:'Postal',detail:item.img||''})),
-        ...festivalDraftEvents.map(item=>({module:'festival',label:item.title||item.name||'Actividad del festival',type:'Festival',detail:[item.date,item.location].filter(Boolean).join(' · ')})),
         ...adminQrCodes.map(item=>({module:'qr',label:item.name||item.title||item.label||'Código QR',type:'Código QR',detail:item.url||item.link||''}))
     ];
     return [...modules,...records];
@@ -1805,7 +1756,6 @@ function collectPublishedResources(){
     adminTimeSpots.forEach(item=>{const name=item.title||'Punto histórico';add(item.imgPast,'image',`${name} · imagen antigua`,'time');add(item.imgPresent,'image',`${name} · imagen actual`,'time');add(item.audioUrl,'audio',`${name} · audio español`,'time');add(item.audioUrlEn,'audio',`${name} · audio inglés`,'time');});
     adminEntrepreneurs.forEach(item=>add(item.img,'image',`${item.name||'Emprendimiento'} · imagen`,'entrepreneurs'));
     adminPostcardFrames.forEach(item=>add(item.img,'image',`${item.name||'Postal'} · marco`,'postcards'));
-    festivalDraftEvents.forEach(item=>add(item.img||item.image,'image',`${item.title||item.name||'Festival'} · imagen`,'festival'));
     const unique=new Map();items.forEach(item=>{const key=`${item.kind}|${item.url}`;if(!unique.has(key))unique.set(key,item);});return [...unique.values()];
 }
 function testPublishedResource(item,timeoutMs=10000){
@@ -1959,11 +1909,11 @@ function dashboardLiveTasks(){
 function renderDashboardAvailability(backup){
     renderDashboardAttention(backup);
     const missing=new Set(backup.omittedCollections||[]);
-    const counters={dashboardPlaces:'locales',dashboardEvents:'siteContent',dashboardEntrepreneurs:'siteContent',dashboardTime:'loja_tiempo',dashboardFrames:'settings',dashboardQrCodes:'qrCodes',dashboardFestival:'siteContent',dashboardHealthStored:'locales',dashboardHealthPublic:'locales',dashboardHealthExcluded:'locales'};
+    const counters={dashboardPlaces:'locales',dashboardEvents:'siteContent',dashboardEntrepreneurs:'siteContent',dashboardTime:'loja_tiempo',dashboardFrames:'settings',dashboardQrCodes:'qrCodes',dashboardHealthStored:'locales',dashboardHealthPublic:'locales',dashboardHealthExcluded:'locales'};
     Object.entries(counters).forEach(([id,collection])=>{if(missing.has(collection))document.getElementById(id).textContent='—';});
     if(missing.size){document.getElementById('dashboardHealthStatus').textContent='Consulta incompleta';document.getElementById('dashboardHealthStatus').className='text-xs font-black rounded-full px-3 py-1.5 bg-amber-500/20 text-amber-200';document.getElementById('dashboardHealthDetail').textContent='Algunas colecciones no pudieron consultarse. Los guiones indican datos no disponibles; vuelve a actualizar.';}
 }
-async function loadDashboardSummary(){renderFinance();const button=document.getElementById('dashboardRefreshBtn');if(button)button.disabled=true;const healthStatus=document.getElementById('dashboardHealthStatus');if(healthStatus){healthStatus.textContent='Comprobando…';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-black/30 text-gray-300';}try{const backup=await collectFirebaseBackup();const site=backup.data.siteContent,settings=backup.data.settings,storedPlaces=Object.values(backup.data.locales||{}),publicPlaces=storedPlaces.filter(place=>{const searchable=[place.category,place.tag,place.title,place.type].join(' ').toLowerCase();return(!place.publicationStatus||place.publicationStatus==='published')&&!searchable.includes('motel');}),excludedPlaces=storedPlaces.length-publicPlaces.length;document.getElementById('dashboardPlaces').textContent=storedPlaces.length;document.getElementById('dashboardEvents').textContent=Array.isArray(site.events?.events)?site.events.events.length:0;document.getElementById('dashboardEntrepreneurs').textContent=Array.isArray(site.entrepreneurs?.items)?site.entrepreneurs.items.length:0;document.getElementById('dashboardTime').textContent=Object.keys(backup.data.loja_tiempo).length;document.getElementById('dashboardFrames').textContent=Array.isArray(settings.postcard_frames?.frames)?settings.postcard_frames.frames.length:0;document.getElementById('dashboardQrCodes').textContent=Object.keys(backup.data.qrCodes).length;document.getElementById('dashboardFestival').textContent=site.festival?.active===false?'Inactivo':'Activo';document.getElementById('dashboardHealthStored').textContent=storedPlaces.length;document.getElementById('dashboardHealthPublic').textContent=publicPlaces.length;document.getElementById('dashboardHealthExcluded').textContent=excludedPlaces;document.getElementById('dashboardHealthChecked').textContent=new Date().toLocaleString('es-EC',{dateStyle:'short',timeStyle:'short',timeZone:'America/Guayaquil'});document.getElementById('dashboardHealthDetail').textContent=excludedPlaces?`${excludedPlaces} parada(s) no se muestran por estado de publicación o categoría excluida.`:'Las paradas guardadas cumplen el filtro de publicación. Revisa archivos y contenido en el Centro de revisión.';healthStatus.textContent=publicPlaces.length?'Paradas consultadas':'Sin paradas públicas';healthStatus.className=`text-xs font-black rounded-full px-3 py-1.5 ${publicPlaces.length?'bg-emerald-500/20 text-emerald-200':'bg-red-500/20 text-red-200'}`;renderDashboardAvailability(backup);}catch(error){if(healthStatus){healthStatus.textContent='Sin conexión';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-red-500/20 text-red-200';}document.getElementById('dashboardAttentionCards').innerHTML='<p>No se pudieron cargar las tareas. Vuelve a actualizar.</p>';document.getElementById('dashboardHealthDetail').textContent='No se pudo consultar Firestore. Las paradas no fueron modificadas.';message(document.getElementById('backupMessage'),'No se pudo actualizar el resumen.');}finally{if(button)button.disabled=false;}}
+async function loadDashboardSummary(){renderFinance();const button=document.getElementById('dashboardRefreshBtn');if(button)button.disabled=true;const healthStatus=document.getElementById('dashboardHealthStatus');if(healthStatus){healthStatus.textContent='Comprobando…';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-black/30 text-gray-300';}try{const backup=await collectFirebaseBackup();const site=backup.data.siteContent,settings=backup.data.settings,storedPlaces=Object.values(backup.data.locales||{}),publicPlaces=storedPlaces.filter(place=>{const searchable=[place.category,place.tag,place.title,place.type].join(' ').toLowerCase();return(!place.publicationStatus||place.publicationStatus==='published')&&!searchable.includes('motel');}),excludedPlaces=storedPlaces.length-publicPlaces.length;document.getElementById('dashboardPlaces').textContent=storedPlaces.length;document.getElementById('dashboardEvents').textContent=Array.isArray(site.events?.events)?site.events.events.length:0;document.getElementById('dashboardEntrepreneurs').textContent=Array.isArray(site.entrepreneurs?.items)?site.entrepreneurs.items.length:0;document.getElementById('dashboardTime').textContent=Object.keys(backup.data.loja_tiempo).length;document.getElementById('dashboardFrames').textContent=Array.isArray(settings.postcard_frames?.frames)?settings.postcard_frames.frames.length:0;document.getElementById('dashboardQrCodes').textContent=Object.keys(backup.data.qrCodes).length;document.getElementById('dashboardHealthStored').textContent=storedPlaces.length;document.getElementById('dashboardHealthPublic').textContent=publicPlaces.length;document.getElementById('dashboardHealthExcluded').textContent=excludedPlaces;document.getElementById('dashboardHealthChecked').textContent=new Date().toLocaleString('es-EC',{dateStyle:'short',timeStyle:'short',timeZone:'America/Guayaquil'});document.getElementById('dashboardHealthDetail').textContent=excludedPlaces?`${excludedPlaces} parada(s) no se muestran por estado de publicación o categoría excluida.`:'Las paradas guardadas cumplen el filtro de publicación. Revisa archivos y contenido en el Centro de revisión.';healthStatus.textContent=publicPlaces.length?'Paradas consultadas':'Sin paradas públicas';healthStatus.className=`text-xs font-black rounded-full px-3 py-1.5 ${publicPlaces.length?'bg-emerald-500/20 text-emerald-200':'bg-red-500/20 text-red-200'}`;renderDashboardAvailability(backup);}catch(error){if(healthStatus){healthStatus.textContent='Sin conexión';healthStatus.className='text-xs font-black rounded-full px-3 py-1.5 bg-red-500/20 text-red-200';}document.getElementById('dashboardAttentionCards').innerHTML='<p>No se pudieron cargar las tareas. Vuelve a actualizar.</p>';document.getElementById('dashboardHealthDetail').textContent='No se pudo consultar Firestore. Las paradas no fueron modificadas.';message(document.getElementById('backupMessage'),'No se pudo actualizar el resumen.');}finally{if(button)button.disabled=false;}}
 async function downloadFirebaseBackup(){const button=document.getElementById('backupDownloadBtn'),notice=document.getElementById('backupMessage');if(!window.confirm('El respaldo contiene datos personales. ¿Confirmas que lo guardarás en un lugar seguro y con acceso restringido?'))return;button.disabled=true;try{const backup=await collectFirebaseBackup();const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`respaldo-visita-loja-${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);await recordAdminAudit('backup.download','security','Descargó un respaldo administrativo',{version:backup.version,collections:Object.keys(backup.data).length});message(notice,'Respaldo descargado correctamente. Guárdalo cifrado y con acceso restringido.',true);}catch(error){message(notice,'No se pudo generar el respaldo. Revisa la conexión e inténtalo otra vez.');}finally{button.disabled=false;}}
 
 function analyticsItemDate(item,field){return auditDate(item?.[field]);}
@@ -3152,64 +3102,9 @@ async function deleteGeneralEvent(id) {
     catch (error) { generalEvents = previous; renderGeneralEvents(); message(document.getElementById('generalEventMessage'), 'No se pudo eliminar el evento.'); }
 }
 
-function makeFestivalEvent() {
-    return { id: `fiavl-${Date.now()}`, title: '', date: '2026-11-12', time: '18:00', durationMinutes: 90, place: '', category: 'Teatro', free: true, lat: '', lng: '', mapUrl: '' };
-}
-
 function escapeAdminHtml(value) {
     return String(value ?? '').replace(/[&<>'"]/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[character]));
 }
-
-function renderFestivalEditor() {
-    const container = document.getElementById('festivalEventsEditor');
-    if (!festivalDraftEvents.length) {
-        container.innerHTML = '<p class="text-sm text-center text-gray-500 border border-dashed border-gray-700 rounded-xl p-6">Todavía no hay actividades. Presiona “Agregar”.</p>';
-        return;
-    }
-    container.innerHTML = festivalDraftEvents.map((event, index) => `<article class="bg-black/30 border border-gray-800 rounded-2xl p-4"><div class="flex items-center justify-between mb-3"><strong class="text-sm text-fuchsia-300">Actividad ${index + 1}</strong><button type="button" onclick="removeFestivalEvent(${index})" class="text-red-300 hover:text-red-200 text-sm"><i class="fa-solid fa-trash mr-1"></i>Quitar</button></div><div class="grid md:grid-cols-2 gap-3"><label class="md:col-span-2"><span class="text-xs text-gray-400 block mb-1">Nombre</span><input class="field" data-event-index="${index}" data-event-field="title" value="${escapeAdminHtml(event.title)}" required></label><label><span class="text-xs text-gray-400 block mb-1">Fecha</span><input class="field" type="date" data-event-index="${index}" data-event-field="date" value="${escapeAdminHtml(event.date)}" required></label><label><span class="text-xs text-gray-400 block mb-1">Hora</span><input class="field" type="time" data-event-index="${index}" data-event-field="time" value="${escapeAdminHtml(event.time)}" required></label><label><span class="text-xs text-gray-400 block mb-1">Duración aproximada (minutos)</span><input class="field" type="number" min="15" max="720" data-event-index="${index}" data-event-field="durationMinutes" value="${escapeAdminHtml(event.durationMinutes || 90)}"></label><label><span class="text-xs text-gray-400 block mb-1">Categoría</span><select class="field" data-event-index="${index}" data-event-field="category"><option ${event.category === 'Teatro' ? 'selected' : ''}>Teatro</option><option ${event.category === 'Danza' ? 'selected' : ''}>Danza</option><option ${event.category === 'Música' ? 'selected' : ''}>Música</option><option ${event.category === 'Circo' ? 'selected' : ''}>Circo</option><option ${event.category === 'Exposición' ? 'selected' : ''}>Exposición</option><option ${event.category === 'Familiar' ? 'selected' : ''}>Familiar</option><option ${event.category === 'Inauguración' ? 'selected' : ''}>Inauguración</option></select></label><label class="md:col-span-2"><span class="text-xs text-gray-400 block mb-1">Lugar o escenario</span><input class="field" data-event-index="${index}" data-event-field="place" value="${escapeAdminHtml(event.place)}" required></label><label><span class="text-xs text-gray-400 block mb-1">Latitud para el mapa</span><input class="field" type="number" step="any" data-event-index="${index}" data-event-field="lat" value="${escapeAdminHtml(event.lat)}" placeholder="-3.9967"></label><label><span class="text-xs text-gray-400 block mb-1">Longitud para el mapa</span><input class="field" type="number" step="any" data-event-index="${index}" data-event-field="lng" value="${escapeAdminHtml(event.lng)}" placeholder="-79.2018"></label><label class="md:col-span-2"><span class="text-xs text-gray-400 block mb-1">Enlace de Google Maps</span><input class="field" type="url" data-event-index="${index}" data-event-field="mapUrl" value="${escapeAdminHtml(event.mapUrl)}" placeholder="https://maps.google.com/..."></label><label class="md:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" class="accent-fuchsia-500 w-4 h-4" data-event-index="${index}" data-event-field="free" ${event.free ? 'checked' : ''}> Entrada libre</label><p class="md:col-span-2 text-xs text-gray-500"><i class="fa-solid fa-map-pin mr-1 text-fuchsia-400"></i>Sin latitud y longitud el evento aparecerá en la agenda, pero no en el mapa.</p></div></article>`).join('');
-}
-
-function syncFestivalEditor() {
-    document.querySelectorAll('[data-event-index]').forEach(input => {
-        const event = festivalDraftEvents[Number(input.dataset.eventIndex)];
-        if (!event) return;
-        event[input.dataset.eventField] = input.type === 'checkbox' ? input.checked : input.value.trim();
-    });
-}
-
-function addFestivalEvent() {
-    syncFestivalEditor();
-    festivalDraftEvents.push(makeFestivalEvent());
-    renderFestivalEditor();
-}
-
-function removeFestivalEvent(index) {
-    syncFestivalEditor();
-    festivalDraftEvents.splice(index, 1);
-    renderFestivalEditor();
-}
-
-function loadFestivalForm(data = {}) {
-    document.getElementById('festivalActive').checked = data.active !== false;
-    document.getElementById('festivalDemo').checked = data.demo !== false;
-    document.getElementById('festivalTitle').value = data.title || 'Loja se convierte en escenario';
-    document.getElementById('festivalSubtitle').value = data.subtitle || 'Descubre qué sucede ahora y organiza tu experiencia durante el Festival Internacional de Artes Vivas.';
-    document.getElementById('festivalStart').value = (data.startDate || '2026-11-12T18:00:00-05:00').slice(0,16);
-    document.getElementById('festivalEnd').value = (data.endDate || '2026-11-22T23:59:59-05:00').slice(0,16);
-    document.getElementById('festivalBadgeBefore').value = data.badgeBefore || 'Próximo Festival';
-    document.getElementById('festivalBadgeLive').value = data.badgeLive || 'Festival en vivo';
-    document.getElementById('festivalBadgeAfter').value = data.badgeAfter || 'Revive el Festival';
-    document.getElementById('festivalAfterTitle').value = data.afterTitle || 'Gracias por vivir el Festival en Loja';
-    document.getElementById('festivalAfterSubtitle').value = data.afterSubtitle || 'Muy pronto compartiremos nuevas experiencias culturales.';
-    document.getElementById('festivalIcon').value = data.icon || 'fa-masks-theater';
-    document.getElementById('festivalPrimaryColor').value = data.primaryColor || '#d946ef';
-    document.getElementById('festivalSecondaryColor').value = data.secondaryColor || '#06b6d4';
-    document.getElementById('festivalBackgroundColor').value = data.backgroundColor || '#090914';
-    festivalDraftEvents = Array.isArray(data.events) ? data.events.map(event => ({ ...event })) : DEFAULT_ADMIN_FESTIVAL_EVENTS.map(event => ({ ...event }));
-    renderFestivalEditor();
-}
-
-
 
 function customCampaignSlug(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);}
 function newCustomCampaignData(){
@@ -3231,6 +3126,7 @@ function renderCustomCampaignsAdmin(){
     const items=sorted.filter(item=>(filter==='all'||stateOf(item)===filter)&&(!query||normalizeUserSearch([item.name,item.title,item.slug,item.description].join(' ')).includes(query)));
     empty.classList.toggle('hidden',customCampaigns.length>0);
     document.getElementById('customCampaignCount').textContent=`${items.length} de ${customCampaigns.length} campañas`;
+    for(const id of ['customCampaignFilters','customCampaignCount'])document.getElementById(id).hidden=customCampaigns.length<6;
     list.innerHTML=items.map(item=>{
         const state=stateOf(item),label={published:'Publicada',hidden:'Oculta',draft:'Borrador'}[state];
         return `<article class="admin-campaign-card"><div class="admin-campaign-card-head"><span class="admin-campaign-state ${state}">${label}${item.sponsoredHome?' · Patrocinado en portada':''}</span><span>Orden ${Number(item.order)||0}</span></div><h4>${escapeAdminHtml(item.name||item.title||'Campaña sin nombre')}</h4><p>${escapeAdminHtml(item.description||'Descripción pendiente.')}</p><dl><div><dt>Inicio</dt><dd>${escapeAdminHtml(adminCampaignDateLabel(item.startDate))}</dd></div><div><dt>Finalización</dt><dd>${escapeAdminHtml(adminCampaignDateLabel(item.endDate))}</dd></div></dl><p class="admin-campaign-slug">#${escapeAdminHtml(item.slug||'sin-identificador')}</p><div class="admin-campaign-actions"><button type="button" onclick="moveCustomCampaign('${escapeAdminHtml(item.id)}',-1)" aria-label="Subir campaña">↑ Subir</button><button type="button" onclick="moveCustomCampaign('${escapeAdminHtml(item.id)}',1)" aria-label="Bajar campaña">↓ Bajar</button><button type="button" onclick="editCustomCampaign('${escapeAdminHtml(item.id)}')">Editar</button><button type="button" onclick="duplicateCustomCampaign('${escapeAdminHtml(item.id)}')">Duplicar</button><button type="button" onclick="deleteCustomCampaign('${escapeAdminHtml(item.id)}')" class="admin-campaign-delete">Eliminar</button></div></article>`;
@@ -3341,7 +3237,7 @@ auth.onAuthStateChanged(async user => {
     window.VisitaLojaBrandsAdmin?.start(db);
     if(['events','brands'].includes(new URLSearchParams(location.search).get('module')))showAdminModule(new URLSearchParams(location.search).get('module'));
     try {
-        await adminModuleLoader.load({podcast:podcastRef,festival:festivalRef,tourism:tourismDayRef,campaigns:customCampaignsRef,events:generalEventsRef,chabaquito:chabaquitoRef,passport:passportRef,settings:settingsRef,postcards:postcardsRef,frames:postcardFramesRef,entrepreneurs:entrepreneursRef,maintenance:maintenanceRef,subscriptions:subscriptionsRef,stories:storiesRef},[
+        await adminModuleLoader.load({podcast:podcastRef,tourism:tourismDayRef,campaigns:customCampaignsRef,events:generalEventsRef,chabaquito:chabaquitoRef,passport:passportRef,settings:settingsRef,postcards:postcardsRef,frames:postcardFramesRef,entrepreneurs:entrepreneursRef,maintenance:maintenanceRef,subscriptions:subscriptionsRef,stories:storiesRef},[
             {id:'podcast',deps:['podcast'],apply(snapshot){
         if (snapshot.exists) {
             currentData = snapshot.data();
@@ -3357,9 +3253,9 @@ auth.onAuthStateChanged(async user => {
         }
         renderAdminPodcastSaved(currentData);
             }},
-            {id:'festival',deps:['festival','tourism','campaigns'],apply(festival,tourism,campaigns){loadFestivalForm(festival.exists?festival.data():{});loadTourismCampaignForm(tourism.exists?tourism.data():{});loadCustomCampaigns(campaigns.exists?campaigns.data():{});}},
+            {id:'festival',deps:['tourism','campaigns'],apply(tourism,campaigns){loadTourismCampaignForm(tourism.exists?tourism.data():{});loadCustomCampaigns(campaigns.exists?campaigns.data():{});}},
             {id:'stories',deps:['stories'],apply(stories){loadStoriesAdmin(stories.exists?stories.data():{});}},
-            {id:'events',deps:['events'],apply(events){generalEvents=events.exists&&Array.isArray(events.data().events)?events.data().events.map(item=>({...item})):DEFAULT_GENERAL_EVENTS.map(item=>({...item}));renderGeneralEvents();}},
+            {id:'events',deps:['events'],apply(events){generalEvents=events.exists&&Array.isArray(events.data().events)?events.data().events.map(item=>({...item})):[];renderGeneralEvents();}},
             {id:'chabaquito',deps:['chabaquito'],apply(chabaquito){const chabaquitoNormalized=normalizeChabaquitoBrand(chabaquito.exists?chabaquito.data():{});loadChabaquitoForm(chabaquitoNormalized);}},
             {id:'passport',deps:['passport'],apply(passport){loadPassportForm(passport.exists?passport.data():{});}},
             {id:'settings',deps:['settings'],apply(settings){loadSettingsForm(settings.exists?settings.data():{});}},
@@ -3755,49 +3651,6 @@ document.getElementById('podcastForm').addEventListener('submit', async event =>
         message(formMessage, permission ? 'Tu usuario todavía no tiene permiso para modificar el contenido. Revisa que las reglas de Firestore hayan sido publicadas.' : (error.message || 'No se pudo guardar el contenido.'));
     } finally { saveBtn.disabled = false; }
 });
-
-document.getElementById('festivalForm').addEventListener('submit', async event => {
-    event.preventDefault();
-    syncFestivalEditor();
-    const saveButton = document.getElementById('festivalSaveBtn');
-    const state = document.getElementById('festivalSaveState');
-    const formMessage = document.getElementById('festivalFormMessage');
-    saveButton.disabled = true;
-    state.textContent = 'Guardando…';
-    try {
-        const start = document.getElementById('festivalStart').value;
-        const end = document.getElementById('festivalEnd').value;
-        if (!start || !end || new Date(start) >= new Date(end)) throw new Error('La fecha final debe ser posterior a la fecha inicial.');
-        const data = {
-            active: document.getElementById('festivalActive').checked,
-            demo: document.getElementById('festivalDemo').checked,
-            title: document.getElementById('festivalTitle').value.trim(),
-            subtitle: document.getElementById('festivalSubtitle').value.trim(),
-            badgeBefore: document.getElementById('festivalBadgeBefore').value.trim(),
-            badgeLive: document.getElementById('festivalBadgeLive').value.trim(),
-            badgeAfter: document.getElementById('festivalBadgeAfter').value.trim(),
-            afterTitle: document.getElementById('festivalAfterTitle').value.trim(),
-            afterSubtitle: document.getElementById('festivalAfterSubtitle').value.trim(),
-            icon: document.getElementById('festivalIcon').value,
-            primaryColor: document.getElementById('festivalPrimaryColor').value,
-            secondaryColor: document.getElementById('festivalSecondaryColor').value,
-            backgroundColor: document.getElementById('festivalBackgroundColor').value,
-            startDate: `${start}:00-05:00`,
-            endDate: `${end}:00-05:00`,
-            events: festivalDraftEvents.map(item => ({ ...item })),
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            updatedBy: auth.currentUser.uid
-        };
-        await festivalRef.set(data, { merge: true });
-        state.textContent = 'Guardado';
-        message(formMessage, 'Modo Festival actualizado correctamente en la web.', true);
-    } catch (error) {
-        state.textContent = 'No guardado';
-        message(formMessage, error.code === 'permission-denied' ? 'Firestore no permitió guardar. Revisa que las reglas estén publicadas.' : (error.message || 'No se pudo guardar el Modo Festival.'));
-    } finally { saveButton.disabled = false; }
-});
-
-
 
 document.getElementById('customCampaignName').addEventListener('input',event=>{const slug=document.getElementById('customCampaignSlug');if(!document.getElementById('customCampaignEditingId').value&&!slug.dataset.manual)slug.value=customCampaignSlug(event.target.value);});
 document.getElementById('customCampaignSlug').addEventListener('input',event=>{event.target.dataset.manual='1';event.target.value=customCampaignSlug(event.target.value);});

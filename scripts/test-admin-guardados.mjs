@@ -52,7 +52,7 @@ test('settings and plans stay folded without moving fields and open when a hidde
 });
 test('campaigns and QR open by sections and every QR button opens the editor it needs',()=>{
  const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
- for(const id of ['festivalForm','festivalEventsSection','tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
+ for(const id of ['tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
  assert.equal(admin.split("VisitaLojaAdminFold?.open('qrEditorSection')").length-1,4);
  const order=['id="qrList"','id="qrEditorSection"','id="qrSubscriptionsSection"','id="qrStatsSection"'].map(x=>admin.indexOf(x));assert.deepEqual([...order].sort((a,b)=>a-b),order);assert(order[0]>0);
  assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
@@ -154,4 +154,11 @@ test('podcast audio is uploaded to its own folder without voice compression',asy
  for(const bad of ['evil','__proto__',['podcast']])assert.equal((await call(bad))[0],400);
  const source=read('js/admin-time-audio.js');assert.match(source,/options\.direct \? \{file: selected/);assert.match(source,/purpose=podcast/);
  assert(!read('admin.html').includes('Cambiar estos enlaces no sube archivos'));
+});
+
+test('the panel holds no invented events and no editor whose saves the website ignores',()=>{
+ const admin=read('admin.html'),site=read('index.html');
+ for(const fake of ['fiavl-demo','Feria de Altura Loja','DEFAULT_GENERAL_EVENTS','DEFAULT_TIME_SPOTS','festivalForm','festivalRef'])assert(!admin.includes(fake),fake);
+ for(const doc of ['tourismDay','customCampaigns'])assert(site.includes("doc('"+doc+"').onSnapshot"),doc);
+ assert(admin.indexOf('openNewCustomCampaign()')<admin.indexOf('id="tourismCampaignForm"'));
 });
