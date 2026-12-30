@@ -94,6 +94,9 @@
     controls.set(id, {id, group, start, preview, notice, hint, file}); preview();
   }
   function init() {
+    const story="/api/sign-time-image?purpose=story";
+    mount({id:'storyCoverFile',fieldId:'storyCover',formId:'storyForm',group:'stories',endpoint:story,anchorId:'storyCoverUpload',targetId:'storyEditId',texts:{pick:'Elegir la foto principal',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Al terminar toca «Guardar historia».'}});
+    mount({id:'storyGalleryFile',fieldId:'storyGalleryNew',formId:'storyForm',group:'stories',endpoint:story,anchorId:'storyGalleryUpload',targetId:'storyEditId',texts:{pick:'Elegir otra foto',upload:'Agregar foto',hint:'Se agregan de una en una.',done:'Foto agregada. Puedes subir otra.'}});
     mount({id:'podcastCoverFile',fieldId:'podcastCoverUrl',formId:'podcastForm',group:'podcast',endpoint:'/api/sign-homepage-image',anchorId:'podcastCoverUpload',targetId:'podcastForm',texts:{pick:'Elegir la portada del podcast',upload:'Subir portada',hint:'Opcional. Una imagen cuadrada se ve mejor.',done:'Portada lista. Ahora toca «Guardar y publicar».'}});
     mount({id:'entrepreneurPhotoFile',fieldId:'entrepreneurImage',formId:'entrepreneurForm',group:'entrepreneurs',endpoint:'/api/sign-time-image?purpose=entrepreneur',anchorId:'entrepreneurPhotoUpload',targetId:'entrepreneurEditId',texts:{pick:'Elegir la foto del emprendimiento',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Ahora toca «Guardar emprendimiento».'}});
     mount({id:'timePast',fieldId:'timeImagePast',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image',anchorId:'timePastPhoto',texts:{pick:'Elegir la foto de antes',upload:'Subir foto',hint:'Elige la foto antigua y toca «Subir foto».',done:'Foto lista. Al terminar toca «Guardar lugar».'}});
