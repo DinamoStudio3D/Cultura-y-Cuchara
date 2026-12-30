@@ -77,7 +77,7 @@
         }
 
 </style>
-    <link rel="stylesheet" href="css/admin-v2.css?v=4">
+    <link rel="stylesheet" href="css/admin-v2.css?v=5">
 <style>.home-editor-preview{margin-top:20px;background:#fff;color:#172d45;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home-editor-preview img{width:100%;height:auto;object-fit:contain;align-self:center}.home-editor-preview div{padding:20px;overflow-wrap:anywhere}.home-editor-preview strong{font-size:22px}.home-editor-preview p{margin-top:10px;font-size:14px;line-height:1.6}.home-editor-preview:not(:has(img)){display:block}@media(max-width:600px){.home-editor-preview{grid-template-columns:1fr}}</style>
 <script src="js/merchant-access.js?v=82"></script><script src="js/admin-access-check.js?v=85"></script><link rel="stylesheet" href="css/admin-workspace-v220.css?v=10">
 <link rel="stylesheet" href="css/admin-business-workflow-v222.css?v=3">
@@ -961,20 +961,10 @@
 
                 <section id="notificationsModule" class="hidden panel rounded-2xl p-2 sm:p-4"><iframe id="notificationsFrame" title="Centro de avisos y notificaciones" style="width:100%;height:85vh;min-height:650px;border:0;border-radius:18px" loading="lazy"></iframe></section>
                 <section id="linksModule" class="hidden panel rounded-2xl p-5 sm:p-7">
-                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
-                        <div><p class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Accesos oficiales</p><h2 class="text-2xl font-black mt-1">Enlaces para compartir</h2><p class="text-sm text-gray-400 mt-1">Copia la dirección correcta y revisa quién debe utilizarla antes de compartirla. En Preview los enlaces apuntan a esta misma Preview; en producción apuntan al sitio oficial.</p></div>
-                        <a href="https://www.visitaloja.com/" target="_blank" rel="noopener noreferrer" class="border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/10 rounded-xl px-4 py-2.5 text-sm font-bold whitespace-nowrap"><i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Abrir web</a>
-                    </div>
-                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-6 text-sm text-amber-100">
-                        <p class="font-black"><i class="fa-solid fa-shield-halved mr-2"></i>Importante</p>
-                        <p class="text-amber-100/80 mt-1">Los enlaces de administrador son privados. No los publiques como accesos para visitantes. La dirección por sí sola no concede permisos: cada área protegida exige iniciar sesión con una cuenta autorizada.</p>
-                    </div>
-                    <div id="systemLinksList" class="grid xl:grid-cols-2 gap-4"></div>
+                    <div class="mb-6"><p class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Accesos oficiales</p><h2 class="text-2xl font-black mt-1">Enlaces para compartir</h2><p class="text-sm text-gray-400 mt-1">Están ordenados según a quién se los mandas.</p></div>
+                    <div id="systemLinksList"></div>
                     <div id="systemLinkMessage" class="hidden mt-5 text-sm rounded-xl p-3" role="status" aria-live="polite"></div>
-                    <div class="mt-6 bg-black/30 border border-gray-800 rounded-2xl p-4">
-                        <h3 class="font-black"><i class="fa-solid fa-qrcode text-teal-300 mr-2"></i>Enlaces QR y códigos de visitas</h3>
-                        <p class="text-sm text-gray-400 mt-2">No existe un único enlace fijo para sellar paradas. Los QR se generan desde <strong class="text-white">Menús digitales y QR</strong> para cada parada, y los códigos seguros de fidelidad se crean durante cada visita. No reemplaces esos enlaces dinámicos por una dirección copiada de esta lista.</p>
-                    </div>
+                    <p class="text-sm text-gray-400 mt-6">Los códigos QR de cada parada se sacan en <button type="button" class="admin-inline-link" onclick="showAdminModule('qr')">Menús digitales y QR</button>.</p>
                 </section>
 
                 <section id="maintenanceModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
@@ -1507,33 +1497,38 @@ document.addEventListener('keydown',event=>{
 
 
 const SYSTEM_LINKS=[
-    {title:'Sitio principal',path:'/',audience:'Público',tone:'bg-emerald-500/15 text-emerald-200',description:'Inicio de Visita Loja para visitantes, turistas y lojanos.'},
-    {title:'Panel de administración',path:'/admin.html',audience:'Solo administradores',tone:'bg-rose-500/15 text-rose-200',description:'Gestión general de contenidos, paradas, Pasaporte, configuración y reportes.'},
-    {title:'Portal del propietario',path:'/merchant-dashboard.html',audience:'Propietario / administrador de parada',tone:'bg-amber-500/15 text-amber-200',description:'Acceso principal del responsable de cada negocio. Inicia sesión con la cuenta autorizada para gestionar sus paradas, consultar clientes y estadísticas. No concede acceso a otros negocios.'},
-    {title:'Gestión de fidelidad',path:'/gestion-fidelidad.html',audience:'Solo administradores',tone:'bg-rose-500/15 text-rose-200',description:'Configura reglas, beneficios y revisa la actividad del programa de fidelidad.'},
-    {title:'Validar recompensas',path:'/merchant-rewards.html',audience:'Negocio autorizado',tone:'bg-amber-500/15 text-amber-200',description:'El negocio valida el código que presenta un visitante para entregar una recompensa.'},
-    {title:'Confirmar visitas',path:'/confirmar-visitas.html',audience:'Negocio autorizado',tone:'bg-amber-500/15 text-amber-200',description:'El personal del negocio confirma visitas seguras para el programa de fidelidad.'},
-    {title:'Mi fidelidad y beneficios',path:'/fidelidad.html',audience:'Visitante registrado',tone:'bg-cyan-500/15 text-cyan-200',description:'El visitante consulta sus visitas, avances y beneficios disponibles.'},
-    {title:'Planes para negocios',path:'/planes.html',audience:'Público / negocios',tone:'bg-emerald-500/15 text-emerald-200',description:'Información pública sobre planes y participación de establecimientos.'},
-    {title:'Postular un negocio',path:'/sumar-negocio.html',audience:'Público / negocios',tone:'bg-emerald-500/15 text-emerald-200',description:'Formulario para solicitar que un establecimiento sea parte de la plataforma.'},
-    {title:'Estado de solicitud',path:'/estado-solicitud.html',audience:'Solicitante',tone:'bg-violet-500/15 text-violet-200',description:'Consulta pública del avance de una postulación mediante su código de seguimiento.'}
+    {title:'Portal del dueño',path:'/merchant-dashboard.html',group:'business',description:'Donde cada dueño ve sus clientes y resultados.',text:'Este es el portal de tu negocio en Visita Loja. Entra con tu correo y contraseña:'},
+    {title:'Editar mi negocio',path:'/merchant-profile.html',group:'business',description:'Para cambiar fotos, horario y contacto.',text:'Aquí puedes cambiar las fotos, el horario y el contacto de tu negocio en Visita Loja:'},
+    {title:'Confirmar visitas',path:'/confirmar-visitas.html',group:'business',description:'Para dar un sello al cliente.',text:'Aquí confirmas la visita de un cliente y le das su sello de Visita Loja:'},
+    {title:'Entregar premios',path:'/merchant-rewards.html',group:'business',description:'Para revisar el código de un premio.',text:'Aquí revisas el código de un cliente antes de entregarle su premio de Visita Loja:'},
+    {title:'Planes para negocios',path:'/planes.html',group:'business',description:'Precios y lo que incluye cada plan.',text:'Estos son los planes para negocios de Visita Loja:'},
+    {title:'Sumar un negocio',path:'/sumar-negocio.html',group:'business',description:'Formulario para pedir entrar a la web.',text:'Con este formulario puedes sumar tu negocio a Visita Loja:'},
+    {title:'Estado de solicitud',path:'/estado-solicitud.html',group:'business',description:'Para ver cómo va su solicitud, con su código.',text:'Aquí puedes ver cómo va tu solicitud en Visita Loja. Usa el código que recibiste:'},
+    {title:'Página principal',path:'/',group:'visitor',description:'La web de Visita Loja.',text:'Conoce Loja con Visita Loja:'},
+    {title:'Mi tarjeta de fidelidad',path:'/fidelidad.html',group:'visitor',description:'Donde el visitante ve sus sellos y premios.',text:'Aquí puedes ver tus sellos y premios de Visita Loja:'},
+    {title:'Panel de administración',path:'/admin.html',group:'admin',description:'Este panel.'},
+    {title:'Fidelidad y actividad',path:'/gestion-fidelidad.html',group:'admin',description:'Programas, accesos y clientes.'}
 ];
+const SYSTEM_LINK_GROUPS=[['business','Para los negocios','Mándalos a los dueños y a quien atiende.'],['visitor','Para los visitantes','Los puedes publicar donde quieras.'],['admin','Solo para administradores','No los compartas. Piden una cuenta autorizada.']];
 function systemLinkUrl(path){return new URL(path,window.location.origin).href;}
 function renderSystemLinks(){
     const list=document.getElementById('systemLinksList');if(!list)return;
-    list.innerHTML=SYSTEM_LINKS.map((item,index)=>{
-        const url=systemLinkUrl(item.path);
-        return `<article class="admin-link-card bg-black/30 border border-gray-800 rounded-2xl p-4 flex flex-col"><div class="flex flex-wrap items-start justify-between gap-2"><h3 class="font-black text-lg">${escapeAdminHtml(item.title)}</h3><span class="text-[10px] font-black uppercase tracking-wide rounded-full px-2.5 py-1 ${item.tone}">${escapeAdminHtml(item.audience)}</span></div><p class="text-sm text-gray-400 mt-2 flex-1">${escapeAdminHtml(item.description)}</p><label class="block mt-4"><span class="sr-only">Enlace de ${escapeAdminHtml(item.title)}</span><input class="field text-xs sm:text-sm font-mono" readonly value="${escapeAdminHtml(url)}" onclick="this.select()"></label><div class="grid grid-cols-2 gap-2 mt-3"><button type="button" onclick="copySystemLink(${index})" class="bg-cyan-500 hover:bg-cyan-400 text-black font-black rounded-xl px-3 py-2.5 text-sm"><i class="fa-regular fa-copy mr-2"></i>Copiar</button><a href="${escapeAdminHtml(url)}" target="_blank" rel="noopener noreferrer" class="border border-gray-700 hover:bg-white/5 text-center font-bold rounded-xl px-3 py-2.5 text-sm"><i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Abrir</a></div></article>`;
-    }).join('');
+    const row=item=>{
+        const index=SYSTEM_LINKS.indexOf(item),url=systemLinkUrl(item.path),title=escapeAdminHtml(item.title);
+        return `<li><div><strong>${title}</strong><p>${escapeAdminHtml(item.description)}</p></div><div class="admin-link-actions"><button type="button" onclick="copySystemLink(${index},this)" aria-label="Copiar enlace: ${title}">Copiar</button>${item.text?`<a href="https://wa.me/?text=${encodeURIComponent(item.text+' '+url)}" target="_blank" rel="noopener noreferrer" aria-label="Enviar por WhatsApp: ${title}">WhatsApp</a>`:''}<a href="${escapeAdminHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir: ${title}">Abrir</a></div></li>`;
+    };
+    list.innerHTML=SYSTEM_LINK_GROUPS.map(([id,title,help])=>`<section class="admin-link-group"><h3>${title}</h3><p>${help}</p><ul>${SYSTEM_LINKS.filter(item=>item.group===id).map(row).join('')}</ul></section>`).join('');
 }
-async function copySystemLink(index){
+async function copySystemLink(index,button){
     const item=SYSTEM_LINKS[index];if(!item)return;
     const url=systemLinkUrl(item.path),notice=document.getElementById('systemLinkMessage');
     try{
         if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
-        else{const input=document.createElement('textarea');input.value=url;input.setAttribute('readonly','');input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();if(!document.execCommand('copy'))throw new Error('copy-failed');input.remove();}
+        else{const input=document.createElement('textarea');input.value=url;input.setAttribute('readonly','');input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();const copied=document.execCommand('copy');input.remove();if(!copied)throw new Error('copy-failed');}
         message(notice,`Enlace copiado: ${item.title}`,true);
-    }catch(error){message(notice,'No se pudo copiar automáticamente. Selecciona el enlace y cópialo manualmente.');}
+        // El aviso queda al final de la página; el botón confirma donde se tocó.
+        if(button){button.textContent='✓ Copiado';clearTimeout(button.copyTimer);button.copyTimer=setTimeout(()=>{button.textContent='Copiar';},2500);}
+    }catch(error){window.prompt('No se pudo copiar solo. Copia este enlace:',url);}
 }
 
 function showAdminModule(moduleName) {
