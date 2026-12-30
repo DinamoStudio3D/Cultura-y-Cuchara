@@ -101,3 +101,8 @@ test('places are chosen with checkboxes and programs show before their form',()=
  assert.match(js,/option\.selected=input\.checked/);assert.match(page,/VisitaLojaMultiCheck\?\.\(el\('merchantList'\)\)/);
  assert.ok(page.indexOf('id="programList"')<page.indexOf('id="programForm"'));
 });
+test('share links are grouped by recipient, private ones are never offered for WhatsApp and every page exists',()=>{
+ const start=html.indexOf('const SYSTEM_LINKS=['),links=Function(html.slice(start,html.indexOf('];',start)+2)+'return SYSTEM_LINKS')();
+ assert.equal(links.length,11);for(const link of links){assert.ok(fs.existsSync(new URL('..'+(link.path==='/'?'/index.html':link.path),import.meta.url)),link.path);assert.equal(Boolean(link.text),link.group!=='admin',link.title);}
+ assert.match(html,/copySystemLink\(\$\{index\},this\)/);
+});
