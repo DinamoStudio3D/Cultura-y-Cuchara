@@ -8,3 +8,11 @@ test('pending delivery is serialized and logout before reread prevents update',a
 test('successful delivery updates only the captured claim with existing fields',async()=>{const f=fixture();await f.context.deliverReward();assert.equal(f.writes.length,1);assert.equal(f.writes[0].deliveredBy,'owner');assert.equal(f.context.currentRewardClaim.status,'delivered');});
 
 test('permission refresh during delivery blocks a previously authorized result',async()=>{const f=fixture();f.context.hold=true;const work=f.context.deliverReward();await Promise.resolve();f.context.merchantAccessGeneration++;f.release();await work;assert.equal(f.writes.length,0);});
+
+test('a lost connection is never reported as an invalid reward code',()=>{
+ const page=fs.readFileSync(new URL('../merchant-rewards.html',import.meta.url),'utf8'),code=page.slice(page.indexOf('function rewardLookupMessage'),page.indexOf('async function verifyRewardCode'));
+ const context={};vm.createContext(context);vm.runInContext(code,context);
+ for(const error of [{code:'unavailable'},Error('boom'),undefined])assert.match(context.rewardLookupMessage(error),/puede ser válido/);
+ for(const error of [{code:'permission-denied'},Error('not-found'),Error('not-authorized')])assert.match(context.rewardLookupMessage(error),/no existe/);
+ assert.equal(page.split("error?.code!=='permission-denied')throw error").length,3);assert.match(page,/limit\(2\)\.get\(\{source:'server'\}\)/);
+});
