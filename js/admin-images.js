@@ -43,7 +43,7 @@
       if (value && safe) { image.src = value; image.classList.remove('hidden'); }
       else { image.removeAttribute('src'); image.classList.add('hidden'); }
     };
-    image.onerror = () => { image.classList.add('hidden'); notice.textContent = 'No se pudo visualizar la fotografía. Revisa el enlace antes de publicar.'; };
+    image.onerror = () => { image.classList.add('hidden'); notice.textContent = 'Esta imagen no abre. Súbela otra vez.'; };
     field.addEventListener('input', preview); field.addEventListener('change', preview);
     stop.addEventListener('click', () => jobs.get(id)?.controller.abort());
     const start = async () => {
@@ -106,9 +106,9 @@
     mount({id:'entrepreneurPhotoFile',fieldId:'entrepreneurImage',formId:'entrepreneurForm',group:'entrepreneurs',endpoint:'/api/sign-time-image?purpose=entrepreneur',anchorId:'entrepreneurPhotoUpload',targetId:'entrepreneurEditId',texts:{pick:'Elegir la foto del emprendimiento',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Ahora toca «Guardar emprendimiento».'}});
     mount({id:'timePast',fieldId:'timeImagePast',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image',anchorId:'timePastPhoto',texts:{pick:'Elegir la foto de antes',upload:'Subir foto',hint:'Elige la foto antigua y toca «Subir foto».',done:'Foto lista. Al terminar toca «Guardar lugar».'}});
     mount({id:'timePresent',fieldId:'timeImagePresent',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image',anchorId:'timePresentPhoto',texts:{pick:'Elegir la foto de ahora',upload:'Subir foto',hint:'Se ve mejor si la tomas desde el mismo punto.',done:'Foto lista. Al terminar toca «Guardar lugar».'}});
-    mount({id:'qrMenuImageUpload',fieldId:'qrMenuImageUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
+    mount({id:'qrMenuImageUpload',fieldId:'qrMenuImageUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image',anchorId:'qrMenuImageBox',texts:{pick:'Elegir la foto del menú',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Falta tocar «Guardar», abajo.'}});
     mount({id:'qrCenterLogoFile',fieldId:'qrLogoUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image',anchorId:'qrCenterLogoUpload',targetId:'qrEditId',texts:{pick:'Elegir el logo del centro',upload:'Subir logo',hint:'Opcional. Se ve mejor un logo cuadrado.',done:'Logo listo. Guarda y prueba el código con tu celular antes de imprimirlo.'}});
-    mount({id:'qrBusinessLogoUpload',fieldId:'qrMenuBusinessLogo',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
+    mount({id:'qrBusinessLogoUpload',fieldId:'qrMenuBusinessLogo',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image',anchorId:'qrBusinessLogoBox',texts:{pick:'Elegir el logo del negocio',upload:'Subir logo',hint:'Se ve solo si el plan incluye el logo.',done:'Logo listo. Falta tocar «Guardar», abajo.'}});
     mount({id:'eventBanner',fieldId:'generalEventBanner',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image'});
     mount({id:'eventPoster',fieldId:'generalEventImage',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image',existingFile:'generalEventImageFile',existingButton:'generalEventUploadBtn',existingStatus:'generalEventUploadStatus'});
   }
