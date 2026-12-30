@@ -145,3 +145,12 @@ body.merchant-light.merchant-light main :is(a, button):is([class*="bg-teal-500/"
 .file-picked{color:#14603a;overflow-wrap:anywhere}.file-picked:not(:empty){margin-top:6px}
 .link-fold>summary{margin:0}.link-fold[open]{padding-bottom:4px}
 .merchant-light main [data-remove-gallery]{width:44px;height:44px;background:#fff!important;border:1px solid #e6dccb;color:#a11d1d!important;font-size:22px;line-height:1}
+/* Listas de casillas para elegir varios lugares */
+.multi-check-source{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;pointer-events:none}
+.multi-check{position:relative;min-width:0;margin:6px 0 0;padding:12px;border:1px solid #8093a8;border-radius:12px;background:#fff}
+.multi-check-count{margin:0 0 8px!important;color:#14603a!important;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.multi-check-list{max-height:236px;margin-top:8px;overflow:auto;overscroll-behavior:contain}
+.multi-check-list label{display:flex!important;align-items:center;gap:12px;min-height:44px;padding:4px 6px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer}.multi-check-list label[hidden]{display:none!important}
+.multi-check-list label:hover,.multi-check-list label:has(input:checked){background:#e8f2fc}.multi-check-list input{width:22px!important;height:22px!important;min-height:0!important;margin:0;flex:none;accent-color:#075bb2}
+.multi-check-list input:focus-visible{outline:3px solid #ffad42;outline-offset:2px}.multi-check:disabled{opacity:.6}
+:has(>.multi-check-source){position:relative}

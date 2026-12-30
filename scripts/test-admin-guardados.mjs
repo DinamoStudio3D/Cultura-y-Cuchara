@@ -95,3 +95,9 @@ test('store shows its products before the forms and no field hides the form own 
  const form=page.slice(page.indexOf('<form id="productForm"'),page.indexOf('</form>',page.indexOf('<form id="productForm"')));
  assert.doesNotMatch(form,/(id|name)="(reset|submit)"/);for(const id of ['nameEn','descriptionEn','variants','price','stock','image','active','featured','priceOnRequest'])assert.equal(form.split('id="'+id+'"').length,2,id);
 });
+test('places are chosen with checkboxes and programs show before their form',()=>{
+ const page=read('gestion-fidelidad.html'),admin=read('admin.html'),js=read('js/admin-multi-check.js');
+ for(const text of [page,admin]){assert.match(text,/js\/admin-multi-check\.js\?v=/);assert.doesNotMatch(text,/Ctrl (para|o Cmd)/);}
+ assert.match(js,/option\.selected=input\.checked/);assert.match(page,/VisitaLojaMultiCheck\?\.\(el\('merchantList'\)\)/);
+ assert.ok(page.indexOf('id="programList"')<page.indexOf('id="programForm"'));
+});
