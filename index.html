@@ -513,7 +513,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-sections.css?v=11">
 <link rel="stylesheet" href="css/gallery.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=5">
-<link rel="stylesheet" href="css/places.css?v=7">
+<link rel="stylesheet" href="css/places.css?v=8">
 <link rel="stylesheet" href="css/local-experiences.css?v=6">
 <link rel="stylesheet" href="css/journey.css?v=2">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=21"></script>
@@ -567,6 +567,8 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
   html.vl-mobile-browse body#body-content #mapa #previewReturnToPlaces[hidden]{display:none!important}
   html.vl-mobile-browse body#body-content #mapa #previewMapLink {display:block!important;color:#075bab!important;background:#edf5ff!important;border-radius:12px;font-weight:700}
   html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content #welcomeMusicToggle:not(.hidden) {width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
+  html.vl-alive-preview.vl-screen-portal.vl-mobile-browse:not(.vl-portal-home) body#body-content #welcomeMusicToggle:not(.hidden) {top:calc(6px + env(safe-area-inset-top,0px))!important;bottom:auto!important;right:112px!important;height:48px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:16px!important;z-index:1001!important}
+  html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content:has(#mobileMenu:not(.hidden)) #welcomeMusicToggle:not(.hidden) {visibility:hidden!important}
   html.vl-alive-preview.vl-screen-portal body#body-content #welcomeMusicToggle::after {content:none!important}
  }
 }
@@ -5908,7 +5910,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
                             <div class="vl-card-labels">
-                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado Visita Loja</span>':''}
+                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado<span class="vl-label-extra"> Visita Loja</span></span>':''}
                                 ${loc.category==='aliado'?'':openBadge}
                             </div>
                         <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''} ${isLogoPhoto(cardPhoto)?'':'vl-real-photo'}">

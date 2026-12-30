@@ -627,3 +627,23 @@
   html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos#establecimientos > div > .saved-places-access:has(#savedPlacesRoute:not([hidden])) > * { width: 100% !important; margin: 0 !important; padding-inline: 10px !important; box-sizing: border-box !important; white-space: nowrap !important; }
   html.vl-alive-preview.vl-section-portal body#body-content #establecimientos#establecimientos#establecimientos > div:has(#savedPlacesRoute:not([hidden])) > .vl-mobile-search-filters { grid-column: 1/-1 !important; width: 100% !important; max-width: none !important; }
 } }
+
+/* Celular: primero el nombre del lugar, luego el tipo, las etiquetas en una fila y los botones. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid .vl-label-extra { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+  @media (max-width:767px) {
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item { grid-template-columns: 112px max-content minmax(0, 1fr) !important; grid-template-rows: auto auto auto auto 1fr !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail { display: contents !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail > .vl-card-content { display: contents !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content > * { grid-column: 2 / -1 !important; margin: 0 14px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content > div:has(> .local-title) { grid-row: 1 !important; margin: 12px 14px 2px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl-card-labels { grid-column: 2 / -1 !important; grid-row: 2 !important; padding: 0 14px !important; gap: 6px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl-card-labels > span:first-child { flex: 1 0 100% !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-label-extra { display: none !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content > .vl-card-hours { grid-row: 3 !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl-card-content > .discovery-card-links { grid-column: 2 !important; grid-row: 4 !important; margin: 10px 0 12px 14px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl18-quicklinks > button { grid-column: 3 !important; grid-row: 4 !important; justify-self: start !important; margin: 10px 14px 12px 6px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .discovery-card-links > a:last-child { min-height: 44px !important; }
+    html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl18-quicklinks > button.vl-card-action { height: 44px !important; min-height: 44px !important; }
+  }
+}
