@@ -512,7 +512,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-hero.css?v=2">
 <link rel="stylesheet" href="css/home-sections.css?v=11">
 <link rel="stylesheet" href="css/gallery.css?v=3">
-<link rel="stylesheet" href="css/agenda-map.css?v=4">
+<link rel="stylesheet" href="css/agenda-map.css?v=5">
 <link rel="stylesheet" href="css/places.css?v=7">
 <link rel="stylesheet" href="css/local-experiences.css?v=6">
 <link rel="stylesheet" href="css/journey.css?v=2">
@@ -2792,6 +2792,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
     <!-- Bibliotecas funcionales: se ejecutan al terminar de construir la interfaz -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="js/map-tile-loading.js?v=1"></script>
+    <script src="js/map-groups.js?v=1"></script>
     <script>let celebrationScript;
         function celebrateVisit(options){
             if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
@@ -4926,6 +4927,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             if(window.VisitaLojaMapTileLoading)window.VisitaLojaMapTileLoading.mount(baseMapTiles,map,document.getElementById('lojaMap'));
             else baseMapTiles.addTo(map);
             markersLayer = L.layerGroup().addTo(map);
+            window.VisitaLojaMapGroups?.mount(L, map, markersLayer, { english: () => currentLang === 'en', pinned: () => document.getElementById('mapa')?.classList.contains('show-place') ? markersMap[currentLocationId] : null });
             generalEventLayer = L.layerGroup().addTo(map);
         } catch(e) { 
             console.warn('Map initialization:', e); 
@@ -5862,7 +5864,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                         iconSize: hasPaidLogoStyle?[56,56]:[48,48], iconAnchor: hasPaidLogoStyle?[28,28]:[24,24], popupAnchor: [0, -28]
                     });
 
-                    const marker = L.marker(coordinates, { icon: customIcon, title: String((currentLang === 'en' && loc.titleEn) || loc.title || ''), riseOnHover: true, riseOffset: 1200 });
+                    const marker = L.marker(coordinates, { icon: customIcon, title: String((currentLang === 'en' && loc.titleEn) || loc.title || ''), riseOnHover: true, riseOffset: 1200, ...(hasPaidLogoStyle ? { vlAlwaysVisible: true, zIndexOffset: 600 } : {}) });
                     
                     let distanciaTexto = "";
                     if (userCoords) {
