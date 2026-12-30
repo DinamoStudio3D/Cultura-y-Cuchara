@@ -11,7 +11,7 @@
   function refresh(group) {
     for (const control of controls.values()) if (control.group === group) {control.preview();control.notice.textContent=control.hint;if(!jobs.has(control.id))control.file.value='';}
   }
-  function mount({id, fieldId, formId, group, endpoint, existingFile, existingButton, existingStatus}) {
+  function mount({id, fieldId, formId, group, endpoint, existingFile, existingButton, existingStatus, anchorId, targetId, texts = {}}) {
     const field = $(fieldId);
     if (!field) return;
     const box = document.createElement('div');
@@ -20,11 +20,11 @@
     const upload = existingButton ? $(existingButton) : document.createElement('button');
     const notice = existingStatus ? $(existingStatus) : document.createElement('p');
     const stop = document.createElement('button'), image = document.createElement('img');
-    const hint = id === 'eventBanner' ? 'Banner horizontal JPG, PNG o WebP · máximo 5 MB. Guarda el evento para publicarlo en la cartelera.' : group === 'events' ? 'JPG, PNG o WebP · máximo 5 MB. Guarda el evento para publicar el afiche.' : id === 'qrBusinessLogoUpload' ? 'Logo JPG, PNG o WebP · máximo 20 MB. Activa el beneficio correspondiente y guarda el QR.' : group === 'qr' ? 'Menú JPG, PNG o WebP · máximo 20 MB. Guarda el QR para publicar el menú.' : 'JPG, PNG o WebP · máximo 20 MB. Guardar punto publica la fotografía.';
+    const hint = texts.hint ? texts.hint : id === 'eventBanner' ? 'Banner horizontal JPG, PNG o WebP · máximo 5 MB. Guarda el evento para publicarlo en la cartelera.' : group === 'events' ? 'JPG, PNG o WebP · máximo 5 MB. Guarda el evento para publicar el afiche.' : id === 'qrBusinessLogoUpload' ? 'Logo JPG, PNG o WebP · máximo 20 MB. Activa el beneficio correspondiente y guarda el QR.' : group === 'qr' ? 'Menú JPG, PNG o WebP · máximo 20 MB. Guarda el QR para publicar el menú.' : 'JPG, PNG o WebP · máximo 20 MB. Guardar punto publica la fotografía.';
     if (!existingFile) {
       file.type = 'file'; file.id = id+'File'; file.accept = 'image/jpeg,image/png,image/webp'; file.className = 'field';
-      file.setAttribute('aria-label', id === 'eventBanner' ? 'Seleccionar banner horizontal del evento' : id === 'qrBusinessLogoUpload' ? 'Seleccionar logo del negocio' : id === 'qrMenuImageUpload' ? 'Seleccionar imagen del menú' : 'Elegir '+(id === 'timePast' ? 'fotografía antigua' : 'fotografía actual'));
-      upload.type = 'button'; upload.id = id+'Upload'; upload.textContent = id === 'eventBanner' ? 'Subir banner de portada' : id === 'qrBusinessLogoUpload' ? 'Subir logo del negocio' : id === 'qrMenuImageUpload' ? 'Subir imagen del menú' : 'Subir fotografía';
+      file.setAttribute('aria-label', texts.pick ? texts.pick : id === 'eventBanner' ? 'Seleccionar banner horizontal del evento' : id === 'qrBusinessLogoUpload' ? 'Seleccionar logo del negocio' : id === 'qrMenuImageUpload' ? 'Seleccionar imagen del menú' : 'Elegir '+(id === 'timePast' ? 'fotografía antigua' : 'fotografía actual'));
+      upload.type = 'button'; upload.id = id+'Upload'; upload.textContent = texts.upload ? texts.upload : id === 'eventBanner' ? 'Subir banner de portada' : id === 'qrBusinessLogoUpload' ? 'Subir logo del negocio' : id === 'qrMenuImageUpload' ? 'Subir imagen del menú' : 'Subir fotografía';
       upload.className = 'rounded-lg bg-sky-400 text-black font-black px-4 py-2 disabled:opacity-50';
       notice.id = id+'Status'; notice.textContent = hint;
       box.append(file, upload);
@@ -36,7 +36,7 @@
     image.style.cssText = 'max-height:180px;object-fit:contain;background:#0d1420'; image.alt = id === 'qrBusinessLogoUpload' ? 'Vista previa del logo del negocio' : id === 'qrMenuImageUpload' ? 'Vista previa del menú digital' : 'Vista previa de la fotografía';
     box.append(stop);
     if (!existingStatus) box.append(notice);
-    box.append(image); field.after(box);
+    box.append(image); ($(anchorId) || field).after(box);
     const preview = () => {
       const value = field.value.trim();
       const safe = root.VisitaLojaHomepage?.safeUrl(value) ?? /^(https:\/\/|\/?[A-Za-z0-9_-])[A-Za-z0-9_./?=&%:~-]*$/.test(value);
@@ -54,7 +54,7 @@
       let user;
       try { user = auth.currentUser; } catch {}
       if (!user) { notice.textContent = 'Inicia sesión como administrador.'; return; }
-      const job = {controller: new AbortController(), target: $(group === 'time' ? 'timeEditIdSecure' : group === 'qr' ? 'qrEditId' : 'generalEventEditId')?.value};
+      const job = {controller: new AbortController(), target: $(targetId ? targetId : group === 'time' ? 'timeEditIdSecure' : group === 'qr' ? 'qrEditId' : 'generalEventEditId')?.value};
       jobs.set(id, job);
       root.VisitaLojaMediaGuard.begin(formId, id);
       const previousDisabled = field.disabled;
@@ -76,11 +76,11 @@
         notice.textContent = id === 'qrBusinessLogoUpload' ? 'Subiendo logo a Cloudinary…' : group === 'qr' ? 'Subiendo menú a Cloudinary…' : 'Subiendo fotografía a Cloudinary…';
         const result = await root.VisitaLojaCloudinaryUploader.uploadSignedImage(optimized.blob, authorization, {filename:id+'-'+Date.now()+'.webp',signal:job.controller.signal});
         job.controller.signal.throwIfAborted();
-        if (job.target !== $(group === 'time' ? 'timeEditIdSecure' : group === 'qr' ? 'qrEditId' : 'generalEventEditId')?.value) throw Object.assign(Error('Subida cancelada.'), {name:'AbortError'});
+        if (job.target !== $(targetId ? targetId : group === 'time' ? 'timeEditIdSecure' : group === 'qr' ? 'qrEditId' : 'generalEventEditId')?.value) throw Object.assign(Error('Subida cancelada.'), {name:'AbortError'});
         field.value = result.url;
         field.dispatchEvent(new Event('input', {bubbles:true}));
         if (typeof setAdminUnsavedChanges === 'function') setAdminUnsavedChanges(true);
-        notice.textContent = id === 'qrBusinessLogoUpload' ? 'Logo subido. Activa el beneficio «Mostrar logo del negocio» y guarda los cambios para publicarlo.' : 'Fotografía subida. Revisa la vista previa y guarda '+(group === 'time' ? 'el punto' : group === 'qr' ? 'el código QR' : 'el evento')+' para publicarla.';
+        notice.textContent = texts.done ? texts.done : id === 'qrBusinessLogoUpload' ? 'Logo subido. Activa el beneficio «Mostrar logo del negocio» y guarda los cambios para publicarlo.' : 'Fotografía subida. Revisa la vista previa y guarda '+(group === 'time' ? 'el punto' : group === 'qr' ? 'el código QR' : 'el evento')+' para publicarla.';
         file.value = '';
       } catch (error) {
         notice.textContent = job.contextChanged ? hint : timedOut ? 'La carga agotó el tiempo disponible. Puedes volver a intentarlo.' : error.name === 'AbortError' ? 'Subida cancelada. Se conserva la fotografía anterior.' : 'No se pudo subir: '+error.message;
@@ -94,9 +94,12 @@
     controls.set(id, {id, group, start, preview, notice, hint, file}); preview();
   }
   function init() {
+    mount({id:'podcastCoverFile',fieldId:'podcastCoverUrl',formId:'podcastForm',group:'podcast',endpoint:'/api/sign-homepage-image',anchorId:'podcastCoverUpload',targetId:'podcastForm',texts:{pick:'Elegir la portada del podcast',upload:'Subir portada',hint:'Opcional. Una imagen cuadrada se ve mejor.',done:'Portada lista. Ahora toca «Guardar y publicar».'}});
+    mount({id:'entrepreneurPhotoFile',fieldId:'entrepreneurImage',formId:'entrepreneurForm',group:'entrepreneurs',endpoint:'/api/sign-time-image?purpose=entrepreneur',anchorId:'entrepreneurPhotoUpload',targetId:'entrepreneurEditId',texts:{pick:'Elegir la foto del emprendimiento',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Ahora toca «Guardar emprendimiento».'}});
     mount({id:'timePast',fieldId:'timeImagePast',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
     mount({id:'timePresent',fieldId:'timeImagePresent',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
     mount({id:'qrMenuImageUpload',fieldId:'qrMenuImageUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
+    mount({id:'qrCenterLogoFile',fieldId:'qrLogoUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image',anchorId:'qrCenterLogoUpload',targetId:'qrEditId',texts:{pick:'Elegir el logo del centro',upload:'Subir logo',hint:'Opcional. Se ve mejor un logo cuadrado.',done:'Logo listo. Guarda y prueba el código con tu celular antes de imprimirlo.'}});
     mount({id:'qrBusinessLogoUpload',fieldId:'qrMenuBusinessLogo',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
     mount({id:'eventBanner',fieldId:'generalEventBanner',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image'});
     mount({id:'eventPoster',fieldId:'generalEventImage',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image',existingFile:'generalEventImageFile',existingButton:'generalEventUploadBtn',existingStatus:'generalEventUploadStatus'});

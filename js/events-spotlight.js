@@ -7,11 +7,27 @@
   const value=Date.parse(event.date+'T'+time+':00-05:00');
   return Number.isFinite(value)?value:Infinity;
  }
+ const validDay=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value));
+ // Último día del evento; si no se indicó (o es anterior al inicio), el mismo día.
+ function lastDay(event){return validDay(event?.endDate)&&event.endDate>String(event.date||'')?event.endDate:event?.date||'';}
+ // Cuándo se retira de la web. Sin final indicado, una hora después de empezar.
+ function endsAt(event){
+  const start=timestamp(event);if(start===Infinity)return Infinity;
+  const day=lastDay(event),timed=/^([01]\d|2[0-3]):[0-5]\d$/.test(event.endTime||'');
+  if(!timed&&day===event.date)return start+HOUR;
+  const end=timed?Date.parse(day+'T'+event.endTime+':00-05:00'):Date.parse(day+'T00:00:00-05:00')+24*HOUR;
+  return end>start?end:start+HOUR;
+ }
+ function dayRange(event,lang,options={day:'numeric',month:'short'}){
+  const format=new Intl.DateTimeFormat(lang==='en'?'en-US':'es-EC',{...options,timeZone:'America/Guayaquil'}),at=day=>new Date(day+'T12:00:00-05:00'),last=lastDay(event);
+  if(last===event.date)return format.format(at(event.date));
+  return format.formatRange?format.formatRange(at(event.date),at(last)):format.format(at(event.date))+' – '+format.format(at(last));
+ }
  function upcoming(events,now=Date.now()){
-  return (Array.isArray(events)?events:[]).filter(e=>e&&e.active!==false&&e.hidden!==true&&e.published!==false&&(!e.publicationStatus||e.publicationStatus==='published')&&timestamp(e)!==Infinity&&timestamp(e)+HOUR>now).slice().sort((a,b)=>timestamp(a)-timestamp(b));
+  return (Array.isArray(events)?events:[]).filter(e=>e&&e.active!==false&&e.hidden!==true&&e.published!==false&&(!e.publicationStatus||e.publicationStatus==='published')&&timestamp(e)!==Infinity&&endsAt(e)>now).slice().sort((a,b)=>timestamp(a)-timestamp(b));
  }
  function safeImage(value){if(/^\/?assets\/[a-zA-Z0-9/_-]+\.svg$/.test(String(value||'')))return String(value);try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(_){return '';}}
- function dateLabel(event,lang){return new Intl.DateTimeFormat(lang==='en'?'en-US':'es-EC',{weekday:'short',day:'numeric',month:'short',timeZone:'America/Guayaquil'}).format(new Date(event.date+'T12:00:00-05:00'));}
+ function dateLabel(event,lang){return dayRange(event,lang,{weekday:'short',day:'numeric',month:'short'});}
  function render(events,options={}){
   const host=options.host||root.document?.getElementById('eventsSpotlight');if(!host)return;
   const items=upcoming(events,options.now),en=options.lang==='en';
@@ -49,7 +65,7 @@
   }else layout.classList.add('ve-single');
   shell.append(layout);host.append(shell);
  }
- root.VisitaLojaEventsSpotlight={upcoming,timestamp,safeImage,render};
+ root.VisitaLojaEventsSpotlight={upcoming,timestamp,endsAt,lastDay,dayRange,safeImage,render};
  if(typeof module==='object'&&module.exports)module.exports=root.VisitaLojaEventsSpotlight;
  if(root.document){const boot=()=>{if(typeof checkLiveEventsBanner==='function')checkLiveEventsBanner();};if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();}
 })(typeof window==='object'?window:globalThis);

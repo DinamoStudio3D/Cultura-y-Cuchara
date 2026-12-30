@@ -52,7 +52,7 @@ test('settings and plans stay folded without moving fields and open when a hidde
 });
 test('campaigns and QR open by sections and every QR button opens the editor it needs',()=>{
  const admin=read('admin.html'),fold=read('js/admin-fold-sections.js');
- for(const id of ['festivalForm','festivalEventsSection','tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
+ for(const id of ['tourismCampaignForm','qrEditorSection','qrSubscriptionsSection','qrStatsSection'])assert(fold.includes("['"+id+"',"),id);
  assert.equal(admin.split("VisitaLojaAdminFold?.open('qrEditorSection')").length-1,4);
  const order=['id="qrList"','id="qrEditorSection"','id="qrSubscriptionsSection"','id="qrStatsSection"'].map(x=>admin.indexOf(x));assert.deepEqual([...order].sort((a,b)=>a-b),order);assert(order[0]>0);
  assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
@@ -105,4 +105,99 @@ test('share links are grouped by recipient, private ones are never offered for W
  const start=html.indexOf('const SYSTEM_LINKS=['),links=Function(html.slice(start,html.indexOf('];',start)+2)+'return SYSTEM_LINKS')();
  assert.equal(links.length,11);for(const link of links){assert.ok(fs.existsSync(new URL('..'+(link.path==='/'?'/index.html':link.path),import.meta.url)),link.path);assert.equal(Boolean(link.text),link.group!=='admin',link.title);}
  assert.match(html,/copySystemLink\(\$\{index\},this\)/);
+});
+test('passport status tells the truth about dates, switches and expired campaigns',()=>{
+ const start=html.indexOf('function passportCampaignStatus('),fn=Function(html.slice(start,html.indexOf('\n}\n',start)+2)+';return passportCampaignStatus')();
+ const on={active:true},base={active:true,startAt:'2026-09-14T16:52:00.000Z',endAt:'2026-09-16T16:52:00.000Z',tourist:on,local:on},at=value=>Date.parse(value);
+ const ended=fn(base,at('2026-12-30T12:00:00Z'));assert.equal(ended.on,false);assert.match(ended.title,/terminaron el 16 de septiembre de 2026/);
+ assert.equal(fn(base,at('2026-09-15T12:00:00Z')).on,true);assert.match(fn(base,at('2026-09-01T12:00:00Z')).title,/empiezan/);
+ assert.match(fn({...base,active:false},at('2026-09-15T12:00:00Z')).title,/apagados/);assert.equal(fn({...base,tourist:{active:false},local:{active:false}},at('2026-09-15T12:00:00Z')).on,false);
+ assert.equal(fn({...base,startAt:'',endAt:''}).on,true);
+ const section=(from,to)=>html.slice(html.indexOf('id="'+from+'"'),html.indexOf('id="'+to+'"'));assert.match(section('passportModule','passportSaveBtn'),/id="passportCampaignId"/);assert.match(section('missionsCampaignSection','missionsResultsSection'),/id="missionBenefitCampaignId"/);
+ for(const id of ['passportCampaignId','passportStatTourist','passportStatLocal','passportStatTotal','passportStatPending','passportStatDelivered','passportClaimMessage'])assert.equal(html.split('id="'+id+'"').length,2,id);
+});
+test('owner accounts list which businesses still need an owner',()=>{
+ const start=html.indexOf('function placesWithoutOwner('),fn=Function(html.slice(start,html.indexOf('\n',start))+';return placesWithoutOwner')();
+ const places=[{id:'a',category:'cafe'},{id:'b',category:'urbana'},{id:'c',category:'turismo'},{id:'d',category:'aliado'},{id:'e',category:'hotel'}];
+ assert.deepEqual(fn(places,[{active:true,placeIds:['a']},{active:false,placeIds:['b']},{active:true}]).map(p=>p.id),['b','e']);
+ assert.match(html,/if\(select\)openOwnerForm\(placeId\)/);assert.match(html,/adminMerchantsState='error'/);assert.match(html,/event\.target\.reset\(\);renderMerchantCreatePlaces\(\[\]\)/);
+});
+test('user list builds valid contact links and a spreadsheet without formulas',()=>{
+ const pick=(name)=>{const start=html.indexOf('function '+name+'(');return html.slice(start,html.indexOf('\n',start));},link=Function(pick('userWhatsappLink')+';return userWhatsappLink')(),cell=Function(pick('csvCell')+';return csvCell')();
+ assert.equal(link({whatsapp:'+593991234567'}),'https://wa.me/593991234567');assert.equal(link({whatsappDisplay:'099 123 4567'}),'https://wa.me/593991234567');assert.equal(link({}),'');assert.equal(link({whatsapp:'123'}),'');
+ assert.equal(cell('=1+1'),'"\'=1+1"');assert.equal(cell('+593 99 123'),'"+593 99 123"');assert.equal(cell('+cmd'),'"\'+cmd"');assert.equal(cell('Ana "La" Loja'),'"Ana ""La"" Loja"');
+});
+test('every layout class of the admin panel that styles a menu still exists in the stylesheet',()=>{const css=read('css/admin-v2.css');for(const name of ['admin-passport-navigation','admin-users-filter-count','admin-owner-accounts','admin-link-actions'])if(html.includes('class="'+name))assert.ok(css.includes('.'+name),name);});
+test('plans say which billing data is missing before offering a reminder',()=>{
+ const a=html.indexOf('function reminderPhone('),b=html.indexOf('function openSubscriptionReminder('),c=html.indexOf('function subscriptionMissing('),d=html.indexOf('function subscriptionRow(');
+ const missing=Function('subscriptionContactFor',html.slice(a,b)+html.slice(c,d)+';return place=>joinWords(subscriptionMissing(place))')(place=>({phone:place.phone||''}));
+ assert.equal(missing({subscription:{}}),'precio, fecha de vencimiento y WhatsApp');assert.equal(missing({phone:'0991234567',subscription:{monthlyAmount:15,endAt:'2027-01-01'}}),'');assert.equal(missing({phone:'123',subscription:{monthlyAmount:15,endDate:'2027-01-01'}}),'WhatsApp');
+});
+test('statistics headline compares periods only with enough earlier data',()=>{
+ const start=html.indexOf('function analyticsHeadline('),fn=Function(html.slice(start,html.indexOf('\n}',start)+2)+';return analyticsHeadline')();
+ assert.equal(fn(0,50),'');assert.equal(fn(1,null),'1 acción en total.');assert.equal(fn(12,4),'12 acciones en total.');assert.match(fn(120,100),/20% más/);assert.match(fn(80,100),/20% menos/);assert.match(fn(100,100),/igual que/);
+ for(const id of ['analyticsViews','analyticsRecurring','analyticsWhatsapp','analyticsProducts','analyticsBenefits','analyticsDirections','analyticsFavorites','analyticsStamps','analyticsPromos','analyticsTourists','analyticsLocals','analyticsPending','analyticsDelivered','analyticsRangeLabel','analyticsPassportSummary','analyticsStartWrap','analyticsEndWrap'])assert.equal(html.split('id="'+id+'"').length,2,id);
+});
+
+test('entrepreneurs never show or save an invented business, and the photo goes to its own folder',()=>{
+ const admin=read('admin.html'),images=read('js/admin-images.js'),signer=read('api/sign-time-image.js');
+ assert(!admin.includes('Altura Olmedo'));assert(!admin.includes('DEFAULT_ENTREPRENEURS'));
+ assert.match(admin,/reminderPhone\(document\.getElementById\('entrepreneurPhone'\)\.value\)/);
+ assert.match(images,/purpose=entrepreneur'/);assert.match(signer,/entrepreneur:\{folder:'visitaloja\/entrepreneurs\/images'/);
+ assert(read('js/admin-fold-sections.js').includes("['entrepreneurForm'"));assert.equal(admin.split("VisitaLojaAdminFold?.open('entrepreneurForm')").length-1,2);
+});
+
+test('podcast audio is uploaded to its own folder without voice compression',async()=>{
+ const {createRequire}=await import('node:module'),require=createRequire(import.meta.url),env={CLOUDINARY_CLOUD_NAME:'demo',CLOUDINARY_API_KEY:'1',CLOUDINARY_API_SECRET:'s'};
+ const call=async purpose=>{let code,body;await require('../api/sign-time-audio.js').createHandler({env,fetchImpl:async()=>({ok:true,json:async()=>({users:[{localId:'a',customAttributes:'{"admin":true}'}]})})})({method:'POST',headers:{authorization:'Bearer fixture'},query:{purpose}},{setHeader(){},status(n){code=n;return this},json(v){body=v;return this}});return [code,body];};
+ const [code,body]=await call('podcast');assert.equal(code,200);assert.equal(body.params.folder,'visitaloja/podcast/audio');
+ for(const bad of ['evil','__proto__',['podcast']])assert.equal((await call(bad))[0],400);
+ const source=read('js/admin-time-audio.js');assert.match(source,/options\.direct \? \{file: selected/);assert.match(source,/purpose=podcast/);
+ assert(!read('admin.html').includes('Cambiar estos enlaces no sube archivos'));
+});
+
+test('the panel holds no invented events and no editor whose saves the website ignores',()=>{
+ const admin=read('admin.html'),site=read('index.html');
+ for(const fake of ['fiavl-demo','Feria de Altura Loja','DEFAULT_GENERAL_EVENTS','DEFAULT_TIME_SPOTS','festivalForm','festivalRef'])assert(!admin.includes(fake),fake);
+ for(const doc of ['tourismDay','customCampaigns'])assert(site.includes("doc('"+doc+"').onSnapshot"),doc);
+ assert(admin.indexOf('openNewCustomCampaign()')<admin.indexOf('id="tourismCampaignForm"'));
+});
+
+test('billing data never goes into the public place record',()=>{
+ const admin=read('admin.html'),cut=(a,b)=>admin.slice(admin.indexOf(a),admin.indexOf(b,admin.indexOf(a)));
+ const {split,merge,set}=vm.runInNewContext(cut('const BILLING_KEYS=','function paymentMethodLabel(')+';({split:splitBilling,merge:withBilling,set:v=>{adminBilling=v}})');
+ const full={plan:'premium',monthlyAmount:15,contactName:'Ana',contactWhatsapp:'1',paymentMethod:'cash',paymentNotes:'n',paymentHistory:[{}]};
+ const ok=split(full,true,()=>'BORRAR');assert.equal(ok.open.plan,'premium');assert.equal(ok.billing.monthlyAmount,15);assert.equal(ok.filled,true);
+ for(const key of ['monthlyAmount','contactName','contactWhatsapp','paymentMethod','paymentNotes','paymentHistory'])assert.equal(ok.open[key],'BORRAR',key);
+ const unread=split(full,false,()=>'BORRAR');assert.equal(unread.billing,null);assert.deepEqual(Object.keys(unread.open),['plan']);
+ set({a:{monthlyAmount:9,updatedBy:'x'}});const seen=merge({id:'a',subscription:{plan:'free',monthlyAmount:1}});assert.equal(seen.subscription.monthlyAmount,9);assert.equal(seen.subscription.updatedBy,undefined);
+ assert(!admin.includes('subscription:{...place.subscription,benefits'));assert(!read('js/admin-prepared-places.js').includes('paymentHistory'));
+ assert.match(read('firestore.rules'),/match \/businessBilling\/\{placeId\} \{\s+allow read, create, update, delete: if isViveLojaAdmin\(\);/);
+});
+
+test('an old panel tab announces the new version and reloads only when idle and without unsaved work',async()=>{
+ const {createRequire}=await import('node:module'),{create,IDLE}=createRequire(import.meta.url)('../js/admin-fresh.js');
+ let tag='a',dirty=true,hidden=0;const calls=[],check=create({read:async()=>tag,dirty:()=>dirty,hiddenFor:()=>hidden,notify:()=>calls.push('aviso'),reload:()=>calls.push('recarga')});
+ assert.equal(await check(),'actual');tag='';assert.equal(await check(),'sin-datos');tag='b';assert.equal(await check(),'aviso');
+ hidden=IDLE;assert.equal(await check(),'aviso');dirty=false;hidden=IDLE-1;assert.equal(await check(),'aviso');hidden=IDLE;assert.equal(await check(),'recarga');
+ assert.deepEqual(calls,['aviso','recarga']);assert(read('admin.html').includes('js/admin-fresh.js?v=1'));
+ for(const dead of ['settingsInstitutionalTitle','settingsInstitutionalDescription','settingsSponsorNames'])assert(!read('admin.html').includes(dead),dead);
+});
+
+test('the administrators list tells the truth about who can enter',()=>{
+ const admin=read('admin.html'),at=admin.indexOf('function adminHasAccess('),can=vm.runInNewContext('('+admin.slice(at,admin.indexOf('\n',at))+')');
+ assert.equal(can({active:true,role:'admin'}),true);assert.equal(can({active:true,role:'owner'}),false);assert.equal(can({active:false,role:'admin'}),false);assert.equal(can({role:'admin'}),false);
+ assert(!admin.includes('newAdminRole'));assert(!admin.includes('changeAdminRole'));
+ // El aviso de la lista vive fuera del formulario, que se oculta a quien no es la cuenta principal.
+ assert(admin.indexOf('id="adminsListMessage"')<admin.indexOf('id="adminCreateSection"'));
+});
+
+test('a printed QR always points to a real page and can be read',()=>{
+ const admin=read('admin.html'),at=admin.indexOf('function normalizeQrTarget('),end=admin.indexOf('const QR_COLOR_WARNING',at);
+ const {fix,safe,readable}=vm.runInNewContext(admin.slice(at,end)+';({fix:normalizeQrTarget,safe:qrTargetIsSafe,readable:qrColorsReadable})',{URL,window:{location:{origin:'https://www.visitaloja.com'}}});
+ assert.equal(fix(' www.negocio.com/menu '),'https://www.negocio.com/menu');assert.equal(fix('negocio.com.ec?x=1'),'https://negocio.com.ec?x=1');
+ for(const same of ['https://a.com','?lugar=x','/menu-digital.html?id=a','planes.html','visita.html?id=2','mailto:a@b.com'])assert.equal(fix(same),same);
+ assert.equal(safe('javascript:alert(1)'),false);assert.equal(safe(''),false);assert.equal(safe('?lugar=x'),true);
+ assert.equal(readable('#111111','#ffffff'),true);assert.equal(readable('#ffffff','#111111'),false);assert.equal(readable('#ffcc00','#ffffff'),false);
+ assert(!/GitHub/.test(admin.slice(admin.indexOf('<section id="qrModule"'),admin.indexOf('<section id="podcastModule"'))));
 });

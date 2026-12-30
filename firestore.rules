@@ -385,6 +385,11 @@ service cloud.firestore {
       allow read, create, update, delete: if isViveLojaAdmin();
     }
 
+    // Cobros de cada negocio. La ficha en locales es publica; esto no.
+    match /businessBilling/{placeId} {
+      allow read, create, update, delete: if isViveLojaAdmin();
+    }
+
     match /stampClaims/{claimId} {
       allow read: if isViveLojaAdmin() || isAssignedVisitMerchant(resource.data.placeId);
       allow delete: if isViveLojaAdmin();

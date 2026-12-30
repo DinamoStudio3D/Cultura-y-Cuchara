@@ -2,11 +2,17 @@
 (function (root) {
     'use strict';
     const dayAt = (now, offset = 0) => new Date(now - 5 * 3600000 + offset * 86400000).toISOString().slice(0, 10);
+    const lastDay = event => /^\d{4}-\d{2}-\d{2}$/.test(String(event.endDate || '')) && event.endDate > String(event.date || '') ? event.endDate : String(event.date || '');
     function activityTime(event) {
         const date = String(event.date || '');
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { start: NaN, end: NaN };
         const timed = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(event.time || ''));
         const start = Date.parse(date + 'T' + (timed ? event.time : '00:00') + ':00-05:00');
+        const last = lastDay(event);
+        if (last !== date || /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(String(event.endTime || ''))) {
+            const given = event.endTime ? Date.parse(last + 'T' + event.endTime + ':00-05:00') : Date.parse(last + 'T00:00:00-05:00') + 86400000;
+            if (given > start) return { start, end: given, timed };
+        }
         const duration = Number(event.durationMinutes);
         const end = timed && Number.isFinite(duration) && duration > 0
             ? start + duration * 60000
@@ -14,7 +20,7 @@
         return { start, end, timed };
     }
     function selectDay(items, date, now) {
-        return items.filter(({event}) => event.date === date && activityTime(event).end > now)
+        return items.filter(({event}) => event.date <= date && lastDay(event) >= date && activityTime(event).end > now)
             .sort((a, b) => {
                 const first = activityTime(a.event), second = activityTime(b.event);
                 const rank = time => !time.timed ? 2 : time.start >= now ? 0 : 1;

@@ -22,6 +22,14 @@ try {
   await assertFails(updateDoc(qr, { active: false }));
   await assertFails(deleteDoc(qr));
 
+  const owner = env.authenticatedContext('some-owner').firestore();
+  await assertSucceeds(setDoc(doc(admin, 'businessBilling', 'place'), { monthlyAmount: 15 }));
+  for (const db of [visitor, owner]) {
+    await assertFails(getDoc(doc(db, 'businessBilling', 'place')));
+    await assertFails(getDocs(collection(db, 'businessBilling')));
+    await assertFails(setDoc(doc(db, 'businessBilling', 'place'), { monthlyAmount: 1 }));
+  }
+
   await assertSucceeds(setDoc(view, {
     menuId: 'sample-menu', day: '2026-10-14', createdAt: serverTimestamp()
   }));

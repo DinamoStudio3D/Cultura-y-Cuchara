@@ -4,6 +4,13 @@
   const MAX = 20 * 1024 * 1024;
   const formats = /\.(mp3|m4a|wav|ogg|aac|flac|opus|webm)$/i;
   const jobs = new Map();
+  // El podcast reutiliza esta subida, pero sin comprimir: puede ser música.
+  const TIME = { prefix: "timeAudio", form: "timeForm", endpoint: "/api/sign-time-audio", folder: "visitaloja/time/audio", max: MAX, formats, minutes: 2,
+    hint: "Compresión automática de voz · entrada hasta 20 MB y 5 minutos · salida MP3 hasta 3 MB.",
+    done: "Escúchalo y pulsa Guardar punto para publicarlo.", removed: "Audio retirado del formulario. Guarda el punto para aplicar el cambio." };
+  const PODCAST = { prefix: "podcastAudio", form: "podcastForm", endpoint: "/api/sign-time-audio?purpose=podcast", folder: "visitaloja/podcast/audio", max: 40 * 1024 * 1024, formats: /\.(mp3|m4a)$/i, minutes: 10, direct: true,
+    hint: "MP3 o M4A de hasta 40 MB. Elige el archivo y toca «Subir audio».",
+    done: "Escúchalo y toca «Guardar y publicar».", removed: "Al guardar volverá la canción de muestra." };
   const $ = (id) => document.getElementById(id);
   function status(node, text, error = false) {
     node.textContent = text;
@@ -15,7 +22,7 @@
   }
   function cancel() {
     for (const [language, job] of jobs) {
-      root.VisitaLojaMediaGuard?.end("timeForm", "audio-" + language);
+      root.VisitaLojaMediaGuard?.end(job.options.form, "audio-" + language);
       job.controller.abort();
       job.xhr?.abort();
       job.field.disabled = job.previousDisabled;
@@ -31,12 +38,9 @@
     document
       .querySelectorAll("[data-time-audio-status]")
       .forEach((node) =>
-        status(
-          node,
-          "Compresión automática de voz · entrada hasta 20 MB y 5 minutos · salida MP3 hasta 3 MB.",
-        ),
+        status(node, node.dataset.timeAudioStatus),
       );
-    document.querySelectorAll('[id^="timeAudioCancel"]').forEach(button => button.classList.add("hidden"));
+    document.querySelectorAll("[data-time-audio-cancel]").forEach(button => button.classList.add("hidden"));
     updateSave();
   }
   function send(file, auth, job, notice) {
@@ -45,7 +49,7 @@
       !/^[a-f0-9]{40}$/.test(auth.signature || "") ||
       !auth.apiKey ||
       !Number.isSafeInteger(auth.params?.timestamp) ||
-      auth.params?.folder !== "visitaloja/time/audio"
+      auth.params?.folder !== job.options.folder
     )
       throw Error("La autorización de audio no es válida.");
     const body = new FormData();
@@ -60,7 +64,7 @@
         "POST",
         "https://api.cloudinary.com/v1_1/" + auth.cloudName + "/video/upload",
       );
-      xhr.timeout = 120000;
+      xhr.timeout = job.options.minutes * 60000;
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable)
           status(
@@ -79,7 +83,7 @@
       xhr.ontimeout = () =>
         reject(
           Error(
-            "La subida superó dos minutos. Inténtalo con un archivo más pequeño.",
+            "La subida tardó demasiado. Inténtalo con un archivo más pequeño.",
           ),
         );
       xhr.onabort = () =>
@@ -108,7 +112,7 @@
             url.password ||
             data.resource_type !== "video" ||
             !data.public_id ||
-            !data.public_id.startsWith("visitaloja/time/audio/") ||
+            !data.public_id.startsWith(job.options.folder + "/") ||
             !url.pathname.startsWith("/" + auth.cloudName + "/video/upload/")
           )
             throw Error();
@@ -128,7 +132,7 @@
       xhr.send(body);
     });
   }
-  function mount(fieldId, previewId, language) {
+  function mount(fieldId, previewId, language, options = TIME, anchorId) {
     const field = $(fieldId),
       preview = $(previewId);
     if (!field || !preview) return;
@@ -136,46 +140,44 @@
     box.className = "space-y-2";
     const file = document.createElement("input");
     file.type = "file";
-    file.accept = "audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.opus,.webm";
-    file.id = "timeAudioFile" + language;
+    file.accept = options.direct ? ".mp3,.m4a,audio/mpeg,audio/mp4" : "audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.opus,.webm";
+    file.id = options.prefix + "File" + language;
     file.dataset.timeAudioFile = "";
     file.className = "field w-full";
     file.setAttribute(
       "aria-label",
-      "Elegir narración en " + (language === "Es" ? "español" : "inglés"),
+      options.direct ? "Elegir el audio del podcast" : "Elegir narración en " + (language === "Es" ? "español" : "inglés"),
     );
     const actions = document.createElement("div");
     actions.className = "flex flex-wrap gap-2";
     const upload = document.createElement("button");
     upload.type = "button";
-    upload.id = "timeAudioUpload" + language;
+    upload.id = options.prefix + "Upload" + language;
     upload.dataset.timeAudioUpload = "";
     upload.textContent = "Subir audio";
     upload.className =
       "rounded-lg bg-sky-400 text-black font-black px-4 py-2 disabled:opacity-50";
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.id = "timeAudioRemove" + language;
+    remove.id = options.prefix + "Remove" + language;
     remove.textContent = "Quitar audio";
     remove.className =
       "rounded-lg border border-gray-600 text-gray-200 px-4 py-2";
     const notice = document.createElement("p");
-    notice.id = "timeAudioStatus" + language;
-    notice.dataset.timeAudioStatus = "";
+    notice.id = options.prefix + "Status" + language;
+    notice.dataset.timeAudioStatus = options.hint;
     notice.setAttribute("role", "status");
-    status(
-      notice,
-      "Compresión automática de voz · entrada hasta 20 MB y 5 minutos · salida MP3 hasta 3 MB.",
-    );
+    status(notice, options.hint);
     const stop = document.createElement("button");
     stop.type = "button";
-    stop.id = "timeAudioCancel" + language;
+    stop.id = options.prefix + "Cancel" + language;
+    stop.dataset.timeAudioCancel = "";
     stop.textContent = "Cancelar subida";
     stop.className = "hidden rounded-lg border border-gray-600 text-gray-200 px-4 py-2";
     stop.addEventListener("click", () => jobs.get(language)?.controller.abort());
     actions.append(upload, stop, remove);
     box.append(file, actions, notice);
-    field.after(box);
+    ($(anchorId) || field).after(box);
     preview.addEventListener("error", () => {
       if (field.value.trim()) status(notice, "No se pudo reproducir este audio. Revisa el enlace o prueba una versión MP3 compatible.", true);
     });
@@ -183,10 +185,10 @@
       const selected = file.files?.[0];
       if (!selected)
         return status(notice, "Selecciona primero un archivo de audio.", true);
-      if (!selected.size || selected.size > MAX)
-        return status(notice, "Selecciona un audio de hasta 20 MB.", true);
+      if (!selected.size || selected.size > options.max)
+        return status(notice, "Selecciona un audio de hasta " + options.max / 1048576 + " MB.", true);
       if (
-        !formats.test(selected.name) ||
+        !options.formats.test(selected.name) ||
         (selected.type &&
           !selected.type.startsWith("audio/") &&
           ![
@@ -197,7 +199,7 @@
       )
         return status(
           notice,
-          "El archivo seleccionado no es un audio compatible.",
+          options.direct ? "El audio debe ser MP3 o M4A." : "El archivo seleccionado no es un audio compatible.",
           true,
         );
       let user;
@@ -210,21 +212,20 @@
           "Inicia sesión como administrador para subir el audio.",
           true,
         );
-      const job = { controller: new AbortController(), field, file, previousDisabled: field.disabled };
+      const job = { controller: new AbortController(), field, file, previousDisabled: field.disabled, options };
       field.disabled = file.disabled = true;
       jobs.set(language, job);
-      root.VisitaLojaMediaGuard?.begin("timeForm", "audio-" + language);
+      root.VisitaLojaMediaGuard?.begin(options.form, "audio-" + language);
       updateSave();
       upload.disabled = true;
       stop.classList.remove("hidden");
-      const timer = setTimeout(() => job.controller.abort(), 150000);
+      const timer = setTimeout(() => job.controller.abort(), options.minutes * 60000 + 30000);
       status(notice, "Autorizando subida…");
       try {
-        const {compressAudio} = await import('/js/admin-audio-compression.js');
-        const optimized = await compressAudio(selected, job.controller.signal, text => status(notice, text));
+        const optimized = options.direct ? {file: selected, summary: (selected.size / 1048576).toFixed(1) + " MB"} : await (await import('/js/admin-audio-compression.js')).compressAudio(selected, job.controller.signal, text => status(notice, text));
         const token = await user.getIdToken();
         job.controller.signal.throwIfAborted();
-        const response = await fetch("/api/sign-time-audio", {
+        const response = await fetch(options.endpoint, {
           method: "POST",
           headers: { Authorization: "Bearer " + token },
           signal: job.controller.signal,
@@ -250,7 +251,7 @@
           setAdminUnsavedChanges(true);
         status(
           notice,
-          "Audio subido (" + optimized.summary + "). Escúchalo y pulsa Guardar punto para publicarlo.",
+          "Audio subido (" + optimized.summary + "). " + options.done,
         );
         file.value = "";
       } catch (error) {
@@ -266,7 +267,7 @@
         clearTimeout(timer);
         if (jobs.get(language) === job) {
           jobs.delete(language);
-          root.VisitaLojaMediaGuard?.end("timeForm", "audio-" + language);
+          root.VisitaLojaMediaGuard?.end(options.form, "audio-" + language);
           field.disabled = job.previousDisabled;
           file.disabled = false;
           upload.disabled = false;
@@ -280,7 +281,7 @@
       if (job) {
         job.controller.abort();
         jobs.delete(language);
-        root.VisitaLojaMediaGuard?.end("timeForm", "audio-" + language);
+        root.VisitaLojaMediaGuard?.end(options.form, "audio-" + language);
         field.disabled = job.previousDisabled;
         file.disabled = false;
         upload.disabled = false;
@@ -295,17 +296,23 @@
         setAdminUnsavedChanges(true);
       status(
         notice,
-        "Audio retirado del formulario. Guarda el punto para aplicar el cambio.",
+        options.removed,
       );
     });
   }
   function init() {
     mount("timeAudioUrl", "timeAudioPreviewEs", "Es");
     mount("timeAudioUrlEn", "timeAudioPreviewEn", "En");
+    mount("podcastAudioUrl", "podcastAudioPreview", "", PODCAST, "podcastAudioPreview");
+    // La duración se escribe sola al cargar el audio nuevo.
+    $("podcastAudioPreview")?.addEventListener("loadedmetadata", (event) => {
+      const total = Math.round(event.target.duration);
+      if (Number.isFinite(total) && total > 0) $("podcastDuration").value = Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+    });
     $("timeForm")?.addEventListener(
       "submit",
       (event) => {
-        if (!jobs.size) return;
+        if (![...jobs.values()].some((job) => job.options === TIME)) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         for (const language of jobs.keys())
