@@ -154,3 +154,11 @@ body.merchant-light.merchant-light main :is(a, button):is([class*="bg-teal-500/"
 .multi-check-list label:hover,.multi-check-list label:has(input:checked){background:#e8f2fc}.multi-check-list input{width:22px!important;height:22px!important;min-height:0!important;margin:0;flex:none;accent-color:#075bb2}
 .multi-check-list input:focus-visible{outline:3px solid #ffad42;outline-offset:2px}.multi-check:disabled{opacity:.6}
 :has(>.multi-check-source){position:relative}
+/* Clientes: en el celular cada fila es una tarjeta; no hay que arrastrar de lado. */
+@media(max-width:767px){
+.merchant-light .client-table{display:block;min-width:0!important}.client-table thead{display:none}.client-table tbody{display:grid;gap:12px}
+.merchant-light .client-table tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px;border:1px solid #e6dccb!important;border-radius:14px;background:#f8f4ec}
+.client-table td{display:block;min-width:0;padding:0!important;overflow-wrap:anywhere}.client-table td:first-child{grid-column:1/-1;font-size:16px}
+.client-table td[data-label]::before{content:attr(data-label);display:block;color:#465f77;font-size:12px;font-weight:600}
+.client-table td[data-label="Progreso"]{grid-column:1/-1}.client-table td[data-label="Progreso"]>div{width:100%!important;margin:4px 0;background:#e6dccb!important}}
+@media(max-width:767px){.client-table td[data-label="Meta"],.one-business .client-table td[data-label="Negocio"]{display:none}.client-table td[data-label="Última visita"]{font-size:14px}.one-business .client-table td:is([data-label="Perfil"],[data-label="Última visita"]){grid-column:1/-1}}

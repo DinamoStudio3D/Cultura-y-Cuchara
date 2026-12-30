@@ -10,3 +10,6 @@ test('a single business portal shows its numbers first and keeps every control',
  assert.ok(html.indexOf('id="statWebVisits"')<html.indexOf('id="dateFrom"'));
  for(const id of ['placeFilter','refresh','csv','dateFrom','dateTo','resetDates','dateError','analyticsNotice'])assert.equal(html.split('id="'+id+'"').length,2,id);
 });
+test('client rows become labelled cards on phones in both panels',()=>{
+ for(const page of ['merchant-dashboard.html','gestion-fidelidad.html']){const text=fs.readFileSync(new URL('../'+page,import.meta.url),'utf8');assert.match(text,/class="client-table /);for(const label of ['Negocio','Visitas','Meta','Progreso','Última visita'])assert.ok(text.includes('<td data-label="'+label+'"'),page+' '+label);}
+});
