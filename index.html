@@ -512,13 +512,13 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-hero.css?v=2">
 <link rel="stylesheet" href="css/home-sections.css?v=11">
 <link rel="stylesheet" href="css/gallery.css?v=3">
-<link rel="stylesheet" href="css/agenda-map.css?v=5">
+<link rel="stylesheet" href="css/agenda-map.css?v=6">
 <link rel="stylesheet" href="css/places.css?v=8">
 <link rel="stylesheet" href="css/local-experiences.css?v=6">
 <link rel="stylesheet" href="css/journey.css?v=2">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=21"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=2"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=17">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=18">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -2815,7 +2815,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-functions-compat.js"></script>
 
     <script src="js/podcast-media.js?v=80"></script>
-<script src="js/place-preview-media.js?v=101"></script>
+<script src="js/place-preview-media.js?v=102"></script>
     <script>
         const translations = {
             es: {
@@ -8397,6 +8397,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const locTitle = (currentLang === 'en' && loc.titleEn) ? loc.titleEn : loc.title;
             document.getElementById('galleryTitle').textContent = locTitle;
             immersiveGalleryImages = (Array.isArray(loc.gallery) ? loc.gallery : []).filter(item => item?.img).map(item => ({ img: item.img, title: item.title || locTitle }));
+            immersiveGalleryImages = window.VisitaLojaPlacePreviewMedia?.photosFirst(loc, immersiveGalleryImages) || immersiveGalleryImages;
             if (loc.category === 'aliado' && /codeproim/i.test(String(loc.title || locTitle || ''))) immersiveGalleryImages = [{ img: 'assets/photos/negocios/qt6cyZR.webp', title: 'Logo de Codeproim' }];
             else if (loc.category === 'aliado' && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }, ...immersiveGalleryImages.filter(item => item.img !== loc.customLogoUrl)];
             else if (!immersiveGalleryImages.length && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }];

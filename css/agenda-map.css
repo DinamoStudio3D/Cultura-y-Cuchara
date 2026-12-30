@@ -254,3 +254,10 @@
 #lojaMap .vl-map-group { background: transparent; border: 0; cursor: pointer; }
 html body#body-content #mapa#mapa#mapa #lojaMap#lojaMap .vl-map-group > span { --vl-text: #fff; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid #fff; border-radius: 50%; background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff; font: 800 17px/1 Inter, sans-serif; box-shadow: 0 0 0 5px rgba(7, 91, 178, .22), 0 8px 18px rgba(8, 45, 81, .3); }
 #lojaMap .vl-map-group:focus-visible > span { outline: 3px solid #ffad42; outline-offset: 3px; }
+
+/* Celular: al abrir la ficha de un lugar, ella va primero; el título y los filtros vuelven al regresar al mapa. */
+@layer vl-layout {
+  @media (max-width: 767px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-mobile-browse body#body-content #mapa#mapa#mapa.show-place > div:first-child { display: none !important; }
+  }
+}
