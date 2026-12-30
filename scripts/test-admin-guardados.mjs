@@ -183,3 +183,11 @@ test('an old panel tab announces the new version and reloads only when idle and 
  assert.deepEqual(calls,['aviso','recarga']);assert(read('admin.html').includes('js/admin-fresh.js?v=1'));
  for(const dead of ['settingsInstitutionalTitle','settingsInstitutionalDescription','settingsSponsorNames'])assert(!read('admin.html').includes(dead),dead);
 });
+
+test('the administrators list tells the truth about who can enter',()=>{
+ const admin=read('admin.html'),at=admin.indexOf('function adminHasAccess('),can=vm.runInNewContext('('+admin.slice(at,admin.indexOf('\n',at))+')');
+ assert.equal(can({active:true,role:'admin'}),true);assert.equal(can({active:true,role:'owner'}),false);assert.equal(can({active:false,role:'admin'}),false);assert.equal(can({role:'admin'}),false);
+ assert(!admin.includes('newAdminRole'));assert(!admin.includes('changeAdminRole'));
+ // El aviso de la lista vive fuera del formulario, que se oculta a quien no es la cuenta principal.
+ assert(admin.indexOf('id="adminsListMessage"')<admin.indexOf('id="adminCreateSection"'));
+});

@@ -56,8 +56,7 @@ test('loyalty: refreshing after one assignment keeps the unsaved places of other
  assert.match(html,/placeKey\(merchant\.placeIds\|\|\[\]\)\)pending\.delete/);
  assert.match(html,/pending\.get\(merchant\.id\)\|\|merchant\.placeIds/);
 });
-test('admin accounts: access and role changes are confirmed after the list reloads',()=>{
+test('admin accounts: access changes are confirmed after the list reloads',()=>{
  const html=read('admin.html');
- assert.match(html,/await loadAdminUsers\(\);message\([^;]*'Acceso reactivado\.':'Acceso bloqueado\.',true\)/);
- assert.match(html,/await loadAdminUsers\(\);message\([^;]*'Rol actualizado\.',true\)/);
+ assert.match(html,/if\(await loadAdminUsers\(\)\)message\(notice,allow\?[^;]*ya puede entrar al panel\.[^;]*ya no puede entrar al panel\.`,true\)/);
 });
