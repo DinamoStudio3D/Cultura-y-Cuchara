@@ -27,6 +27,7 @@
   ['timeForm','Crear o editar un punto histórico','También se abre con «Nuevo punto» y «Editar lugar»'],
   ['storiesSettingsForm','Título de la sección','Título y presentación en español e inglés'],
   ['storyForm','Crear o editar una historia','También se abre con «Nueva historia» y «Editar»'],
+  ['merchantCreateSection','Crear cuenta para un dueño','Correo, contraseña y su negocio'],
   ['adminPassportCampaign','Campaña del pasaporte','Encendido, nombre, fechas y mensaje'],
   ['passportPrizesSection','Premios','Lo que gana el turista y el lojano'],
   ['adminPassportDelivery','Entrega en negocios','Quién entrega cada premio'],

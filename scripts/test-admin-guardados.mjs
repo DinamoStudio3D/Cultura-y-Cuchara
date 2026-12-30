@@ -116,3 +116,9 @@ test('passport status tells the truth about dates, switches and expired campaign
  const section=(from,to)=>html.slice(html.indexOf('id="'+from+'"'),html.indexOf('id="'+to+'"'));assert.match(section('passportModule','passportSaveBtn'),/id="passportCampaignId"/);assert.match(section('missionsCampaignSection','missionsResultsSection'),/id="missionBenefitCampaignId"/);
  for(const id of ['passportCampaignId','passportStatTourist','passportStatLocal','passportStatTotal','passportStatPending','passportStatDelivered','passportClaimMessage'])assert.equal(html.split('id="'+id+'"').length,2,id);
 });
+test('owner accounts list which businesses still need an owner',()=>{
+ const start=html.indexOf('function placesWithoutOwner('),fn=Function(html.slice(start,html.indexOf('\n',start))+';return placesWithoutOwner')();
+ const places=[{id:'a',category:'cafe'},{id:'b',category:'urbana'},{id:'c',category:'turismo'},{id:'d',category:'aliado'},{id:'e',category:'hotel'}];
+ assert.deepEqual(fn(places,[{active:true,placeIds:['a']},{active:false,placeIds:['b']},{active:true}]).map(p=>p.id),['b','e']);
+ assert.match(html,/if\(select\)openOwnerForm\(placeId\)/);assert.match(html,/adminMerchantsState='error'/);assert.match(html,/event\.target\.reset\(\);renderMerchantCreatePlaces\(\[\]\)/);
+});
