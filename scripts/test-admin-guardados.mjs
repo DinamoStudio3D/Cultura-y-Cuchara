@@ -106,3 +106,13 @@ test('share links are grouped by recipient, private ones are never offered for W
  assert.equal(links.length,11);for(const link of links){assert.ok(fs.existsSync(new URL('..'+(link.path==='/'?'/index.html':link.path),import.meta.url)),link.path);assert.equal(Boolean(link.text),link.group!=='admin',link.title);}
  assert.match(html,/copySystemLink\(\$\{index\},this\)/);
 });
+test('passport status tells the truth about dates, switches and expired campaigns',()=>{
+ const start=html.indexOf('function passportCampaignStatus('),fn=Function(html.slice(start,html.indexOf('\n}\n',start)+2)+';return passportCampaignStatus')();
+ const on={active:true},base={active:true,startAt:'2026-09-14T16:52:00.000Z',endAt:'2026-09-16T16:52:00.000Z',tourist:on,local:on},at=value=>Date.parse(value);
+ const ended=fn(base,at('2026-12-30T12:00:00Z'));assert.equal(ended.on,false);assert.match(ended.title,/terminaron el 16 de septiembre de 2026/);
+ assert.equal(fn(base,at('2026-09-15T12:00:00Z')).on,true);assert.match(fn(base,at('2026-09-01T12:00:00Z')).title,/empiezan/);
+ assert.match(fn({...base,active:false},at('2026-09-15T12:00:00Z')).title,/apagados/);assert.equal(fn({...base,tourist:{active:false},local:{active:false}},at('2026-09-15T12:00:00Z')).on,false);
+ assert.equal(fn({...base,startAt:'',endAt:''}).on,true);
+ const section=(from,to)=>html.slice(html.indexOf('id="'+from+'"'),html.indexOf('id="'+to+'"'));assert.match(section('passportModule','passportSaveBtn'),/id="passportCampaignId"/);assert.match(section('missionsCampaignSection','missionsResultsSection'),/id="missionBenefitCampaignId"/);
+ for(const id of ['passportCampaignId','passportStatTourist','passportStatLocal','passportStatTotal','passportStatPending','passportStatDelivered','passportClaimMessage'])assert.equal(html.split('id="'+id+'"').length,2,id);
+});
