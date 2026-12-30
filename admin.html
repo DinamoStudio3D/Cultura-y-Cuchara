@@ -194,7 +194,7 @@
 <button data-nav-item id="analyticsNavBtn" type="button" onclick="showAdminModule('analytics')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-chart-line w-6"></i>Estadísticas</button>
 <button data-nav-item id="adminsNavBtn" type="button" onclick="showAdminModule('admins')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-user-shield w-6"></i>Administradores</button>
 <button data-nav-item id="linksNavBtn" type="button" onclick="showAdminModule('links')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-link w-6"></i>Enlaces para compartir</button>
-<button data-nav-item id="maintenanceNavBtn" type="button" onclick="showAdminModule('maintenance')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-person-digging w-6"></i>Estado y mantenimiento</button>
+<button data-nav-item id="maintenanceNavBtn" type="button" onclick="showAdminModule('maintenance')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-person-digging w-6"></i>Estado de la web</button>
 <button data-nav-item id="auditNavBtn" type="button" onclick="showAdminModule('audit')" class="w-full text-left text-gray-300 hover:bg-white/5 font-bold rounded-xl px-4 py-3"><i class="fa-solid fa-clipboard-list w-6"></i>Historial de cambios</button>
 </div></div>
 </nav>
@@ -947,16 +947,18 @@
                 </section>
 
                 <section id="maintenanceModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
-                    <div class="flex items-start justify-between gap-4 mb-6"><div><p class="text-sky-400 text-xs font-bold uppercase tracking-widest">Control del sitio</p><h2 class="text-2xl font-black mt-1">Estado y mantenimiento</h2><p class="text-sm text-gray-400 mt-1">Muestra una pantalla temporal mientras preparas novedades.</p></div><span id="maintenanceSaveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Desactivado</span></div>
-                    <form id="maintenanceForm" class="space-y-5">
-                        <label class="flex items-center justify-between gap-4 bg-sky-500/10 rounded-xl p-4 border border-sky-500/30"><span><strong class="block">Activar modo en construcción</strong><span class="text-xs text-gray-400">La web pública quedará cubierta por el aviso. El panel administrativo seguirá funcionando.</span></span><input id="maintenanceActive" class="w-6 h-6 accent-sky-500" type="checkbox"></label>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Etiqueta superior</span><input id="maintenanceBadge" class="field" maxlength="70" value="ESTAMOS PREPARANDO ALGO ESPECIAL"></label><label><span class="text-sm font-semibold block mb-2">Título principal</span><input id="maintenanceTitle" class="field" maxlength="120" value="Estamos trabajando en algo bonito"></label></div>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Mensaje para los visitantes</span><textarea id="maintenanceText" class="field min-h-24" maxlength="400">Muy pronto descubrirás una nueva experiencia para conocer, saborear y vivir Loja. Gracias por acompañarnos.</textarea></label>
-                        <div class="grid md:grid-cols-2 gap-4"><label><span class="text-sm font-semibold block mb-2">Texto del botón</span><input id="maintenanceButtonText" class="field" maxlength="50" value="Contáctanos"></label><label><span class="text-sm font-semibold block mb-2">Enlace del botón</span><input id="maintenanceButtonUrl" class="field" value="https://wa.me/593999999999" placeholder="https://wa.me/..."></label></div>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Fecha o texto de regreso (opcional)</span><input id="maintenanceReturnText" class="field" maxlength="100" placeholder="Volvemos muy pronto"></label>
-                        <div class="rounded-2xl p-6 text-center bg-gradient-to-br from-[#121212] via-[#1f2937] to-[#7c2d12] border border-orange-500/40"><span id="maintenancePreviewBadge" class="text-[10px] font-black tracking-widest text-orange-300">ESTAMOS PREPARANDO ALGO ESPECIAL</span><h3 id="maintenancePreviewTitle" class="text-2xl font-black mt-3">Estamos trabajando en algo bonito</h3><p id="maintenancePreviewText" class="text-sm text-gray-300 mt-2">Muy pronto descubrirás una nueva experiencia para conocer, saborear y vivir Loja.</p></div>
+                    <div class="mb-5"><h2 class="text-2xl font-black">Estado de la web</h2><p class="text-sm text-gray-400 mt-1">Pon un aviso de «volvemos pronto» mientras preparas algo.</p></div>
+                    <div id="maintenanceState" class="admin-web-state"><strong id="maintenanceSaveState" role="status">Leyendo el estado…</strong><p id="maintenanceStateHelp"></p></div>
+                    <form id="maintenanceForm" class="space-y-5" novalidate>
+                        <h3 id="maintenanceSubtitle" class="admin-web-subtitle">Lo que verá la gente cuando la tapes</h3>
+                        <div class="admin-web-preview"><span id="maintenancePreviewBadge"></span><h4 id="maintenancePreviewTitle"></h4><p id="maintenancePreviewText"></p><p id="maintenancePreviewReturn"></p><b id="maintenancePreviewButton"></b></div>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">Título</span><input id="maintenanceTitle" class="field" maxlength="120"></label>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">Mensaje</span><textarea id="maintenanceText" class="field min-h-24" maxlength="400"></textarea></label>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">¿Cuándo vuelve? (opcional)</span><input id="maintenanceReturnText" class="field" maxlength="100" placeholder="Volvemos el lunes"></label>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">WhatsApp para consultas (opcional)</span><input id="maintenanceButtonUrl" class="field" placeholder="0991234567"><small class="block text-xs text-gray-400 mt-2">También puedes pegar un enlace. Si lo dejas vacío, no sale el botón.</small></label>
+                        <details class="admin-passport-advanced"><summary>Más textos</summary><label class="block"><span class="text-sm font-semibold block mb-2">Frase pequeña de arriba</span><input id="maintenanceBadge" class="field" maxlength="70"></label><label class="block mt-4"><span class="text-sm font-semibold block mb-2">Texto del botón</span><input id="maintenanceButtonText" class="field" maxlength="50"></label></details>
                         <div id="maintenanceMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
-                        <button id="maintenanceSaveBtn" type="submit" class="bg-sky-500 hover:bg-sky-400 disabled:opacity-50 text-black font-black rounded-xl px-6 py-3"><i class="fa-solid fa-power-off mr-2"></i>Guardar estado de la web</button>
+                        <div class="admin-web-actions"><button id="maintenanceSaveBtn" type="submit" class="admin-owner-send" disabled>Guardar solo el texto</button><button id="maintenanceToggleBtn" type="button" onclick="toggleMaintenance()" disabled>Tapar la web</button></div>
                     </form>
                 </section>
 
@@ -1405,7 +1407,7 @@ document.addEventListener('change',event=>{if(adminFieldChangesContent(event.tar
 document.addEventListener('reset',event=>{if(event.target.closest('#adminView'))setTimeout(()=>setAdminUnsavedChanges(false),0);});
 window.addEventListener('beforeunload',event=>{if(!adminUnsavedChanges)return;event.preventDefault();event.returnValue='';});
 
-const ADMIN_MODULE_LABELS={dashboard:'Inicio',control:'Pendientes por revisar',places:'Lugares y negocios',applications:'Solicitudes nuevas',events:'Eventos y agenda',photos:'Fotos y créditos',merchants:'Cuentas de dueños',subscriptions:'Planes y pagos',qr:'Menús digitales y QR',entrepreneurs:'Emprendedores',users:'Usuarios registrados',fidelity:'Fidelidad por negocio',passport:'Pasaporte y premios',notifications:'Avisos a usuarios',cantons:'Cantones',stories:'Historias de Loja',time:'Loja en el Tiempo',podcast:'Audios y podcast',postcards:'Postales',chabaquito:'Chabaquito',chabaquitoMissions:'Misiones de Chabaquito',festival:'Publicidad y campañas',brands:'Marcas aliadas',settings:'Apariencia y marca',analytics:'Estadísticas',admins:'Administradores',links:'Enlaces para compartir',maintenance:'Estado y mantenimiento',audit:'Historial de cambios'};
+const ADMIN_MODULE_LABELS={dashboard:'Inicio',control:'Pendientes por revisar',places:'Lugares y negocios',applications:'Solicitudes nuevas',events:'Eventos y agenda',photos:'Fotos y créditos',merchants:'Cuentas de dueños',subscriptions:'Planes y pagos',qr:'Menús digitales y QR',entrepreneurs:'Emprendedores',users:'Usuarios registrados',fidelity:'Fidelidad por negocio',passport:'Pasaporte y premios',notifications:'Avisos a usuarios',cantons:'Cantones',stories:'Historias de Loja',time:'Loja en el Tiempo',podcast:'Audios y podcast',postcards:'Postales',chabaquito:'Chabaquito',chabaquitoMissions:'Misiones de Chabaquito',festival:'Publicidad y campañas',brands:'Marcas aliadas',settings:'Apariencia y marca',analytics:'Estadísticas',admins:'Administradores',links:'Enlaces para compartir',maintenance:'Estado de la web',audit:'Historial de cambios'};
 function toggleAdminSidebar(){const sidebar=document.getElementById('adminSidebar'),button=document.getElementById('mobileAdminNavToggle');if(!sidebar)return;const opening=sidebar.classList.contains('mobile-closed');sidebar.classList.toggle('mobile-closed',!opening);if(button)button.setAttribute('aria-expanded',String(opening));}
 // Un solo grupo abierto a la vez (además del primero) para que el menú no se alargue.
 function closeOtherAdminNavGroups(group){document.querySelectorAll('#adminSidebar .nav-group').forEach((other,index)=>{if(!index||other===group)return;other.classList.add('collapsed');other.querySelector('.nav-group-title')?.setAttribute('aria-expanded','false');});}
@@ -1907,6 +1909,7 @@ function renderDashboardAttention(backup=dashboardBackup){
 // Avisos que salen de lo que el panel ya tiene cargado en vivo.
 function dashboardLiveTasks(){
     const plural=(count,one,many)=>count===1?one:many,tasks=[],add=(module,count,one,many)=>{if(count)tasks.push({module,count,label:plural(count,one,many)});};
+    if(maintenanceLive===true)add('maintenance',1,'aviso puesto: tu web está tapada','');
     if(adminPinsState==='ready')add('control',controlLastReview.filter(item=>item.title.endsWith(': falta el PIN privado')).length,'negocio sin PIN: no puede dar sellos','negocios sin PIN: no pueden dar sellos');
     const plans=adminPlaces.filter(place=>place.subscription?.plan&&place.subscription.plan!=='free').map(place=>subscriptionCenterState(place).key);
     add('subscriptions',plans.filter(key=>key==='pending').length,'pago por cobrar','pagos por cobrar');
@@ -2571,20 +2574,68 @@ async function toggleWelcomeMusicPreview() {
     catch (error) { resetWelcomeMusicPreviewButton(); message(document.getElementById('settingsMessage'), 'El navegador no permitió reproducir la canción. Revisa el enlace.'); }
 }
 
+// null = todavía no se sabe; true = web tapada; false = web abierta.
+let maintenanceLive=null;
+const MAINTENANCE_WHATSAPP='https://wa.me/593963111180';
 function updateMaintenancePreview() {
-    document.getElementById('maintenancePreviewBadge').textContent=document.getElementById('maintenanceBadge').value||'ESTAMOS PREPARANDO ALGO ESPECIAL';
-    document.getElementById('maintenancePreviewTitle').textContent=document.getElementById('maintenanceTitle').value||'Estamos trabajando en algo bonito';
-    document.getElementById('maintenancePreviewText').textContent=document.getElementById('maintenanceText').value||'';
-    document.getElementById('maintenanceSaveState').textContent=document.getElementById('maintenanceActive').checked?'Se activará':'Desactivado';
+    const value=id=>document.getElementById(id).value.trim();
+    document.getElementById('maintenancePreviewBadge').textContent=value('maintenanceBadge')||'ESTAMOS PREPARANDO ALGO ESPECIAL';
+    document.getElementById('maintenancePreviewTitle').textContent=value('maintenanceTitle')||'Estamos trabajando en algo bonito';
+    document.getElementById('maintenancePreviewText').textContent=value('maintenanceText')||'Muy pronto descubrirás una nueva experiencia para conocer, saborear y vivir Loja.';
+    const back=document.getElementById('maintenancePreviewReturn'),action=document.getElementById('maintenancePreviewButton');
+    back.textContent=value('maintenanceReturnText');back.hidden=!back.textContent;
+    action.textContent=value('maintenanceButtonText')||'Contáctanos';action.hidden=!value('maintenanceButtonUrl');
+}
+function renderMaintenanceState(){
+    const known=maintenanceLive!==null,covered=maintenanceLive===true,toggle=document.getElementById('maintenanceToggleBtn');
+    document.getElementById('maintenanceState').className='admin-web-state'+(known?covered?' is-off':' is-on':'');
+    document.getElementById('maintenanceSaveState').textContent=!known?'Leyendo el estado…':covered?'Tu web está tapada':'Tu web está abierta';
+    document.getElementById('maintenanceStateHelp').textContent=!known?'':covered?'En la portada solo se ve el aviso. Los menús QR y las páginas de cada negocio siguen abiertas.':'Todos pueden entrar.';
+    document.getElementById('maintenanceSubtitle').textContent=covered?'Lo que ve la gente ahora':'Lo que verá la gente cuando la tapes';
+    toggle.textContent=covered?'Abrir la web':'Tapar la web';toggle.className=covered?'admin-web-open':'admin-web-cover';
+    toggle.disabled=!known;document.getElementById('maintenanceSaveBtn').disabled=!known;
 }
 function loadMaintenanceForm(data={}) {
-    document.getElementById('maintenanceActive').checked=data.active===true;
     document.getElementById('maintenanceBadge').value=data.badge||'ESTAMOS PREPARANDO ALGO ESPECIAL';
     document.getElementById('maintenanceTitle').value=data.title||'Estamos trabajando en algo bonito';
     document.getElementById('maintenanceText').value=data.text||'Muy pronto descubrirás una nueva experiencia para conocer, saborear y vivir Loja. Gracias por acompañarnos.';
     document.getElementById('maintenanceButtonText').value=data.buttonText||'Contáctanos';
-    document.getElementById('maintenanceButtonUrl').value=data.buttonUrl||'https://wa.me/593999999999';
-    document.getElementById('maintenanceReturnText').value=data.returnText||'';updateMaintenancePreview();
+    // Un enlace vacío guardado a propósito se respeta: significa «sin botón».
+    const link=data.buttonUrl??MAINTENANCE_WHATSAPP,phone=/^https:\/\/wa\.me\/593(9\d{8})$/.exec(link);
+    document.getElementById('maintenanceButtonUrl').value=phone?'0'+phone[1]:link;
+    document.getElementById('maintenanceReturnText').value=data.returnText||'';
+    maintenanceLive=data.active===true;updateMaintenancePreview();renderMaintenanceState();renderDashboardAttention();
+}
+// Devuelve el enlace listo, '' si no hay botón o null si está mal escrito.
+function maintenanceLink(value){
+    const text=String(value||'').trim();if(!text)return '';
+    if(/^[+\d\s().-]+$/.test(text)){const phone=reminderPhone(text);return phone?'https://wa.me/'+phone:null;}
+    try{const url=new URL(/^[a-z][a-z\d+.-]*:/i.test(text)?text:'https://'+text);return url.protocol==='https:'&&url.hostname.includes('.')?url.href:null;}catch(error){return null;}
+}
+async function toggleMaintenance(){
+    if(maintenanceLive===null)return;const cover=!maintenanceLive;
+    if(cover&&!confirm('¿Tapar la web? Quien entre a la portada verá solo el aviso hasta que la abras otra vez.'))return;
+    await saveMaintenance(cover);
+}
+// Sin «active», guarda los textos y no toca si la web está abierta o tapada.
+async function saveMaintenance(active){
+    const button=document.getElementById('maintenanceSaveBtn'),toggle=document.getElementById('maintenanceToggleBtn'),notice=document.getElementById('maintenanceMessage'),read=id=>document.getElementById(id).value.trim();
+    if(button.disabled||maintenanceLive===null)return;
+    if(!auth.currentUser){message(notice,'Tu sesión terminó. Inicia sesión nuevamente para publicar.');return;}
+    const buttonUrl=maintenanceLink(read('maintenanceButtonUrl'));
+    // Un número mal escrito no debe impedir volver a abrir la web.
+    if(buttonUrl===null&&active!==false){message(notice,'Revisa el WhatsApp. Debe ser un celular, por ejemplo 0991234567, o un enlace que empiece con https.');document.getElementById('maintenanceButtonUrl').focus();return;}
+    const data=active===false?{}:{badge:read('maintenanceBadge'),title:read('maintenanceTitle'),text:read('maintenanceText'),buttonText:read('maintenanceButtonText'),buttonUrl,returnText:read('maintenanceReturnText')};
+    if(typeof active==='boolean')data.active=active;
+    Object.assign(data,{updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});
+    button.disabled=toggle.disabled=true;
+    try{
+        await maintenanceRef.set(data,{merge:true});
+        if(typeof active==='boolean')maintenanceLive=active;
+        message(notice,active===true?'Listo. Tu web quedó tapada con el aviso.':active===false?'Listo. Tu web está abierta otra vez.':'Texto guardado.',true);
+        renderDashboardAttention();
+    }catch(error){message(notice,error.code==='permission-denied'?'Tu cuenta no tiene permiso para cambiar esto. La web sigue igual.':'No se pudo guardar. La web sigue igual; revisa tu conexión e inténtalo otra vez.');}
+    finally{renderMaintenanceState();}
 }
 
 function loadPostcardsForm(settings = {}, framesData = {}) {
@@ -3615,9 +3666,8 @@ document.getElementById('settingsForm').addEventListener('submit', async event =
     finally { button.disabled = false; }
 });
 
-['maintenanceActive','maintenanceBadge','maintenanceTitle','maintenanceText'].forEach(id=>document.getElementById(id).addEventListener('input',updateMaintenancePreview));
-document.getElementById('maintenanceForm').addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('maintenanceSaveBtn'),state=document.getElementById('maintenanceSaveState'),formMessage=document.getElementById('maintenanceMessage');if(button.disabled)return;if(!auth.currentUser){state.textContent='No guardado';message(formMessage,'Tu sesión terminó. Inicia sesión nuevamente para publicar.');return;}const data={active:document.getElementById('maintenanceActive').checked,badge:document.getElementById('maintenanceBadge').value.trim(),title:document.getElementById('maintenanceTitle').value.trim(),text:document.getElementById('maintenanceText').value.trim(),buttonText:document.getElementById('maintenanceButtonText').value.trim(),buttonUrl:document.getElementById('maintenanceButtonUrl').value.trim(),returnText:document.getElementById('maintenanceReturnText').value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid};button.disabled=true;state.textContent='Guardando…';try{await maintenanceRef.set(data,{merge:true});state.textContent=data.active?'Activo':'Desactivado';message(formMessage,data.active?'Modo en construcción activado.':'La web pública volvió a estar disponible.',true);}catch(error){state.textContent='No guardado';message(formMessage,error.code==='permission-denied'?'Firestore no permitió cambiar el estado.':'No se pudo actualizar el estado de la web.');}finally{button.disabled=false;}});
-
+['maintenanceBadge','maintenanceTitle','maintenanceText','maintenanceButtonText','maintenanceButtonUrl','maintenanceReturnText'].forEach(id=>document.getElementById(id).addEventListener('input',updateMaintenancePreview));
+document.getElementById('maintenanceForm').addEventListener('submit',event=>{event.preventDefault();return saveMaintenance();});
 document.getElementById('postcardsSettingsForm').addEventListener('submit', async event => {
     event.preventDefault();
     const button = document.getElementById('postcardsSaveBtn');
