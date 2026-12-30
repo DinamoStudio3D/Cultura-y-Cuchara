@@ -479,3 +479,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Usuarios registrados */
 .admin-users-counts{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 20px;padding:16px;border:1px solid #e6dccb;border-radius:16px;background:#f8f4ec}.admin-user-row p{overflow-wrap:anywhere}.admin-owner-accounts .admin-users-more{width:100%;justify-content:center;margin-top:12px;min-height:48px}
 @media(max-width:700px){.admin-users-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-owner-accounts .admin-user-row{display:block}}
+/* Planes y pagos */
+#subscriptionTools[hidden]{display:none}.admin-plan-income{grid-column:1/-1;padding-top:12px;border-top:1px solid #e6dccb}.admin-plan-state{display:inline-block;margin:2px 0;padding:2px 10px;border-radius:99px;background:#e9f7ef;color:#14603a!important;font-weight:700}.admin-plan-state:is(.is-expired,.is-invalid){background:#fdeeee;color:#a11d1d!important}.admin-plan-state:is(.is-expiring,.is-pending){background:#fff5e3;color:#8a4b00!important}.admin-plan-state:is(.is-paused,.is-scheduled){background:#e8f2fc;color:#123b66!important}
+#subscriptionsModule #subscriptionManagement{padding:0!important;border:0!important;background:none!important}#subscriptionsModule .admin-link-actions{flex-wrap:wrap}
+@media(max-width:700px){#subscriptionsModule #subscriptionTools{grid-template-columns:minmax(0,1fr)!important}}

@@ -128,3 +128,8 @@ test('user list builds valid contact links and a spreadsheet without formulas',(
  assert.equal(cell('=1+1'),'"\'=1+1"');assert.equal(cell('+593 99 123'),'"+593 99 123"');assert.equal(cell('+cmd'),'"\'+cmd"');assert.equal(cell('Ana "La" Loja'),'"Ana ""La"" Loja"');
 });
 test('every layout class of the admin panel that styles a menu still exists in the stylesheet',()=>{const css=read('css/admin-v2.css');for(const name of ['admin-passport-navigation','admin-users-filter-count','admin-owner-accounts','admin-link-actions'])if(html.includes('class="'+name))assert.ok(css.includes('.'+name),name);});
+test('plans say which billing data is missing before offering a reminder',()=>{
+ const a=html.indexOf('function reminderPhone('),b=html.indexOf('function openSubscriptionReminder('),c=html.indexOf('function subscriptionMissing('),d=html.indexOf('function subscriptionRow(');
+ const missing=Function('subscriptionContactFor',html.slice(a,b)+html.slice(c,d)+';return place=>joinWords(subscriptionMissing(place))')(place=>({phone:place.phone||''}));
+ assert.equal(missing({subscription:{}}),'precio, fecha de vencimiento y WhatsApp');assert.equal(missing({phone:'0991234567',subscription:{monthlyAmount:15,endAt:'2027-01-01'}}),'');assert.equal(missing({phone:'123',subscription:{monthlyAmount:15,endDate:'2027-01-01'}}),'WhatsApp');
+});
