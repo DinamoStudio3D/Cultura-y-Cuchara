@@ -58,7 +58,7 @@ test('campaigns and QR open by sections and every QR button opens the editor it 
  assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
 });
 test('place cards keep edit and view at hand and every other action inside one menu',()=>{
- const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=visiblePlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
+ const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=shownPlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
  for(const action of ['prepareStopQr','copyAdminPlaceLink','deleteAdminPlace',"'merchants'","'subscriptions'","'fidelity'"]){assert(menu.includes(action),action);assert.equal(card.split(action).length,2,action);}
  assert(!menu.includes('editAdminPlace'));assert(card.includes("editAdminPlace("));assert.match(read('js/admin-business-journey.js'),/VisitaLojaAdminFold\?\.open\('adminJourneySection'\)/);
 });
@@ -73,4 +73,31 @@ test('every create form stays folded and opens from its own new and edit buttons
 test('home starts with pending work and payments open by themselves when something is due',()=>{
  const admin=read('admin.html');assert(admin.indexOf('admin-dashboard-attention"')<admin.indexOf('id="financeOverview"'));
  assert.match(admin,/if\(!financeShown&&\(d\.pending\|\|d\.expiring\|\|d\.expired\)\)/);
+});
+
+test('stamp PINs are never a shared default and an unread PIN is kept as it was',()=>{
+ const admin=read('admin.html');assert(!admin.includes("'1234'"));assert(!admin.includes('value="1234"'));
+ const weak=vm.runInNewContext('('+admin.match(/function isWeakPin\(pin\)\{.*\}/)[0]+')');
+ for(const pin of ['1234','0000','4321','123456','777777'])assert.equal(weak(pin),true,pin);for(const pin of ['4827','1243','908172'])assert.equal(weak(pin),false,pin);
+ assert.match(admin,/if\(keepPin\)\{[^}]*\}else if\(passportEligible\)batch\.set\(passportPinsRef/);assert.match(admin,/catch\(_\)\{pinUnread=true;\}/);
+});
+
+test('both mission lists open the folded editor and removing is only offered while editing',()=>{
+ for(const file of ['admin.html','js/admin-chabaquito-missions-v2.js'])assert.equal(read(file).split("VisitaLojaAdminFold?.open('chabaquitoV2MissionForm')").length,2,file);
+ assert.match(read('css/admin-workspace-v220.css'),/#chabaquitoV2MissionForm:not\(:has\(#chabaquitoV2MissionId:read-only\)\) :is\(#chabaquitoV2MissionArchive,#chabaquitoV2MissionDelete\)\{display:none\}/);
+});
+test('cantons count the photos the site already has and the place list starts short',()=>{
+ const js=read('js/admin-cantons.js'),admin=read('admin.html');assert.match(js,/function hasPhoto\(p\)\{const media=window\.VisitaLojaLocalMedia/);assert.equal(js.split('!hasPhoto(p)').length,3);
+ assert.match(admin,/visiblePlaces\.slice\(0,PLACES_FIRST\)/);assert.match(admin,/placesShowAll=true;renderAdminPlaces\(\);\}/);
+});
+test('store shows its products before the forms and no field hides the form own reset',()=>{
+ const page=read('gestion-tienda.html');assert.ok(page.indexOf('id="list"')<page.indexOf('id="productForm"'));
+ const form=page.slice(page.indexOf('<form id="productForm"'),page.indexOf('</form>',page.indexOf('<form id="productForm"')));
+ assert.doesNotMatch(form,/(id|name)="(reset|submit)"/);for(const id of ['nameEn','descriptionEn','variants','price','stock','image','active','featured','priceOnRequest'])assert.equal(form.split('id="'+id+'"').length,2,id);
+});
+test('places are chosen with checkboxes and programs show before their form',()=>{
+ const page=read('gestion-fidelidad.html'),admin=read('admin.html'),js=read('js/admin-multi-check.js');
+ for(const text of [page,admin]){assert.match(text,/js\/admin-multi-check\.js\?v=/);assert.doesNotMatch(text,/Ctrl (para|o Cmd)/);}
+ assert.match(js,/option\.selected=input\.checked/);assert.match(page,/VisitaLojaMultiCheck\?\.\(el\('merchantList'\)\)/);
+ assert.ok(page.indexOf('id="programList"')<page.indexOf('id="programForm"'));
 });

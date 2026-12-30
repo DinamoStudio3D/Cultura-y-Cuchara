@@ -12,12 +12,12 @@
     <style>
         :root{color-scheme:dark}html,body{min-height:100%;background:#07100e}body{background:radial-gradient(circle at 15% 0,rgba(16,185,129,.2),transparent 32rem),radial-gradient(circle at 100% 20%,rgba(14,165,233,.15),transparent 28rem),#07100e}.card{background:linear-gradient(145deg,rgba(16,31,28,.97),rgba(7,16,14,.98));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 70px rgba(0,0,0,.4)}.field{width:100%;border:1px solid #334155;background:#091613;border-radius:.85rem;padding:.85rem 1rem;color:#fff;outline:none}.field:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.14)}button,a{touch-action:manipulation}@media(max-width:640px){.field,input{font-size:16px!important}button,a{min-height:44px}body{padding-bottom:env(safe-area-inset-bottom)}header{padding-top:env(safe-area-inset-top)}}
     </style>
-<script src="js/merchant-reward-state-v231.js"></script><script src="js/account-access.js?v=2"></script><link rel="stylesheet" href="/css/pages/merchant-rewards.css?v=1"><link rel="stylesheet" href="/css/merchant-light.css?v=2"></head>
+<script src="js/merchant-reward-state-v231.js"></script><script src="js/account-access.js?v=2"></script><link rel="stylesheet" href="/css/pages/merchant-rewards.css?v=1"><link rel="stylesheet" href="/css/merchant-light.css?v=3"></head>
 <body class="merchant-light text-white antialiased">
     <header class="border-b border-white/10 bg-black/20 backdrop-blur-xl">
         <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
             <div><p class="text-emerald-400 text-xs font-black uppercase tracking-[.18em]">Visita Loja</p><h1 class="font-black text-lg sm:text-xl">Validar recompensas</h1></div>
-            <div class="flex gap-2"><a href="merchant-dashboard.html" class="border border-emerald-500/30 text-emerald-200 rounded-xl px-3 py-2 text-sm"><i class="fa-solid fa-chart-line mr-1"></i><span class="hidden sm:inline">Mi resumen</span></a><a href="confirmar-visitas.html" class="border border-cyan-500/30 text-cyan-200 rounded-xl px-3 py-2 text-sm"><i class="fa-solid fa-location-dot mr-1"></i><span class="hidden sm:inline">Confirmar visitas</span></a>            <a href="./" class="border border-white/10 rounded-xl px-3 py-2 text-sm text-gray-200"><i class="fa-solid fa-house mr-1"></i><span class="hidden sm:inline">Volver al sitio</span></a></div>
+            <div class="flex gap-2"><a href="merchant-dashboard.html" aria-label="Mi resumen" class="border border-emerald-500/30 text-emerald-200 rounded-xl px-3 py-2 text-sm"><i class="fa-solid fa-chart-line mr-1"></i><span class="hidden sm:inline">Mi resumen</span></a><a href="confirmar-visitas.html" aria-label="Confirmar visitas" class="border border-cyan-500/30 text-cyan-200 rounded-xl px-3 py-2 text-sm"><i class="fa-solid fa-location-dot mr-1"></i><span class="hidden sm:inline">Confirmar visitas</span></a>            <a href="./" aria-label="Volver al sitio" class="border border-white/10 rounded-xl px-3 py-2 text-sm text-gray-200"><i class="fa-solid fa-house mr-1"></i><span class="hidden sm:inline">Volver al sitio</span></a></div>
         </div>
     </header>
 
@@ -57,7 +57,7 @@
                 <div class="flex items-start justify-between gap-3"><div><p class="text-xs text-emerald-300 font-black uppercase tracking-widest">Negocio autorizado</p><h2 id="merchantBusinessName" class="text-2xl font-black mt-1">Negocio</h2><p id="merchantSessionEmail" class="text-xs text-gray-400 mt-1 break-all"></p></div><button type="button" onclick="merchantAuth.signOut()" class="border border-white/10 rounded-xl px-3 py-2 text-sm" aria-label="Cerrar sesión"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></div>
                 <div id="merchantInventory" class="mt-5 grid sm:grid-cols-2 gap-2"><p class="text-sm text-gray-500">Cargando premios autorizados…</p></div>
                 <form id="verifyCodeForm" class="mt-6 space-y-3">
-                    <label class="block"><span class="text-sm font-bold block mb-2">Código presentado por el visitante</span><input id="rewardCode" class="field text-center text-lg font-black uppercase tracking-widest" maxlength="20" placeholder="CHABA-XXXXXX" autocomplete="off" required></label>
+                    <label class="block"><span class="text-sm font-bold block mb-2">Código presentado por el visitante</span><input id="rewardCode" class="field text-center text-lg font-black uppercase tracking-widest" maxlength="20" placeholder="Escribe el código" autocomplete="off" required></label>
                     <button id="verifyButton" class="w-full bg-cyan-400 hover:bg-cyan-300 text-cyan-950 rounded-xl py-3 font-black" type="submit"><i class="fa-solid fa-magnifying-glass mr-2"></i>Verificar código</button>
                 </form>
                 <p id="verifyMessage" class="hidden mt-4 rounded-xl p-3 text-sm" role="alert"></p>
@@ -95,12 +95,17 @@ function applyMerchantAccess(user,data){if(merchantAuth.currentUser?.uid!==user.
 async function loadMerchantInventory(campaignIds,passportGrants){
     const inventoryGeneration=merchantAccessGeneration,inventoryUid=merchantAuth.currentUser?.uid;
     const inventoryCurrent=()=>merchantAccessGeneration===inventoryGeneration&&merchantAuth.currentUser?.uid===inventoryUid;
-    const box=document.getElementById('merchantInventory');if(!campaignIds.length&&!passportGrants.length){box.innerHTML='<p class="text-sm text-amber-300">Esta cuenta todavía no tiene campañas asignadas.</p>';return;}
+    const box=document.getElementById('merchantInventory');if(!campaignIds.length&&!passportGrants.length){box.innerHTML=(merchantAccess?.placeIds||[]).length?'<p class="text-sm text-gray-400">Aquí entregas los premios de la tarjeta de fidelidad de tu negocio.</p>':'<p class="text-sm text-amber-300">Esta cuenta todavía no tiene premios asignados.</p>';return;}
     try{const snapshots=await Promise.all(campaignIds.slice(0,10).map(id=>merchantDb.collection('missionRewardCampaigns').doc(id).get()));if(!inventoryCurrent())return;const missions=snapshots.map((snapshot,index)=>{const item=snapshot.exists?snapshot.data():{},stock=Math.max(0,Number(item.stock)||0),issued=Math.max(0,Number(item.issuedCount)||0),remaining=Math.max(0,stock-issued);return `<div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3"><p class="text-xs text-gray-400">${escapeMerchantHtml(item.rewardTitle||campaignIds[index])}</p><p class="font-black text-emerald-200 mt-1">${remaining} de ${stock} disponibles</p></div>`;});const passports=passportGrants.map(grant=>{const [campaign,mode]=grant.split(':');return `<div class="rounded-xl bg-cyan-500/10 border border-cyan-500/20 p-3"><p class="text-xs text-gray-400">${escapeMerchantHtml(campaign)}</p><p class="font-black text-cyan-200 mt-1">Pasaporte ${mode==='turista'?'Turista':'Lojano'}</p></div>`;});box.innerHTML=[...missions,...passports].join('');}catch(_){if(inventoryCurrent())box.innerHTML='<p class="text-sm text-red-300">No fue posible cargar las campañas autorizadas.</p>';}
 }
 merchantAuth.onAuthStateChanged(async user=>{if(accessUnsubscribe){accessUnsubscribe();accessUnsubscribe=null;}merchantAccess=null;clearMerchantReward();if(!user){showView('loginView');return;}const accessRef=merchantDb.collection('missionRewardMerchants').doc(user.uid);accessUnsubscribe=accessRef.onSnapshot(snapshot=>{if(merchantAuth.currentUser?.uid!==user.uid)return;if(snapshot.exists)applyMerchantAccess(user,snapshot.data());else{clearMerchantReward();merchantAccess=null;ensureMerchantRequest(user).catch(()=>{if(merchantAuth.currentUser?.uid===user.uid)showView('pendingView');});}},()=>{if(merchantAuth.currentUser?.uid===user.uid){clearMerchantReward();merchantAccess=null;showView('pendingView');}});});
 document.getElementById('verifyCodeForm').addEventListener('submit',event=>{event.preventDefault();verifyRewardCode();});
 function rewardDate(value){const date=value?.toDate?value.toDate():new Date(value||0);return Number.isNaN(date.getTime())?'':date.toLocaleString('es-EC');}
+// Solo se dice que un código no sirve cuando el servidor lo comprobó; sin internet no se puede saber.
+function rewardLookupMessage(error){
+    const checked=error?.code==='permission-denied'||['not-authorized','not-found','code-mismatch'].includes(error?.message);
+    return checked?'Este código no existe o el premio es de otro negocio. Pide al visitante que te lo muestre otra vez.':'No pudimos comprobar el código por un problema de conexión. El premio puede ser válido: revisa tu internet y vuelve a tocar «Verificar código».';
+}
 async function verifyRewardCode(){
     if(rewardDeliveryBusy||!merchantAuth.currentUser||!merchantAccess||merchantAccess.active===false)return;
     const actorUid=merchantAuth.currentUser.uid,accessGeneration=merchantAccessGeneration,verification=++rewardVerificationGeneration;
@@ -110,8 +115,8 @@ async function verifyRewardCode(){
     if(!/^[A-Z0-9-]{6,20}$/.test(code)){showNotice('verifyMessage','Revisa el formato del código presentado.');return;}button.disabled=true;
     try{
         let pointer=null,type='mission';
-        try{const index=await merchantDb.collection('missionRewardClaimCodes').doc(code).get();if(index.exists)pointer=index.data();}catch(_){}
-        if(!pointer){type='passport';try{const index=await merchantDb.collection('passportRewardClaimCodes').doc(code).get();if(index.exists)pointer=index.data();}catch(_){}}
+        try{const index=await merchantDb.collection('missionRewardClaimCodes').doc(code).get();if(index.exists)pointer=index.data();}catch(error){if(error?.code!=='permission-denied')throw error;}
+        if(!pointer){type='passport';try{const index=await merchantDb.collection('passportRewardClaimCodes').doc(code).get();if(index.exists)pointer=index.data();}catch(error){if(error?.code!=='permission-denied')throw error;}}
         if(!current())return;
         if(pointer&&type==='mission'){
             if(!merchantAccess?.campaignIds?.includes(pointer.campaignId))throw new Error('not-authorized');
@@ -120,13 +125,13 @@ async function verifyRewardCode(){
             if(pointer.optionId?pointer.merchantUid!==merchantAuth.currentUser?.uid:!merchantAccess?.passportGrants?.includes(`${pointer.campaignId}:${pointer.mode}`))throw new Error('not-authorized');
             const claim=await merchantDb.collection('passportCompletions').doc(pointer.completionId).get();if(!claim.exists)throw new Error('not-found');found={type,id:claim.id,...claim.data(),rewardDescription:claim.data().rewardSnapshot?.description||'',rewardTitle:claim.data().rewardSnapshot?.title||`Premio Pasaporte ${claim.data().mode==='turista'?'Turista':'Lojano'}`};
         }else if(code.startsWith('FID-')){
-            type='loyalty';const searches=await Promise.all((merchantAccess?.placeIds||[]).slice(0,10).map(placeId=>merchantDb.collection('loyaltyRewardClaims').where('claimCode','==',code).where('placeId','==',placeId).limit(2).get())),docs=Array.from(new Map(searches.flatMap(x=>x.docs).map(doc=>[doc.id,doc])).values());if(docs.length!==1)throw new Error('not-found');const claim=docs[0];found={type,id:claim.id,...claim.data(),campaignId:'Fidelidad de '+(claim.data().placeName||'la parada')};
+            type='loyalty';const searches=await Promise.all((merchantAccess?.placeIds||[]).slice(0,10).map(placeId=>merchantDb.collection('loyaltyRewardClaims').where('claimCode','==',code).where('placeId','==',placeId).limit(2).get({source:'server'}))),docs=Array.from(new Map(searches.flatMap(x=>x.docs).map(doc=>[doc.id,doc])).values());if(docs.length!==1)throw new Error('not-found');const claim=docs[0];found={type,id:claim.id,...claim.data(),campaignId:'Fidelidad de '+(claim.data().placeName||'la parada')};
         }else throw new Error('not-found');
         if(!current())return;
         if(found.claimCode!==code)throw new Error('code-mismatch');
         if(found.type==='passport'&&found.optionId&&found.merchantUid!==actorUid)throw new Error('not-authorized');
         currentRewardClaim=found;renderRewardResult();
-    }catch(_){if(current())showNotice('verifyMessage','Código inexistente o no autorizado para este negocio.');}finally{if(current())button.disabled=false;}
+    }catch(error){if(current())showNotice('verifyMessage',rewardLookupMessage(error));}finally{if(current())button.disabled=false;}
 }
 function renderRewardResult(){
  const item=currentRewardClaim;if(!item)return;const state=window.VisitaLojaMerchantRewardState.state(item),bar=document.getElementById('rewardStatusBar');
@@ -141,6 +146,7 @@ function renderRewardResult(){
  const button=document.getElementById('deliverButton');button.disabled=rewardDeliveryBusy||!state.canDeliver;
  button.innerHTML=state.canDeliver?'<i class="fa-solid fa-check mr-2"></i>Confirmar entrega':'<i class="fa-solid fa-lock mr-2"></i>Este premio no está disponible para entrega';
  document.getElementById('verifyMessage').classList.add('hidden');document.getElementById('rewardResult').classList.remove('hidden');
+ document.getElementById('rewardResult').scrollIntoView?.({block:'nearest'});
 }
 async function deliverReward(){
  if(rewardDeliveryBusy||!currentRewardClaim||!merchantAuth.currentUser)return;
@@ -161,7 +167,7 @@ async function deliverReward(){
   });
   if(!current())return;item.status='delivered';
   if(item.placeId)merchantDb.collection('businessEvents').add({placeId:String(item.placeId),type:'benefit',sessionId:'merchant_'+actor.uid.slice(0,60),createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
-  renderRewardResult();showNotice('verifyMessage','Recompensa entregada correctamente.',true);
+  renderRewardResult();showNotice('verifyMessage','Recompensa entregada correctamente.',true);document.getElementById('verifyMessage').scrollIntoView?.({block:'center'});
  }catch(error){
   if(current())showNotice('verifyMessage',error.message==='not-deliverable'?'El premio ya no está disponible: pudo vencer, anularse o entregarse. Vuelve a verificar el código.':'No se pudo confirmar la entrega. Vuelve a consultar el código antes de reintentar.');
  }finally{rewardDeliveryBusy=false;verify.disabled=false;if(current())button.disabled=true;}

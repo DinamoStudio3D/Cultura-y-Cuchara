@@ -34,3 +34,13 @@ test('los accesos nuevos y antiguos se suman sin repetir paradas', async () => {
     assert.deepEqual(await ids([], { active: true, placeIds: ['A'] }), ['A']);
     assert.equal(await ids([], null), null);
 });
+
+test('merchant profile has large photo buttons and warns before losing changes', () => {
+    const page = readFileSync(new URL('../merchant-profile.html', import.meta.url), 'utf8');
+    for (const id of ['logoFile', 'heroFile', 'galleryFiles']) {
+        assert.match(page, new RegExp('<label class="file-pick"><span>[^<]+</span><input id="' + id + '"'));
+        assert.match(page, new RegExp('id="' + id + 'Picked"'));
+    }
+    assert.match(page, /if\(unsaved&&!confirm\(/);
+    assert.match(page, /addEventListener\('beforeunload'/);
+});
