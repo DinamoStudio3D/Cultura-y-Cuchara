@@ -2726,6 +2726,7 @@ function previewAdminPostcardFrame() {
     const preview = document.getElementById('postcardFramePreview');
     const status = document.getElementById('postcardFramePreviewStatus');
     postcardFramePreviewValid = false; postcardFramePreviewUrl="";
+    document.getElementById('postcardFrameMessage')?.classList?.add('hidden');
     if (!url) { preview.classList.add('hidden'); preview.removeAttribute('src'); status.textContent = 'Sube tu marco para verlo aquí.'; status.className = ''; return; }
     if (!window.VisitaLojaHomepage.safeUrl(url)) { preview.classList.add('hidden'); status.textContent='El enlace no es válido. Debe empezar con https://'; status.className='is-bad'; return; }
     preview.crossOrigin='anonymous';
