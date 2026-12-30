@@ -11,7 +11,7 @@
   function refresh(group) {
     for (const control of controls.values()) if (control.group === group) {control.preview();control.notice.textContent=control.hint;if(!jobs.has(control.id))control.file.value='';}
   }
-  function mount({id, fieldId, formId, group, endpoint, existingFile, existingButton, existingStatus, anchorId, targetId, texts = {}}) {
+  function mount({id, fieldId, formId, group, endpoint, existingFile, existingButton, existingStatus, anchorId, targetId, compression, texts = {}}) {
     const field = $(fieldId);
     if (!field) return;
     const box = document.createElement('div');
@@ -64,7 +64,7 @@
       const timer = setTimeout(() => { timedOut = true; job.controller.abort(); }, 150000);
       try {
         notice.textContent = id === 'qrBusinessLogoUpload' ? 'Optimizando logo del negocio…' : group === 'qr' ? 'Optimizando imagen del menú…' : 'Optimizando fotografía…';
-        const optimized = await root.VisitaLojaImageCompressor.compressImageClientSide(selected, root.VisitaLojaImageConfig.CONFIG.compression);
+        const optimized = await root.VisitaLojaImageCompressor.compressImageClientSide(selected, {...root.VisitaLojaImageConfig.CONFIG.compression, ...compression});
         job.controller.signal.throwIfAborted();
         notice.textContent = 'Autorizando subida…';
         const token = await user.getIdToken();
@@ -94,6 +94,10 @@
     controls.set(id, {id, group, start, preview, notice, hint, file}); preview();
   }
   function init() {
+    const postcard='/api/sign-time-image?purpose=postcard';
+    // El marco conserva su tamaño completo y su transparencia para que la postal salga nítida.
+    mount({id:'postcardFrameFile',fieldId:'postcardFrameUrl',formId:'postcardFrameForm',group:'postcards',endpoint:postcard,anchorId:'postcardFrameUpload',targetId:'postcardFrameForm',compression:{maxWidth:1080,maxHeight:1920,quality:.92},texts:{pick:'Elegir la imagen del marco',upload:'Subir marco',hint:'Elige tu PNG y toca «Subir marco».',done:'Marco subido. Mira abajo cómo queda.'}});
+    mount({id:'postcardSampleFile',fieldId:'postcardSampleImage',formId:'postcardsSettingsForm',group:'postcards',endpoint:postcard,anchorId:'postcardSampleUpload',targetId:'postcardsSettingsForm',texts:{pick:'Elegir la foto de ejemplo',upload:'Subir foto',hint:'Se ve antes de que el visitante suba la suya. Usa una foto tuya de Loja.',done:'Foto lista. Ahora toca «Guardar cambios».'}});
     const story="/api/sign-time-image?purpose=story";
     mount({id:'storyCoverFile',fieldId:'storyCover',formId:'storyForm',group:'stories',endpoint:story,anchorId:'storyCoverUpload',targetId:'storyEditId',texts:{pick:'Elegir la foto principal',upload:'Subir foto',hint:'Elige la foto y toca «Subir foto».',done:'Foto lista. Al terminar toca «Guardar historia».'}});
     mount({id:'storyGalleryFile',fieldId:'storyGalleryNew',formId:'storyForm',group:'stories',endpoint:story,anchorId:'storyGalleryUpload',targetId:'storyEditId',texts:{pick:'Elegir otra foto',upload:'Agregar foto',hint:'Se agregan de una en una.',done:'Foto agregada. Puedes subir otra.'}});

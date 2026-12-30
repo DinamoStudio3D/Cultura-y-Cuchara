@@ -975,25 +975,26 @@
                 </section>
 
                 <section id="postcardsModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
-                    <div class="flex items-start justify-between gap-4 mb-6"><div><h2 class="text-2xl font-black mt-1">Postales</h2><p class="text-sm text-gray-400 mt-1">Configura los textos y marcos que utilizan los visitantes.</p></div><span id="postcardsSaveState" class="text-xs text-gray-400 bg-black/40 rounded-full px-3 py-1.5">Sin cambios</span></div>
-<section class="admin-postcard-directory" aria-label="Galería de marcos"><label for="postcardFrameSearch">Buscar marco<input id="postcardFrameSearch" type="search" class="field" placeholder="Nombre o archivo del marco" oninput="renderAdminPostcardFrames()"></label>                    <div class="flex items-center justify-between gap-3 mb-4"><h3 class="font-black text-lg">Marcos personalizados</h3><span id="postcardFramesCount" class="text-xs text-gray-400" role="status" aria-live="polite">0 marcos</span></div>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6"><div><h2 class="text-2xl font-black">Postales</h2><p class="text-sm text-gray-400 mt-1">El visitante sube su foto, elige un marco y se lleva la postal.</p></div><button type="button" onclick="openPostcardFrameForm()" class="bg-violet-500 text-white rounded-xl px-4 py-2.5 text-sm font-black"><i class="fa-solid fa-plus mr-1"></i>Nuevo marco</button></div>
+<section class="admin-postcard-directory" aria-label="Tus marcos"><label id="postcardFrameSearchBox" for="postcardFrameSearch" hidden>Buscar marco<input id="postcardFrameSearch" type="search" class="field" placeholder="Nombre del marco" oninput="renderAdminPostcardFrames()"></label><div class="flex items-center justify-between gap-3 mb-4"><h3 class="font-black text-lg">Tus marcos</h3><span id="postcardFramesCount" class="text-xs text-gray-400" role="status" aria-live="polite"></span></div>
                     <div id="postcardFramesList" class="admin-postcard-gallery"></div></section>
-                    <form id="postcardsSettingsForm" class="space-y-4 bg-black/25 border border-gray-800 rounded-2xl p-4 sm:p-5 mb-6">
-                        <h3 class="font-black text-lg text-violet-300">Textos predeterminados</h3>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Marca inferior</span><input id="postcardWatermark" class="field" maxlength="100" value="VISITA LOJA • FIAVL 2026"></label>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Imagen de muestra</span><input id="postcardSampleImage" class="field" placeholder="https://..."></label>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Frase inicial para el turista</span><input id="postcardDefaultMessage" class="field" maxlength="220"></label>
-<fieldset class="border border-violet-400/30 rounded-xl p-4 space-y-4"><legend class="font-bold px-2">Marcos de Visita Loja</legend><p class="text-sm text-gray-300">El logo se toma de la configuración general. Puedes ocultar un marco sin eliminarlo.</p><div class="grid sm:grid-cols-[1fr_90px] gap-3" data-brand-frame="brand-nature" data-default-name="Loja Natural" data-default-color="#173d30"><label class="flex items-center gap-2 sm:col-span-2"><input type="checkbox" data-brand-enabled checked><span>Loja Natural</span></label><label><span class="block text-sm mb-2">Nombre visible</span><input data-brand-name class="field" maxlength="40" value="Loja Natural"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#173d30"></label></div><div class="grid sm:grid-cols-[1fr_90px] gap-3" data-brand-frame="brand-food" data-default-name="Sabores de Loja" data-default-color="#9a3412"><label class="flex items-center gap-2 sm:col-span-2"><input type="checkbox" data-brand-enabled checked><span>Sabores de Loja</span></label><label><span class="block text-sm mb-2">Nombre visible</span><input data-brand-name class="field" maxlength="40" value="Sabores de Loja"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#9a3412"></label></div><div class="grid sm:grid-cols-[1fr_90px] gap-3" data-brand-frame="brand-memory" data-default-name="Recuerdo Visita Loja" data-default-color="#123b66"><label class="flex items-center gap-2 sm:col-span-2"><input type="checkbox" data-brand-enabled checked><span>Recuerdo Visita Loja</span></label><label><span class="block text-sm mb-2">Nombre visible</span><input data-brand-name class="field" maxlength="40" value="Recuerdo Visita Loja"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#123b66"></label></div></fieldset>
+                    <form id="postcardsSettingsForm" class="space-y-5 bg-black/25 border border-gray-800 rounded-2xl p-4 sm:p-5 mb-6">
+                        <h3 class="font-black text-lg">Textos y marcos de Visita Loja</h3>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">Frase que ya viene escrita</span><input id="postcardDefaultMessage" class="field" maxlength="220" placeholder="¡Enamorándome de los sabores de Loja!"><small class="block text-xs text-gray-400 mt-2">El visitante la puede cambiar.</small></label>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">Texto pequeño de abajo</span><input id="postcardWatermark" class="field" maxlength="100" placeholder="VISITA LOJA"></label>
+                        <div class="admin-time-photo"><p class="admin-story-label">Foto de ejemplo (opcional)</p><div id="postcardSampleUpload"></div><details class="admin-passport-advanced"><summary>Ya está en internet: pegar enlace</summary><label class="block"><span class="text-sm font-semibold block mb-2">Enlace de la foto</span><input id="postcardSampleImage" class="field" placeholder="https://…"></label></details></div>
+                        <div class="space-y-4"><p class="admin-story-label">Marcos que ya vienen incluidos</p><div class="admin-brand-frame" data-brand-frame="brand-nature" data-default-name="Loja Natural" data-default-color="#173d30"><label class="admin-brand-frame-on"><input type="checkbox" data-brand-enabled checked><span>Mostrar «Loja Natural»</span></label><label><span class="block text-sm mb-2">Nombre</span><input data-brand-name class="field" maxlength="40" value="Loja Natural"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#173d30"></label></div><div class="admin-brand-frame" data-brand-frame="brand-food" data-default-name="Sabores de Loja" data-default-color="#9a3412"><label class="admin-brand-frame-on"><input type="checkbox" data-brand-enabled checked><span>Mostrar «Sabores de Loja»</span></label><label><span class="block text-sm mb-2">Nombre</span><input data-brand-name class="field" maxlength="40" value="Sabores de Loja"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#9a3412"></label></div><div class="admin-brand-frame" data-brand-frame="brand-memory" data-default-name="Recuerdo Visita Loja" data-default-color="#123b66"><label class="admin-brand-frame-on"><input type="checkbox" data-brand-enabled checked><span>Mostrar «Recuerdo Visita Loja»</span></label><label><span class="block text-sm mb-2">Nombre</span><input data-brand-name class="field" maxlength="40" value="Recuerdo Visita Loja"></label><label><span class="block text-sm mb-2">Color</span><input type="color" data-brand-color class="w-full h-11" value="#123b66"></label></div></div>
                         <div id="postcardsMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
-                        <button id="postcardsSaveBtn" type="submit" class="bg-violet-500 hover:bg-violet-400 disabled:opacity-50 text-white font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar configuración de postales</button>
+                        <button id="postcardsSaveBtn" type="submit" class="bg-violet-500 hover:bg-violet-400 disabled:opacity-50 text-white font-black rounded-xl px-6 py-3"><i class="fa-solid fa-floppy-disk mr-2"></i>Guardar cambios</button>
                     </form>
-                    <form id="postcardFrameForm" class="space-y-4 bg-black/25 border border-gray-800 rounded-2xl p-4 sm:p-5 mb-6">
-                        <h3 class="font-black text-lg text-violet-300">Agregar marco PNG</h3>
-                        <div class="grid md:grid-cols-[1fr_100px] gap-4"><label><span class="text-sm font-semibold block mb-2">Nombre del marco *</span><input id="postcardFrameName" class="field" required maxlength="100" placeholder="FIAVL 2026"></label><label><span class="text-sm font-semibold block mb-2">Ícono</span><input id="postcardFrameIcon" class="field" maxlength="4" value="🎭"></label></div>
-                        <label class="block"><span class="text-sm font-semibold block mb-2">Nombre del archivo o dirección del PNG *</span><input id="postcardFrameUrl" class="field" required oninput="previewAdminPostcardFrame()" placeholder="marco-festival.png"></label>
-                        <div class="grid md:grid-cols-[180px_1fr] gap-4 items-center bg-black/30 border border-gray-800 rounded-xl p-4"><div class="aspect-[9/16] max-h-64 bg-[linear-gradient(45deg,#222_25%,transparent_25%),linear-gradient(-45deg,#222_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#222_75%),linear-gradient(-45deg,transparent_75%,#222_75%)] bg-[length:20px_20px] overflow-hidden rounded-lg border border-gray-700"><img id="postcardFramePreview" class="w-full h-full object-contain hidden" alt="Vista previa del marco"></div><div><strong class="block mb-2">Vista previa del marco</strong><p id="postcardFramePreviewStatus" class="text-xs text-gray-400">Escribe el nombre del archivo para comprobarlo.</p><p class="text-xs text-violet-200 mt-3"><i class="fa-solid fa-check mr-1"></i>Recomendado: PNG vertical 1080 × 1920, centro transparente y peso menor a 2 MB.</p></div></div>
-                        <p class="text-xs text-gray-400 bg-violet-500/10 border border-violet-500/20 rounded-xl p-3"><i class="fa-solid fa-circle-info text-violet-300 mr-2"></i>Primero sube tu PNG junto a <strong>index.html</strong> en GitHub. Después escribe aquí exactamente su nombre, por ejemplo <strong>marco-festival.png</strong>. También puedes usar una URL directa que permita CORS.</p>
-                        <button id="postcardFrameSaveBtn" type="submit" class="bg-violet-500 hover:bg-violet-400 disabled:opacity-50 text-white font-black rounded-xl px-6 py-3"><i class="fa-solid fa-plus mr-2"></i>Agregar marco</button>
+                    <form id="postcardFrameForm" class="space-y-5 bg-black/25 border border-gray-800 rounded-2xl p-4 sm:p-5 mb-6">
+                        <h3 class="font-black text-lg">Nuevo marco</h3>
+                        <label class="block"><span class="text-sm font-semibold block mb-2">Nombre del marco *</span><input id="postcardFrameName" class="field" required maxlength="100" placeholder="Feria de Loja"></label>
+                        <div class="admin-time-photo"><p class="admin-story-label">Imagen del marco *</p><div id="postcardFrameUpload"></div><details class="admin-passport-advanced"><summary>Ya está en internet: pegar enlace</summary><label class="block"><span class="text-sm font-semibold block mb-2">Enlace del marco (PNG)</span><input id="postcardFrameUrl" class="field" oninput="previewAdminPostcardFrame()" placeholder="https://…"></label></details></div>
+                        <div class="admin-frame-preview"><div><img src="/assets/photos/lugar-catedral-fachada.webp" alt="" loading="lazy"><img id="postcardFramePreview" class="hidden" alt="Vista previa del marco"></div><div><strong>Así se verá sobre una foto</strong><p id="postcardFramePreviewStatus" role="status">Sube tu marco para verlo aquí.</p><p>Debe ser vertical (1080 × 1920) y tener el centro transparente. Se guarda en PNG desde Canva o Photoshop.</p></div></div>
+                        <details class="admin-passport-advanced"><summary>Cambiar el dibujito del botón</summary><label class="block"><span class="text-sm font-semibold block mb-2">Emoji</span><input id="postcardFrameIcon" class="field" maxlength="4" value="🖼️"></label></details>
+                        <div id="postcardFrameMessage" class="hidden text-sm rounded-xl p-3" role="alert"></div>
+                        <div class="flex flex-col sm:flex-row gap-3"><button id="postcardFrameSaveBtn" type="submit" class="bg-violet-500 hover:bg-violet-400 disabled:opacity-50 text-white font-black rounded-xl px-6 py-3"><i class="fa-solid fa-plus mr-2"></i>Publicar marco</button><button type="button" onclick="resetPostcardFrameForm();window.VisitaLojaAdminFold?.close('postcardFrameForm')" class="border border-gray-700 rounded-xl px-5 py-3 text-sm font-bold">Cancelar</button></div>
                     </form>
 
                 </section>
@@ -2697,47 +2698,57 @@ function loadPostcardsForm(settings = {}, framesData = {}) {
         row.querySelector('[data-brand-name]').value = frame.name || row.dataset.defaultName;
         row.querySelector('[data-brand-color]').value = /^#[0-9a-f]{6}$/i.test(frame.color || '') ? frame.color : row.dataset.defaultColor;
     });
-    document.getElementById('postcardWatermark').value = settings.watermark || 'VISITA LOJA • FIAVL 2026';
-    document.getElementById('postcardSampleImage').value = settings.sampleImg || 'assets/photos/photo-unavailable.svg';
-    document.getElementById('postcardDefaultMessage').value = settings.defaultMsg || '¡Qué elegancia de la de Francia, qué sabor el de mi Loja!';
+    // Se muestra lo que la web usa de verdad: ella ignora el texto y la frase de fábrica y las fotos de banco.
+    const text = value => String(value || '').trim(), watermark = text(settings.watermark), phrase = text(settings.defaultMsg);
+    document.getElementById('postcardWatermark').value = /fiavl/i.test(watermark) ? '' : watermark;
+    document.getElementById('postcardSampleImage').value = /unsplash\.com|photo-unavailable\.svg/.test(text(settings.sampleImg)) ? '' : text(settings.sampleImg);
+    document.getElementById('postcardDefaultMessage').value = phrase.startsWith('¡Qué elegancia de la de Francia') ? '' : phrase;
     adminPostcardFrames = Array.isArray(framesData.frames) ? framesData.frames.map(frame => ({ ...frame })) : [];
-    renderAdminPostcardFrames();
+    renderAdminPostcardFrames();window.VisitaLojaAdminImages?.refresh('postcards');
 }
 
 function renderAdminPostcardFrames() {
     const list = document.getElementById('postcardFramesList');
     const query = normalizeUserSearch(document.getElementById('postcardFrameSearch')?.value || '').trim();
     const frames = adminPostcardFrames.map((frame,index)=>({frame,index})).filter(({frame})=>!query||normalizeUserSearch([frame.name,frame.img].join(' ')).includes(query));
-    document.getElementById('postcardFramesCount').textContent = `${frames.length} de ${adminPostcardFrames.length} marcos`;
+    document.getElementById('postcardFramesCount').textContent = (frames.length===adminPostcardFrames.length?'':frames.length+' de ')+adminPostcardFrames.length+(adminPostcardFrames.length===1?' marco':' marcos');
+    const searchBox=document.getElementById('postcardFrameSearchBox');if(searchBox)searchBox.hidden=adminPostcardFrames.length<6&&!query;
     list.innerHTML = frames.length ? frames.map(({frame,index})=> {
         const valid = !!String(frame.img||'').trim() && controlValidResource(frame.img);
-        return `<article class="admin-postcard-card"><div class="admin-postcard-image">${valid?`<img src="${escapeAdminHtml(frame.img)}" alt="${escapeAdminHtml(frame.name || 'Marco de postal')}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Imagen no disponible</span>`:'<span>Imagen pendiente</span>'}</div><div class="admin-postcard-details"><p>Marco ${index+1}</p><h4>${escapeAdminHtml(frame.icon||'🖼️')} ${escapeAdminHtml(frame.name||'Marco sin nombre')}</h4><p class="admin-postcard-file">${escapeAdminHtml(frame.img||'Archivo pendiente')}</p><button type="button" onclick="deleteAdminPostcardFrame('${escapeAdminHtml(frame.id)}')" class="admin-postcard-delete">Eliminar marco</button></div></article>`;
-    }).join('') : '<p class="admin-mission-empty">'+(adminPostcardFrames.length?'No hay marcos con esta búsqueda. Prueba otro nombre.':'Todavía no hay marcos personalizados. Agrega el primero con el formulario.')+'</p>';
+        return `<article class="admin-postcard-card"><div class="admin-postcard-image">${valid?`<img src="${escapeAdminHtml(frame.img)}" alt="${escapeAdminHtml(frame.name || 'Marco de postal')}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Imagen no disponible</span>`:'<span>Imagen pendiente</span>'}</div><div class="admin-postcard-details"><p>Marco ${index+1}</p><h4>${escapeAdminHtml(frame.icon||'🖼️')} ${escapeAdminHtml(frame.name||'Marco sin nombre')}</h4><button type="button" onclick="deleteAdminPostcardFrame('${escapeAdminHtml(frame.id)}')" class="admin-postcard-delete">Eliminar marco</button></div></article>`;
+    }).join('') : '<p class="admin-mission-empty">'+(adminPostcardFrames.length?'No hay marcos con esta búsqueda. Prueba otro nombre.':'Todavía no tienes marcos propios. Toca «Nuevo marco» para subir el primero. Mientras tanto, la gente usa los que ya vienen incluidos.')+'</p>';
 }
 
+function resetPostcardFrameForm(){window.VisitaLojaAdminImages?.cancel('postcards');document.getElementById('postcardFrameForm').reset();document.querySelectorAll('#postcardFrameForm details').forEach(item=>item.open=false);previewAdminPostcardFrame();window.VisitaLojaAdminImages?.refresh('postcards');document.getElementById('postcardFrameMessage').classList.add('hidden');}
+function openPostcardFrameForm(){resetPostcardFrameForm();window.VisitaLojaAdminFold?.open('postcardFrameForm');document.getElementById('postcardFrameForm').scrollIntoView({behavior:'smooth',block:'start'});}
 function previewAdminPostcardFrame() {
     const url = document.getElementById('postcardFrameUrl').value.trim();
     const preview = document.getElementById('postcardFramePreview');
     const status = document.getElementById('postcardFramePreviewStatus');
     postcardFramePreviewValid = false; postcardFramePreviewUrl="";
-    if (!url) { preview.classList.add('hidden'); preview.removeAttribute('src'); status.textContent = 'Escribe el nombre del archivo para comprobarlo.'; return; }
-    if (!window.VisitaLojaHomepage.safeUrl(url)) { preview.classList.add('hidden'); status.textContent='Usa una dirección HTTPS válida o un archivo del sitio.'; return; }
+    if (!url) { preview.classList.add('hidden'); preview.removeAttribute('src'); status.textContent = 'Sube tu marco para verlo aquí.'; status.className = ''; return; }
+    if (!window.VisitaLojaHomepage.safeUrl(url)) { preview.classList.add('hidden'); status.textContent='El enlace no es válido. Debe empezar con https://'; status.className='is-bad'; return; }
     preview.crossOrigin='anonymous';
     status.textContent = 'Comprobando imagen…';
     preview.classList.add('hidden');
     preview.onload = () => {
         if (document.getElementById('postcardFrameUrl').value.trim() !== url) return;
-        postcardFramePreviewValid = true; postcardFramePreviewUrl=url;
         preview.classList.remove('hidden');
-        const ratio = preview.naturalWidth / preview.naturalHeight;
-        const recommended = Math.abs(ratio - 9 / 16) < 0.08;
-        status.textContent = `${preview.naturalWidth} × ${preview.naturalHeight} px. ${recommended ? 'Proporción vertical correcta.' : 'Funcionará, pero se recomienda proporción 9:16.'}`;
-        status.className = `text-xs ${recommended ? 'text-emerald-300' : 'text-amber-300'}`;
+        const opening = frameOpening(preview);
+        if (opening !== null && opening < 0.15) { status.textContent = 'Este marco tapa la foto: no tiene el centro transparente. Guárdalo en PNG con fondo transparente y súbelo otra vez.'; status.className = 'is-bad'; return; }
+        postcardFramePreviewValid = true; postcardFramePreviewUrl=url;
+        const recommended = Math.abs(preview.naturalWidth / preview.naturalHeight - 9 / 16) < 0.08;
+        status.textContent = recommended ? 'El marco está bien.' : 'Sirve, pero se verá estirado: lo ideal es vertical, de 1080 × 1920.';
+        status.className = recommended ? 'is-ok' : 'is-warning';
     };
-    preview.onerror = () => { postcardFramePreviewValid = false; preview.classList.add('hidden'); status.textContent = 'No se pudo cargar este marco para descargar postales. Revisa la dirección y los permisos de la imagen.'; status.className = 'text-xs text-red-300'; };
+    preview.onerror = () => { postcardFramePreviewValid = false; preview.classList.add('hidden'); status.textContent = 'No se pudo abrir este marco. Es mejor subirlo desde tu equipo.'; status.className = 'is-bad'; };
     preview.src = `${url}${url.includes('?') ? '&' : '?'}preview=${Date.now()}`;
 }
 
+// Parte del marco por la que se ve la foto (0 a 1); null si el navegador no deja comprobarlo.
+function frameOpening(image){
+    try{const canvas=document.createElement('canvas'),width=canvas.width=36,height=canvas.height=64,context=canvas.getContext('2d');context.drawImage(image,0,0,width,height);const pixels=context.getImageData(0,0,width,height).data;let clear=0;for(let index=3;index<pixels.length;index+=4)if(pixels[index]<128)clear++;return clear/(width*height);}catch(error){return null;}
+}
 async function saveAdminPostcardFrames(operation) {
     if (!auth.currentUser) throw {code:'unauthenticated'};
     const updatedBy=auth.currentUser.uid||'';
@@ -2756,11 +2767,11 @@ async function saveAdminPostcardFrames(operation) {
 
 async function deleteAdminPostcardFrame(id) {
     const frame = adminPostcardFrames.find(item => item.id === id);
-    if (!frame || !window.confirm(`¿Eliminar el marco “${frame.name}”?`)) return;
+    if (!frame || !window.confirm(`¿Eliminar el marco “${frame.name}”? La gente ya no podrá usarlo. No se puede deshacer.`)) return;
     const previous = adminPostcardFrames.map(item => ({ ...item }));
     adminPostcardFrames = adminPostcardFrames.filter(item => item.id !== id);
-    try { await saveAdminPostcardFrames({type:'delete',id}); message(document.getElementById('postcardsMessage'), 'Marco eliminado correctamente.', true); }
-    catch (_) { adminPostcardFrames = previous; renderAdminPostcardFrames(); message(document.getElementById('postcardsMessage'), 'No se pudo eliminar el marco.'); }
+    try { await saveAdminPostcardFrames({type:'delete',id}); message(document.getElementById('postcardFrameMessage'), 'Marco eliminado.', true); }
+    catch (_) { adminPostcardFrames = previous; renderAdminPostcardFrames(); message(document.getElementById('postcardFrameMessage'), 'No se pudo eliminar el marco. Revisa tu conexión e inténtalo otra vez.'); }
 }
 
 function renderAdminTimeSpots() {
@@ -3766,31 +3777,30 @@ document.getElementById('postcardsSettingsForm').addEventListener('submit', asyn
     event.preventDefault();
     const button = document.getElementById('postcardsSaveBtn');
     if (button.disabled) return;
-    const state = document.getElementById('postcardsSaveState');
     const formMessage = document.getElementById('postcardsMessage');
-    if (!auth.currentUser) { state.textContent='No guardado'; message(formMessage,'Tu sesión terminó. Ingresa nuevamente antes de guardar.'); return; }
+    if (!auth.currentUser) { message(formMessage,'Tu sesión terminó. Vuelve a entrar para guardar.'); return; }
     const sampleImg = document.getElementById('postcardSampleImage').value.trim();
-    if (sampleImg && !window.VisitaLojaHomepage.safeUrl(sampleImg)) { state.textContent='No guardado'; message(formMessage,'La imagen de muestra debe usar una dirección HTTPS válida o un archivo del sitio.'); return; }
+    if (sampleImg && !window.VisitaLojaHomepage.safeUrl(sampleImg)) { message(formMessage,'La foto de ejemplo no es válida. Súbela o pega un enlace que empiece con https://'); return; }
     const brandFrames = Object.fromEntries(Array.from(document.querySelectorAll('[data-brand-frame]'), row => [row.dataset.brandFrame, { enabled:row.querySelector('[data-brand-enabled]').checked, name:row.querySelector('[data-brand-name]').value.trim().slice(0,40) || row.dataset.defaultName, color:row.querySelector('[data-brand-color]').value }]));
     const data = { brandFrames, watermark: document.getElementById('postcardWatermark').value.trim(), sampleImg, defaultMsg: document.getElementById('postcardDefaultMessage').value.trim(), updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: auth.currentUser.uid };
-    button.disabled = true; state.textContent = 'Guardando…';
-    try { await postcardsRef.set(data, { merge: true }); await recordAdminAudit('postcards.settings.save','postcards','Actualizar textos y marcos de postales'); state.textContent = 'Guardado'; message(formMessage, 'Los ajustes de las postales se actualizaron correctamente.', true); }
-    catch (error) { state.textContent = 'No guardado'; message(formMessage, error.code === 'permission-denied' ? 'Firestore no permitió guardar las postales.' : 'No se pudieron guardar los ajustes.'); }
+    button.disabled = true;
+    try { await postcardsRef.set(data, { merge: true }); await recordAdminAudit('postcards.settings.save','postcards','Actualizar textos y marcos de postales'); message(formMessage, 'Cambios guardados. Ya se ven en la web.', true); }
+    catch (error) { message(formMessage, error.code === 'permission-denied' ? 'Tu cuenta no tiene permiso para cambiar las postales.' : 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'); }
     finally { button.disabled = false; }
 });
 
 document.getElementById('postcardFrameForm').addEventListener('submit', async event => {
     event.preventDefault();
     const button = document.getElementById('postcardFrameSaveBtn');
-    const formMessage = document.getElementById('postcardsMessage');
+    const formMessage = document.getElementById('postcardFrameMessage');
     if (button.disabled) return;
-    if (!auth.currentUser) { message(formMessage,'Tu sesión terminó. Ingresa nuevamente antes de publicar el marco.'); return; }
+    if (!auth.currentUser) { message(formMessage,'Tu sesión terminó. Vuelve a entrar para publicar.'); return; }
     const url = document.getElementById('postcardFrameUrl').value.trim();
-    if (!postcardFramePreviewValid || postcardFramePreviewUrl !== url) { message(formMessage, 'Primero verifica que la vista previa del marco cargue correctamente.'); return; }
+    if (!postcardFramePreviewValid || postcardFramePreviewUrl !== url) { message(formMessage, url ? document.getElementById('postcardFramePreviewStatus').textContent : 'Falta la imagen. Elígela y toca «Subir marco».'); return; }
     const frame = { id: `frame_${Date.now()}`, name: document.getElementById('postcardFrameName').value.trim(), icon: document.getElementById('postcardFrameIcon').value.trim() || '🖼️', img: url };
     button.disabled = true; adminPostcardFrames.push(frame);
-    try { await saveAdminPostcardFrames({type:'add',frame}); document.getElementById('postcardFrameForm').reset(); document.getElementById('postcardFrameIcon').value = '🎭'; postcardFramePreviewValid = false; previewAdminPostcardFrame(); message(formMessage, 'El marco se publicó correctamente y ya puede utilizarse para generar postales.', true); }
-    catch (error) { adminPostcardFrames = adminPostcardFrames.filter(item => item.id !== frame.id); renderAdminPostcardFrames(); message(formMessage, error.code === 'permission-denied' ? 'Firestore no permitió guardar el marco.' : 'No se pudo publicar el marco.'); }
+    try { await saveAdminPostcardFrames({type:'add',frame}); resetPostcardFrameForm(); window.VisitaLojaAdminFold?.close('postcardFrameForm'); message(formMessage, 'Marco publicado. La gente ya puede usarlo en sus postales.', true); }
+    catch (error) { adminPostcardFrames = adminPostcardFrames.filter(item => item.id !== frame.id); renderAdminPostcardFrames(); message(formMessage, error.code === 'permission-denied' ? 'Tu cuenta no tiene permiso para publicar marcos.' : 'No se pudo publicar el marco. Revisa tu conexión e inténtalo otra vez.'); }
     finally { button.disabled = false; }
 });
 
