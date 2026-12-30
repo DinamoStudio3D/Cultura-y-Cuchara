@@ -138,3 +138,11 @@ test('statistics headline compares periods only with enough earlier data',()=>{
  assert.equal(fn(0,50),'');assert.equal(fn(1,null),'1 acción en total.');assert.equal(fn(12,4),'12 acciones en total.');assert.match(fn(120,100),/20% más/);assert.match(fn(80,100),/20% menos/);assert.match(fn(100,100),/igual que/);
  for(const id of ['analyticsViews','analyticsRecurring','analyticsWhatsapp','analyticsProducts','analyticsBenefits','analyticsDirections','analyticsFavorites','analyticsStamps','analyticsPromos','analyticsTourists','analyticsLocals','analyticsPending','analyticsDelivered','analyticsRangeLabel','analyticsPassportSummary','analyticsStartWrap','analyticsEndWrap'])assert.equal(html.split('id="'+id+'"').length,2,id);
 });
+
+test('entrepreneurs never show or save an invented business, and the photo goes to its own folder',()=>{
+ const admin=read('admin.html'),images=read('js/admin-images.js'),signer=read('api/sign-time-image.js');
+ assert(!admin.includes('Altura Olmedo'));assert(!admin.includes('DEFAULT_ENTREPRENEURS'));
+ assert.match(admin,/reminderPhone\(document\.getElementById\('entrepreneurPhone'\)\.value\)/);
+ assert.match(images,/purpose=entrepreneur'/);assert.match(signer,/entrepreneur:\{folder:'visitaloja\/entrepreneurs\/images'/);
+ assert(read('js/admin-fold-sections.js').includes("['entrepreneurForm'"));assert.equal(admin.split("VisitaLojaAdminFold?.open('entrepreneurForm')").length-1,2);
+});

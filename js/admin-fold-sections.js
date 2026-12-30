@@ -24,6 +24,7 @@
   ['qrStatsSection','Estadísticas de menús','Cuántas veces se abrió cada menú'],
   ['eventsHelpSection','Cómo funciona la cartelera','Dónde sale cada evento y cuándo se retira'],
   ['generalEventForm','Crear o editar un evento','También se abre con «Nuevo evento» y «Editar evento»'],
+  ['entrepreneurForm','Crear o editar un emprendimiento','También se abre con «Nuevo emprendimiento» y «Editar ficha»'],
   ['timeForm','Crear o editar un punto histórico','También se abre con «Nuevo punto» y «Editar lugar»'],
   ['storiesSettingsForm','Título de la sección','Título y presentación en español e inglés'],
   ['storyForm','Crear o editar una historia','También se abre con «Nueva historia» y «Editar»'],
