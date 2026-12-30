@@ -162,3 +162,15 @@ test('the panel holds no invented events and no editor whose saves the website i
  for(const doc of ['tourismDay','customCampaigns'])assert(site.includes("doc('"+doc+"').onSnapshot"),doc);
  assert(admin.indexOf('openNewCustomCampaign()')<admin.indexOf('id="tourismCampaignForm"'));
 });
+
+test('billing data never goes into the public place record',()=>{
+ const admin=read('admin.html'),cut=(a,b)=>admin.slice(admin.indexOf(a),admin.indexOf(b,admin.indexOf(a)));
+ const {split,merge,set}=vm.runInNewContext(cut('const BILLING_KEYS=','function paymentMethodLabel(')+';({split:splitBilling,merge:withBilling,set:v=>{adminBilling=v}})');
+ const full={plan:'premium',monthlyAmount:15,contactName:'Ana',contactWhatsapp:'1',paymentMethod:'cash',paymentNotes:'n',paymentHistory:[{}]};
+ const ok=split(full,true,()=>'BORRAR');assert.equal(ok.open.plan,'premium');assert.equal(ok.billing.monthlyAmount,15);assert.equal(ok.filled,true);
+ for(const key of ['monthlyAmount','contactName','contactWhatsapp','paymentMethod','paymentNotes','paymentHistory'])assert.equal(ok.open[key],'BORRAR',key);
+ const unread=split(full,false,()=>'BORRAR');assert.equal(unread.billing,null);assert.deepEqual(Object.keys(unread.open),['plan']);
+ set({a:{monthlyAmount:9,updatedBy:'x'}});const seen=merge({id:'a',subscription:{plan:'free',monthlyAmount:1}});assert.equal(seen.subscription.monthlyAmount,9);assert.equal(seen.subscription.updatedBy,undefined);
+ assert(!admin.includes('subscription:{...place.subscription,benefits'));assert(!read('js/admin-prepared-places.js').includes('paymentHistory'));
+ assert.match(read('firestore.rules'),/match \/businessBilling\/\{placeId\} \{\s+allow read, create, update, delete: if isViveLojaAdmin\(\);/);
+});

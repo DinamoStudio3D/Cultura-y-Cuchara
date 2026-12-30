@@ -86,7 +86,7 @@
   return{publicationStatus:'published',validationMode:'merchant_confirmation',cantonId:place.canton||'loja',category:'turismo',tag:v.placeTag,tagEn:v.placeTag,title:v.placeTitle,titleEn:v.placeTitleEn,desc:v.placeDesc,descEn:v.placeDescEn,audioUrl:'',audioUrlEn:'',dish:price(v.placeDish),dishEn:price(v.placeDishEn),hours,openHour:null,closeHour:null,hoursConfirmed:false,address:v.placeAddress,lat:place.lat,lng:place.lng,gps:mapUrl(place),iconClass:place.icon,mapMarkerStyle:'icon',customLogoUrl:'',youtubeUrl:'',gallery:galleryOf(place),menuQrId:null,
    menu:{active:false,title:'Productos destacados',titleEn:'Featured products',dishes:[]},
    commerce:{whatsapp:'',orderActive:false,reservationActive:false},
-   subscription:{plan:'free',status:'active',startAt:'',endAt:'',monthlyAmount:0,paymentHistory:[],benefits:{},promotion:{active:false}}};
+   subscription:{plan:'free',status:'active',startAt:'',endAt:'',benefits:{},promotion:{active:false}}};
  }
  const api={AREAS,places,values,saved,mapUrl,needsPoint,recordId,record};
  if(typeof module==='object'&&module.exports)module.exports=api;
