@@ -130,3 +130,10 @@ body.merchant-light.merchant-light main :is(a, button):is([class*="bg-black/"], 
 .merchant-light main #csv { background:#fff !important; }
 .merchant-light :is(.loyalty-studio-heading, .loyalty-studio-phases, #loyaltyCampaignStudio, #loyaltyPromotionStudio, #loyaltyNotificationConsole, .loyalty-points) span { font-size:max(12px, .8rem); }
 body.merchant-light.merchant-light main :is(a, button):is([class*="bg-teal-500/"], [class*="bg-sky-500/"], [class*="bg-fuchsia-500/"]) { background:#e8f2fc !important; }
+
+/* Portal con un solo negocio: sin elegir parada ni repetir su nombre. */
+.one-business :is(#placeFilter,.merchant-many),.one-business .merchant-quick>:is(.merchant-quick-label,h3,p){display:none!important}
+.one-business .merchant-quick-grid{margin-top:0!important}
+.merchant-fold>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-8px 0;font-weight:700;color:#075bb2;cursor:pointer;list-style:none}.merchant-fold>summary::-webkit-details-marker{display:none}
+.merchant-fold>summary::after{content:"";width:8px;height:8px;margin:0 4px;border:solid #075bb2;border-width:0 2px 2px 0;transform:rotate(45deg)}.merchant-fold[open]>summary::after{transform:rotate(225deg)}.merchant-fold>summary:focus-visible{outline:3px solid #ffad42;outline-offset:2px}
+@media(max-width:639px){.merchant-tools{display:grid!important;grid-template-columns:1fr 1fr}.merchant-tools>#placeFilter{grid-column:1/-1}.merchant-tools>button{font-size:14px;padding-inline:8px}}

@@ -3,7 +3,7 @@
  'use strict';
  const nav=document.getElementById('merchantWorkspaceNav');if(!nav)return;
  const views={
-  overview:['Resumen','CONSULTA','Selecciona una parada y consulta los resultados disponibles para tu plan.'],
+  overview:['Resumen','CONSULTA','Tus resultados, según el período de tu plan.'],
   clients:['Clientes','CONSULTA · SEGÚN TU PLAN','Consulta el progreso de las tarjetas por visitas y encuentra a tus clientes frecuentes.'],
   visits:['Visitas','HISTORIAL','Revisa las visitas ya confirmadas. Para registrar una nueva, utiliza Confirmar visitas en la cabecera.'],
   rewards:['Premios','RECOMPENSAS POR VISITAS','Consulta los premios generados por las tarjetas de visitas. Validar premios permite comprobar un código de retiro.'],
