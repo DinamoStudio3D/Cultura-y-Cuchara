@@ -394,17 +394,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* V137: lecture des statistiques */
 .admin-analytics-notice{padding:16px 18px;border:1px solid #e6dccb;border-radius:14px;background:#f8f4ec;color:#465f77;font-size:13px;line-height:1.7;margin-bottom:20px}
 .admin-analytics-notice[data-state=error]{background:#fdf0f0;border-color:#e3b4b4;color:#22384f}
-.admin-analytics-notice[data-state=ready]{background:#ffffff;border-color:#a9d9bd;color:#14603a}
+.admin-analytics-notice[data-state=ready]{display:none}
 #analyticsDownloadBtn:disabled{opacity:.5;cursor:not-allowed}
 #analyticsModule .text-gray-400,#analyticsModule .text-gray-500{color:#465f77!important}
-#analyticsModule strong[id]{font-size:32px!important;line-height:1.2!important;overflow-wrap:anywhere}
 #analyticsModule .grid > div{min-width:0}
-.admin-analytics-rank{padding:18px;border:1px solid #e6dccb;border-radius:14px;background:#f8f4ec}
-.admin-analytics-place{display:block;font-size:17px;line-height:1.5;font-weight:800;overflow-wrap:anywhere;color:#22384f;margin:4px 0}
-.admin-analytics-rank .text-gray-400{display:block;font-size:12px;line-height:1.7}
 #analyticsModule h3{line-height:1.5}
-@media(max-width:1100px){#analyticsModule .xl\:grid-cols-\[1\.35fr_\.65fr\]{grid-template-columns:1fr!important}}
-@media(max-width:600px){.admin-analytics-rank{padding:14px}#analyticsModule .grid-cols-2{gap:10px}#analyticsModule .grid-cols-2 > div{padding:14px!important}}
 
 /* V138: tareas del resumen */
 .admin-dashboard-attention{padding:24px;border:1px solid #e6dccb;border-radius:20px;background:linear-gradient(120deg,#f8f4ec,#ffffff);margin-bottom:24px}
@@ -482,3 +476,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:700px){#subscriptionsModule #subscriptionTools{grid-template-columns:minmax(0,1fr)!important}}
 .admin-plan-state.is-reviewing{background:#e8f2fc;color:#123b66!important}.admin-plan-state.is-rejected{background:#fdeeee;color:#a11d1d!important}.admin-owner-accounts button.is-danger{border-color:#e6b9b9;color:#a11d1d}#applicationsMessage:not(.hidden){margin-bottom:12px}
 @media(min-width:701px){#applicationsModule .admin-user-row{display:block}#applicationsModule .admin-link-actions{margin-top:12px}}
+/* Estadísticas */
+.admin-analytics-headline{margin:0 0 12px;color:#123b66;font-size:18px;font-weight:700;line-height:1.4}.admin-analytics-headline:empty{display:none}.admin-owner-accounts .admin-analytics-row>div{flex:1}.admin-analytics-row b{color:#123b66;font-size:22px}.admin-analytics-bar{display:block;height:6px;margin-top:8px;border-radius:9px;background:#d9962e}#analyticsModule .admin-passport-advanced{margin-top:4px}
+.admin-light main .admin-passport-advanced summary{justify-content:flex-start;gap:10px;color:#075bb2!important;list-style:none}.admin-passport-advanced summary::-webkit-details-marker{display:none}.admin-passport-advanced summary::after{width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;content:"";transform:translateY(-2px) rotate(45deg)}.admin-passport-advanced[open] summary::after{transform:translateY(2px) rotate(225deg)}

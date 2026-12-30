@@ -133,3 +133,8 @@ test('plans say which billing data is missing before offering a reminder',()=>{
  const missing=Function('subscriptionContactFor',html.slice(a,b)+html.slice(c,d)+';return place=>joinWords(subscriptionMissing(place))')(place=>({phone:place.phone||''}));
  assert.equal(missing({subscription:{}}),'precio, fecha de vencimiento y WhatsApp');assert.equal(missing({phone:'0991234567',subscription:{monthlyAmount:15,endAt:'2027-01-01'}}),'');assert.equal(missing({phone:'123',subscription:{monthlyAmount:15,endDate:'2027-01-01'}}),'WhatsApp');
 });
+test('statistics headline compares periods only with enough earlier data',()=>{
+ const start=html.indexOf('function analyticsHeadline('),fn=Function(html.slice(start,html.indexOf('\n}',start)+2)+';return analyticsHeadline')();
+ assert.equal(fn(0,50),'');assert.equal(fn(1,null),'1 acción en total.');assert.equal(fn(12,4),'12 acciones en total.');assert.match(fn(120,100),/20% más/);assert.match(fn(80,100),/20% menos/);assert.match(fn(100,100),/igual que/);
+ for(const id of ['analyticsViews','analyticsRecurring','analyticsWhatsapp','analyticsProducts','analyticsBenefits','analyticsDirections','analyticsFavorites','analyticsStamps','analyticsPromos','analyticsTourists','analyticsLocals','analyticsPending','analyticsDelivered','analyticsRangeLabel','analyticsPassportSummary','analyticsStartWrap','analyticsEndWrap'])assert.equal(html.split('id="'+id+'"').length,2,id);
+});
