@@ -11,7 +11,7 @@
   ['settingsStyleSection','Estilo visual','Diseño de la portada y de las tarjetas'],
   ['settingsVideoSection','Video destacado','Título, enlace y miniatura'],
   ['settingsMusicSection','Música de bienvenida','Canción, volumen y encendido'],
-  ['settingsSupportSection','Apoyos y patrocinadores','Lo que aparece al final de la página'],
+  ['settingsSupportSection','Institución que respalda','El nombre que aparece al final de la página'],
   ['subscriptionsAccessSection','Solicitudes y WhatsApp','Abrir o cerrar inscripciones y número de contacto'],
   ['subscriptionsTextSection','Textos de la página de planes','Títulos, descripción y promoción'],
   ['subscriptionsFaqSection','Preguntas frecuentes','Cuatro preguntas con su respuesta'],

@@ -174,3 +174,12 @@ test('billing data never goes into the public place record',()=>{
  assert(!admin.includes('subscription:{...place.subscription,benefits'));assert(!read('js/admin-prepared-places.js').includes('paymentHistory'));
  assert.match(read('firestore.rules'),/match \/businessBilling\/\{placeId\} \{\s+allow read, create, update, delete: if isViveLojaAdmin\(\);/);
 });
+
+test('an old panel tab announces the new version and reloads only when idle and without unsaved work',async()=>{
+ const {createRequire}=await import('node:module'),{create,IDLE}=createRequire(import.meta.url)('../js/admin-fresh.js');
+ let tag='a',dirty=true,hidden=0;const calls=[],check=create({read:async()=>tag,dirty:()=>dirty,hiddenFor:()=>hidden,notify:()=>calls.push('aviso'),reload:()=>calls.push('recarga')});
+ assert.equal(await check(),'actual');tag='';assert.equal(await check(),'sin-datos');tag='b';assert.equal(await check(),'aviso');
+ hidden=IDLE;assert.equal(await check(),'aviso');dirty=false;hidden=IDLE-1;assert.equal(await check(),'aviso');hidden=IDLE;assert.equal(await check(),'recarga');
+ assert.deepEqual(calls,['aviso','recarga']);assert(read('admin.html').includes('js/admin-fresh.js?v=1'));
+ for(const dead of ['settingsInstitutionalTitle','settingsInstitutionalDescription','settingsSponsorNames'])assert(!read('admin.html').includes(dead),dead);
+});
