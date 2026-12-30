@@ -263,13 +263,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:600px){#usersList article>div>div:last-child{grid-template-columns:minmax(0,1fr)!important}:is(#usersList,#adminsList)>article{padding:16px!important}#adminCreateForm{padding:16px!important}}
 
 /* V124 — application review workspace. */
-.admin-application-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.admin-application-guide>div{padding:20px;border:1px solid #e6dccb;border-radius:15px;background:#ffffff;min-width:0}.admin-application-guide span{display:block;font-size:12px;font-weight:900;color:#075bb2;margin-bottom:10px}.admin-application-guide strong{font-size:16px;line-height:1.4}.admin-application-guide p{font-size:13px;line-height:1.6;color:#465f77;margin-top:8px}
 #applicationsModule h2{font-size:clamp(25px,3vw,34px)!important;line-height:1.2!important}#applicationsModule .field{font-size:14px;min-height:44px;line-height:1.5}
 #applicationsList{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}#applicationsList>article{margin:0!important;background:#ffffff!important;border-color:#e6dccb!important;padding:22px!important;min-width:0}
 #applicationsList>article>div{display:block!important}#applicationsList article h3{font-size:22px;line-height:1.3}#applicationsList article p{line-height:1.6}#applicationsList article .grid{gap:12px!important;padding:16px;background:#ffffff;border-radius:12px;font-size:14px!important}#applicationsList article .grid span{overflow-wrap:anywhere;line-height:1.6}
-#applicationsList .admin-application-actions{max-width:none!important;border-top:1px solid #e6dccb;margin-top:20px;padding-top:16px;gap:10px!important}#applicationsList .admin-application-actions :is(button,a){min-height:44px;font-size:13px!important;padding:10px 15px!important;line-height:1.5}
 #applicationsList article>div>div:first-child>div:first-child>span:last-child{font-size:12px!important;line-height:1.6;overflow-wrap:anywhere}
-@media(max-width:850px){.admin-application-guide{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){#applicationsList>article{padding:16px!important}.admin-application-guide>div{padding:16px}}
 
 /* V125 — commercial management and catalogue separated clearly. */
 #subscriptionManagement,#subscriptionCatalogue{scroll-margin-top:150px}#subscriptionManagement{background:#ffffff!important;border-color:#e6dccb!important;padding:24px!important}
@@ -481,5 +478,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:700px){.admin-users-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-owner-accounts .admin-user-row{display:block}}
 /* Planes y pagos */
 #subscriptionTools[hidden]{display:none}.admin-plan-income{grid-column:1/-1;padding-top:12px;border-top:1px solid #e6dccb}.admin-plan-state{display:inline-block;margin:2px 0;padding:2px 10px;border-radius:99px;background:#e9f7ef;color:#14603a!important;font-weight:700}.admin-plan-state:is(.is-expired,.is-invalid){background:#fdeeee;color:#a11d1d!important}.admin-plan-state:is(.is-expiring,.is-pending){background:#fff5e3;color:#8a4b00!important}.admin-plan-state:is(.is-paused,.is-scheduled){background:#e8f2fc;color:#123b66!important}
-#subscriptionsModule #subscriptionManagement{padding:0!important;border:0!important;background:none!important}#subscriptionsModule .admin-link-actions{flex-wrap:wrap}
+#subscriptionsModule #subscriptionManagement{padding:0!important;border:0!important;background:none!important}:is(#subscriptionsModule,#applicationsModule) .admin-link-actions{flex-wrap:wrap}
 @media(max-width:700px){#subscriptionsModule #subscriptionTools{grid-template-columns:minmax(0,1fr)!important}}
+.admin-plan-state.is-reviewing{background:#e8f2fc;color:#123b66!important}.admin-plan-state.is-rejected{background:#fdeeee;color:#a11d1d!important}.admin-owner-accounts button.is-danger{border-color:#e6b9b9;color:#a11d1d}#applicationsMessage:not(.hidden){margin-bottom:12px}
+@media(min-width:701px){#applicationsModule .admin-user-row{display:block}#applicationsModule .admin-link-actions{margin-top:12px}}
