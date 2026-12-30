@@ -6,8 +6,10 @@
   const jobs = new Map();
   // El podcast reutiliza esta subida, pero sin comprimir: puede ser música.
   const TIME = { prefix: "timeAudio", form: "timeForm", endpoint: "/api/sign-time-audio", folder: "visitaloja/time/audio", max: MAX, formats, minutes: 2,
-    hint: "Compresión automática de voz · entrada hasta 20 MB y 5 minutos · salida MP3 hasta 3 MB.",
-    done: "Escúchalo y pulsa Guardar punto para publicarlo.", removed: "Audio retirado del formulario. Guarda el punto para aplicar el cambio." };
+    hint: "Un audio de hasta 5 minutos. Elígelo y toca «Subir audio».",
+    done: "Escúchalo y toca «Guardar lugar».", removed: "Audio quitado. Toca «Guardar lugar» para aplicarlo." };
+  const STORY = { ...TIME, prefix: "storyAudio", form: "storyForm", endpoint: "/api/sign-time-audio?purpose=story", folder: "visitaloja/stories/audio",
+    done: "Escúchalo y toca «Guardar historia».", removed: "Audio quitado. Toca «Guardar historia» para aplicarlo." };
   const PODCAST = { prefix: "podcastAudio", form: "podcastForm", endpoint: "/api/sign-time-audio?purpose=podcast", folder: "visitaloja/podcast/audio", max: 40 * 1024 * 1024, formats: /\.(mp3|m4a)$/i, minutes: 10, direct: true,
     hint: "MP3 o M4A de hasta 40 MB. Elige el archivo y toca «Subir audio».",
     done: "Escúchalo y toca «Guardar y publicar».", removed: "Al guardar volverá la canción de muestra." };
@@ -146,7 +148,7 @@
     file.className = "field w-full";
     file.setAttribute(
       "aria-label",
-      options.direct ? "Elegir el audio del podcast" : "Elegir narración en " + (language === "Es" ? "español" : "inglés"),
+      options.direct ? "Elegir el audio del podcast" : "Elegir narración en " + (language.endsWith("Es") ? "español" : "inglés"),
     );
     const actions = document.createElement("div");
     actions.className = "flex flex-wrap gap-2";
@@ -301,8 +303,10 @@
     });
   }
   function init() {
-    mount("timeAudioUrl", "timeAudioPreviewEs", "Es");
-    mount("timeAudioUrlEn", "timeAudioPreviewEn", "En");
+    mount("timeAudioUrl", "timeAudioPreviewEs", "Es", TIME, "timeAudioUploadEs");
+    mount("timeAudioUrlEn", "timeAudioPreviewEn", "En", TIME, "timeAudioUploadEn");
+    mount("storyAudio", "storyAudioPreviewEs", "StoryEs", STORY, "storyAudioUpload");
+    mount("storyAudioEn", "storyAudioPreviewEn", "StoryEn", STORY, "storyAudioEnUpload");
     mount("podcastAudioUrl", "podcastAudioPreview", "", PODCAST, "podcastAudioPreview");
     // La duración se escribe sola al cargar el audio nuevo.
     $("podcastAudioPreview")?.addEventListener("loadedmetadata", (event) => {
@@ -315,10 +319,10 @@
         if (![...jobs.values()].some((job) => job.options === TIME)) return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        for (const language of jobs.keys())
+        for (const [language, job] of jobs) if (job.options === TIME)
           status(
             $("timeAudioStatus" + language),
-            "Espera a que termine la subida antes de guardar el punto.",
+            "Espera a que termine la subida antes de guardar.",
             true,
           );
       },

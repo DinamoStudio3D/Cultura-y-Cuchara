@@ -43,8 +43,8 @@ test('tourism board: the form stays closed when its data could not be loaded',as
 });
 test('admin panel: notices survive the reset and failed saves restore the previous list',()=>{
  const html=read('admin.html');
- assert.match(html,/resetStoryForm\(\);message\(document\.getElementById\('storyMessage'\),editId\?/);
- assert.match(html,/catch\(_\)\{adminStories=previous;renderStoriesAdmin\(\);message\([^)]*\),'No se pudo guardar el nuevo orden/);
+ assert.match(html,/resetStoryForm\(\);window\.VisitaLojaAdminFold\?\.close\('storyForm'\);message\(notice,state\.on\?/);
+ assert.match(html,/storyError\(error,'guardar el nuevo orden'\)/);
  assert.equal((html.match(/catch\(error\)\{customCampaigns=previous;renderCustomCampaignsAdmin\(\);/g)||[]).length,4);
  assert.match(html,/if\(incompleteDish>=0\)/);
 });
