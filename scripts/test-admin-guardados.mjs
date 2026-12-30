@@ -90,3 +90,8 @@ test('cantons count the photos the site already has and the place list starts sh
  const js=read('js/admin-cantons.js'),admin=read('admin.html');assert.match(js,/function hasPhoto\(p\)\{const media=window\.VisitaLojaLocalMedia/);assert.equal(js.split('!hasPhoto(p)').length,3);
  assert.match(admin,/visiblePlaces\.slice\(0,PLACES_FIRST\)/);assert.match(admin,/placesShowAll=true;renderAdminPlaces\(\);\}/);
 });
+test('store shows its products before the forms and no field hides the form own reset',()=>{
+ const page=read('gestion-tienda.html');assert.ok(page.indexOf('id="list"')<page.indexOf('id="productForm"'));
+ const form=page.slice(page.indexOf('<form id="productForm"'),page.indexOf('</form>',page.indexOf('<form id="productForm"')));
+ assert.doesNotMatch(form,/(id|name)="(reset|submit)"/);for(const id of ['nameEn','descriptionEn','variants','price','stock','image','active','featured','priceOnRequest'])assert.equal(form.split('id="'+id+'"').length,2,id);
+});
