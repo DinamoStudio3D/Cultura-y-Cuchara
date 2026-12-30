@@ -99,6 +99,7 @@
     mount({id:'timePast',fieldId:'timeImagePast',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
     mount({id:'timePresent',fieldId:'timeImagePresent',formId:'timeForm',group:'time',endpoint:'/api/sign-time-image'});
     mount({id:'qrMenuImageUpload',fieldId:'qrMenuImageUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
+    mount({id:'qrCenterLogoFile',fieldId:'qrLogoUrl',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image',anchorId:'qrCenterLogoUpload',targetId:'qrEditId',texts:{pick:'Elegir el logo del centro',upload:'Subir logo',hint:'Opcional. Se ve mejor un logo cuadrado.',done:'Logo listo. Guarda y prueba el código con tu celular antes de imprimirlo.'}});
     mount({id:'qrBusinessLogoUpload',fieldId:'qrMenuBusinessLogo',formId:'qrForm',group:'qr',endpoint:'/api/sign-menu-image'});
     mount({id:'eventBanner',fieldId:'generalEventBanner',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image'});
     mount({id:'eventPoster',fieldId:'generalEventImage',formId:'generalEventForm',group:'events',endpoint:'/api/sign-event-image',existingFile:'generalEventImageFile',existingButton:'generalEventUploadBtn',existingStatus:'generalEventUploadStatus'});

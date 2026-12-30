@@ -191,3 +191,13 @@ test('the administrators list tells the truth about who can enter',()=>{
  // El aviso de la lista vive fuera del formulario, que se oculta a quien no es la cuenta principal.
  assert(admin.indexOf('id="adminsListMessage"')<admin.indexOf('id="adminCreateSection"'));
 });
+
+test('a printed QR always points to a real page and can be read',()=>{
+ const admin=read('admin.html'),at=admin.indexOf('function normalizeQrTarget('),end=admin.indexOf('const QR_COLOR_WARNING',at);
+ const {fix,safe,readable}=vm.runInNewContext(admin.slice(at,end)+';({fix:normalizeQrTarget,safe:qrTargetIsSafe,readable:qrColorsReadable})',{URL,window:{location:{origin:'https://www.visitaloja.com'}}});
+ assert.equal(fix(' www.negocio.com/menu '),'https://www.negocio.com/menu');assert.equal(fix('negocio.com.ec?x=1'),'https://negocio.com.ec?x=1');
+ for(const same of ['https://a.com','?lugar=x','/menu-digital.html?id=a','planes.html','visita.html?id=2','mailto:a@b.com'])assert.equal(fix(same),same);
+ assert.equal(safe('javascript:alert(1)'),false);assert.equal(safe(''),false);assert.equal(safe('?lugar=x'),true);
+ assert.equal(readable('#111111','#ffffff'),true);assert.equal(readable('#ffffff','#111111'),false);assert.equal(readable('#ffcc00','#ffffff'),false);
+ assert(!/GitHub/.test(admin.slice(admin.indexOf('<section id="qrModule"'),admin.indexOf('<section id="podcastModule"'))));
+});
