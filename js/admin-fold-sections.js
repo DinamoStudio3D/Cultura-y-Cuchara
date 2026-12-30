@@ -38,6 +38,7 @@
   ['missionsResultsSection','Resultados de la recompensa','Códigos generados y entregados'],
   ['missionsAccessSection','Accesos de negocios','Quién puede validar y entregar'],
   ['missionsWinnersSection','Ganadores y códigos','Buscar un código y ver su estado'],
+  ['dashboardNumbers','Números de la web','Cuántos lugares, eventos y códigos hay'],
   ['financeOverview','Pagos y planes','Lo cobrado, lo pendiente y lo que vence pronto'],
   ['dashboardHealthSection','Salud de paradas','Fichas completas y datos que faltan'],
   ['dashboardBackupSection','Copia de seguridad','Descargar todo el contenido en un archivo'],
