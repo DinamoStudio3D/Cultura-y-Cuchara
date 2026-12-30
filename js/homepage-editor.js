@@ -520,6 +520,7 @@
             updatedBy: auth.currentUser.uid,
           }, { merge: true });
         });
+        window.noteAdminChange?.("settings", "save", "Textos de la web");
         dirty = false;
         if (typeof setAdminUnsavedChanges === "function")
           setAdminUnsavedChanges(editors.some((editor) => editor.isDirty()));
