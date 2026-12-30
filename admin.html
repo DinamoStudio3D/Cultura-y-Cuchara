@@ -647,41 +647,30 @@
                 </section>
 
                 <section id="brandsModule" class="hidden panel rounded-2xl p-5 sm:p-7">
-<h2 class="text-2xl font-black">Marcas aliadas</h2><p class="text-gray-300 mt-2">Configura la franja de paradas de la portada. Solo participan paradas públicas con un plan de pago vigente, desde el más económico. Los logos se toman de sus fichas; al vencer o suspenderse el plan dejan de aparecer.</p>
+<h2 class="text-2xl font-black">Marcas aliadas</h2><p class="text-sm text-gray-400 mt-1">La tira de logos de la portada. Los negocios con un plan pagado entran solos y salen cuando se les vence.</p>
 <form id="brandsConfigForm" class="mt-6 space-y-5">
-<div class="grid sm:grid-cols-2 gap-4">
-<label><input id="brandsActive" type="checkbox"> Mostrar la franja en la web</label>
-<label><input id="brandsIncludeMesa" type="checkbox"> Incluir a la Mesa Turística de Loja como respaldo institucional</label>
-</div>
-<div id="brandsPartnersSection" class="rounded-xl border border-white/20 p-4 space-y-3">
-<h3 class="font-bold">Aliados sin parada</h3>
-<p class="text-sm">Agrega instituciones o marcas al carrusel. Usa un enlace directo al logo. El sitio web es opcional.</p>
+<div><h3 class="admin-story-label">Así se ve en la web</h3><p id="brandsPreviewEmpty" class="admin-mission-empty" hidden>La tira no sale: está apagada o no hay logos que mostrar.</p><div id="registeredBrands" data-vl-surface="light" aria-labelledby="registeredBrandsTitle" hidden></div></div>
+<div class="admin-brand-checks"><label class="admin-brand-check"><input id="brandsActive" type="checkbox"><span>Mostrar la tira en la web</span></label><label class="admin-brand-check"><input id="brandsIncludeMesa" type="checkbox"><span>Incluir a la Mesa Turística de Loja</span></label></div>
+<div id="brandsPartnersSection" class="rounded-xl border border-white/20 p-4 space-y-4">
+<div><h3 class="admin-story-label">Marcas que tú agregas</h3><p class="text-sm">Instituciones o empresas que te apoyan y no tienen ficha en la web. Agrega solo las que ya te dieron permiso.</p></div>
 <div id="partnerList" class="space-y-2"></div>
 <label>Nombre de la marca<input id="partnerName" maxlength="100" type="text"></label>
-<label>Logo (HTTPS)<input id="partnerImage" type="text" placeholder="https://…/logo.png"></label>
-<label>Sitio web opcional<input id="partnerHref" type="text" placeholder="https://…"></label>
-<button type="button" class="rounded-xl px-4 py-3 bg-blue-700 text-white" id="partnerAdd">Agregar marca</button>
-<button type="button" id="partnerCancel" hidden>Cancelar edición</button>
+<div class="admin-time-photo"><p class="admin-story-label">Logo</p><div id="partnerLogoUpload"></div><details class="admin-passport-advanced"><summary>Ya está en internet: pegar enlace</summary><label>Enlace del logo<input id="partnerImage" type="text" placeholder="https://…"></label></details></div>
+<label>Página web (opcional)<input id="partnerHref" type="text" placeholder="https://…"></label>
+<div class="flex flex-wrap gap-3"><button type="button" class="admin-owner-send" id="partnerAdd">Agregar marca</button><button type="button" id="partnerCancel" hidden>Cancelar</button></div>
 <p role="status" id="partnerNotice" class="text-sm"></p>
 </div>
-<div id="brandsLookSection" class="grid sm:grid-cols-2 gap-4">
-<label><input id="brandsClickable" type="checkbox"> Abrir la ficha al pulsar el logo</label>
-<label>Título en español<input id="brandsTitle" maxlength="120" required></label>
-<label>Título en inglés<input id="brandsTitleEn" maxlength="120"></label>
-<label>Descripción en español<textarea id="brandsSubtitle" maxlength="300" rows="2"></textarea></label><label>Descripción en inglés<textarea id="brandsSubtitleEn" maxlength="300" rows="2"></textarea></label>
-<label>Paradas que se muestran<select id="brandsMode"><option value="all">Todos los planes de pago vigentes (excepto las desmarcadas)</option><option value="selected">Planes de pago vigentes que seleccione</option></select></label>
+<div id="brandsOrderSection" class="rounded-xl border border-gray-700 p-4"><h3 class="admin-story-label">Negocios de la tira</h3><p class="text-sm text-gray-300 mb-3">Desmarca el que no quieras mostrar. Con las flechas cambias el orden.</p><input id="brandsSearch" type="search" placeholder="Buscar un negocio…" aria-label="Buscar un negocio"><div class="flex flex-wrap gap-2 my-3"><button id="brandsSelectAll" type="button">Marcar todos</button><button id="brandsSelectNone" type="button">Desmarcar todos</button><span id="brandsCount" role="status"></span></div><div id="brandsPlaceList"></div></div>
+<div id="brandsLookSection" class="space-y-4">
+<label>Título<input id="brandsTitle" maxlength="120" required></label>
+<label>Texto debajo del título<textarea id="brandsSubtitle" maxlength="300" rows="2"></textarea></label>
 <label>Tamaño de los logos<select id="brandsSize"><option value="small">Pequeño</option><option value="medium">Mediano</option><option value="large">Grande</option></select></label>
-<label>Duración de una vuelta (segundos)<input id="brandsDuration" type="number" min="20" max="120" step="1" required><small>Menos segundos = más rápido.</small></label>
-<label>Dirección<select id="brandsDirection"><option value="left">De derecha a izquierda</option><option value="right">De izquierda a derecha</option></select></label>
-<label><input id="brandsMotion" type="checkbox"> Movimiento automático</label>
-<label><input id="brandsPause" type="checkbox"> Pausar al pasar el cursor</label>
-<label><input id="brandsShowNames" type="checkbox"> Mostrar el nombre debajo del logo</label>
+<div class="admin-brand-checks"><label class="admin-brand-check"><input id="brandsMotion" type="checkbox"><span>Que los logos se muevan solos</span></label><label class="admin-brand-check"><input id="brandsShowNames" type="checkbox"><span>Poner el nombre debajo del logo</span></label><label class="admin-brand-check"><input id="brandsClickable" type="checkbox"><span>Abrir la ficha al tocar el logo</span></label></div>
+<details class="admin-passport-advanced"><summary>En inglés (opcional)</summary><div class="admin-brand-fields"><label>Título en inglés<input id="brandsTitleEn" maxlength="120"></label><label>Texto en inglés<textarea id="brandsSubtitleEn" maxlength="300" rows="2"></textarea></label></div></details>
+<details class="admin-passport-advanced"><summary>Más opciones</summary><div class="admin-brand-fields"><label>Cuando entra un negocio nuevo con plan<select id="brandsMode"><option value="all">Sale solo en la tira</option><option value="selected">No sale hasta que yo lo marque</option></select></label><label>Segundos que tarda una vuelta<input id="brandsDuration" type="number" min="20" max="120" step="1" required><small>Menos segundos, más rápido.</small></label><label>Hacia dónde se mueven<select id="brandsDirection"><option value="left">Hacia la izquierda</option><option value="right">Hacia la derecha</option></select></label><label class="admin-brand-check"><input id="brandsPause" type="checkbox"><span>Detenerse al pasar el ratón</span></label><button id="brandsDefaults" type="button">Volver a los textos y opciones originales</button></div></details>
 </div>
-<div id="brandsOrderSection" class="rounded-xl border border-gray-700 p-4"><h3 class="font-bold mb-2">Paradas y orden</h3><p class="text-sm text-gray-300 mb-3">Solo se muestran paradas públicas con plan de pago vigente. En modo automático las nuevas suscripciones se añaden al final. Una selección manual no permite incluir planes gratuitos, vencidos o en prueba. La Mesa Turística se incluye por separado como respaldo institucional y no necesita una suscripción. Usa las flechas para ordenar.</p><input id="brandsSearch" type="search" placeholder="Buscar una parada…" aria-label="Buscar una parada"><div class="flex flex-wrap gap-2 my-3"><button id="brandsSelectAll" type="button">Seleccionar todas</button><button id="brandsSelectNone" type="button">Desmarcar todas</button><span id="brandsCount" role="status"></span></div><div id="brandsPlaceList"></div></div>
-<div><h3 class="font-bold mb-3">Vista previa sin guardar</h3><p id="brandsPreviewEmpty" class="text-gray-300 mb-2" hidden>No hay paradas seleccionadas con un plan de pago vigente, o la franja está oculta.</p><div id="registeredBrands" data-vl-surface="light" aria-labelledby="registeredBrandsTitle" hidden></div></div>
-<div class="flex flex-wrap gap-3"><button id="brandsSave" type="submit" class="bg-blue-600 text-white font-bold px-5 py-3 rounded-xl" disabled>Guardar configuración</button><button id="brandsReload" type="button">Descartar cambios y recargar</button><button id="brandsDefaults" type="button">Restablecer opciones</button><a href="/#registeredBrands" target="_blank" rel="noopener">Ver franja en la web ↗</a></div>
-<p id="brandsStatus" role="status" aria-live="polite">Inicia sesión para cargar la configuración.</p>
-<p class="text-sm text-gray-400">Restablecer modifica esta vista previa. Los cambios se aplican a la web al guardar. Para cambiar un logo, edita la ficha de su parada.</p>
+<p id="brandsStatus" role="status" aria-live="polite">Cargando…</p>
+<div class="flex flex-wrap gap-3 items-center"><button id="brandsSave" type="submit" class="bg-blue-600 text-white font-bold px-5 py-3 rounded-xl" disabled>Guardar cambios</button><button id="brandsReload" type="button" hidden>Descartar cambios</button><a href="/#registeredBrands" target="_blank" rel="noopener">Ver en la web</a></div>
 </form></section>
 <section id="eventsModule" class="hidden panel rounded-2xl p-5 sm:p-7 lg:col-start-2">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
@@ -3966,7 +3955,7 @@ document.getElementById('passportForm').addEventListener('submit',async event=>{
 <script src="js/brands-config.js?v=6"></script>
 
 <script src="js/registered-brands.js?v=10"></script>
-<script src="js/admin-brands.js?v=6"></script>
+<script src="js/admin-brands.js?v=7"></script>
 <link rel="stylesheet" href="css/video-gallery.css?v=1">
 <link rel="stylesheet" href="css/admin-video-gallery.css?v=3">
 <script src="js/video-gallery-model.js?v=1"></script>

@@ -94,6 +94,7 @@
     controls.set(id, {id, group, start, preview, notice, hint, file}); preview();
   }
   function init() {
+    mount({id:'partnerLogoFile',fieldId:'partnerImage',formId:'brandsConfigForm',group:'brands',endpoint:'/api/sign-time-image?purpose=brand',anchorId:'partnerLogoUpload',targetId:'brandsConfigForm',texts:{pick:'Elegir el logo de la marca',upload:'Subir logo',hint:'Mejor en PNG con fondo transparente. Elígelo y toca «Subir logo».',done:'Logo listo. Ahora toca «Agregar marca».'}});
     const postcard='/api/sign-time-image?purpose=postcard';
     // El marco conserva su tamaño completo y su transparencia para que la postal salga nítida.
     mount({id:'postcardFrameFile',fieldId:'postcardFrameUrl',formId:'postcardFrameForm',group:'postcards',endpoint:postcard,anchorId:'postcardFrameUpload',targetId:'postcardFrameForm',compression:{maxWidth:1080,maxHeight:1920,quality:.92},texts:{pick:'Elegir la imagen del marco',upload:'Subir marco',hint:'Elige tu PNG y toca «Subir marco».',done:'Marco subido. Mira abajo cómo queda.'}});

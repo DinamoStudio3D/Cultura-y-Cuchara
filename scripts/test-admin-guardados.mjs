@@ -29,7 +29,7 @@ test('failures and unsaved work are reported',()=>{
 test('damaged missions offer a single repair button and the result stays on screen',()=>{
  assert.match(html,/module\.prepend\(box\)/);assert.match(html,/update\(\{cantonIds:chabaquitoMissionScope\(m\)/);
  assert.match(html,/state\?\.scrollIntoView/);
- assert.match(read('js/admin-brands.js'),/justSaved\?'✓ Configuración guardada/);
+ assert.match(read('js/admin-brands.js'),/justSaved\?'✓ Guardado/);
 });
 test('section texts stay folded above the daily tools and keep their own form',()=>{
  const editor=read('js/homepage-editor.js');
