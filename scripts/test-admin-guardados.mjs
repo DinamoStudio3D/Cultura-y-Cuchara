@@ -58,7 +58,7 @@ test('campaigns and QR open by sections and every QR button opens the editor it 
  assert.match(read('css/admin-workspace-v220.css'),/#qrMenuPanel:has\(#qrMenuEnabled:not\(:checked\)\)/);
 });
 test('place cards keep edit and view at hand and every other action inside one menu',()=>{
- const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=visiblePlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
+ const admin=read('admin.html'),card=admin.split('\n').find(line=>line.includes('list.innerHTML=shownPlaces.map')),menu=card.slice(card.indexOf('<details class="admin-place-more">'),card.indexOf('</details>'));
  for(const action of ['prepareStopQr','copyAdminPlaceLink','deleteAdminPlace',"'merchants'","'subscriptions'","'fidelity'"]){assert(menu.includes(action),action);assert.equal(card.split(action).length,2,action);}
  assert(!menu.includes('editAdminPlace'));assert(card.includes("editAdminPlace("));assert.match(read('js/admin-business-journey.js'),/VisitaLojaAdminFold\?\.open\('adminJourneySection'\)/);
 });
@@ -85,4 +85,8 @@ test('stamp PINs are never a shared default and an unread PIN is kept as it was'
 test('both mission lists open the folded editor and removing is only offered while editing',()=>{
  for(const file of ['admin.html','js/admin-chabaquito-missions-v2.js'])assert.equal(read(file).split("VisitaLojaAdminFold?.open('chabaquitoV2MissionForm')").length,2,file);
  assert.match(read('css/admin-workspace-v220.css'),/#chabaquitoV2MissionForm:not\(:has\(#chabaquitoV2MissionId:read-only\)\) :is\(#chabaquitoV2MissionArchive,#chabaquitoV2MissionDelete\)\{display:none\}/);
+});
+test('cantons count the photos the site already has and the place list starts short',()=>{
+ const js=read('js/admin-cantons.js'),admin=read('admin.html');assert.match(js,/function hasPhoto\(p\)\{const media=window\.VisitaLojaLocalMedia/);assert.equal(js.split('!hasPhoto(p)').length,3);
+ assert.match(admin,/visiblePlaces\.slice\(0,PLACES_FIRST\)/);assert.match(admin,/placesShowAll=true;renderAdminPlaces\(\);\}/);
 });
