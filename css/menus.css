@@ -413,3 +413,9 @@ html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > 
     html body#body-content #toastMessage#toastMessage#toastMessage { top: calc(8px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; right: auto !important; left: 12px !important; max-width: calc(100vw - 24px) !important; box-sizing: border-box !important; }
   }
 }
+
+/* Registro: casilla de aceptación cómoda para el dedo y texto alineado. */
+@layer vl-layout {
+  body #accountModal#accountModal #visitorProfileForm label:has(> #visitorConsent) { align-items: center !important; min-height: 48px !important; }
+  body #accountModal#accountModal #visitorProfileForm #visitorConsent { flex: none !important; width: 24px !important; height: 24px !important; min-height: 0 !important; margin: 0 !important; accent-color: #075bb2 !important; }
+}

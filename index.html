@@ -3483,7 +3483,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             updateVisitorDocumentLabel();
             document.getElementById('visitorConsent').checked = Boolean(profile.consentAt);
         }
-        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'Passport number *':'Ecuadorian ID number *'):(tourist?'Número de pasaporte *':'Número de cédula *')}
+        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'ID or passport number *':'Ecuadorian ID number *'):(tourist?'Número de cédula o pasaporte *':'Número de cédula *');const number=document.getElementById('visitorDocumentNumber'),city=document.getElementById('visitorCity');if(number){number.inputMode=tourist?'text':'numeric';number.autocapitalize='characters';}/* «Loja» solo se propone a quien vive en Loja. */if(city&&this===document.getElementById('visitorType')){if(tourist&&city.value.trim()==='Loja')city.value='';else if(!tourist&&!city.value.trim())city.value='Loja';}}
         document.getElementById('visitorType')?.addEventListener('change',updateVisitorDocumentLabel);
 
         let expiringLoyaltyBenefits = [];
@@ -3778,17 +3778,22 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             const user = visitorAuth?.currentUser;
             if (!user || !db) return;
             const english = currentLang === 'en', phoneCountry = document.getElementById('visitorPhoneCountry').value;
+            const fail = (id, text) => { setVisitorMessage('visitorProfileMessage', text, true); document.getElementById(id).focus(); };
             const phone = VisitaLojaVisitorPhone.parse(phoneCountry, document.getElementById('visitorWhatsapp').value);
             if (!phone) {
-                setVisitorMessage('visitorProfileMessage', VisitaLojaVisitorPhone.errorText(phoneCountry, english), true);
+                fail('visitorWhatsapp', VisitaLojaVisitorPhone.errorText(phoneCountry, english));
                 return;
             }
             const visitorTypeValue=document.getElementById('visitorType').value,birthDate=document.getElementById('visitorBirthDate').value,documentNumber=document.getElementById('visitorDocumentNumber').value.trim().toUpperCase();
-            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){setVisitorMessage('visitorProfileMessage',english?'Enter a valid date of birth.':'Ingresa una fecha de nacimiento válida.',true);return}
-            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'The Ecuadorian ID must have 10 digits.':'La cédula debe contener 10 números.',true);return}
-            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'Enter a valid passport number.':'Ingresa un número de pasaporte válido.',true);return}
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){fail('visitorBirthDate',english?'Enter a valid date of birth.':'Ingresa una fecha de nacimiento válida.');return}
+            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){fail('visitorDocumentNumber',english?'The Ecuadorian ID must have 10 digits.':'La cédula debe contener 10 números.');return}
+            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){fail('visitorDocumentNumber',english?'Enter a valid ID or passport number, without spaces.':'Ingresa un número de cédula o pasaporte válido, sin espacios.');return}
             const button = document.getElementById('saveVisitorProfileButton');
+            const caption = button.innerHTML;
             button.disabled = true;
+            button.textContent = english ? 'Saving…' : 'Guardando…';
+            document.getElementById('visitorProfileMessage').className = 'hidden';
+            const slow = setTimeout(() => { setVisitorMessage('visitorProfileMessage', english ? 'Your connection is slow. Keep this page open: we are still saving your details.' : 'Tu conexión está lenta. No cierres esta página: seguimos guardando tus datos.'); document.getElementById('visitorProfileMessage').className = 'text-sm rounded-xl p-3 border border-amber-200 bg-amber-50 text-amber-950'; }, 10000);
             try {
                 const profileRef = db.collection('userProfiles').doc(user.uid);
                 const existing = await profileRef.get();
@@ -3814,11 +3819,14 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 await profileRef.set(data, { merge: true });
                 currentVisitorProfile = { ...(existing.exists ? existing.data() : {}), ...data, consentAt: existing.data()?.consentAt || true };
                 renderVisitorReady(user, currentVisitorProfile);
-                showToast('¡Tu cuenta Visita Loja está lista!');
+                document.getElementById('visitorProfileMessage').className = 'hidden';
+                showToast(english ? 'Your Visita Loja account is ready!' : '¡Tu cuenta Visita Loja está lista!');
                 if(!existing.exists||existing.data().profileComplete!==true)window.VisitaLojaRegistrationPushInvite?.offer({auth:visitorAuth,userId:user.uid}).catch(()=>{});
             } catch (error) {
-                setVisitorMessage('visitorProfileMessage', 'No se pudo guardar tu perfil. Revisa tu conexión a internet e inténtalo nuevamente.', true);
+                setVisitorMessage('visitorProfileMessage', english ? 'We could not save your profile. Check your internet connection and try again.' : 'No se pudo guardar tu perfil. Revisa tu conexión a internet e inténtalo nuevamente.', true);
             } finally {
+                clearTimeout(slow);
+                button.innerHTML = caption;
                 button.disabled = false;
             }
         }
