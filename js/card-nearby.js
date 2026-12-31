@@ -7,12 +7,15 @@
         const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLng / 2) ** 2;
         return 12742 * Math.asin(Math.sqrt(h));
     }
+    /* En la ficha de un negocio no se recomienda a su competencia (misma regla que en su página, api/parada.js). */
+    const FOOD = /^(hueca|urbana|restaurante|cafe|cafeteria|heladeria|panaderia|bar)$/, kind = item => FOOD.test(String(item.category)) ? 'comida' : String(item.category);
+    const rival = (place, item) => place.category !== 'turismo' && kind(place) === kind(item);
     /* Las marcas aliadas no son paradas para visitar: no se recomiendan aquí. */
     function near(place, places, limit = 3) {
         const from = point(place);
         if (!from) return [];
         const sorted = places.map((item, index) => ({ item, index, at: point(item) }))
-            .filter(({ item, at }) => at && item.id !== place.id && item.category !== 'aliado' && root.VisitaLojaDiscovery?.matches?.(item, {}) !== false)
+            .filter(({ item, at }) => at && item.id !== place.id && item.category !== 'aliado' && !rival(place, item) && root.VisitaLojaDiscovery?.matches?.(item, {}) !== false)
             .map(({ item, index, at }) => ({ item, index, km: distance(from, at) }))
             .sort((a, b) => a.km - b.km);
         /* Lo de otra ciudad no es «cerca»: solo se ofrece cuando no hay nada más próximo. */

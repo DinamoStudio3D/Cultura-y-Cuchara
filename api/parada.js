@@ -4,6 +4,7 @@ const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'u
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
 const {CANTONS}=require("../js/chabaquito-place-config.js");
 const localMedia=require("../js/local-media.js");
+const {writtenHours}=require("../js/place-discovery.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
@@ -82,10 +83,16 @@ function content(html,x,title){
  setHidden("loading",true);setHidden("content",false);
  return html;
 }
+const WEEK=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+// Horario para Google, solo si el texto del negocio se entiende completo: nunca se adivina.
+function openingHours(x){
+ const time=h=>{const m=Math.round(h*60);return m>=1440?"23:59":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+ return (writtenHours({hours:x.hours})||[]).map(({days,start,end})=>({"@type":"OpeningHoursSpecification",dayOfWeek:days.map(d=>WEEK[d]),opens:time(start),closes:time(end)}));
+}
 function metadata(x,all=[]){
  const title=clean(pick(x,"title"))||x.id;
  const category=slug(x.category);
- const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
+ const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||[category==="turismo"?"TouristAttraction":"LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
  const town=clean(x.canton)||CANTONS.find(c=>c.id===x.cantonId)?.name||"Loja";
  const locality=slug(town)==="loja"?"Loja":town+", Loja";
  // Google corta los títulos largos: se acortan por partes sin perder el nombre.
@@ -105,6 +112,7 @@ function metadata(x,all=[]){
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
  const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
  if(phone)structured.telephone=phone;
+ const open=openingHours(x);if(open.length)structured.openingHoursSpecification=open;
  const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:image,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:image};
  const html=template.replace(/<title>[^<]*<\/title>/,()=>"<title>"+esc(headline)+"</title>")
  .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">')
