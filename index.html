@@ -513,7 +513,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/home-sections.css?v=11">
 <link rel="stylesheet" href="css/gallery.css?v=3">
 <link rel="stylesheet" href="css/agenda-map.css?v=6">
-<link rel="stylesheet" href="css/places.css?v=8">
+<link rel="stylesheet" href="css/places.css?v=9">
 <link rel="stylesheet" href="css/local-experiences.css?v=6">
 <link rel="stylesheet" href="css/journey.css?v=3">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=21"></script>
@@ -5668,7 +5668,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function searchPlacesDirectory(){
             const query=document.getElementById('placesDirectoryQuery')?.value.trim()||'';
-            if(window.VisitaLojaDirectory){window.VisitaLojaDirectory.search(query);return;}
+            if(window.VisitaLojaDirectory){window.VisitaLojaDirectory.search(query);if(query&&matchMedia('(max-width:767px)').matches)document.getElementById('placesDirectoryQuery').blur();return;}
             openCategoryList('all');runSmartSearch(query);
         }
         function renderPlacesDirectory(){
@@ -5910,7 +5910,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
                             <div class="vl-card-labels">
-                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado<span class="vl-label-extra"> Visita Loja</span></span>':''}
+                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>'+(currentLang==='en'?'Featured<span class="vl-label-extra"> by Visita Loja</span>':'Destacado<span class="vl-label-extra"> Visita Loja</span>')+'</span>':''}
                                 ${loc.category==='aliado'?'':openBadge}
                             </div>
                         <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''} ${isLogoPhoto(cardPhoto)?'':'vl-real-photo'}">
@@ -10020,7 +10020,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     let directoryCategory='all',directoryLimit=8,directoryIntro=true;
     let placesReturn=null,restoringPlaces=false;
     const placePositions=new Map();
-    let quickFilters,loadingCards,retryPlaces;
+    let quickFilters,loadingCards,retryPlaces,showAllPlaces;
     function syncQuickFilters(en){
         if(!quickFilters)return;
         const near=document.getElementById('placesNearMeButton');
@@ -10046,8 +10046,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         if(retryPlaces){retryPlaces.hidden=!failed;retryPlaces.textContent=en?'Retry':'Reintentar';}
         syncQuickFilters(en);
         const category=buttons.find(button=>button.dataset.category===directoryCategory)?.querySelector('strong')?.textContent||(en?'All places':'Todas las paradas');
-        const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
-        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.')+(window.VisitaLojaHoursNote||'');}
+        // Al buscar, los resultados ocupan el lugar de las categorías.
+        const query=directoryIntro?'':(document.getElementById('searchInput')?.value.trim()||'');
+        document.getElementById('categorias')?.toggleAttribute('data-searching',!!query);
+        const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${query?`«${query}»`:category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
+        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(query?(en?`We found nothing for “${query}”. Try another word.`:`No encontramos «${query}». Prueba con otra palabra.`):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.'))+(window.VisitaLojaHoursNote||'');}
+        if(showAllPlaces){showAllPlaces.hidden=shown>0||pending||failed;showAllPlaces.textContent=en?'See all places':'Ver todos los lugares';}
         const more=document.getElementById('directoryLoadMore');if(more){more.hidden=shown>=matches.length||pending||failed;more.textContent=en?'Show more places':'Mostrar más paradas';}
     }
     if(placeGrid&&directoryHost){
@@ -10067,6 +10071,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         loadingCards=document.createElement('div');loadingCards.className='vl-directory-loading';loadingCards.setAttribute('aria-hidden','true');loadingCards.hidden=true;
         loadingCards.innerHTML=Array.from({length:4},()=>'<div><span></span><i></i><i></i></div>').join('');directoryHost.after(loadingCards);
         retryPlaces=document.createElement('button');retryPlaces.type='button';retryPlaces.className='vl-directory-retry';retryPlaces.hidden=true;retryPlaces.textContent='Reintentar';retryPlaces.addEventListener('click',()=>window.location.reload());loadingCards.after(retryPlaces);
+        showAllPlaces=document.createElement('button');showAllPlaces.type='button';showAllPlaces.className='vl-directory-retry';showAllPlaces.hidden=true;showAllPlaces.addEventListener('click',()=>window.VisitaLojaDirectory?.reset());(document.getElementById('placesSpotlightEmpty')||retryPlaces).after(showAllPlaces);
+        document.getElementById('placesDirectoryQuery')?.addEventListener('input',event=>{if(!event.target.value&&document.getElementById('searchInput')?.value)window.VisitaLojaDirectory?.search('');});
         new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
         const categoryGrid=document.getElementById('exploreCategoryGrid');if(categoryGrid)new MutationObserver(syncDirectoryCards).observe(categoryGrid,{childList:true});
         const sync=document.getElementById('dataSyncStatus');if(sync)new MutationObserver(syncDirectoryCards).observe(sync,{attributes:true,attributeFilter:['data-sync-state']});

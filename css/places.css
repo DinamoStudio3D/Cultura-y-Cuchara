@@ -647,3 +647,11 @@
     html.vl-alive-preview body#body-content #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item .vl18-quicklinks > button.vl-card-action { height: 44px !important; min-height: 44px !important; }
   }
 }
+
+/* Celular: al buscar se ven los resultados en lugar de las categorías, y «Limpiar filtros» entra completo. */
+@layer vl-layout {
+  @media (max-width:767px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias[data-searching] :is(#exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid, #placesCategoryLabel) { display: none !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias .vl-directory-quick { flex-wrap: wrap !important; overflow: visible !important; }
+  }
+}
