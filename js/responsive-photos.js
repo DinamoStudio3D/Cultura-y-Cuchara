@@ -1,9 +1,9 @@
 /* Deterministic display variants; the source URL remains the full photograph. */
 (function(root){
  'use strict';
- const widths={'centro-loja-torre-reloj':1440,'jipiro-pagoda-laguna':1800,'jipiro-laguna':1800,'atardecer-loja':1800,'panoramica-loja-blanco-negro':1800,'hecho-en-loja-talento':1440};
+ const widths={'loja-puerta':1600,'centro-loja-torre-reloj':1440,'jipiro-pagoda-laguna':1800,'jipiro-laguna':1800,'atardecer-loja':1800,'panoramica-loja-blanco-negro':1800,'hecho-en-loja-talento':1440};
  // Fotos de tarjetas: basta una versión de 640 px además de la original.
- const cards={'lugar-catedral-fachada':1280,'lugar-catedral-torre':1280,'lugar-mandango-cerro':1280,'lugar-mandango-sendero':1280,'lugar-podocarpus':960,'santo-domingo-torres':1600,'lugar-vilcabamba':1280,'loja-puerta':1600,'loja-centro':1600,'luna-eolicas':1200,'bosque-puyango':852,'saraguro-sendero-roca':1080};
+ const cards={'lugar-catedral-fachada':1280,'lugar-catedral-torre':1280,'lugar-mandango-cerro':1280,'lugar-mandango-sendero':1280,'lugar-podocarpus':960,'santo-domingo-torres':1600,'lugar-vilcabamba':1280,'loja-centro':1600,'luna-eolicas':1200,'bosque-puyango':852,'saraguro-sendero-roca':1080};
  // Fotos de negocios guardadas en el sitio, con su versión de 640 px en negocios/mini.
  const business={hY6PInw:1600,yerXQfl:1125,xm4pFZp:1200,'8vlckpu':1597,FX9ULCt:1254,OvqTmox:1440,daLHqda:1254,'2SwWqsw':1536};
  const SITE='https://www.visitaloja.com',escape=value=>String(value).replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));

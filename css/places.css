@@ -662,3 +662,10 @@
     html.vl-alive-preview body#body-content #placesSpotlightGrid #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail, html.vl-alive-preview body#body-content #placesSpotlightGrid #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail > .vl-card-content { display: contents !important; }
   }
 }
+
+/* Mientras llegan las categorías se guarda su sitio, para que la lista no salte al cargar. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #categorias #exploreCategoryGrid:empty { min-height: 281px !important; }
+  @media (min-width: 768px) { html.vl-alive-preview body#body-content #categorias #exploreCategoryGrid:empty { min-height: 333px !important; } }
+  @media (min-width: 1024px) { html.vl-alive-preview body#body-content #categorias #exploreCategoryGrid:empty { min-height: 178px !important; } }
+}

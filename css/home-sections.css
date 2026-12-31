@@ -351,3 +351,7 @@ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > foo
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias #exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid > .vl-place-category > .vl-place-category-copy strong { font-size: 12px !important; }
   }
 }
+/* El crédito de la foto puede ocupar dos renglones en el celular: la música queda debajo. */
+@layer vl-layout {
+  @media (max-width: 767px) { html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { top: 132px !important; } }
+}
