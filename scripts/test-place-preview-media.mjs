@@ -6,3 +6,9 @@ test('missing and unsafe galleries clear previous place images; image failures r
 test('homepage scripts compile after card action labels and preview integration',()=>{const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(/application\/ld\+json/.test(match[1]))continue;new vm.Script(match[2])}assert.match(html,/VisitaLojaPlacePreviewMedia\?\.render\(loc,titleText,currentLang\)/);assert.match(html,/id="previewPhotoButton"[^>]*onclick="openMenuGallery\(\)"/)});
 
 test('real photos go before the logo, except for partner brands',()=>{const f=fixture(),logo={img:'https://example.com/logo.png'},train={img:'https://example.com/tren.jpg'};f.render({customLogoUrl:logo.img,gallery:[logo,train]},'Expreso','es');assert.equal(f.el('previewPlacePhoto').src,train.img);f.render({category:'aliado',customLogoUrl:logo.img,gallery:[train,logo]},'Marca','es');assert.equal(f.el('previewPlacePhoto').src,logo.img);f.render({customLogoUrl:logo.img,gallery:[logo]},'Solo logo','es');assert.equal(f.el('previewPlacePhoto').src,logo.img)});
+
+test('only logos are flagged to be shown whole',()=>{const f=fixture(),photo=f.el('previewPlacePhoto'),a='https://i.imgur.com/foto.jpg',logo='https://i.imgur.com/logo.png';
+ f.render({category:'gastronomia',customLogoUrl:logo,gallery:[{img:logo},{img:a}]},'Local','es');assert.equal(photo['data-logo'],undefined);
+ f.render({category:'gastronomia',customLogoUrl:logo,gallery:[{img:logo}]},'Local','es');assert.equal(photo['data-logo'],'');
+ f.render({category:'aliado',customLogoUrl:logo,gallery:[{img:a}]},'Marca','es');assert.equal(photo['data-logo'],'');
+ f.render({category:'turismo',gallery:[{img:a}]},'Lugar','es');assert.equal(photo['data-logo'],undefined);});

@@ -18,6 +18,8 @@
   if(!activeSources.length){photo.removeAttribute('src');photo.alt='';label.textContent='';return;}
   const en=language==='en';
   photo.alt=partnerLogo?(en?'Logo of ':'Logo de ')+(title||place.title||''):(title||place.title||'');
+  const showsLogo=!!partnerLogo||activeSources[0]===image(place.customLogoUrl)||!!root.VisitaLojaLocalMedia?.isLogo?.(activeSources[0]);
+  if(showsLogo)photo.setAttribute('data-logo','');else photo.removeAttribute('data-logo');
   photo.src=activeSources[0];
   label.textContent=partnerLogo?(en?'View brand logo ↗':'Ver logo de la marca ↗'):(en?`View ${gallery.length} ${gallery.length===1?'photo':'photos'} ↗`:`Ver ${gallery.length} ${gallery.length===1?'foto':'fotos'} ↗`);
   button.setAttribute('aria-label',partnerLogo?(en?'View brand logo of ':'Ver logo de ')+(title||place.title||''):(en?'View photos of ':'Ver fotografías de ')+(title||place.title||''));

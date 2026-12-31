@@ -338,6 +338,16 @@ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > foo
     html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content:has(#welcomeMusicToggle:not(.hidden)) nav.glass-nav #mobileMenuButton#mobileMenuButton#mobileMenuButton { margin-left: 54px !important; }
   }
   /* Ninguna letra por debajo de 12 px (:not eleva la prioridad sobre las reglas antiguas). */
-  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#mobilePhotoFrame span, #inicio .vl-managed-photo-credit, #vlPaidHome span, #mobileExploreHub small, #directoryPartnerBadge, #emprendedores .vl44-entrepreneur-photo > span, #loja-tiempo span, .vl-mobile-bottom span):not(#z#z#z#z#z#z#z#z#z#z#z#z#z#z) { font-size: 12px !important; }
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#mobilePhotoFrame span:not([aria-hidden]), #inicio .vl-managed-photo-credit, #vlPaidHome span, #mobileExploreHub span > small, #directoryPartnerBadge, #emprendedores .vl44-entrepreneur-photo > span, #loja-tiempo .vl-time-intro [data-i18n="timeBadge"], .vl-mobile-bottom span):not(#z#z#z#z#z#z#z#z#z#z#z#z#z#z) { font-size: 12px !important; }
   @media (min-width: 768px) { html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-video-photo-badge:not(#z#z#z#z#z#z#z#z#z#z#z#z#z#z) { font-size: 12px !important; } }
+}
+
+/* Pantallas muy pequeñas: el menú no parte las palabras. */
+@layer vl-layout {
+  @media (max-width: 359px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content nav #mobileMenu#mobileMenu#mobileMenu#mobileMenu .vl-menu-main > a { gap: 7px !important; padding: 6px !important; font-size: 14px !important; letter-spacing: -.02em !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content nav #mobileMenu#mobileMenu#mobileMenu#mobileMenu .vl-menu-main > a > i { flex-basis: 28px !important; width: 28px !important; height: 28px !important; font-size: 13px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias #exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid > .vl-place-category > .vl-place-category-copy { padding-inline: 6px 2px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias #exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid > .vl-place-category > .vl-place-category-copy strong { font-size: 12px !important; }
+  }
 }

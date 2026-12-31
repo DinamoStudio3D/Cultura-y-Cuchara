@@ -406,3 +406,10 @@ html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > 
   /* Agenda sin actividades: botones suaves, porque arriba ya están los principales. */
   html.vl-mobile-browse body#body-content #agenda#agenda#agenda#agenda .vl-mobile-agenda-empty button { background: #e8f2fc !important; color: #075bb2 !important; }
 }
+
+/* Celular y tableta: los avisos salen arriba y no tapan los botones de la ficha. */
+@layer vl-layout {
+  @media (max-width: 1023px) {
+    html body#body-content #toastMessage#toastMessage#toastMessage { top: calc(8px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; right: auto !important; left: 12px !important; max-width: calc(100vw - 24px) !important; box-sizing: border-box !important; }
+  }
+}
