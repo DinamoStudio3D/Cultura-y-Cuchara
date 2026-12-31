@@ -4,6 +4,7 @@ const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'u
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
 const {CANTONS}=require("../js/chabaquito-place-config.js");
 const localMedia=require("../js/local-media.js");
+const shareImage=require("../js/share-image.cjs");
 const {writtenHours}=require("../js/place-discovery.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -107,16 +108,17 @@ function metadata(x,all=[]){
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
  const images=[x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover].map(safeImage).filter(Boolean);
  // Una foto del lugar invita más que su logo al compartir el enlace.
- const image=localMedia.hero({gallery:images}).src||BASE+"/visita-loja-compartir.png";
+ const image=localMedia.hero({gallery:images}).src||BASE+"/visitaloja-compartir-v3.jpg",preview=shareImage.share(image);
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
  const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
  if(phone)structured.telephone=phone;
  const open=openingHours(x);if(open.length)structured.openingHoursSpecification=open;
- const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:image,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:image};
+ const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:preview.url,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:preview.url};
  const html=template.replace(/<title>[^<]*<\/title>/,()=>"<title>"+esc(headline)+"</title>")
  .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">')
  .replace(/<(?:link|meta) id="(seo\w+)"[^>]+>/g,(tag,key)=>values[key]?tag.replace(/(href|content)="[^"]*"/,(_,attr)=>attr+'="'+esc(values[key])+'"'):tag)
+ .replace(/<meta id="seoOgImage"[^>]*>/,tag=>tag+shareImage.size(preview))
  .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>');
  const near=nearby(x,all);
  const canton=CANTONS.find(c=>c.id===(x.cantonId||"loja"));
