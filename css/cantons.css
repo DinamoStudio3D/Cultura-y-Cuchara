@@ -198,3 +198,8 @@ body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { di
     body.canton-detail-page #cantones#cantones #cantonAbout > #cantonHighlights { grid-area: 2 / 2 !important; }
   }
 }
+
+/* El logo llega con la configuración: su sitio queda reservado para que la cabecera no salte. */
+@layer vl-layout {
+  body:is(.canton-directory-page, .canton-detail-page) .canton-top .canton-brand img[data-public-brand-logo][hidden] { display: block !important; visibility: hidden !important; }
+}
