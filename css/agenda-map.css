@@ -261,3 +261,9 @@ html body#body-content #mapa#mapa#mapa #lojaMap#lojaMap .vl-map-group > span { -
     html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-mobile-browse body#body-content #mapa#mapa#mapa.show-place > div:first-child { display: none !important; }
   }
 }
+
+/* Botones del mapa cómodos para el dedo. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #mapa#mapa#mapa .leaflet-control-zoom a { box-sizing: border-box !important; width: 44px !important; height: 44px !important; font-size: 24px !important; line-height: 44px !important; }
+  html.vl-alive-preview body#body-content #mapa#mapa#mapa .leaflet-popup-close-button { width: 44px !important; height: 44px !important; font-size: 20px !important; line-height: 44px !important; }
+}
