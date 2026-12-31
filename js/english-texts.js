@@ -365,7 +365,8 @@
   [/^Duración: ([\d:]+)$/,time=>`Length: ${time}`],
   [/^El Ayer (\d{4})$/,year=>`Yesterday ${year}`],
   [/^El Hoy (\d{4})$/,year=>`Today ${year}`],
-  [/^(.+): (\d+ \/ \d+)$/,(name,count)=>`${find(name)}: ${count}`]
+  [/^(.+): (\d+ \/ \d+)$/,(name,count)=>`${find(name)}: ${count}`],
+  [/^(.+) \(dominio público\)$/,name=>`${name} (public domain)`]
  ];
  const own=(list,key)=>Object.prototype.hasOwnProperty.call(list,key)?list[key]:'';
  // Horarios escritos con días en español: «Lun - Dom: 09:00 - 22:00». Si hay cualquier otra palabra, se deja igual.

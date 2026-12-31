@@ -14,3 +14,6 @@ test('messages with numbers and names are translated too',()=>{
  for(const [es,en] of [['Hola, Ana.','Hello, Ana.'],['Precisión GPS: ±42 m. Para validar la visita necesitamos ±20 m o mejor.','GPS accuracy: ±42 m. To confirm the visit we need ±20 m or better. Try again outdoors.'],['Desbloqueaste 2 nuevas insignias. Sigue explorando Loja con Chabaquito.','New badges unlocked: 2. Keep exploring Loja with Chabaquito.'],['Buscando mejor señal GPS… mejor precisión: ±9 m','Looking for a better GPS signal… best accuracy: ±9 m']])assert.equal(english(es),en);
 });
 test('the language follows the site choice and then the phone',()=>{assert.equal(choose('es','en-US'),'es');assert.equal(choose('en','es-EC'),'en');assert.equal(choose(null,'en-GB'),'en');assert.equal(choose(null,'es-EC'),'es');assert.equal(choose(null,''),'es');});
+test('the photo credit is translated without touching the author name',()=>{
+ const {translate}=require('../js/english-texts.js');assert.equal(translate('The lifted lorax (dominio público)'),'The lifted lorax (public domain)');
+});
