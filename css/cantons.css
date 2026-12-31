@@ -72,7 +72,7 @@ body .canton-footer.canton-footer.canton-footer-full { border-top: 3px solid #d9
   body.canton-detail-page #cantones :is(.canton-guide-block, .canton-place, .canton-filters, #cantonMapSection, #cantonRoutesSection) { background: #fff !important; border-color: #e6dccb !important; }
   body.canton-detail-page #cantones .canton-place > img { background: #fff !important; }
   body.canton-detail-page #cantones .canton-place-actions :is(button, .canton-place-directions) { background: #e8f2fc !important; color: #075bb2 !important; border-color: transparent !important; }
-  @media (max-width:767px) { body.canton-detail-page.canton-detail-page #cantones .canton-place-actions .canton-place-primary.canton-place-primary { background: transparent !important; color: transparent !important; } }
+  @media all { body.canton-detail-page.canton-detail-page #cantones .canton-place-actions .canton-place-primary.canton-place-primary { background: transparent !important; color: transparent !important; } }
 }
 @layer vl-layout {
   body.canton-detail-page #cantones h2 { margin: 0 0 14px !important; font-size: 24px !important; letter-spacing: -.03em !important; }
@@ -106,7 +106,7 @@ body .canton-footer.canton-footer.canton-footer-full { border-top: 3px solid #d9
   body.canton-detail-page #cantones .canton-map-list { margin-top: 14px !important; }
   body.canton-detail-page #cantones .canton-map-list > summary { display: inline-flex !important; align-items: center !important; min-height: 44px !important; color: #075bb2 !important; font-weight: 700 !important; cursor: pointer !important; }
 
-  @media (max-width:767px) {
+  @media all {
     body.canton-detail-page #cantones #cantonPlaces { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
     body.canton-detail-page #cantones .canton-place { display: grid !important; grid-template-columns: 112px minmax(0, 1fr) !important; min-height: 136px !important; }
     body.canton-detail-page #cantones .canton-place > img { position: absolute !important; left: 0 !important; top: 0 !important; width: 112px !important; height: 100% !important; }
@@ -170,3 +170,31 @@ body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { di
 
 /* Crédito de la foto legible. */
 @layer vl-layout { body.canton-detail-page #cantonCover#cantonCover small { font-size: 12px !important; } }
+
+/* Computadora y tableta: mismas tarjetas cortas del celular en columnas y guía sin huecos. */
+@layer vl-layout {
+  @media (min-width:768px) {
+    body.canton-detail-page #cantones#cantones #cantonPlaces { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+    body.canton-detail-page #cantones#cantones #cantonPlaces:has(> :only-child) { grid-template-columns: minmax(0, 620px) !important; }
+    body.canton-detail-page #cantones#cantones .canton-place, body.canton-detail-page #cantones#cantones .canton-place:not(:has(> img:not([hidden])))::before { min-height: 168px !important; height: auto !important; }
+    body.canton-detail-page #cantones#cantones .canton-place { grid-template-columns: 140px minmax(0, 1fr) !important; }
+    body.canton-detail-page #cantones#cantones .canton-place > img { width: 140px !important; }
+    body.canton-detail-page #cantones#cantones .canton-place.is-logo > img { padding: 12px !important; }
+    body.canton-detail-page #cantones#cantones .canton-place > .canton-place-copy { padding: 16px !important; }
+    body.canton-detail-page #cantones#cantones .canton-place:hover { border-color: #075bb2 !important; }
+    body.canton-detail-page #cantones#cantones .canton-guide:not([hidden]) { display: block !important; columns: 2 !important; column-gap: 14px !important; }
+    body.canton-detail-page #cantones#cantones .canton-guide-block { break-inside: avoid !important; margin: 0 0 14px !important; }
+    body.canton-detail-page #cantones#cantones #cantonLoadMap { font-family: inherit !important; font-size: 15px !important; }
+  }
+  @media (min-width:768px) and (max-width:999px) {
+    body.canton-detail-page #cantones#cantones .canton-place { grid-template-columns: 116px minmax(0, 1fr) !important; }
+    body.canton-detail-page #cantones#cantones .canton-place > img { width: 116px !important; }
+    body.canton-detail-page #cantones#cantones .canton-place > .canton-place-copy { padding: 14px !important; }
+  }
+  @media (min-width:1000px) {
+    body.canton-detail-page #cantones#cantones #cantonPlaces:not(:has(> :only-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    body.canton-detail-page #cantones#cantones #cantonAbout.canton-about:not([hidden]):has(#cantonHighlightsTitle:not([hidden])) { display: grid !important; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important; gap: 4px 48px !important; align-items: baseline !important; }
+    body.canton-detail-page #cantones#cantones #cantonAbout > #cantonHighlightsTitle { grid-area: 1 / 2 !important; }
+    body.canton-detail-page #cantones#cantones #cantonAbout > #cantonHighlights { grid-area: 2 / 2 !important; }
+  }
+}
