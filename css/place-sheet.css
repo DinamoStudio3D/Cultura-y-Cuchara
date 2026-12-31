@@ -40,3 +40,9 @@
   html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished #previewPlacePhoto { height:300px !important; }
  }
 }
+
+/* Las fotos llenan su recuadro; solo los logos se muestran enteros. */
+@layer vl-layout { html.vl-alive-preview body#body-content #mapa#mapa#mapa #mapPreviewCard.vl-detail-polished #previewPlacePhoto#previewPlacePhoto:not([data-logo]) { object-fit:cover !important; } }
+
+/* Abierta desde el mapa: el regreso va a la izquierda, como en las demás pantallas. */
+@layer vl-layout { html.vl-alive-preview body#body-content #mapa#mapa #mapPreviewCard.vl-detail-polished .vl-sheet-nav > #previewReturnToPlaces[hidden] + #previewMapLink { margin-left:0 !important; } }

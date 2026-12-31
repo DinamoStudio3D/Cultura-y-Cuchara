@@ -18,3 +18,11 @@ test('the welcome search label has no patch behind it and the client login butto
  assert.match(css('customer-workspace-v226.css'),/\.customer-login button\{[^}]*--vl-text:#10253b/);
  assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../fidelidad.html'),'utf8'),/las Previews/);
 });
+test('a lost connection never leaves the form stuck or empty',()=>{
+ assert.match(html,/navigator\.onLine===false/);assert.match(html,/setTimeout\(\(\)=>\{notice\.textContent='Tu conexi/);assert.equal((html.match(/clearTimeout\(slow\)/g)||[]).length,2);
+ assert.match(html,/await batch\.commit\(\);clearTimeout\(slow\);clearDraft\(\)/);assert.match(html,/addEventListener\('input',saveDraft\)/);
+});
+test('the review form also explains a slow connection',()=>{
+ const page=fs.readFileSync(path.join(__dirname,'../opiniones.html'),'utf8');
+ assert.match(page,/const slow=setTimeout\(/);assert.equal((page.match(/clearTimeout\(slow\)/g)||[]).length,2);
+});

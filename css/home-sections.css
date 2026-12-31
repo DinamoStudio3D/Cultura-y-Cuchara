@@ -330,3 +330,28 @@ html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content nav #
 html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content > footer.vl-site-footer.vl-site-footer.vl-site-footer .vl-photographer-credits { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 48px !important; }
   }
 }
+
+/* Computadora y tableta: la música va en la barra azul, entre la cuenta y el menú, y no tapa tarjetas. */
+@layer vl-layout {
+  @media (min-width: 768px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { position: absolute !important; top: calc(10px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; right: calc(max(24px, (100% - 1240px) / 2) + 54px) !important; z-index: 1001 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; font-size: 16px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal:not(.vl-portal-home) body#body-content:has(#welcomeMusicToggle:not(.hidden)) nav.glass-nav #mobileMenuButton#mobileMenuButton#mobileMenuButton { margin-left: 54px !important; }
+  }
+  /* Ninguna letra por debajo de 12 px (:not eleva la prioridad sobre las reglas antiguas). */
+  html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content :is(#mobilePhotoFrame span:not([aria-hidden]), #inicio .vl-managed-photo-credit, #vlPaidHome span, #mobileExploreHub span > small, #directoryPartnerBadge, #emprendedores .vl44-entrepreneur-photo > span, #loja-tiempo .vl-time-intro [data-i18n="timeBadge"], .vl-mobile-bottom span):not(#z#z#z#z#z#z#z#z#z#z#z#z#z#z) { font-size: 12px !important; }
+  @media (min-width: 768px) { html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content .vl-video-photo-badge:not(#z#z#z#z#z#z#z#z#z#z#z#z#z#z) { font-size: 12px !important; } }
+}
+
+/* Pantallas muy pequeñas: el menú no parte las palabras. */
+@layer vl-layout {
+  @media (max-width: 359px) {
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content nav #mobileMenu#mobileMenu#mobileMenu#mobileMenu .vl-menu-main > a { gap: 7px !important; padding: 6px !important; font-size: 14px !important; letter-spacing: -.02em !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content nav #mobileMenu#mobileMenu#mobileMenu#mobileMenu .vl-menu-main > a > i { flex-basis: 28px !important; width: 28px !important; height: 28px !important; font-size: 13px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias #exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid > .vl-place-category > .vl-place-category-copy { padding-inline: 6px 2px !important; }
+    html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias #exploreCategoryGrid#exploreCategoryGrid#exploreCategoryGrid > .vl-place-category > .vl-place-category-copy strong { font-size: 12px !important; }
+  }
+}
+/* El crédito de la foto puede ocupar dos renglones en el celular: la música queda debajo. */
+@layer vl-layout {
+  @media (max-width: 767px) { html.vl-alive-preview.vl-section-portal.vl-screen-portal.vl-portal-home body#body-content #welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle#welcomeMusicToggle:not(.hidden) { top: 132px !important; } }
+}

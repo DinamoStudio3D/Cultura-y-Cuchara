@@ -20,8 +20,11 @@
   save.setAttribute('aria-pressed',String(!!saved));save.setAttribute('aria-label',label);save.title=label;
   const shareText=document.getElementById('previewShareLinkLabel');if(shareText)shareText.textContent=en?'Share':'Compartir';
   if(back)back.textContent=en?'‹ Back':'‹ Volver';
+  /* Sin una lista a la que volver, la ficha se abrió desde el mapa: ese es el regreso. */
+  if(mapLink){const label=back?.hidden?(en?'‹ Back to map':'‹ Volver al mapa'):(en?'View on map':'Ver en el mapa');if(mapLink.textContent!==label)mapLink.textContent=label;}
   if(more)more.lastChild.textContent=en?' Stamps, benefits and reviews':' Sellos, beneficios y opiniones';
  }
+ if(back)new MutationObserver(copy).observe(back,{attributes:true,attributeFilter:['hidden']});
  copy();window.addEventListener('languagechange',copy);
  const icon=document.getElementById('previewFav');if(icon)new MutationObserver(copy).observe(icon,{attributes:true,attributeFilter:['class']});
  new MutationObserver(copy).observe(title,{childList:true,characterData:true,subtree:true});

@@ -63,7 +63,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="preconnect" href="https://firestore.googleapis.com">
     <link rel="preload" as="image" href="assets/brand/visitaloja-splash.webp" fetchpriority="high">
     <script src="js/welcome-brand-bootstrap.js"></script>
-    <script src="js/responsive-photos.js?v=5"></script>
+    <script src="js/responsive-photos.js?v=6"></script>
     <style>
         /* Evita que la portada aparezca mientras un QR antiguo abre la ficha ligera. */
         html.qr-stop-redirect,
@@ -293,7 +293,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
-    <link rel="preload" as="image" href="assets/photos/loja-puerta.webp" imagesrcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/loja-puerta.webp 1600w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/photos/loja-puerta.webp" imagesrcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/responsive/loja-puerta-1280.webp 1280w, /assets/photos/loja-puerta.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
     <link rel="icon" href="/visita-loja-icon-512.png" type="image/png">
     <link rel="apple-touch-icon" href="/visita-loja-maskable-512.png">
@@ -510,15 +510,15 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <script defer src="js/mobile-agenda.js?v=2"></script>
 <link rel="stylesheet" href="css/alive-preview.css?v=36">
 <link rel="stylesheet" href="css/home-hero.css?v=2">
-<link rel="stylesheet" href="css/home-sections.css?v=11">
+<link rel="stylesheet" href="css/home-sections.css?v=12">
 <link rel="stylesheet" href="css/gallery.css?v=3">
-<link rel="stylesheet" href="css/agenda-map.css?v=5">
-<link rel="stylesheet" href="css/places.css?v=7">
+<link rel="stylesheet" href="css/agenda-map.css?v=6">
+<link rel="stylesheet" href="css/places.css?v=9">
 <link rel="stylesheet" href="css/local-experiences.css?v=6">
-<link rel="stylesheet" href="css/journey.css?v=2">
+<link rel="stylesheet" href="css/journey.css?v=3">
 <script src="js/yearly-dates.js?v=1"></script><script defer src="js/alive-preview.js?v=21"></script>
-<link rel="stylesheet" href="css/place-sheet.css?v=2"><script defer src="js/place-detail-preview.js?v=2"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=17">
+<link rel="stylesheet" href="css/place-sheet.css?v=3"><script defer src="js/place-detail-preview.js?v=3"></script>
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=18">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -567,6 +567,8 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
   html.vl-mobile-browse body#body-content #mapa #previewReturnToPlaces[hidden]{display:none!important}
   html.vl-mobile-browse body#body-content #mapa #previewMapLink {display:block!important;color:#075bab!important;background:#edf5ff!important;border-radius:12px;font-weight:700}
   html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content #welcomeMusicToggle:not(.hidden) {width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;right:12px!important}
+  html.vl-alive-preview.vl-screen-portal.vl-mobile-browse:not(.vl-portal-home) body#body-content #welcomeMusicToggle:not(.hidden) {top:calc(6px + env(safe-area-inset-top,0px))!important;bottom:auto!important;right:112px!important;height:48px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:16px!important;z-index:1001!important}
+  html.vl-alive-preview.vl-screen-portal.vl-mobile-browse body#body-content:has(#mobileMenu:not(.hidden)) #welcomeMusicToggle:not(.hidden) {visibility:hidden!important}
   html.vl-alive-preview.vl-screen-portal body#body-content #welcomeMusicToggle::after {content:none!important}
  }
 }
@@ -723,7 +725,7 @@ html body #mapa #mapPreviewCard.vl-detail-polished[data-empty="false"] #previewT
 @media(max-width:680px){#vlPaidHome>a.vlAdContact{margin:auto;font-size:12px;gap:3px;padding:8px 0}}
 }
 </style>
-<script defer src="/js/home-sponsors.js"></script></head>
+<script defer src="/js/home-sponsors.js"></script><script defer src="/js/in-app-browser.js?v=1"></script></head>
 <body class="bg-brandCream text-brandDark font-sans antialiased overflow-hidden" id="body-content">
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -1154,11 +1156,11 @@ html.vl-section-portal:not(.vl-mobile-browse) #provincia-tienda img{display:none
           <div class="vl-welcome-actions"><a href="#mapa"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span data-i18n="welcomeMap">Explorar el mapa</span></a><button type="button" onclick="openSmartRoutePlanner()"><i class="fa-solid fa-route" aria-hidden="true"></i><span data-i18n="welcomeRoute">Planificar mi recorrido</span></button><button type="button" onclick="ChabaquitoGuide.open()"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>Habla con Chabaquito</span></button></div>
           <details class="vl-mobile-updates"><summary><i class="fa-regular fa-calendar" aria-hidden="true"></i><span data-i18n="mobileUpdates">Vídeo y recomendaciones</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary></details>
         </div>
-        <div class="vl-visible-photo-carousel" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" class="is-current" src="assets/photos/loja-puerta.webp" alt="" srcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/loja-puerta.webp 1600w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/jipiro-laguna.webp" alt="" srcset="/assets/photos/responsive/jipiro-laguna-640.webp 640w, /assets/photos/responsive/jipiro-laguna-1280.webp 1280w, /assets/photos/jipiro-laguna.webp 1800w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/eolicas-atardecer-panoramica.webp" alt=""><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/atardecer-loja.webp" alt="" srcset="/assets/photos/responsive/atardecer-loja-640.webp 640w, /assets/photos/responsive/atardecer-loja-1280.webp 1280w, /assets/photos/atardecer-loja.webp 1800w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/jipiro-pagoda-laguna.webp" alt="" srcset="/assets/photos/responsive/jipiro-pagoda-laguna-640.webp 640w, /assets/photos/responsive/jipiro-pagoda-laguna-1280.webp 1280w, /assets/photos/jipiro-pagoda-laguna.webp 1800w" sizes="100vw"></div>
+        <div class="vl-visible-photo-carousel" aria-hidden="true"><img loading="eager" fetchpriority="high" decoding="async" class="is-current" src="assets/photos/loja-puerta.webp" alt="" srcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/responsive/loja-puerta-1280.webp 1280w, /assets/photos/loja-puerta.webp 1600w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/jipiro-laguna.webp" alt="" srcset="/assets/photos/responsive/jipiro-laguna-640.webp 640w, /assets/photos/responsive/jipiro-laguna-1280.webp 1280w, /assets/photos/jipiro-laguna.webp 1800w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/eolicas-atardecer-panoramica.webp" alt=""><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/atardecer-loja.webp" alt="" srcset="/assets/photos/responsive/atardecer-loja-640.webp 640w, /assets/photos/responsive/atardecer-loja-1280.webp 1280w, /assets/photos/atardecer-loja.webp 1800w" sizes="100vw"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/photos/jipiro-pagoda-laguna.webp" alt="" srcset="/assets/photos/responsive/jipiro-pagoda-laguna-640.webp 640w, /assets/photos/responsive/jipiro-pagoda-laguna-1280.webp 1280w, /assets/photos/jipiro-pagoda-laguna.webp 1800w" sizes="100vw"></div>
         
         <div class="vl-photo-carousel-ui" role="group" aria-label="Fotografías de Loja"><span id="vl-photo-counter" class="vl-photo-counter" aria-live="off">01 / 05</span><button id="vl-photo-prev" type="button" aria-label="Fotografía anterior">‹</button><button id="vl-photo-pause" type="button" aria-label="Pausar fotografías" aria-pressed="false"><span aria-hidden="true"></span></button><button id="vl-photo-next" type="button" aria-label="Siguiente fotografía">›</button></div>
         <div class="vl-welcome-visual">
-          <div id="heroBgWrapper"><div aria-hidden="true"></div><div id="heroSlidesContainer"><img class="hero-slide active-slide" src="assets/photos/loja-puerta.webp" alt="Puerta de la Ciudad, Loja" decoding="async" fetchpriority="high" srcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/loja-puerta.webp 1600w" sizes="100vw"><img class="hero-slide" src="assets/photos/jipiro-laguna.webp" alt="Fotografía 2 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/jipiro-laguna-640.webp 640w, /assets/photos/responsive/jipiro-laguna-1280.webp 1280w, /assets/photos/jipiro-laguna.webp 1800w" sizes="100vw"><img class="hero-slide" src="assets/photos/eolicas-atardecer-panoramica.webp" alt="Fotografía 3 de Loja por Geovanny Muñoz" decoding="async" loading="lazy"><img class="hero-slide" src="assets/photos/atardecer-loja.webp" alt="Fotografía 4 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/atardecer-loja-640.webp 640w, /assets/photos/responsive/atardecer-loja-1280.webp 1280w, /assets/photos/atardecer-loja.webp 1800w" sizes="100vw"><img class="hero-slide" src="assets/photos/jipiro-pagoda-laguna.webp" alt="Fotografía 5 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/jipiro-pagoda-laguna-640.webp 640w, /assets/photos/responsive/jipiro-pagoda-laguna-1280.webp 1280w, /assets/photos/jipiro-pagoda-laguna.webp 1800w" sizes="100vw"></div></div>
+          <div id="heroBgWrapper"><div aria-hidden="true"></div><div id="heroSlidesContainer"><img class="hero-slide active-slide" src="assets/photos/loja-puerta.webp" alt="Puerta de la Ciudad, Loja" decoding="async" fetchpriority="high" srcset="/assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/responsive/loja-puerta-1280.webp 1280w, /assets/photos/loja-puerta.webp 1600w" sizes="100vw"><img class="hero-slide" src="assets/photos/jipiro-laguna.webp" alt="Fotografía 2 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/jipiro-laguna-640.webp 640w, /assets/photos/responsive/jipiro-laguna-1280.webp 1280w, /assets/photos/jipiro-laguna.webp 1800w" sizes="100vw"><img class="hero-slide" src="assets/photos/eolicas-atardecer-panoramica.webp" alt="Fotografía 3 de Loja por Geovanny Muñoz" decoding="async" loading="lazy"><img class="hero-slide" src="assets/photos/atardecer-loja.webp" alt="Fotografía 4 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/atardecer-loja-640.webp 640w, /assets/photos/responsive/atardecer-loja-1280.webp 1280w, /assets/photos/atardecer-loja.webp 1800w" sizes="100vw"><img class="hero-slide" src="assets/photos/jipiro-pagoda-laguna.webp" alt="Fotografía 5 de Loja por Geovanny Muñoz" decoding="async" loading="lazy" srcset="/assets/photos/responsive/jipiro-pagoda-laguna-640.webp 640w, /assets/photos/responsive/jipiro-pagoda-laguna-1280.webp 1280w, /assets/photos/jipiro-pagoda-laguna.webp 1800w" sizes="100vw"></div></div>
           
           <div class="vl-mobile-intro" data-vl-surface="dark"><h1 data-i18n="mobileWelcomeTitle">Loja te espera.</h1><p data-i18n="mobileWelcomeDesc">Sabores, cultura y nuevas historias por descubrir.</p></div>
           <div class="vl-welcome-photo-caption" data-vl-surface="dark"><span data-i18n="welcomePhotoKicker">TU PRÓXIMA HISTORIA EMPIEZA AQUÍ</span><strong data-i18n="welcomePhotoTitle">Loja, a tu ritmo.</strong><button id="nowRecommendationBtn" type="button" onclick="openWhatToDoNow()"><span data-i18n="welcomeNow">¿Qué hacer ahora?</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button></div>
@@ -2813,7 +2815,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-functions-compat.js"></script>
 
     <script src="js/podcast-media.js?v=80"></script>
-<script src="js/place-preview-media.js?v=101"></script>
+<script src="js/place-preview-media.js?v=102"></script>
     <script>
         const translations = {
             es: {
@@ -3332,7 +3334,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             if (englishTextsRequested || window.VisitaLojaEnglish) return;
             englishTextsRequested = true;
             const script = document.createElement('script');
-            script.src = '/js/english-texts.js?v=15';
+            script.src = '/js/english-texts.js?v=16';
             script.onload = () => applyAutomaticUiLanguage(document.body);
             script.onerror = () => { englishTextsRequested = false; script.remove(); };
             document.head.appendChild(script);
@@ -3481,7 +3483,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             updateVisitorDocumentLabel();
             document.getElementById('visitorConsent').checked = Boolean(profile.consentAt);
         }
-        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'Passport number *':'Ecuadorian ID number *'):(tourist?'Número de pasaporte *':'Número de cédula *')}
+        function updateVisitorDocumentLabel(){const tourist=document.getElementById('visitorType')?.value==='turista',label=document.getElementById('visitorDocumentLabel');if(label)label.textContent=currentLang==='en'?(tourist?'ID or passport number *':'Ecuadorian ID number *'):(tourist?'Número de cédula o pasaporte *':'Número de cédula *');const number=document.getElementById('visitorDocumentNumber'),city=document.getElementById('visitorCity');if(number){number.inputMode=tourist?'text':'numeric';number.autocapitalize='characters';}/* «Loja» solo se propone a quien vive en Loja. */if(city&&this===document.getElementById('visitorType')){if(tourist&&city.value.trim()==='Loja')city.value='';else if(!tourist&&!city.value.trim())city.value='Loja';}}
         document.getElementById('visitorType')?.addEventListener('change',updateVisitorDocumentLabel);
 
         let expiringLoyaltyBenefits = [];
@@ -3776,17 +3778,22 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             const user = visitorAuth?.currentUser;
             if (!user || !db) return;
             const english = currentLang === 'en', phoneCountry = document.getElementById('visitorPhoneCountry').value;
+            const fail = (id, text) => { setVisitorMessage('visitorProfileMessage', text, true); document.getElementById(id).focus(); };
             const phone = VisitaLojaVisitorPhone.parse(phoneCountry, document.getElementById('visitorWhatsapp').value);
             if (!phone) {
-                setVisitorMessage('visitorProfileMessage', VisitaLojaVisitorPhone.errorText(phoneCountry, english), true);
+                fail('visitorWhatsapp', VisitaLojaVisitorPhone.errorText(phoneCountry, english));
                 return;
             }
             const visitorTypeValue=document.getElementById('visitorType').value,birthDate=document.getElementById('visitorBirthDate').value,documentNumber=document.getElementById('visitorDocumentNumber').value.trim().toUpperCase();
-            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){setVisitorMessage('visitorProfileMessage',english?'Enter a valid date of birth.':'Ingresa una fecha de nacimiento válida.',true);return}
-            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'The Ecuadorian ID must have 10 digits.':'La cédula debe contener 10 números.',true);return}
-            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){setVisitorMessage('visitorProfileMessage',english?'Enter a valid passport number.':'Ingresa un número de pasaporte válido.',true);return}
+            if(!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)||new Date(birthDate+'T12:00:00').getTime()>Date.now()){fail('visitorBirthDate',english?'Enter a valid date of birth.':'Ingresa una fecha de nacimiento válida.');return}
+            if(visitorTypeValue==='lojano'&&!/^\d{10}$/.test(documentNumber)){fail('visitorDocumentNumber',english?'The Ecuadorian ID must have 10 digits.':'La cédula debe contener 10 números.');return}
+            if(visitorTypeValue==='turista'&&!/^[A-Z0-9-]{5,20}$/.test(documentNumber)){fail('visitorDocumentNumber',english?'Enter a valid ID or passport number, without spaces.':'Ingresa un número de cédula o pasaporte válido, sin espacios.');return}
             const button = document.getElementById('saveVisitorProfileButton');
+            const caption = button.innerHTML;
             button.disabled = true;
+            button.textContent = english ? 'Saving…' : 'Guardando…';
+            document.getElementById('visitorProfileMessage').className = 'hidden';
+            const slow = setTimeout(() => { setVisitorMessage('visitorProfileMessage', english ? 'Your connection is slow. Keep this page open: we are still saving your details.' : 'Tu conexión está lenta. No cierres esta página: seguimos guardando tus datos.'); document.getElementById('visitorProfileMessage').className = 'text-sm rounded-xl p-3 border border-amber-200 bg-amber-50 text-amber-950'; }, 10000);
             try {
                 const profileRef = db.collection('userProfiles').doc(user.uid);
                 const existing = await profileRef.get();
@@ -3812,11 +3819,14 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 await profileRef.set(data, { merge: true });
                 currentVisitorProfile = { ...(existing.exists ? existing.data() : {}), ...data, consentAt: existing.data()?.consentAt || true };
                 renderVisitorReady(user, currentVisitorProfile);
-                showToast('¡Tu cuenta Visita Loja está lista!');
+                document.getElementById('visitorProfileMessage').className = 'hidden';
+                showToast(english ? 'Your Visita Loja account is ready!' : '¡Tu cuenta Visita Loja está lista!');
                 if(!existing.exists||existing.data().profileComplete!==true)window.VisitaLojaRegistrationPushInvite?.offer({auth:visitorAuth,userId:user.uid}).catch(()=>{});
             } catch (error) {
-                setVisitorMessage('visitorProfileMessage', 'No se pudo guardar tu perfil. Revisa tu conexión a internet e inténtalo nuevamente.', true);
+                setVisitorMessage('visitorProfileMessage', english ? 'We could not save your profile. Check your internet connection and try again.' : 'No se pudo guardar tu perfil. Revisa tu conexión a internet e inténtalo nuevamente.', true);
             } finally {
+                clearTimeout(slow);
+                button.innerHTML = caption;
                 button.disabled = false;
             }
         }
@@ -5666,7 +5676,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function searchPlacesDirectory(){
             const query=document.getElementById('placesDirectoryQuery')?.value.trim()||'';
-            if(window.VisitaLojaDirectory){window.VisitaLojaDirectory.search(query);return;}
+            if(window.VisitaLojaDirectory){window.VisitaLojaDirectory.search(query);if(query&&matchMedia('(max-width:767px)').matches)document.getElementById('placesDirectoryQuery').blur();return;}
             openCategoryList('all');runSmartSearch(query);
         }
         function renderPlacesDirectory(){
@@ -5908,7 +5918,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 cards.push(`
                     <div class="local-item ${loc.category} ${hasFeaturedVideo?'vl-has-video':''} glass-card rounded-2xl overflow-hidden ${hasPaidBadge?'shadow-[0_16px_38px_rgba(20,184,166,.18)] border-2 border-teal-400/60':'shadow-warm-glow border border-gray-200'} flex flex-col justify-between relative group cursor-pointer" onclick="simulateMapClick(${realIndex})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();simulateMapClick(${realIndex});}" role="group" tabindex="0" aria-label="Ver detalles de ${locTitle}. Pulsa Enter para abrir" data-location-id="${escapeHTML(loc.id)}" data-lat="${loc.lat}" data-lng="${loc.lng}">
                             <div class="vl-card-labels">
-                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>Destacado Visita Loja</span>':''}
+                                <span class="${loc.category==='aliado'?'bg-violet-700 text-white':'bg-brandDark text-brandGold'} text-[10px] font-bold px-2.5 py-1 rounded-full shadow">${loc.category==='aliado'?'<i class="fa-solid fa-handshake mr-1"></i>'+(currentLang==='en'?'Partner brand':'Marca aliada'):locTag}</span>${hasPaidBadge&&loc.category!=='aliado'?'<span class="bg-teal-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-circle-check mr-1"></i>'+(currentLang==='en'?'Featured<span class="vl-label-extra"> by Visita Loja</span>':'Destacado<span class="vl-label-extra"> Visita Loja</span>')+'</span>':''}
                                 ${loc.category==='aliado'?'':openBadge}
                             </div>
                         <div class="vl17-media h-52 overflow-hidden relative ${loc.category==='aliado'?'vl17-partner-media':''} ${isLogoPhoto(cardPhoto)?'':'vl-real-photo'}">
@@ -8395,6 +8405,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             const locTitle = (currentLang === 'en' && loc.titleEn) ? loc.titleEn : loc.title;
             document.getElementById('galleryTitle').textContent = locTitle;
             immersiveGalleryImages = (Array.isArray(loc.gallery) ? loc.gallery : []).filter(item => item?.img).map(item => ({ img: item.img, title: item.title || locTitle }));
+            immersiveGalleryImages = window.VisitaLojaPlacePreviewMedia?.photosFirst(loc, immersiveGalleryImages) || immersiveGalleryImages;
             if (loc.category === 'aliado' && /codeproim/i.test(String(loc.title || locTitle || ''))) immersiveGalleryImages = [{ img: 'assets/photos/negocios/qt6cyZR.webp', title: 'Logo de Codeproim' }];
             else if (loc.category === 'aliado' && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }, ...immersiveGalleryImages.filter(item => item.img !== loc.customLogoUrl)];
             else if (!immersiveGalleryImages.length && loc.customLogoUrl) immersiveGalleryImages = [{ img: loc.customLogoUrl, title: locTitle }];
@@ -10017,7 +10028,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
     let directoryCategory='all',directoryLimit=8,directoryIntro=true;
     let placesReturn=null,restoringPlaces=false;
     const placePositions=new Map();
-    let quickFilters,loadingCards,retryPlaces;
+    let quickFilters,loadingCards,retryPlaces,showAllPlaces;
     function syncQuickFilters(en){
         if(!quickFilters)return;
         const near=document.getElementById('placesNearMeButton');
@@ -10043,8 +10054,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         if(retryPlaces){retryPlaces.hidden=!failed;retryPlaces.textContent=en?'Retry':'Reintentar';}
         syncQuickFilters(en);
         const category=buttons.find(button=>button.dataset.category===directoryCategory)?.querySelector('strong')?.textContent||(en?'All places':'Todas las paradas');
-        const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
-        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.')+(window.VisitaLojaHoursNote||'');}
+        // Al buscar, los resultados ocupan el lugar de las categorías.
+        const query=directoryIntro?'':(document.getElementById('searchInput')?.value.trim()||'');
+        document.getElementById('categorias')?.toggleAttribute('data-searching',!!query);
+        const heading=document.getElementById('directoryResultsStatus');if(heading)heading.textContent=pending?(en?'Loading places…':'Cargando paradas…'):failed?'':`${query?`«${query}»`:category} · ${matches.length} ${en?(matches.length===1?'place':'places'):(matches.length===1?'lugar':'lugares')}${shown<matches.length?` · ${en?'showing':'mostrando'} ${shown}`:''}`;
+        const empty=document.getElementById('placesSpotlightEmpty');if(empty){empty.hidden=shown>0||pending;empty.textContent=failed?(en?'We could not load places. Please reload.':'No pudimos cargar las paradas. Revisa tu conexión y vuelve a intentarlo.'):(query?(en?`We found nothing for “${query}”. Try another word.`:`No encontramos «${query}». Prueba con otra palabra.`):(en?'No places match. Try another category or search.':'No hay paradas con estos filtros. Prueba otra categoría o búsqueda.'))+(window.VisitaLojaHoursNote||'');}
+        if(showAllPlaces){showAllPlaces.hidden=shown>0||pending||failed;showAllPlaces.textContent=en?'See all places':'Ver todos los lugares';}
         const more=document.getElementById('directoryLoadMore');if(more){more.hidden=shown>=matches.length||pending||failed;more.textContent=en?'Show more places':'Mostrar más paradas';}
     }
     if(placeGrid&&directoryHost){
@@ -10064,6 +10079,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         loadingCards=document.createElement('div');loadingCards.className='vl-directory-loading';loadingCards.setAttribute('aria-hidden','true');loadingCards.hidden=true;
         loadingCards.innerHTML=Array.from({length:4},()=>'<div><span></span><i></i><i></i></div>').join('');directoryHost.after(loadingCards);
         retryPlaces=document.createElement('button');retryPlaces.type='button';retryPlaces.className='vl-directory-retry';retryPlaces.hidden=true;retryPlaces.textContent='Reintentar';retryPlaces.addEventListener('click',()=>window.location.reload());loadingCards.after(retryPlaces);
+        showAllPlaces=document.createElement('button');showAllPlaces.type='button';showAllPlaces.className='vl-directory-retry';showAllPlaces.hidden=true;showAllPlaces.addEventListener('click',()=>window.VisitaLojaDirectory?.reset());(document.getElementById('placesSpotlightEmpty')||retryPlaces).after(showAllPlaces);
+        document.getElementById('placesDirectoryQuery')?.addEventListener('input',event=>{if(!event.target.value&&document.getElementById('searchInput')?.value)window.VisitaLojaDirectory?.search('');});
         new MutationObserver(syncDirectoryCards).observe(placeGrid,{childList:true});
         const categoryGrid=document.getElementById('exploreCategoryGrid');if(categoryGrid)new MutationObserver(syncDirectoryCards).observe(categoryGrid,{childList:true});
         const sync=document.getElementById('dataSyncStatus');if(sync)new MutationObserver(syncDirectoryCards).observe(sync,{attributes:true,attributeFilter:['data-sync-state']});
@@ -10152,6 +10169,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         return true;
     }
     let pageTransition;
+    // La sección que va justo debajo de la barra «Volver» se abre desde arriba, para que la barra azul no la tape. La ficha de un lugar ya trae su propio «Volver».
+    function showSectionStart(target) {
+        if (!target) return;
+        const bar = back.getClientRects().length ? back.getBoundingClientRect() : null;
+        const top = target.getBoundingClientRect().top;
+        const placeOpen = current === 'mapa' && document.getElementById('mapa')?.classList.contains('show-place');
+        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) window.scrollTo({ top: 0, behavior: 'instant' });
+        else target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
     function open(id) {
         if ((!media.matches && !document.documentElement.classList.contains('vl-section-portal')) || !document.getElementById(id)) return;
         const previous = current;
@@ -10176,7 +10202,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
             }
             const scrollTarget = id === 'inicio' ? document.getElementById('inicio') : main;
             if(restoringPlaces){const top=placePositions.get(id)||0;requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));}
-            else scrollTarget?.scrollIntoView({ block: 'start', behavior: 'instant' });
+            else showSectionStart(scrollTarget);
             if (!supported) animateSection(id);
         };
         if (supported) {
@@ -10227,7 +10253,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         if (previous !== current) window.VisitaLojaMobilePlaces?.afterSectionChange(previous, current);
         if ((media.matches || document.documentElement.classList.contains('vl-section-portal')) && id && rootFor(id)) {
             if(restoringPlaces)requestAnimationFrame(()=>window.scrollTo({top:placePositions.get(current)||0,behavior:'instant'}));
-            else if(!restored || !media.matches) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+            else if(!restored || !media.matches) requestAnimationFrame(() => showSectionStart(document.getElementById(id)));
         }
     }
     window.addEventListener('hashchange', fromHash);
