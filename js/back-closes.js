@@ -29,12 +29,25 @@
         const original = history[name];
         history[name] = function (...values) { const result = original.apply(this, values); note(); return result; };
     }
+    /* Al volver atrás, el navegador salta al inicio de la sección: se devuelve a la persona adonde estaba leyendo. */
+    let reading = root.scrollY || 0;
+    root.addEventListener('scroll', () => { reading = root.scrollY; }, { passive: true });
+    function stay(top) {
+        const restore = () => root.scrollTo({ top, behavior: 'instant' });
+        restore();
+        root.requestAnimationFrame(() => { restore(); root.requestAnimationFrame(restore); });
+    }
     root.addEventListener('popstate', () => {
         const from = lastLevel, sameUrl = lastUrl === root.location.href;
         note();
         if (from <= lastLevel) return;
         const items = opened();
-        if (items.length > lastLevel) { while (items.length > lastLevel) close(items.pop()); return; }
+        if (items.length > lastLevel) {
+            const top = reading;
+            while (items.length > lastLevel) close(items.pop());
+            if (sameUrl) stay(top);
+            return;
+        }
         /* La ventana ya se había cerrado con su botón: su marca sobra y este «atrás» debe servir de verdad. */
         if (sameUrl) history.back();
     });

@@ -9,10 +9,11 @@ function browser(){
  const item=id=>{const el={id,tagName:'DIV',hidden:false,shown:false,classList:{contains:()=>!el.shown},getClientRects:()=>el.shown?[1]:[],matches:()=>true};return el};
  const items={accountModal:item('accountModal'),mobileMenu:item('mobileMenu')};
  const set=(id,shown)=>{items[id].shown=shown;observe([{target:items[id]}])};
- const window={history,location,document:{querySelectorAll:()=>Object.values(items),documentElement:{}},getComputedStyle:()=>({zIndex:'1'}),addEventListener:(n,f)=>{listeners[n]=f},MutationObserver:class{constructor(f){observe=f}observe(){}},closeModal:id=>set(id,false),closeMobileMenu:()=>set('mobileMenu',false)};
- vm.runInNewContext(read('js/back-closes.js'),{window});return {items,set,history,location,go,count:()=>entries.length,at:()=>at};
+ let top=1500;const window={scrollY:1500,scrollTo:o=>{top=o.top},requestAnimationFrame:f=>f(),history,location,document:{querySelectorAll:()=>Object.values(items),documentElement:{}},getComputedStyle:()=>({zIndex:'1'}),addEventListener:(n,f)=>{listeners[n]=f},MutationObserver:class{constructor(f){observe=f}observe(){}},closeModal:id=>set(id,false),closeMobileMenu:()=>set('mobileMenu',false)};
+ vm.runInNewContext(read('js/back-closes.js'),{window});return {items,set,history,location,go,count:()=>entries.length,at:()=>at,top:()=>top,jump:()=>{top=41}};
 }
 test('back closes the open window and stays on the same page',()=>{const b=browser();b.set('accountModal',true);assert.equal(b.count(),2);b.go();assert.equal(b.items.accountModal.shown,false);assert.equal(b.location.href,'/#misiones');assert.equal(b.at(),0);});
+test('the reader stays where they were',()=>{const b=browser();b.set('accountModal',true);b.jump();b.go();assert.equal(b.top(),1500);});
 test('a window closed with its own button does not waste the next back press',()=>{const b=browser();b.history.pushState(null,'','/#mapa');b.set('mobileMenu',true);b.set('mobileMenu',false);b.go();assert.equal(b.location.href,'/#misiones');});
 test('choosing a section inside the menu keeps the way back',()=>{const b=browser();b.set('mobileMenu',true);b.history.pushState(null,'','/#agenda');b.set('mobileMenu',false);assert.equal(b.location.href,'/#agenda');b.go();assert.equal(b.location.href,'/#misiones');});
 test('two windows close one at a time',()=>{const b=browser();b.set('mobileMenu',true);b.set('accountModal',true);b.go();assert.equal([b.items.mobileMenu,b.items.accountModal].filter(i=>i.shown).length,1);b.go();assert.equal([b.items.mobileMenu,b.items.accountModal].filter(i=>i.shown).length,0);});
