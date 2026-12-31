@@ -10167,7 +10167,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         const bar = back.getClientRects().length ? back.getBoundingClientRect() : null;
         const top = target.getBoundingClientRect().top;
         const placeOpen = current === 'mapa' && document.getElementById('mapa')?.classList.contains('show-place');
-        if (bar && !placeOpen && media.matches && top >= bar.top - 1 && top - bar.bottom < 60) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) window.scrollTo({ top: 0, behavior: 'instant' });
         else target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     function open(id) {

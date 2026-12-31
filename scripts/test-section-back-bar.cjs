@@ -9,4 +9,4 @@ function run({barTop=64,targetTop=121,mobile=true,current='agenda',place=false}=
  return calls;
 }
 test('sections open from the top so the back bar stays visible',()=>{assert.deepEqual(run(),[0]);assert.deepEqual(run({barTop:23,targetTop:80}),[0]);});
-test('inner links, open places and desktop keep going to their own spot',()=>{assert.deepEqual(run({targetTop:900}),['seccion']);assert.deepEqual(run({current:'mapa',place:true}),['seccion']);assert.deepEqual(run({mobile:false}),['seccion']);});
+test('inner links and open places keep going to their own spot',()=>{assert.deepEqual(run({targetTop:900}),['seccion']);assert.deepEqual(run({current:'mapa',place:true}),['seccion']);assert.deepEqual(run({mobile:false}),[0]);});

@@ -655,3 +655,10 @@
     html.vl-alive-preview.vl-section-portal.vl-screen-portal body#body-content #categorias#categorias#categorias .vl-directory-quick { flex-wrap: wrap !important; overflow: visible !important; }
   }
 }
+
+/* Computadora y tableta: nombre, tipo y etiquetas; «Ver detalles» siempre abajo y a la misma altura. */
+@layer vl-layout {
+  @media (min-width:768px) {
+    html.vl-alive-preview body#body-content #placesSpotlightGrid #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail, html.vl-alive-preview body#body-content #placesSpotlightGrid #localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid#localesGrid > .local-item > .vl17-detail > .vl-card-content { display: contents !important; }
+  }
+}
