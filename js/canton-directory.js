@@ -6,7 +6,7 @@
  const say=(place,key)=>window.VisitaLojaCantonLanguage?.pick(place,key)??place[key];
  const content=window.VisitaLojaCantonContent||{clean:data=>data,image:()=>''};let db;
  function database(){if(!db){if(!window.firebase)throw Error('SDK unavailable');db=firebase.initializeApp({apiKey:'AIzaSyAfPB59mntjuK7Yi8H-Bn9fUGdpJzTrRYE',authDomain:'cultura-y-cuchara.firebaseapp.com',projectId:'cultura-y-cuchara',appId:'1:974351327730:web:08573026a46d1bb6598b6b'},'viveLojaCantons').firestore();}return db;}
- function photo(url,alt,extra='',sizes='(max-width:767px) 120px, 400px'){const safe=content.image(url);return safe?`<img src="${esc(safe)}"${window.VisitaLojaResponsivePhotos?.attrs(safe,sizes)||''} alt="${esc(alt)}" loading="lazy" ${extra}>`:'';}
+ function photo(url,alt,extra='',sizes='(max-width:767px) 170px, 400px'){const safe=content.image(url);return safe?`<img src="${esc(safe)}"${window.VisitaLojaResponsivePhotos?.attrs(safe,sizes)||''} alt="${esc(alt)}" loading="lazy" ${extra}>`:'';}
  document.getElementById('cantones')?.addEventListener('error',event=>{if(event.target.tagName!=='IMG')return;if(event.target.srcset)event.target.removeAttribute('srcset');else event.target.hidden=true;},true);
  const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const placeSlug=p=>String(p.slug||p.title||p.id).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
