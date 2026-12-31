@@ -13,6 +13,11 @@
    const count=places.filter(place=>model.matches(place,relaxed,isOpen)).length;
    if(count){const button=document.createElement('button');button.type='button';button.textContent=english?'Search without the selected filters ('+count+')':'Buscar sin los filtros seleccionados ('+count+')';button.addEventListener('click',()=>{const query=options.query;root.clearAllPlaceFilters();root.runSmartSearch(query);});host.append(button);}
   }
+  if(!options.savedOnly&&root.VisitaLojaShortcuts){
+   const link=(item,external)=>{const a=document.createElement('a');a.href=item.href;a.textContent=item.title;if(external){a.target='_blank';a.rel='noopener noreferrer';}host.append(a);};
+   const shortcuts=root.VisitaLojaShortcuts.find(options.query,english);shortcuts.forEach(item=>link(item));
+   const outside=!shortcuts.length&&root.VisitaLojaShortcuts.maps(options.query,english);if(outside)link(outside,true);
+  }
   host.hidden=!host.childNodes.length;
  }
  root.VisitaLojaSearchSuggestions={render};
