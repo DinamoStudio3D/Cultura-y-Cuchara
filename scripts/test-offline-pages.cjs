@@ -19,3 +19,13 @@ test('the database failing does not take the public pages down',async()=>{
  globalThis.fetch=async()=>({ok:true,json:async()=>({documents:[{name:'p/locales/loc_1',fields:{title:{stringValue:'Parque'},category:{stringValue:'turismo'}}}]})});r=await call('parque');assert.equal(r.code,200);assert.equal(r.h['Cache-Control'],'no-store');assert.match(r.body,/data-place="loc_1"/);
  globalThis.fetch=async()=>({ok:false,status:429});r=await call('parque');assert.equal(r.code,200);}finally{globalThis.fetch=original;console.error=log;}
  const html=read('negocio.html');assert.match(html,/doc\(known\)\.get/);assert.match(html,/window\.firebase\?\(firebase\.initializeApp/);});
+test('arriving straight from Google saves that page without downloading the whole home',async()=>{
+ const asked=[],net={fn:async u=>{asked.push(String(u.url||u));return page('Guía')}},w=worker(net),run=async(name,event={})=>{const waits=[];w.events[name]({...event,waitUntil:x=>waits.push(x)});await Promise.all(waits)};
+ await run('install');assert.equal(asked.length,0);
+ await run('message',{data:{type:'keep',page:'/guias/vilcabamba',files:['https://x.test/css/a.css','https://otro.test/b.js','https://x.test/api/x']}});
+ assert.deepEqual(asked.sort(),['/guias/vilcabamba','https://x.test/css/a.css']);assert.ok(w.stores.get('visita-loja-pages-v1').size===1);
+ asked.length=0;await run('message',{data:{type:'keep',page:'/admin.html',files:[]}});assert.deepEqual(asked,[]);
+ await run('message',{data:{type:'keep',page:'/',files:[]}});assert.ok(asked.includes('./'));
+ for(const f of ['js/travel-guides.cjs','js/tourist-routes.cjs','js/category-seo-view.cjs','canton.html','cantones.html','negocio.html'])assert.match(read(f),/js\/offline-copies\.js\?v=\d/,f);
+ for(const f of ['admin.html','confirmar-visitas.html','fidelidad.html'])assert.doesNotMatch(read(f),/offline-copies/,f);
+});

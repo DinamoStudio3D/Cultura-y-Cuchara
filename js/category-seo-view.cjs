@@ -91,5 +91,5 @@ ${c.guide&&!items.length?'':`<section id="lugares" class="wrap places-section" a
 ${guide}
 ${advice}
 <section class="discover-more"><div class="wrap discover-inner"><div><p class="eyebrow">${L.more}</p><h2>${L.moreTitle}</h2><p>${L.moreText}</p></div><a href="/cantones.html" class="hero-button">${L.discover} ${arrow}</a></div></section></main>
-<footer><div class="wrap footer-inner"><a href="/" class="footer-brand">VisitaLoja.com</a><p>${L.footer}</p><a href="/">${L.back} ${arrow}</a></div></footer></body></html>`;
+<footer><div class="wrap footer-inner"><a href="/" class="footer-brand">VisitaLoja.com</a><p>${L.footer}</p><a href="/">${L.back} ${arrow}</a></div></footer><script src="/js/offline-copies.js?v=1" defer></script></body></html>`;
 };

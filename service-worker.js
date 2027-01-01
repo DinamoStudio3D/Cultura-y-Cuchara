@@ -1,5 +1,5 @@
 const CACHE_NAME = 'visita-loja-shell-v126';
-const LOCAL_SHELL = ['./js/popup-schedule.js?v=2', './css/place-digital-menu.css?v=1', './js/place-digital-menu.js?v=2', './css/place-discovery.css?v=2', './js/local-media.js?v=10','./js/place-discovery.js?v=7', './js/chabaquito-place-config.js?v=1', './css/video-gallery.css?v=2', './js/video-gallery-model.js?v=1', './js/video-gallery.js?v=3', './', './index.html', './css/site-utilities.css?v=1', './css/preview-core.css?v=3', './css/mobile-ui.css?v=65', './js/homepage-content.js?v=90', './js/home-places.js?v=9', './js/mobile-ui.js?v=69', './js/app-install.js?v=56', './js/public-color-contract.js?v=55', './manifest.webmanifest?v=6', './assets/photos/loja-puerta.webp', './assets/photos/loja-centro.webp', './assets/photos/repe-lojano.webp', './assets/photos/photo-unavailable.svg', './mascota-vive-loja.png', './visita-loja-icon-512.png', './visita-loja-maskable-512.png'];
+const LOCAL_SHELL = ['./js/popup-schedule.js?v=2', './css/place-digital-menu.css?v=1', './js/place-digital-menu.js?v=2', './css/place-discovery.css?v=2', './js/local-media.js?v=10','./js/place-discovery.js?v=7', './js/chabaquito-place-config.js?v=1', './css/video-gallery.css?v=2', './js/video-gallery-model.js?v=1', './js/video-gallery.js?v=3', './index.html', './css/site-utilities.css?v=1', './css/preview-core.css?v=3', './css/mobile-ui.css?v=65', './js/homepage-content.js?v=90', './js/home-places.js?v=9', './js/mobile-ui.js?v=69', './js/app-install.js?v=56', './js/public-color-contract.js?v=55', './manifest.webmanifest?v=6', './assets/photos/photo-unavailable.svg', './mascota-vive-loja.png'];
 const PAGES = 'visita-loja-pages-v1', MAX_PAGES = 40;
 // Páginas públicas que se guardan al visitarlas para poder abrirlas sin señal. Nunca paneles ni cuentas.
 const isPublicPage = path => /^\/(?:parada|canton|guias|rutas|en)(?:\/|$)/.test(path) || /^\/[a-z-]+-en-loja$/.test(path) || /^\/(?:cantones|mesa-turistica|aliados)\.html$/.test(path);
@@ -58,8 +58,15 @@ async function cleanNavigationResponse(response) {
     return new Response(html, { status: response.status, statusText: response.statusText, headers });
 }
 
+// La portada completa se guarda solo para quien la visita; quien llega directo a una guía no la descarga.
+const HOME_COPY = LOCAL_SHELL.find(path => path.endsWith('index.html'));
+const keepHome = mode => caches.open(CACHE_NAME).then(cache => Promise.allSettled(LOCAL_SHELL.map(async path => {
+    if (mode === 'force-cache' && await cache.match(path)) return;
+    const response = await fetch(path === HOME_COPY ? './' : path, { cache: mode });
+    if (response.status === 200) await cache.put(path, response);
+})));
 self.addEventListener('install', event => {
-    event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.allSettled(LOCAL_SHELL.map(path => cache.add(path)))).then(() => self.skipWaiting()));
+    event.waitUntil(caches.match(HOME_COPY).then(had => had && keepHome('no-cache')).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
     event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== PAGES).map(key => caches.delete(key)))).then(() => self.clients.claim()));
@@ -68,11 +75,17 @@ self.addEventListener('activate', event => {
 self.addEventListener('message', event => {
     if (event.data?.type !== 'keep' || !Array.isArray(event.data.files)) return;
     const files = event.data.files.slice(0, 200).filter(file => { try { const url = new URL(file); return url.origin === self.location.origin && !url.pathname.startsWith('/api/'); } catch { return false; } });
-    event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.allSettled(files.map(async file => {
+    const page = String(event.data.page || ''), tasks = files.map(async file => {
+        const cache = await caches.open(CACHE_NAME);
         if (await cache.match(file)) return;
         const response = await fetch(file, { cache: 'force-cache' });
         if (response.status === 200) await cache.put(file, response);
-    }))));
+    });
+    if (page === '/') tasks.push(keepHome('force-cache'));
+    else if (isPublicPage(page)) tasks.push(fetch(page, { cache: 'force-cache' }).then(response => {
+        if (response.ok && /text\/html/.test(response.headers.get('content-type') || '')) return savePage(page, response);
+    }));
+    event.waitUntil(Promise.allSettled(tasks));
 });
 self.addEventListener('fetch', event => {
     const request = event.request;

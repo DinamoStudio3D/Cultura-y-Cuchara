@@ -9625,10 +9625,12 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         document.addEventListener('keydown',handlePublicDialogKeyboard);
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
+                const first = !navigator.serviceWorker.controller;
                 navigator.serviceWorker.register('./service-worker.js?v=9', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then(registration => {
-                    // En la primera visita los estilos llegaron antes que el modo sin señal: se le pide que los guarde.
-                    const files = performance.getEntriesByType('resource').map(item => item.name).filter(name => name.startsWith(location.origin + '/') && /\.(?:css|js|woff2)(?:\?|$)|\/assets\/(?:navigation|brand)\//.test(name));
-                    registration.active?.postMessage({ type: 'keep', files: [...new Set(files)] });
+                    // En la primera visita los archivos llegaron antes que el modo sin señal: se le pide que los guarde.
+                    if (!first) return;
+                    const files = performance.getEntriesByType('resource').map(item => item.name).filter(name => name.startsWith(location.origin + '/') && /\.(?:css|js|woff2|webp|png|jpe?g|svg)(?:\?|$)/.test(name));
+                    registration.active?.postMessage({ type: 'keep', page: '/', files: [...new Set(files)] });
                 }).catch(error => {
                     console.warn('No se pudo activar el modo instalable:', error);
                 });
