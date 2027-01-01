@@ -4581,7 +4581,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 error: ['fa-triangle-exclamation text-red-300', detail || 'No se pudo verificar las paradas publicadas']
             };
             status.dataset.syncState=state;
-            if (state === 'ready') { status.classList.add('hidden'); return; }
+            if (state === 'ready' || state === 'partial') { status.classList.add('hidden'); return; }
             const [icon, text] = states[state] || states.loading;
             status.querySelector('i').className = `fa-solid ${icon} mr-2`;
             status.querySelector('span').textContent = text;
@@ -5005,11 +5005,24 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 return;
             }
 
+            // Al llegar al límite de la base, Firestore no da error: se queda esperando. Entonces se muestran los atractivos públicos, nunca negocios.
+            let placesConfirmed = false;
+            const showPlacesBackup = () => {
+                if (placesConfirmed || locations.length || !navigator.onLine) return;
+                window.VisitaLojaPlacesBackup?.load().then(list => {
+                    if (placesConfirmed) return;
+                    locations = list.map(place => window.VisitaLojaLocalMedia.withPhotos(place));
+                    renderEverything();
+                    setLocationsSyncStatus('partial');
+                }).catch(() => { if (!placesConfirmed) setLocationsSyncStatus('error'); });
+            };
+            setTimeout(showPlacesBackup, 8000);
             db.collection("locales").onSnapshot({includeMetadataChanges:true},(snapshot) => {
                 if (snapshot.metadata.fromCache) {
-                    setLocationsSyncStatus('loading', 'Verificando paradas publicadas…');
+                    if (!locations.length) setLocationsSyncStatus('loading', 'Verificando paradas publicadas…');
                     return;
                 }
+                placesConfirmed = true;
                 const nextLocations = [];
                 snapshot.forEach((doc) => {
                     const location = window.VisitaLojaLocalMedia.withPhotos({ ...window.VisitaLojaLocalMedia.map(doc.data()), id: doc.id });
@@ -5039,6 +5052,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 renderEverything();
                 checkLiveEventsBanner();
                 checkUrlParamForCheckin();
+                showPlacesBackup();
             });
 
             window.addEventListener('offline',()=>setLocationsSyncStatus('offline'));
@@ -9623,7 +9637,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             });
         }
     </script>
-    <script src="js/places-help.js?v=1"></script>
+    <script src="js/places-backup.js?v=1"></script>
+    <script src="js/places-help.js?v=2"></script>
     <script src="js/smart-route.js?v=1"></script>
     <script src="js/back-closes.js?v=1"></script>
     <script src="js/app-install.js?v=56"></script>

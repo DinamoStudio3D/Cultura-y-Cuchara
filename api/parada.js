@@ -152,6 +152,13 @@ module.exports=async function handler(req,res){
   // Sin copia en la red: un negocio retirado debe desaparecer al instante.
   res.setHeader("Cache-Control","no-store");
   res.status(200).send(metadata(found.place,found.all));
- }catch(e){console.error("business page",e);return require("../js/busy-page.cjs")(res)}
+ }catch(e){
+  console.error("business page",e);
+  // Sin base de datos, los atractivos públicos abren con su copia del sitio; los negocios no, porque podrían estar retirados.
+  const all=require("../js/places-backup.js").all().map(x=>localMedia.withPhotos(x)),place=all.find(x=>isWanted(x,String(req.query.slug||"")));
+  if(!place)return require("../js/busy-page.cjs")(res);
+  res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");
+  return res.status(200).send(metadata(place,all).replace('<script src="/js/place-more.js',()=>'<script id="placeBackup" type="application/json">'+JSON.stringify(place).replace(/</g,"\\u003c")+'</script><script src="/js/place-more.js'));
+ }
 };
 module.exports._test={nearby,thumb,distance,metadata};
