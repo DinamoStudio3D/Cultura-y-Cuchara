@@ -9143,31 +9143,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
 
             if (empty) empty.classList.add('hidden');
-            const intensityLimit = { short: 2, balanced: 4, complete: 6 }[preferences.intensity] || 4;
-            const maxStops = Math.min(intensityLimit, candidates.length);
-            const visitMinutes = preferences.minutes <= 60 ? 20 : 30;
-            const speedKmH = preferences.transport === 'drive' ? 24 : 4.5;
-            const selected = [];
-            let cursor = { lat: Number(origin.lat), lng: Number(origin.lng) };
-            let totalDistance = 0;
-            let totalMinutes = 0;
-
-            while (candidates.length && selected.length < maxStops) {
-                // Cercanía primero; se prefiere lo no visitado (pasaporte) y alternar atractivos con negocios.
-                const last = selected[selected.length - 1];
-                const cost = place => calcularDistanciaKm(cursor.lat, cursor.lng, Number(place.lat), Number(place.lng))
-                    + (preferences.goal === 'passport' && visitedLocations.includes(place.id) ? 1000 : 0)
-                    + (last && preferences.category === 'all' && (place.category === 'turismo') === (last.category === 'turismo') ? 0.6 : 0);
-                candidates.sort((a, b) => cost(a) - cost(b));
-                const next = candidates.shift();
-                const distance = calcularDistanciaKm(cursor.lat, cursor.lng, Number(next.lat), Number(next.lng));
-                const travelMinutes = Math.max(2, Math.round((distance / speedKmH) * 60));
-                if (totalMinutes + travelMinutes + visitMinutes > preferences.minutes || (preferences.transport !== 'drive' && distance > 3)) continue;
-                totalDistance += distance;
-                totalMinutes += travelMinutes + visitMinutes;
-                selected.push({ ...next, routeDistance: distance, travelMinutes, visitMinutes });
-                cursor = { lat: Number(next.lat), lng: Number(next.lng) };
-            }
+            const route = window.VisitaLojaSmartRoute.plan(candidates, preferences, { lat: Number(origin.lat), lng: Number(origin.lng) }, visitedLocations);
+            const selected = route.stops;
 
             currentSmartRoute = selected;
             if (!selected.length) {
@@ -9176,7 +9153,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
 
-            renderSmartRoute(totalDistance, totalMinutes, preferences.transport);
+            renderSmartRoute(route.distance, route.minutes, preferences.transport, route.back, origin);
             drawSmartRouteOnMap(origin);
             if (results) results.classList.remove('hidden');
             setMascotMessage(`¡Ruta lista! Preparé ${selected.length} ${selected.length === 1 ? 'parada' : 'paradas'} para tu aventura.`);
@@ -9185,10 +9162,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             renderVisitorExperience();
         }
 
-        function renderSmartRoute(totalDistance, totalMinutes, transport) {
+        function renderSmartRoute(totalDistance, totalMinutes, transport, backMinutes = 0, origin = null) {
             const summary = document.getElementById('smartRouteSummary');
             const stops = document.getElementById('smartRouteStops');
-            const distanceText = totalDistance < 1 ? `${Math.round(totalDistance * 1000)} m` : `${totalDistance.toFixed(1)} km`;
+            const distanceText = totalDistance < 1 ? `${Math.round(totalDistance * 1000)} m` : `${totalDistance >= 10 ? Math.round(totalDistance) : totalDistance.toFixed(1).replace('.', currentLang === 'en' ? '.' : ',')} km`;
             const dateValue=document.getElementById('smartRouteDate')?.value||'',startValue=document.getElementById('smartRouteStartTime')?.value||'10:00';
             const en = currentLang === 'en', count = currentSmartRoute.length, total = Math.round(totalMinutes);
             const durationText = total < 60 ? `${total} min` : `${Math.floor(total / 60)} h${total % 60 ? ` ${total % 60} min` : ''}`;
@@ -9207,7 +9184,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     <span class="min-w-0 flex-grow"><b class="block text-sm truncate">${title}</b><span class="block text-[11px] text-gray-500 truncate">${address}</span></span>
                     <span class="text-[10px] text-gray-500 flex-shrink-0"><i class="fa-solid ${modeIcon} text-brandGold mr-1"></i>${stop.travelMinutes} min</span>
                 </button>`;
-            }).join('');
+            }).join('')
+                + (backMinutes ? `<p class="vl-route-back">${en ? `Driving back to Loja takes about ${backMinutes} min, already counted.` : `La vuelta a Loja toma unos ${backMinutes} min y ya está contada.`}</p>` : '')
+                + (origin && count ? `<a class="vl-route-maps" href="${escapeHTML(window.VisitaLojaSmartRoute.mapsURL(origin, currentSmartRoute, transport))}" target="_blank" rel="noopener noreferrer">${en ? 'Open the whole route in Google Maps' : 'Abrir todo el recorrido en Google Maps'}</a>` : '');
         }
 
         function drawSmartRouteOnMap(origin) {
@@ -9645,6 +9624,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
     </script>
     <script src="js/places-help.js?v=1"></script>
+    <script src="js/smart-route.js?v=1"></script>
     <script src="js/back-closes.js?v=1"></script>
     <script src="js/app-install.js?v=56"></script>
     <audio id="welcomeMusic" preload="none" aria-hidden="true"></audio>
@@ -10072,7 +10052,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===directoryCategory));
         const cards=[...placeGrid.children],matches=cards.filter(card=>!card.classList.contains('hidden-item'));
         let shown=0;
-        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryIntro&&directoryCategory==='all'&&(card.classList.contains('aliado')||card.querySelector('.vl17-media img[src*="photo-unavailable"]')));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
+        // Al entrar se prefieren los lugares con foto; si ninguna foto cargó, se muestran igual: la lista nunca queda en cero habiendo lugares.
+        const skip=card=>card.classList.contains('aliado')||!!card.querySelector('.vl17-media img[src*="photo-unavailable"]'),preferPhotos=directoryIntro&&directoryCategory==='all'&&matches.some(card=>!skip(card));
+        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(preferPhotos&&skip(card));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
         const sync=document.getElementById('dataSyncStatus')?.dataset.syncState||'loading',pending=sync==='loading'&&!cards.length,failed=['error','offline'].includes(sync)&&!cards.length;
         directoryHost.setAttribute('aria-busy',String(pending));
         if(loadingCards)loadingCards.hidden=!pending;
