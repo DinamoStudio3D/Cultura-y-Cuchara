@@ -34,3 +34,15 @@ test('the home page waits, shows attractions only, and the real list replaces th
  const off=home();off.ctx.navigator.onLine=false;off.timers[0]();await tick();assert.equal(off.ctx.locations.length,0);
 });
 test('the notice says what is missing in both languages',()=>{assert.match(help.partial(false),/solo los atractivos/);assert.match(help.partial(true),/only attractions/);assert.match(read('index.html'),/js\/places-backup\.js\?v=1/);});
+async function page(query,fetch){const original=globalThis.fetch,log=console.error;console.error=()=>{};globalThis.fetch=fetch;const o={h:{}};const res={setHeader:(k,v)=>o.h[k]=v,status(c){o.code=c;return this},send(b){o.body=b},json(b){o.body=b}};try{await require('../api/categoria-seo.js')({query},res);return o}finally{globalThis.fetch=original;console.error=log}}
+test('the 16 cantons, the routes and things to do stay open at the limit, without being stored',async()=>{
+ const {CANTONS}=require('../js/chabaquito-place-config.js');
+ for(const c of CANTONS){const o=await page({canton:c.id},full);assert.equal(o.code,200,c.id);assert.equal(o.h['Cache-Control'],'no-store');assert.match(o.body,/solo ves los atractivos/);assert.match(o.body,/id="cantonGuide" class="canton-guide" aria/);}
+ for(const r of require('../js/tourist-routes.cjs').ROUTES)for(const lang of ['es','en']){const o=await page({ruta:r.id,lang},full);assert.equal(o.code,200,r.id);assert.equal(o.h['Cache-Control'],'no-store');}
+ const todo=await page({categoria:'que-hacer-en-loja'},full);assert.equal(todo.code,200);assert.match(todo.body,/parada\/catedral-de-loja/);assert.equal(todo.h['Cache-Control'],'no-store');
+ assert.equal((await page({categoria:'hoteles-en-loja'},full)).code,503);
+ const guide=await page({guia:'vilcabamba'},full);assert.equal(guide.code,200);assert.match(guide.h['Cache-Control'],/s-maxage=60$/);
+ const sum=await page({resumen:'cantones'},full);assert.equal(sum.code,200);assert.equal(sum.h['Cache-Control'],'no-store');assert.ok(sum.body.texts.loja.tagline);assert.ok(sum.body.places.loja.length);
+ assert.ok(!JSON.stringify([todo.body,sum.body]).includes('sport-burger'));
+});
+test('an empty answer without server does not erase the places of a canton',()=>assert.match(read('js/canton-directory.js'),/metadata\?\.fromCache&&!snapshot\.docs\.length\)throw/));

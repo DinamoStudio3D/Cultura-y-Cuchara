@@ -3,7 +3,9 @@
 (function(root){
  'use strict';
  const PUBLISHED='puerta jipiro san-sebastian catedral zoologico tebaida santo-domingo museo-musica podocarpus villonaco vilcabamba mandango saraguro catacocha ahuaca puyango guayacanes catamayo macara celica gonzanama quilanga sozoranga pindal olmedo chaguarpamba'.split(' ');
- const build=prepared=>prepared.places.filter(place=>PUBLISHED.includes(place.id)).map(place=>({...prepared.record(place),id:prepared.recordId(place)}));
+ // Jipiro se creó a mano en el panel y conserva su propio identificador: lo usan favoritos, sellos y rutas.
+ const IDS={jipiro:'loc_parque-recreacional-jipiro_1798270217162'};
+ const build=prepared=>prepared.places.filter(place=>PUBLISHED.includes(place.id)).map(place=>({...prepared.record(place),id:IDS[place.id]||prepared.recordId(place)}));
  if(typeof module==='object'&&module.exports){module.exports={PUBLISHED,build,all:()=>build(require('./admin-prepared-places.js'))};return;}
  let pending=null;
  // Los textos pesan unos 45 KB: solo se piden cuando hacen falta.

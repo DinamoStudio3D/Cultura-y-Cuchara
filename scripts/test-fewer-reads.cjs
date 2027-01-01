@@ -21,7 +21,7 @@ test('the cantons summary hides private places and is shared for ten minutes',as
   globalThis.fetch=async u=>String(u).endsWith(':batchGet')?{ok:true,json:async()=>[{found:{name:'x/siteContent/canton_saraguro',fields:{tagline:sv('Tierra viva'),description:sv('largo')}}},{missing:'y'}]}:{ok:true,json:async()=>({documents:[doc('Laguna',{cantonId:'saraguro'}),doc('Oculto',{cantonId:'saraguro',publicationStatus:'draft'}),doc('Antiguo')]})};
   let {o,res}=reply();await handler({query:{resumen:'cantones'}},res);assert.equal(o.code,200);assert.match(o.h['Cache-Control'],/s-maxage=600/);
   assert.deepEqual(o.body.places.saraguro.map(x=>x[0]),['laguna']);assert.deepEqual(o.body.places.loja.map(x=>x[0]),['antiguo']);assert.equal(o.body.texts.saraguro.tagline,'Tierra viva');assert.equal(o.body.texts.saraguro.description,undefined);
-  globalThis.fetch=async()=>({ok:false,status:429});({o,res}=reply());await handler({query:{resumen:'cantones'}},res);assert.equal(o.code,503);assert.equal(o.h['Cache-Control'],'no-store');
+  globalThis.fetch=async()=>({ok:false,status:429});({o,res}=reply());await handler({query:{resumen:'cantones'}},res);assert.equal(o.code,200);assert.equal(o.h['Cache-Control'],'no-store');
  }finally{globalThis.fetch=original;console.error=log}
 });
 test('home sections below ask for their data only when they come near',()=>{
