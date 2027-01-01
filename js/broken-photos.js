@@ -6,6 +6,8 @@
  function paint(image){
   const off=broken(image);
   if(image.id==='heroImage'){
+   // Falló la versión ligera: se intenta la foto original antes de quitarla.
+   if(off&&image.getAttribute('srcset')){image.removeAttribute('srcset');image.removeAttribute('sizes');return;}
    const hero=document.getElementById('placeHero');
    if(off){image.hidden=true;image.dataset.broken='1';hero?.classList.add('place-hero-without-photo');}
    else if(image.dataset.broken){image.hidden=false;delete image.dataset.broken;hero?.classList.remove('place-hero-without-photo');}

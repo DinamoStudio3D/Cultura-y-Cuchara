@@ -45,5 +45,7 @@
  }
  // Atributos para tarjetas escritas como HTML. Quien los use debe quitar srcset si la imagen falla.
  function attrs(src,sizes='100vw'){const list=sources(src);return list?` srcset="${escape(list)}" sizes="${escape(sizes)}"`:'';}
- const api={sources,set,attrs};if(typeof module==='object'&&module.exports)module.exports=api;else root.VisitaLojaResponsivePhotos=api;
+ // Portada de una ficha en teléfono: basta la versión de 960 px (la mitad de peso); en computadora, la más grande.
+ const HERO='(max-width:767px) and (min-resolution:2.1dppx) 320px, (max-width:767px) 480px, 1240px';
+ const api={sources,set,attrs,HERO};if(typeof module==='object'&&module.exports)module.exports=api;else root.VisitaLojaResponsivePhotos=api;
 })(typeof window==='object'?window:globalThis);

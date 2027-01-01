@@ -97,7 +97,8 @@ function content(html,x,title){
  setAttrs("visit",{href:"fidelidad.html?place="+place});setAttrs("loyalty",{href:"fidelidad.html?place="+place});
  if(spot){setHidden("visit",true);setHidden("loyalty",true)}
  setAttrs("reviews",{href:"opiniones.html?place="+place});
- if(hero)setAttrs("heroImage",{src:hero,alt:title,...(spot?{style:"object-position:center 5%!important"}:{})});
+ const versions=hero&&!contain?require("../js/responsive-photos.js").sources(hero):"";
+ if(hero)setAttrs("heroImage",{...(versions?{srcset:versions,sizes:require("../js/responsive-photos.js").HERO}:{}),src:hero,alt:title,...(spot?{style:"object-position:center 5%!important"}:{})});
  if(!hero||contain)html=html.replace('id="placeHero" data-vl-surface="dark" class="','id="placeHero" data-vl-surface="dark" class="'+(hero?"place-hero-logo ":"place-hero-without-photo "));
  if(logo){setAttrs("logo",{src:logo});setHidden("logo",false)}
  if(phone){setAttrs("whatsapp",{href:"https://wa.me/"+phone+"?text="+encodeURIComponent("Hola, deseo información sobre "+title)});setHidden("whatsapp",false)}
