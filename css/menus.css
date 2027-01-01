@@ -433,3 +433,6 @@ html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > 
 .vl-places-help li + li { border-top: 1px solid #e6dccb; }
 .vl-places-help a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; font-weight: 700; color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; text-decoration: none; }
 .vl-places-help a:focus-visible, .vl-places-help button:focus-visible { outline: 3px solid #ffad42; outline-offset: 3px; }
+
+/* La barra azul acompaña también en computadora: con «hidden» en html y body dejaba de quedarse arriba. */
+html body { overflow-x: clip; }
