@@ -6571,7 +6571,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
             if (typeof agendaUnavailable !== 'undefined' && agendaUnavailable && agendaViewMode === 'all' && !baseItems.length) {
                 const en = currentLang === 'en';
-                agendaContainer.innerHTML = `<div class="vl-agenda-offline" role="status"><h3>${en ? 'We could not load the events' : 'No pudimos cargar los eventos'}</h3><p>${en ? 'Check your connection and try again.' : 'Revisa tu conexión y vuelve a intentarlo.'}</p><button type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important" onclick="location.reload()">${en ? 'Try again' : 'Reintentar'}</button></div>` + (window.VisitaLojaYearlyDates?.html(en) || '');
+                agendaContainer.innerHTML = `<div class="vl-agenda-offline" role="status"><h3>${en ? 'We could not load the events' : 'No pudimos cargar los eventos'}</h3><p>${navigator.onLine ? (en ? 'It is on our side, not your phone. Please try again in a few minutes.' : 'El problema es nuestro, no de tu teléfono. Inténtalo de nuevo en unos minutos.') : (en ? 'Check your connection and try again.' : 'Revisa tu conexión y vuelve a intentarlo.')}</p><button type="button" style="color:#fff!important;-webkit-text-fill-color:#fff!important" onclick="location.reload()">${en ? 'Try again' : 'Reintentar'}</button></div>` + (window.VisitaLojaYearlyDates?.html(en) || '');
                 renderAdminEventsList();
                 return;
             }
@@ -9635,6 +9635,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             });
         }
     </script>
+    <script src="js/places-help.js?v=1"></script>
     <script src="js/back-closes.js?v=1"></script>
     <script src="js/app-install.js?v=56"></script>
     <audio id="welcomeMusic" preload="none" aria-hidden="true"></audio>

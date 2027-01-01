@@ -421,3 +421,15 @@ html body#body-content #itineraryModal#itineraryModal .vl-route-empty-actions > 
   body #accountModal#accountModal #visitorProfileForm label:has(> #visitorConsent) { align-items: center !important; min-height: 48px !important; }
   body #accountModal#accountModal #visitorProfileForm #visitorConsent { flex: none !important; width: 24px !important; height: 24px !important; min-height: 0 !important; margin: 0 !important; accent-color: #075bb2 !important; }
 }
+
+/* Los lugares no cargaron (js/places-help.js) */
+.vl-places-help { grid-column: 1 / -1; margin: 0 0 18px; padding: 22px 20px; border: 1px solid #e6dccb; border-radius: 20px; background: #fff; text-align: left; }
+.vl-places-help[hidden] { display: none; }
+.vl-places-help h3 { margin: 0; font-size: 20px; font-weight: 800; color: #123b66 !important; }
+.vl-places-help p { margin: 6px 0 14px; font-size: 16px; line-height: 1.5; color: #465f77 !important; }
+.vl-places-help button { min-height: 48px; padding: 0 22px; border-radius: 12px; background: #ffcf85 !important; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; font-size: 16px; font-weight: 700; }
+.vl-places-help strong { display: block; margin: 22px 0 4px; font-size: 16px; font-weight: 800; color: #123b66 !important; }
+.vl-places-help ul { margin: 0; padding: 0; list-style: none; }
+.vl-places-help li + li { border-top: 1px solid #e6dccb; }
+.vl-places-help a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 16px; font-weight: 700; color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; text-decoration: none; }
+.vl-places-help a:focus-visible, .vl-places-help button:focus-visible { outline: 3px solid #ffad42; outline-offset: 3px; }

@@ -26,7 +26,9 @@
     function maps(query, english) {
         const text = String(query ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
         if (normalize(text).length < 3) return null;
-        return { short: english ? `Search “${text}”` : `Buscar «${text}»`, title: english ? `Search “${text}” on Google Maps` : `Buscar «${text}» en Google Maps`, detail: english ? 'On Google Maps · not in our guide yet' : 'En Google Maps · aún no está en la guía', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(text + ', Loja, Ecuador') };
+        // Si la lista no cargó, no se puede afirmar que falte en la guía.
+        const failed = typeof document === 'object' && !!document.documentElement?.classList?.contains('vl-places-failed');
+        return { short: english ? `Search “${text}”` : `Buscar «${text}»`, title: english ? `Search “${text}” on Google Maps` : `Buscar «${text}» en Google Maps`, detail: failed ? (english ? 'On Google Maps · our list did not load' : 'En Google Maps · nuestra lista no cargó') : english ? 'On Google Maps · not in our guide yet' : 'En Google Maps · aún no está en la guía', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(text + ', Loja, Ecuador') };
     }
     const api = { find, maps };
     if (typeof module === 'object' && module.exports) module.exports = api;
