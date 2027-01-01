@@ -287,7 +287,6 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 
     <link rel="preconnect" href="https://i.imgur.com" crossorigin>
 
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -306,7 +305,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/css/icons.css?v=1">
 
     <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css">
 
 
     <!-- Confeti -->
@@ -519,7 +518,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=4">
 <script src="js/yearly-dates.js?v=2"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=4"><script defer src="js/place-detail-preview.js?v=3"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=19">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=20">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -2793,7 +2792,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
     </div>
 
     <!-- Bibliotecas funcionales: se ejecutan al terminar de construir la interfaz -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/assets/vendor/leaflet-1.9.4/leaflet.js"></script>
     <script src="js/map-tile-loading.js?v=1"></script>
     <script src="js/map-groups.js?v=1"></script>
     <script>let celebrationScript;
@@ -4949,6 +4948,12 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             generalEventLayer = L.layerGroup().addTo(map);
         } catch(e) { 
             console.warn('Map initialization:', e); 
+            // Sin mapa, los mismos lugares siguen en la lista.
+            const mapBox = document.getElementById('lojaMap');
+            if (!map && mapBox) {
+                const en = localStorage.getItem('cyc_lang') === 'en';
+                mapBox.innerHTML = `<div class="vl-map-missing"><strong>${en ? 'The map didn’t load' : 'El mapa no cargó'}</strong><p>${en ? 'You can see the same places in the list.' : 'Puedes ver los mismos lugares en la lista.'}</p><a href="#establecimientos">${en ? 'See the list' : 'Ver la lista'}</a></div>`;
+            }
         }
 
         function isLocOpenNow(loc,now=new Date()) {
@@ -5823,8 +5828,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function renderMapAndGrid() {
             window.VisitaLojaRegisteredBrands?.render(locations,{lang:currentLang,open:id=>{const i=locations.findIndex(p=>String(p.id)===id);if(i>=0)simulateMapClick(i);}});
-            if(!markersLayer) return;
-            markersLayer.clearLayers();
+            // Si el mapa no pudo abrirse, las tarjetas de los lugares se muestran igual.
+            markersLayer?.clearLayers();
             markersMap = {};
             
             const grid = document.getElementById('localesGrid');
@@ -5863,7 +5868,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const markerPalette=mapMarkerPalette(loc.category);
 
                 const coordinates=publicPlaceCoordinates(loc);
-                if(coordinates) {
+                if(coordinates && markersLayer) {
                     let pinHtml = "";
                     if (hasCustomLogo && (hasPaidLogoStyle || loc.mapMarkerStyle !== 'icon')) {
                         pinHtml = `<div class="${hasPaidLogoStyle?'w-14 h-14 border-[4px]':'w-12 h-12 border-[3px]'} rounded-full overflow-hidden bg-white hover:scale-110 transition-transform pointer-events-auto flex items-center justify-center p-0.5" style="touch-action:none;border-color:${markerPalette.color};box-shadow:0 0 0 ${hasPaidLogoStyle?'5px':'3px'} ${markerPalette.glow},0 12px 25px rgba(0,0,0,.35);">
@@ -5968,7 +5973,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             grid.innerHTML=cards.join('');
 
             if(activeMapGroup!=='all')filterMapGroup(activeMapGroup);
-            else if(userMarkerInstance) userMarkerInstance.addTo(markersLayer);
+            else if(userMarkerInstance && markersLayer) userMarkerInstance.addTo(markersLayer);
 
             window.dispatchEvent(new Event('visitaloja:places-rendered'));
             renderAdminLocationsList();
