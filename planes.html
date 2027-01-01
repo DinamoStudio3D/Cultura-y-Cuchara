@@ -98,7 +98,12 @@
             try{const url=new URL(VisitaLojaLocalMedia.url(image(example)),location.href);img.hidden=!image(example)||!['https:','http:'].includes(url.protocol);if(!img.hidden)img.src=url.href;}catch{img.hidden=true;}
             img.onerror=()=>{img.hidden=true;};
         }
-        db.collection('locales').get().then(snapshot=>renderCommercialExample(snapshot.docs.map(doc=>({...doc.data(),id:doc.id})))).catch(()=>{});
+        // El ejemplo necesita un solo lugar: se lee ese, y solo si ya no está publicado se buscan unos pocos.
+        const asItem=doc=>({...doc.data(),id:doc.id}),places=db.collection('locales');
+        places.doc('loc_1788797820110').get().then(doc=>{
+            if(doc.exists)renderCommercialExample([asItem(doc)]);
+            if(document.getElementById('commercialExample').hidden)return places.where('publicationStatus','==','published').limit(5).get().then(snapshot=>renderCommercialExample(snapshot.docs.map(asItem)));
+        }).catch(()=>{});
 
         function startApplication(id){salesEvent('application_start',id||'free');window.location.href=`sumar-negocio.html?plan=${encodeURIComponent(id||'free')}&billing=${billing==='annual'?'annual':'monthly'}`;}
         function contactPlanById(id){startApplication(id);}
