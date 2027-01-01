@@ -4625,6 +4625,13 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             }, error => console.warn('No se pudieron sincronizar los emprendimientos:', error));
         }
 
+        // Las secciones de más abajo piden sus datos al acercarse a la pantalla (o al abrirse desde el menú).
+        function whenNear(id, start) {
+            const section = document.getElementById(id);
+            if (!section || !('IntersectionObserver' in window)) { start(); return; }
+            const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); start(); } }, { rootMargin: '900px 0px' });
+            observer.observe(section);
+        }
         let lojaTimeList = safeReadJSON('cyc_dynamic_lojatiempo', [
             {
                 id: 'time_puerta',
@@ -4667,13 +4674,13 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             }
         ]);
         if (db) {
-            db.collection('loja_tiempo').onSnapshot(snapshot => {
+            whenNear('loja-tiempo', () => db.collection('loja_tiempo').onSnapshot(snapshot => {
                 if (snapshot.empty) return;
                 lojaTimeList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 localStorage.setItem('cyc_dynamic_lojatiempo', JSON.stringify(lojaTimeList));
                 if (currentTimeSpotIndex >= lojaTimeList.length) currentTimeSpotIndex = 0;
                 renderLojaTimeUI();
-            }, error => console.warn('No se pudo sincronizar Loja en el Tiempo:', error));
+            }, error => console.warn('No se pudo sincronizar Loja en el Tiempo:', error)));
         }
         let currentTimeSpotIndex = 0;
 
@@ -4687,7 +4694,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
         });
 
         if (db) {
-            db.collection('settings').doc('postcards').onSnapshot(snapshot => {
+            whenNear('postales', () => { db.collection('settings').doc('postcards').onSnapshot(snapshot => {
                 if (!snapshot.exists) return;
                 postcardSettings = { ...postcardSettings, ...snapshot.data() };
                 localStorage.setItem('cyc_postcard_settings', JSON.stringify(postcardSettings));
@@ -4704,7 +4711,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 localStorage.setItem('cyc_custom_frames', JSON.stringify(customPostcardFrames));
                 if (typeof renderPublicFrameButtons === 'function') renderPublicFrameButtons();
                 if (typeof renderPostcardPreview === 'function') renderPostcardPreview();
-            }, error => console.warn('No se pudieron sincronizar los marcos de postales:', error));
+            }, error => console.warn('No se pudieron sincronizar los marcos de postales:', error)); });
         }
         let currentPostcardTheme = 'vintage';
         let currentPostcardFilter = 'none';

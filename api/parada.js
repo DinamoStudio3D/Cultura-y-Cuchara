@@ -9,10 +9,25 @@ const {writtenHours}=require("../js/place-discovery.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
-// Última lista buena de esta instancia: si la base de datos falla, la página sigue saliendo.
-let lastGood=null;
-async function findPlace(wanted){let all;try{all=await readPlaces();lastGood=all}catch(error){if(!lastGood)throw error;console.error("Firestore, copia anterior",error);all=lastGood}const found=all.find(x=>slug(x.slug||x.title||x.id)===slug(wanted));return found&&{place:found,all}}
-async function readPlaces(){let token="";const all=[];do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;const place=localMedia.withPhotos(x);all.push(place)}token=j.nextPageToken||""}while(token);return all}
+// La lista completa se recuerda unos minutos: sirve para «Cerca de aquí» y para saber qué ficha corresponde al enlace.
+// La ficha pedida se lee siempre de nuevo (1 lectura en vez de toda la lista): si el negocio se retiró, desaparece al instante.
+const ENDPOINT=`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`,KEEP=5*60*1000;
+let memory=null;
+const isWanted=(place,wanted)=>slug(place.slug||place.title||place.id)===slug(wanted);
+function toPlace(d){if(!d?.name)return null;const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);return require("./categoria-seo.js")._test.published(x)?localMedia.withPhotos(x):null}
+async function findPlace(wanted){
+ const known=memory?.all.find(x=>isWanted(x,wanted));
+ try{
+  if(known&&Date.now()-memory.at<KEEP){
+   const r=await fetch(ENDPOINT+"/"+encodeURIComponent(known.id));if(!r.ok&&r.status!==404)throw new Error("Firestore "+r.status);
+   const place=r.ok?toPlace(await r.json()):null;
+   if(place&&isWanted(place,wanted))return{place,all:memory.all.map(x=>x.id===place.id?place:x)};
+  }
+  memory={all:await readPlaces(),at:Date.now()};
+ }catch(error){if(!known)throw error;console.error("Firestore, copia anterior",error);return{place:known,all:memory.all}}
+ const place=memory.all.find(x=>isWanted(x,wanted));return place&&{place,all:memory.all};
+}
+async function readPlaces(){let token="";const all=[];do{const u=new URL(ENDPOINT);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const place=toPlace(d);if(place)all.push(place)}token=j.nextPageToken||""}while(token);return all}
 const thumbs=new Map(require("../assets/photos/responsive/manifest.json").filter(item=>item.width===640).map(item=>["/"+item.original,"/"+item.file]));
 for(const name of ["hY6PInw","yerXQfl","xm4pFZp"])thumbs.set("/assets/photos/negocios/"+name+".webp","/assets/photos/negocios/mini/"+name+".webp");
 // Miniatura liviana: la copia de 640 px del sitio o la que prepara Cloudinary.
