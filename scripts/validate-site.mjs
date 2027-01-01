@@ -101,7 +101,7 @@ if (manifest) {
 ].forEach(([needle, label]) => assert(admin.includes(needle), `admin.html conserva: ${label}`));
 
 const dependencyOrder = [
-    'leaflet@1.9.4/dist/leaflet.js', 'confetti.browser.min.js', 'firebase-app-compat.js',
+    'leaflet-1.9.4/leaflet.js', 'confetti.browser.min.js', 'firebase-app-compat.js',
     'firebase-auth-compat.js', 'firebase-firestore-compat.js', 'const translations = {'
 ].map(needle => index.lastIndexOf(needle));
 assert(dependencyOrder.every(position => position >= 0), 'Todas las dependencias públicas están presentes');

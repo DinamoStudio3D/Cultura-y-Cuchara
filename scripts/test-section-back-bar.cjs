@@ -3,9 +3,11 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const source=html.match(/    function showSectionStart\(target\) \{[\s\S]*?\n    \}\n/)[0];
 function run({barTop=64,targetTop=121,mobile=true,current='agenda',place=false}={}){
- const calls=[],rect=(top,bottom)=>({getBoundingClientRect:()=>({top,bottom}),getClientRects:()=>[1]});
- const target={...rect(targetTop),scrollIntoView:()=>calls.push('seccion')};
- new Function('back','media','current','document','window','target',source+'showSectionStart(target);')(rect(barTop,barTop+57),{matches:mobile},current,{getElementById:()=>({classList:{contains:()=>place}})},{scrollTo:({top})=>calls.push(top)},target);
+ const calls=[],margins=[],rect=(top,bottom)=>({getBoundingClientRect:()=>({top,bottom}),getClientRects:()=>[1]});
+ const target={...rect(targetTop),scrollIntoView:()=>calls.push('seccion'),style:{setProperty:(...a)=>margins.push(a)}};
+ new Function('back','media','current','document','window','target',source+'showSectionStart(target);')(rect(barTop,barTop+57),{matches:mobile},current,{getElementById:()=>({classList:{contains:()=>place}})},{scrollY:0,scrollTo:({top})=>calls.push(top)},target);
+ // Solo la sección que se abre desde arriba guarda dónde debe quedar si el navegador la busca otra vez.
+ assert.deepEqual(margins,calls[0]===0?[['scroll-margin-top',targetTop+'px','important']]:[]);
  return calls;
 }
 test('sections open from the top so the back bar stays visible',()=>{assert.deepEqual(run(),[0]);assert.deepEqual(run({barTop:23,targetTop:80}),[0]);});

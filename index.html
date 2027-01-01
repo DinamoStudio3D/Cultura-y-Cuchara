@@ -287,10 +287,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 
     <link rel="preconnect" href="https://i.imgur.com" crossorigin>
 
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://firestore.googleapis.com">
     <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
     <link rel="preload" as="image" href="assets/photos/loja-puerta.webp" imagesrcset="/assets/photos/responsive/loja-puerta-480.webp 480w, /assets/photos/responsive/loja-puerta-640.webp 640w, /assets/photos/responsive/loja-puerta-960.webp 960w, /assets/photos/responsive/loja-puerta-1280.webp 1280w, /assets/photos/loja-puerta.webp 1600w" imagesizes="100vw" fetchpriority="high">
@@ -303,10 +300,10 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="css/site-utilities.css?v=1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="/css/icons.css?v=1">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome-6.4.0/css/all.min.css"><link rel="stylesheet" href="/css/icons.css?v=1">
 
     <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css">
 
 
     <!-- Confeti -->
@@ -519,7 +516,7 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/journey.css?v=4">
 <script src="js/yearly-dates.js?v=2"></script>
 <link rel="stylesheet" href="css/place-sheet.css?v=4"><script defer src="js/place-detail-preview.js?v=3"></script>
-<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=19">
+<link rel="stylesheet" href="css/section-transitions.css?v=2"><link rel="stylesheet" href="css/menus.css?v=20">
 <style id="mobile-map-repair">
 @layer vl-layout {
   #mapa #lojaMap .vl-place-pin .leaflet-popup-content-wrapper {
@@ -1525,7 +1522,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 <div class="w-full lg:w-[430px]">
                     <div class="relative">
                         <label for="searchInput" class="sr-only" data-i18n="smartSearchFieldLabel">Buscar una parada</label>
-                        <input type="search" id="searchInput" oninput="searchItems()" data-i18n-placeholder="smartSearchPlaceholder" placeholder="Ej.: cafetería abierta, hotel cerca, comida lojana…" class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 px-12 text-xs sm:text-sm focus:ring-2 focus:ring-brandGold outline-none transition" autocomplete="off">
+                        <input type="search" id="searchInput" oninput="searchItems()" data-i18n-placeholder="smartSearchPlaceholder" placeholder="Ej.: cafetería abierta" class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 px-12 text-xs sm:text-sm focus:ring-2 focus:ring-brandGold outline-none transition" autocomplete="off">
                         <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-brandGold text-sm"></i>
                         <button id="smartSearchClearButton" type="button" onclick="clearSmartSearch()" class="hidden absolute right-3 top-2.5 w-7 h-7 rounded-full text-gray-400 hover:bg-gray-200" aria-label="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
                     </div>
@@ -2793,7 +2790,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
     </div>
 
     <!-- Bibliotecas funcionales: se ejecutan al terminar de construir la interfaz -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/assets/vendor/leaflet-1.9.4/leaflet.js"></script>
     <script src="js/map-tile-loading.js?v=1"></script>
     <script src="js/map-groups.js?v=1"></script>
     <script>let celebrationScript;
@@ -2892,7 +2889,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 mapTitle: "Mapa Interactivo de Loja",
                 mapDesc: "Toca un marcador para ver la parada.",
                 mapPointTypes: "Tipos de puntos", mapAllPoints: "Todos los puntos", mapFood: "Gastronomía", mapStay: "Hospedaje", mapAttractions: "Atractivos", mapPartners: "Marcas aliadas", agendaAll: "Todos", agendaSaved: "Mis guardados",
-                smartSearchPlaceholder: "Ej.: cafetería abierta, hotel cerca, comida lojana…", smartSearchHelp: "Busca por nombre, actividad, horario o cercanía.", smartOpenNow: "Abierto ahora", smartLojaFood: "Comida lojana", smartAccommodation: "Hospedaje", smartPassport: "Para mi pasaporte",
+                smartSearchPlaceholder: "Ej.: cafetería abierta", smartSearchHelp: "Busca por nombre, actividad, horario o cercanía.", smartOpenNow: "Abierto ahora", smartLojaFood: "Comida lojana", smartAccommodation: "Hospedaje", smartPassport: "Para mi pasaporte",
                 expTitle: "Mi experiencia Visita Loja", expStamps: "Sellos", expFavorites: "Favoritos", expRoute: "En mi ruta", expAgenda: "Mi agenda", expPassport: "Pasaporte", expNext: "Siguiente sugerencia", expSavedPlaces: "Mis lugares guardados", expViewAll: "Ver todos", expCulturalAgenda: "Mi agenda cultural", expViewAgenda: "Ver agenda", expPlanRoute: "Planificar ruta", expEditProfile: "Editar perfil", expSignOut: "Cerrar sesión",
                 btnGps: "Cerca de mí",
                 btnCenter: "Centrar Loja",
@@ -3102,7 +3099,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 mapTitle: "Interactive Map of Loja",
                 mapDesc: "Tap a marker to see the place.",
                 mapPointTypes: "Point types", mapAllPoints: "All points", mapFood: "Food & dining", mapStay: "Accommodation", mapAttractions: "Attractions", mapPartners: "Partner brands", agendaAll: "All", agendaSaved: "My saved events",
-                smartSearchPlaceholder: "E.g. open coffee shop, nearby hotel, Loja food…", smartSearchHelp: "Search by name, activity, opening hours or proximity.", smartOpenNow: "Open now", smartLojaFood: "Loja food", smartAccommodation: "Accommodation", smartPassport: "For my passport",
+                smartSearchPlaceholder: "E.g. open coffee shop", smartSearchHelp: "Search by name, activity, opening hours or proximity.", smartOpenNow: "Open now", smartLojaFood: "Loja food", smartAccommodation: "Accommodation", smartPassport: "For my passport",
                 expTitle: "My Visita Loja experience", expStamps: "Stamps", expFavorites: "Favorites", expRoute: "My route", expAgenda: "My agenda", expPassport: "Passport", expNext: "Next suggestion", expSavedPlaces: "My saved places", expViewAll: "View all", expCulturalAgenda: "My cultural agenda", expViewAgenda: "View agenda", expPlanRoute: "Plan route", expEditProfile: "Edit profile", expSignOut: "Sign out",
                 btnGps: "Near me",
                 btnCenter: "Center Loja",
@@ -3322,7 +3319,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             "Contáctanos por WhatsApp":"Contact us on WhatsApp","Cerrar recomendaciones":"Close recommendations","Tiempo disponible":"Available time",
             "Cerrar planificador":"Close planner","Cerrar menú":"Close menu","Cerrar historia":"Close story","Pantalla completa":"Full screen",
             "Cerrar galería":"Close gallery","Fotografía anterior":"Previous photo","Fotografía siguiente":"Next photo","Únete gratis a Visita Loja":"Join Visita Loja for free",
-            "Cerrar invitación":"Close invitation","Ej.: cafetería abierta, hotel cerca, comida lojana…":"E.g. open coffee shop, nearby hotel, Loja food…",
+            "Cerrar invitación":"Close invitation","Ej.: cafetería abierta":"E.g. open coffee shop",
             "Ej. Alex Viajero":"E.g. Alex Traveler","Ej. Calle Lourdes, Loja":"E.g. Lourdes Street, Loja","¡Enamorándome de los sabores de Loja!":"Falling in love with the flavors of Loja!"
         };
 
@@ -4949,6 +4946,12 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             generalEventLayer = L.layerGroup().addTo(map);
         } catch(e) { 
             console.warn('Map initialization:', e); 
+            // Sin mapa, los mismos lugares siguen en la lista.
+            const mapBox = document.getElementById('lojaMap');
+            if (!map && mapBox) {
+                const en = localStorage.getItem('cyc_lang') === 'en';
+                mapBox.innerHTML = `<div class="vl-map-missing"><strong>${en ? 'The map didn’t load' : 'El mapa no cargó'}</strong><p>${en ? 'You can see the same places in the list.' : 'Puedes ver los mismos lugares en la lista.'}</p><a href="#establecimientos">${en ? 'See the list' : 'Ver la lista'}</a></div>`;
+            }
         }
 
         function isLocOpenNow(loc,now=new Date()) {
@@ -5823,8 +5826,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
 
         function renderMapAndGrid() {
             window.VisitaLojaRegisteredBrands?.render(locations,{lang:currentLang,open:id=>{const i=locations.findIndex(p=>String(p.id)===id);if(i>=0)simulateMapClick(i);}});
-            if(!markersLayer) return;
-            markersLayer.clearLayers();
+            // Si el mapa no pudo abrirse, las tarjetas de los lugares se muestran igual.
+            markersLayer?.clearLayers();
             markersMap = {};
             
             const grid = document.getElementById('localesGrid');
@@ -5863,7 +5866,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 const markerPalette=mapMarkerPalette(loc.category);
 
                 const coordinates=publicPlaceCoordinates(loc);
-                if(coordinates) {
+                if(coordinates && markersLayer) {
                     let pinHtml = "";
                     if (hasCustomLogo && (hasPaidLogoStyle || loc.mapMarkerStyle !== 'icon')) {
                         pinHtml = `<div class="${hasPaidLogoStyle?'w-14 h-14 border-[4px]':'w-12 h-12 border-[3px]'} rounded-full overflow-hidden bg-white hover:scale-110 transition-transform pointer-events-auto flex items-center justify-center p-0.5" style="touch-action:none;border-color:${markerPalette.color};box-shadow:0 0 0 ${hasPaidLogoStyle?'5px':'3px'} ${markerPalette.glow},0 12px 25px rgba(0,0,0,.35);">
@@ -5968,7 +5971,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             grid.innerHTML=cards.join('');
 
             if(activeMapGroup!=='all')filterMapGroup(activeMapGroup);
-            else if(userMarkerInstance) userMarkerInstance.addTo(markersLayer);
+            else if(userMarkerInstance && markersLayer) userMarkerInstance.addTo(markersLayer);
 
             window.dispatchEvent(new Event('visitaloja:places-rendered'));
             renderAdminLocationsList();
@@ -9140,31 +9143,8 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             }
 
             if (empty) empty.classList.add('hidden');
-            const intensityLimit = { short: 2, balanced: 4, complete: 6 }[preferences.intensity] || 4;
-            const maxStops = Math.min(intensityLimit, candidates.length);
-            const visitMinutes = preferences.minutes <= 60 ? 20 : 30;
-            const speedKmH = preferences.transport === 'drive' ? 24 : 4.5;
-            const selected = [];
-            let cursor = { lat: Number(origin.lat), lng: Number(origin.lng) };
-            let totalDistance = 0;
-            let totalMinutes = 0;
-
-            while (candidates.length && selected.length < maxStops) {
-                // Cercanía primero; se prefiere lo no visitado (pasaporte) y alternar atractivos con negocios.
-                const last = selected[selected.length - 1];
-                const cost = place => calcularDistanciaKm(cursor.lat, cursor.lng, Number(place.lat), Number(place.lng))
-                    + (preferences.goal === 'passport' && visitedLocations.includes(place.id) ? 1000 : 0)
-                    + (last && preferences.category === 'all' && (place.category === 'turismo') === (last.category === 'turismo') ? 0.6 : 0);
-                candidates.sort((a, b) => cost(a) - cost(b));
-                const next = candidates.shift();
-                const distance = calcularDistanciaKm(cursor.lat, cursor.lng, Number(next.lat), Number(next.lng));
-                const travelMinutes = Math.max(2, Math.round((distance / speedKmH) * 60));
-                if (totalMinutes + travelMinutes + visitMinutes > preferences.minutes || (preferences.transport !== 'drive' && distance > 3)) continue;
-                totalDistance += distance;
-                totalMinutes += travelMinutes + visitMinutes;
-                selected.push({ ...next, routeDistance: distance, travelMinutes, visitMinutes });
-                cursor = { lat: Number(next.lat), lng: Number(next.lng) };
-            }
+            const route = window.VisitaLojaSmartRoute.plan(candidates, preferences, { lat: Number(origin.lat), lng: Number(origin.lng) }, visitedLocations);
+            const selected = route.stops;
 
             currentSmartRoute = selected;
             if (!selected.length) {
@@ -9173,7 +9153,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                 return;
             }
 
-            renderSmartRoute(totalDistance, totalMinutes, preferences.transport);
+            renderSmartRoute(route.distance, route.minutes, preferences.transport, route.back, origin);
             drawSmartRouteOnMap(origin);
             if (results) results.classList.remove('hidden');
             setMascotMessage(`¡Ruta lista! Preparé ${selected.length} ${selected.length === 1 ? 'parada' : 'paradas'} para tu aventura.`);
@@ -9182,10 +9162,10 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             renderVisitorExperience();
         }
 
-        function renderSmartRoute(totalDistance, totalMinutes, transport) {
+        function renderSmartRoute(totalDistance, totalMinutes, transport, backMinutes = 0, origin = null) {
             const summary = document.getElementById('smartRouteSummary');
             const stops = document.getElementById('smartRouteStops');
-            const distanceText = totalDistance < 1 ? `${Math.round(totalDistance * 1000)} m` : `${totalDistance.toFixed(1)} km`;
+            const distanceText = totalDistance < 1 ? `${Math.round(totalDistance * 1000)} m` : `${totalDistance >= 10 ? Math.round(totalDistance) : totalDistance.toFixed(1).replace('.', currentLang === 'en' ? '.' : ',')} km`;
             const dateValue=document.getElementById('smartRouteDate')?.value||'',startValue=document.getElementById('smartRouteStartTime')?.value||'10:00';
             const en = currentLang === 'en', count = currentSmartRoute.length, total = Math.round(totalMinutes);
             const durationText = total < 60 ? `${total} min` : `${Math.floor(total / 60)} h${total % 60 ? ` ${total % 60} min` : ''}`;
@@ -9204,7 +9184,9 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
                     <span class="min-w-0 flex-grow"><b class="block text-sm truncate">${title}</b><span class="block text-[11px] text-gray-500 truncate">${address}</span></span>
                     <span class="text-[10px] text-gray-500 flex-shrink-0"><i class="fa-solid ${modeIcon} text-brandGold mr-1"></i>${stop.travelMinutes} min</span>
                 </button>`;
-            }).join('');
+            }).join('')
+                + (backMinutes ? `<p class="vl-route-back">${en ? `Driving back to Loja takes about ${backMinutes} min, already counted.` : `La vuelta a Loja toma unos ${backMinutes} min y ya está contada.`}</p>` : '')
+                + (origin && count ? `<a class="vl-route-maps" href="${escapeHTML(window.VisitaLojaSmartRoute.mapsURL(origin, currentSmartRoute, transport))}" target="_blank" rel="noopener noreferrer">${en ? 'Open the whole route in Google Maps' : 'Abrir todo el recorrido en Google Maps'}</a>` : '');
         }
 
         function drawSmartRouteOnMap(origin) {
@@ -9642,6 +9624,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
         }
     </script>
     <script src="js/places-help.js?v=1"></script>
+    <script src="js/smart-route.js?v=1"></script>
     <script src="js/back-closes.js?v=1"></script>
     <script src="js/app-install.js?v=56"></script>
     <audio id="welcomeMusic" preload="none" aria-hidden="true"></audio>
@@ -10069,7 +10052,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.category===directoryCategory));
         const cards=[...placeGrid.children],matches=cards.filter(card=>!card.classList.contains('hidden-item'));
         let shown=0;
-        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(directoryIntro&&directoryCategory==='all'&&(card.classList.contains('aliado')||card.querySelector('.vl17-media img[src*="photo-unavailable"]')));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
+        // Al entrar se prefieren los lugares con foto; si ninguna foto cargó, se muestran igual: la lista nunca queda en cero habiendo lugares.
+        const skip=card=>card.classList.contains('aliado')||!!card.querySelector('.vl17-media img[src*="photo-unavailable"]'),preferPhotos=directoryIntro&&directoryCategory==='all'&&matches.some(card=>!skip(card));
+        for(const card of cards){const include=matches.includes(card)&&shown<directoryLimit&&!(preferPhotos&&skip(card));card.toggleAttribute('data-directory-extra',!include);if(include)shown++;}
         const sync=document.getElementById('dataSyncStatus')?.dataset.syncState||'loading',pending=sync==='loading'&&!cards.length,failed=['error','offline'].includes(sync)&&!cards.length;
         directoryHost.setAttribute('aria-busy',String(pending));
         if(loadingCards)loadingCards.hidden=!pending;
@@ -10197,7 +10182,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         const bar = back.getClientRects().length ? back.getBoundingClientRect() : null;
         const top = target.getBoundingClientRect().top;
         const placeOpen = current === 'mapa' && document.getElementById('mapa')?.classList.contains('show-place');
-        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            // Al terminar de cargar, el navegador vuelve a buscar el #enlace por su cuenta: que también llegue arriba del todo.
+            target.style.setProperty('scroll-margin-top', Math.round(target.getBoundingClientRect().top + window.scrollY) + 'px', 'important');
+        }
         else target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     function open(id) {
@@ -10319,6 +10308,7 @@ if(typeof scheduleWelcomeSplashRemoval==='function'&&typeof currentLang!=='undef
 <script src="js/home-season.js?v=2"></script>
 <script src="js/home-search.js?v=2"></script>
 <script src="js/map-list.js?v=2"></script>
+<script src="/js/logo-backup.js?v=1"></script>
 </body>
 </html>
 
