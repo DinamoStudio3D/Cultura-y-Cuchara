@@ -1525,7 +1525,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 <div class="w-full lg:w-[430px]">
                     <div class="relative">
                         <label for="searchInput" class="sr-only" data-i18n="smartSearchFieldLabel">Buscar una parada</label>
-                        <input type="search" id="searchInput" oninput="searchItems()" data-i18n-placeholder="smartSearchPlaceholder" placeholder="Ej.: cafetería abierta, hotel cerca, comida lojana…" class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 px-12 text-xs sm:text-sm focus:ring-2 focus:ring-brandGold outline-none transition" autocomplete="off">
+                        <input type="search" id="searchInput" oninput="searchItems()" data-i18n-placeholder="smartSearchPlaceholder" placeholder="Ej.: cafetería abierta" class="w-full bg-gray-100 border border-gray-200 rounded-full py-3 px-12 text-xs sm:text-sm focus:ring-2 focus:ring-brandGold outline-none transition" autocomplete="off">
                         <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-brandGold text-sm"></i>
                         <button id="smartSearchClearButton" type="button" onclick="clearSmartSearch()" class="hidden absolute right-3 top-2.5 w-7 h-7 rounded-full text-gray-400 hover:bg-gray-200" aria-label="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
                     </div>
@@ -2892,7 +2892,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 mapTitle: "Mapa Interactivo de Loja",
                 mapDesc: "Toca un marcador para ver la parada.",
                 mapPointTypes: "Tipos de puntos", mapAllPoints: "Todos los puntos", mapFood: "Gastronomía", mapStay: "Hospedaje", mapAttractions: "Atractivos", mapPartners: "Marcas aliadas", agendaAll: "Todos", agendaSaved: "Mis guardados",
-                smartSearchPlaceholder: "Ej.: cafetería abierta, hotel cerca, comida lojana…", smartSearchHelp: "Busca por nombre, actividad, horario o cercanía.", smartOpenNow: "Abierto ahora", smartLojaFood: "Comida lojana", smartAccommodation: "Hospedaje", smartPassport: "Para mi pasaporte",
+                smartSearchPlaceholder: "Ej.: cafetería abierta", smartSearchHelp: "Busca por nombre, actividad, horario o cercanía.", smartOpenNow: "Abierto ahora", smartLojaFood: "Comida lojana", smartAccommodation: "Hospedaje", smartPassport: "Para mi pasaporte",
                 expTitle: "Mi experiencia Visita Loja", expStamps: "Sellos", expFavorites: "Favoritos", expRoute: "En mi ruta", expAgenda: "Mi agenda", expPassport: "Pasaporte", expNext: "Siguiente sugerencia", expSavedPlaces: "Mis lugares guardados", expViewAll: "Ver todos", expCulturalAgenda: "Mi agenda cultural", expViewAgenda: "Ver agenda", expPlanRoute: "Planificar ruta", expEditProfile: "Editar perfil", expSignOut: "Cerrar sesión",
                 btnGps: "Cerca de mí",
                 btnCenter: "Centrar Loja",
@@ -3102,7 +3102,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
                 mapTitle: "Interactive Map of Loja",
                 mapDesc: "Tap a marker to see the place.",
                 mapPointTypes: "Point types", mapAllPoints: "All points", mapFood: "Food & dining", mapStay: "Accommodation", mapAttractions: "Attractions", mapPartners: "Partner brands", agendaAll: "All", agendaSaved: "My saved events",
-                smartSearchPlaceholder: "E.g. open coffee shop, nearby hotel, Loja food…", smartSearchHelp: "Search by name, activity, opening hours or proximity.", smartOpenNow: "Open now", smartLojaFood: "Loja food", smartAccommodation: "Accommodation", smartPassport: "For my passport",
+                smartSearchPlaceholder: "E.g. open coffee shop", smartSearchHelp: "Search by name, activity, opening hours or proximity.", smartOpenNow: "Open now", smartLojaFood: "Loja food", smartAccommodation: "Accommodation", smartPassport: "For my passport",
                 expTitle: "My Visita Loja experience", expStamps: "Stamps", expFavorites: "Favorites", expRoute: "My route", expAgenda: "My agenda", expPassport: "Passport", expNext: "Next suggestion", expSavedPlaces: "My saved places", expViewAll: "View all", expCulturalAgenda: "My cultural agenda", expViewAgenda: "View agenda", expPlanRoute: "Plan route", expEditProfile: "Edit profile", expSignOut: "Sign out",
                 btnGps: "Near me",
                 btnCenter: "Center Loja",
@@ -3322,7 +3322,7 @@ img.dataset.ready='';if(img.complete&&img.naturalWidth){go();return}img.loading=
             "Contáctanos por WhatsApp":"Contact us on WhatsApp","Cerrar recomendaciones":"Close recommendations","Tiempo disponible":"Available time",
             "Cerrar planificador":"Close planner","Cerrar menú":"Close menu","Cerrar historia":"Close story","Pantalla completa":"Full screen",
             "Cerrar galería":"Close gallery","Fotografía anterior":"Previous photo","Fotografía siguiente":"Next photo","Únete gratis a Visita Loja":"Join Visita Loja for free",
-            "Cerrar invitación":"Close invitation","Ej.: cafetería abierta, hotel cerca, comida lojana…":"E.g. open coffee shop, nearby hotel, Loja food…",
+            "Cerrar invitación":"Close invitation","Ej.: cafetería abierta":"E.g. open coffee shop",
             "Ej. Alex Viajero":"E.g. Alex Traveler","Ej. Calle Lourdes, Loja":"E.g. Lourdes Street, Loja","¡Enamorándome de los sabores de Loja!":"Falling in love with the flavors of Loja!"
         };
 
@@ -10197,7 +10197,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')vl29CloseMen
         const bar = back.getClientRects().length ? back.getBoundingClientRect() : null;
         const top = target.getBoundingClientRect().top;
         const placeOpen = current === 'mapa' && document.getElementById('mapa')?.classList.contains('show-place');
-        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (bar && !placeOpen && top >= bar.top - 1 && top - bar.bottom < 60) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            // Al terminar de cargar, el navegador vuelve a buscar el #enlace por su cuenta: que también llegue arriba del todo.
+            target.style.setProperty('scroll-margin-top', Math.round(target.getBoundingClientRect().top + window.scrollY) + 'px', 'important');
+        }
         else target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     function open(id) {
