@@ -9,7 +9,10 @@ const {writtenHours}=require("../js/place-discovery.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
-async function findPlace(wanted){let token="",found=null;const all=[];do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;const place=localMedia.withPhotos(x);all.push(place);if(!found&&slug(x.slug||x.title||x.id)===slug(wanted))found=place}token=j.nextPageToken||""}while(token);return found&&{place:found,all}}
+// Última lista buena de esta instancia: si la base de datos falla, la página sigue saliendo.
+let lastGood=null;
+async function findPlace(wanted){let all;try{all=await readPlaces();lastGood=all}catch(error){if(!lastGood)throw error;console.error("Firestore, copia anterior",error);all=lastGood}const found=all.find(x=>slug(x.slug||x.title||x.id)===slug(wanted));return found&&{place:found,all}}
+async function readPlaces(){let token="";const all=[];do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;const place=localMedia.withPhotos(x);all.push(place)}token=j.nextPageToken||""}while(token);return all}
 const thumbs=new Map(require("../assets/photos/responsive/manifest.json").filter(item=>item.width===640).map(item=>["/"+item.original,"/"+item.file]));
 for(const name of ["hY6PInw","yerXQfl","xm4pFZp"])thumbs.set("/assets/photos/negocios/"+name+".webp","/assets/photos/negocios/mini/"+name+".webp");
 // Miniatura liviana: la copia de 640 px del sitio o la que prepara Cloudinary.
@@ -66,6 +69,8 @@ function content(html,x,title){
  const {src:hero,contain}=localMedia.hero({cover,gallery,logo,isLogo});
  const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
  const spot=x.category==="turismo";// Un lugar público no tiene tarjeta de fidelidad ni encargado.
+ // Con el identificador, el navegador lee solo este lugar y no la lista entera.
+ setAttrs("content",{"data-place":x.id});
  setText("title",title);
  setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
  setText("story",String(pick(x,"history")||pick(x,"story")||pick(x,"desc")||"Descubre esta parada y vive una experiencia especial en Loja."));
@@ -129,8 +134,9 @@ module.exports=async function handler(req,res){
   const found=await findPlace(String(req.query.slug||""));
   if(!found){res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.status(404).send(notFound);}
   res.setHeader("Content-Type","text/html; charset=utf-8");
+  // Sin copia en la red: un negocio retirado debe desaparecer al instante.
   res.setHeader("Cache-Control","no-store");
   res.status(200).send(metadata(found.place,found.all));
- }catch(e){console.error("business page",e);res.status(500).send("No se pudo cargar la parada.")}
+ }catch(e){console.error("business page",e);return require("../js/busy-page.cjs")(res)}
 };
 module.exports._test={nearby,thumb,distance,metadata};
