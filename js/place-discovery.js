@@ -6,13 +6,16 @@
  const ignored=new Set(['de','en','un','una','para','con','que','quiero','busco','lugar','abierto','abierta','abiertos','ahora','open','now','cerca','near','mi','me','ubicacion','location','pasaporte','passport','sello','stamp']);
  Object.assign(aliases,{cafes:aliases.cafeteria,alojamiento:aliases.hotel,alojamientos:aliases.hotel,hostales:aliases.hotel,hospedajes:aliases.hotel,comer:aliases.comida,panaderias:['panaderia','pan'],helados:['heladeria','helado'],heladerias:['heladeria','helado'],bares:['bar','bares']});
  ['el','la','los','las','del','al','y','a','abiertas'].forEach(word=>ignored.add(word));
+ ['things','do','of','find','some','best'].forEach(word=>ignored.add(word));
  ['donde','lugares','sitio','sitios','cosas','hacer','ver','ir','the','where','places','place','to','in'].forEach(word=>ignored.add(word));
  const visit=['turismo','turistico'],sleep=aliases.hotel,sweet=['postre','dulce','pastel','pasteleria','torta','helado'],burger=['hamburguesa','burger'],local=['lojana','lojano'];
- Object.assign(aliases,{cafe:aliases.cafeteria,restaurant:aliases.restaurante,dormir:sleep,hostal:sleep,sleep,turismo:visit,turistico:visit,turistica:visit,atractivo:visit,visitar:visit,visit,postre:sweet,dulce:sweet,torta:sweet,pastel:sweet,dessert:sweet,hamburguesa:burger,burger,lojana:local,lojano:local,bar:['bar'],park:['park','parque'],repe:['repe']});
+ Object.assign(aliases,{cafe:aliases.cafeteria,restaurant:aliases.restaurante,dormir:sleep,hostal:sleep,sleep,turismo:visit,turistico:visit,turistica:visit,atractivo:visit,visitar:visit,visit,postre:sweet,dulce:sweet,torta:sweet,pastel:sweet,dessert:sweet,hamburguesa:burger,burger,lojana:local,lojano:local,bar:['bar'],bus:['bus','buses'],park:['park','parque'],repe:['repe']});
  // Lo que cada categoría ofrece, dicho como lo escribe la gente.
  const kinds={hotel:'hotel hospedaje',hostal:'hostal hospedaje',cafe:'cafeteria comida',panaderia:'panaderia postre dulce comida',heladeria:'heladeria helado comida',urbana:'comida',hueca:'comida',restaurante:'comida',asadero:'comida',cevicheria:'comida',turismo:'turismo turistico'};
  const cantons=['loja','calvas','catamayo','celica','chaguarpamba','espindola','gonzanama','macara','olmedo','paltas','pindal','puyango','quilanga','saraguro','sozoranga','zapotillo'];
- const terms=query=>normalize(query).split(' ').filter(term=>term.length>1&&!ignored.has(term));
+ // «Where to stay»: se busca hospedaje, no la palabra «stay» dentro de una descripción.
+ const asked={eat:'comida',stay:'hotel'};
+ const terms=query=>normalize(query).split(' ').map(term=>asked[term]||term).filter(term=>term.length>1&&!ignored.has(term));
  const cantonPatterns=cantons.map(id=>[id,new RegExp('\\ben '+id+'\\b')]);
  const queryCanton=query=>{const value=normalize(query);return cantonPatterns.find(([,pattern])=>pattern.test(value))?.[0]||'';};
  const openQuery=query=>/\b(abiert[oa]s?|ahora|open|now)\b/.test(normalize(query));

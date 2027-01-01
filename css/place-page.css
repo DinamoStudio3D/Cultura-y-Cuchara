@@ -223,3 +223,12 @@
 @layer vl-colors {
   body.place-detail-page #content#content .place-story-more.place-story-more { color: #075bb2 !important; -webkit-text-fill-color: #075bb2 !important; }
 }
+
+/* Pie: salidas al resto de la web para quien llegó directo desde Google o un enlace compartido. */
+@layer vl-layout {
+  body.place-detail-page footer.place-detail-footer.place-detail-footer .place-footer-explore { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; max-width: 640px !important; margin: 16px 0 8px !important; }
+  body.place-detail-page footer.place-detail-footer.place-detail-footer .place-footer-explore a { display: flex !important; align-items: center !important; justify-content: center !important; min-height: 46px !important; margin: 0 !important; padding: 8px !important; border: 1px solid rgba(255,255,255,.28) !important; border-radius: 12px !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; --vl-text: #fff; --vl-accent: #fff; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  body.place-detail-page footer.place-detail-footer.place-detail-footer .place-footer-explore a:hover { background: rgba(255,255,255,.1) !important; }
+  body.place-detail-page footer.place-detail-footer.place-detail-footer .place-footer-explore a:focus-visible { outline: 3px solid #ffad42 !important; outline-offset: 2px !important; }
+  @media (min-width:768px) { body.place-detail-page footer.place-detail-footer.place-detail-footer .place-footer-explore { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; max-width: 820px !important; } }
+}

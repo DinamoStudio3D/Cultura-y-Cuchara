@@ -14,7 +14,22 @@ const messages={
  'auth/operation-not-allowed':'El ingreso con Google no está habilitado. Consulta con la administración.',
  'auth/too-many-requests':'Hay demasiados intentos. Espera unos minutos antes de volver a ingresar.'
 };
-function errorMessage(error){return messages[error?.code]||'No se pudo iniciar sesión. Revisa tu conexión y el método de acceso de tu cuenta e inténtalo nuevamente.'}
+/* Las mismas claves en inglés; se usan cuando la página está en inglés. */
+const english={
+ 'auth/unauthorized-domain':'Google sign-in is not available at this address. Please open www.visitaloja.com.',
+ 'auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups for this site and tap Sign in with Google again.',
+ 'auth/popup-closed-by-user':'The Google window was closed. You can try again without losing your progress.',
+ 'auth/cancelled-popup-request':'A sign-in window is already open. Finish or close it before trying again.',
+ 'auth/account-exists-with-different-credential':'This email already has an account with another sign-in method. Use that method to keep your cards and passport. Do not create another account.',
+ 'auth/credential-already-in-use':'This identity is already linked to another account. Sign in with the original method; no accounts were merged and your progress has not changed.',
+ 'auth/user-disabled':'This account is disabled. Please contact VisitaLoja.',
+ 'auth/operation-not-supported-in-this-environment':'Open this page in Safari or Chrome to sign in with Google.',
+ 'auth/web-storage-unsupported':'Your browser does not allow the session to be saved. Check its storage settings or open the page in Safari or Chrome.',
+ 'auth/network-request-failed':'We could not connect to Google. Check your connection and try again.',
+ 'auth/operation-not-allowed':'Google sign-in is not enabled. Please contact VisitaLoja.',
+ 'auth/too-many-requests':'Too many attempts. Wait a few minutes before signing in again.'
+};
+function errorMessage(error,lang=root.document?.documentElement?.lang){return lang==='en'?english[error?.code]||'We could not sign you in. Check your connection and your account’s sign-in method, then try again.':messages[error?.code]||'No se pudo iniciar sesión. Revisa tu conexión y el método de acceso de tu cuenta e inténtalo nuevamente.'}
 const pending=new WeakMap();
 function google(auth,providerFactory){if(pending.has(auth))return pending.get(auth);let operation;try{const provider=providerFactory();provider.setCustomParameters?.({prompt:'select_account'});/* Invoke synchronously in the click event to retain browser user activation. */operation=Promise.resolve(auth.signInWithPopup(provider))}catch(error){operation=Promise.reject(error)}const work=operation.finally(()=>pending.delete(auth));pending.set(auth,work);return work}
 function sameUser(auth,uid){return !!uid&&auth.currentUser?.uid===uid}

@@ -4,10 +4,30 @@ const notFound=require('node:fs').readFileSync(require.resolve('../404.html'),'u
 const template=require('node:fs').readFileSync(require.resolve('../negocio.html'),'utf8');
 const {CANTONS}=require("../js/chabaquito-place-config.js");
 const localMedia=require("../js/local-media.js");
+const shareImage=require("../js/share-image.cjs");
+const {writtenHours}=require("../js/place-discovery.js");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function val(v){if(!v)return"";if("stringValue"in v)return v.stringValue;if("integerValue"in v)return Number(v.integerValue);if("doubleValue"in v)return Number(v.doubleValue);if("booleanValue"in v)return v.booleanValue;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(val);if("mapValue"in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return""}
-async function findPlace(wanted){let token="",found=null;const all=[];do{const u=new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);if(!require("./categoria-seo.js")._test.published(x))continue;const place=localMedia.withPhotos(x);all.push(place);if(!found&&slug(x.slug||x.title||x.id)===slug(wanted))found=place}token=j.nextPageToken||""}while(token);return found&&{place:found,all}}
+// La lista completa se recuerda unos minutos: sirve para «Cerca de aquí» y para saber qué ficha corresponde al enlace.
+// La ficha pedida se lee siempre de nuevo (1 lectura en vez de toda la lista): si el negocio se retiró, desaparece al instante.
+const ENDPOINT=`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/locales`,KEEP=5*60*1000;
+let memory=null;
+const isWanted=(place,wanted)=>slug(place.slug||place.title||place.id)===slug(wanted);
+function toPlace(d){if(!d?.name)return null;const x={id:decodeURIComponent(d.name.split("/").pop())};for(const[k,v]of Object.entries(d.fields||{}))if(k!=="id")x[k]=val(v);return require("./categoria-seo.js")._test.published(x)?localMedia.withPhotos(x):null}
+async function findPlace(wanted){
+ const known=memory?.all.find(x=>isWanted(x,wanted));
+ try{
+  if(known&&Date.now()-memory.at<KEEP){
+   const r=await fetch(ENDPOINT+"/"+encodeURIComponent(known.id));if(!r.ok&&r.status!==404)throw new Error("Firestore "+r.status);
+   const place=r.ok?toPlace(await r.json()):null;
+   if(place&&isWanted(place,wanted))return{place,all:memory.all.map(x=>x.id===place.id?place:x)};
+  }
+  memory={all:await readPlaces(),at:Date.now()};
+ }catch(error){if(!known)throw error;console.error("Firestore, copia anterior",error);return{place:known,all:memory.all}}
+ const place=memory.all.find(x=>isWanted(x,wanted));return place&&{place,all:memory.all};
+}
+async function readPlaces(){let token="";const all=[];do{const u=new URL(ENDPOINT);u.searchParams.set("pageSize","300");if(token)u.searchParams.set("pageToken",token);const r=await fetch(u);if(!r.ok)throw new Error("Firestore "+r.status);const j=await r.json();for(const d of j.documents||[]){const place=toPlace(d);if(place)all.push(place)}token=j.nextPageToken||""}while(token);return all}
 const thumbs=new Map(require("../assets/photos/responsive/manifest.json").filter(item=>item.width===640).map(item=>["/"+item.original,"/"+item.file]));
 for(const name of ["hY6PInw","yerXQfl","xm4pFZp"])thumbs.set("/assets/photos/negocios/"+name+".webp","/assets/photos/negocios/mini/"+name+".webp");
 // Miniatura liviana: la copia de 640 px del sitio o la que prepara Cloudinary.
@@ -64,6 +84,8 @@ function content(html,x,title){
  const {src:hero,contain}=localMedia.hero({cover,gallery,logo,isLogo});
  const dish=clean(pick(x,"dish")),phone=contactPhone(x),place=encodeURIComponent(x.id);
  const spot=x.category==="turismo";// Un lugar público no tiene tarjeta de fidelidad ni encargado.
+ // Con el identificador, el navegador lee solo este lugar y no la lista entera.
+ setAttrs("content",{"data-place":x.id});
  setText("title",title);
  setText("tag",clean(pick(x,"tag"))||"Parada Visita Loja");
  setText("story",String(pick(x,"history")||pick(x,"story")||pick(x,"desc")||"Descubre esta parada y vive una experiencia especial en Loja."));
@@ -82,10 +104,16 @@ function content(html,x,title){
  setHidden("loading",true);setHidden("content",false);
  return html;
 }
+const WEEK=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+// Horario para Google, solo si el texto del negocio se entiende completo: nunca se adivina.
+function openingHours(x){
+ const time=h=>{const m=Math.round(h*60);return m>=1440?"23:59":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+ return (writtenHours({hours:x.hours})||[]).map(({days,start,end})=>({"@type":"OpeningHoursSpecification",dayOfWeek:days.map(d=>WEEK[d]),opens:time(start),closes:time(end)}));
+}
 function metadata(x,all=[]){
  const title=clean(pick(x,"title"))||x.id;
  const category=slug(x.category);
- const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||["LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
+ const [type,label]=groups.find(g=>g[2].split(" ").includes(category))||[category==="turismo"?"TouristAttraction":"LocalBusiness",capital(clean(pick(x,"tag")))||"Parada"];
  const town=clean(x.canton)||CANTONS.find(c=>c.id===x.cantonId)?.name||"Loja";
  const locality=slug(town)==="loja"?"Loja":town+", Loja";
  // Google corta los títulos largos: se acortan por partes sin perder el nombre.
@@ -100,15 +128,17 @@ function metadata(x,all=[]){
  const desc=summary.length>160?summary.slice(0,159).replace(/\s+\S*$/,"")+"…":summary;
  const images=[x.heroImage,x.image,...(Array.isArray(x.gallery)?x.gallery.map(g=>g?.img):[]),x.cover].map(safeImage).filter(Boolean);
  // Una foto del lugar invita más que su logo al compartir el enlace.
- const image=localMedia.hero({gallery:images}).src||BASE+"/visita-loja-compartir.png";
+ const image=localMedia.hero({gallery:images}).src||BASE+"/visitaloja-compartir-v3.jpg",preview=shareImage.share(image);
  const structured={"@context":"https://schema.org","@type":type,"@id":canonical+"#business",name:title,url:canonical,description:desc,image,address:{"@type":"PostalAddress",...(address?{streetAddress:address}:{}),addressLocality:town,addressRegion:"Loja",addressCountry:"EC"}};
  if(Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&Math.abs(x.lat)<=90&&Math.abs(x.lng)<=180&&(x.lat||x.lng))structured.geo={"@type":"GeoCoordinates",latitude:x.lat,longitude:x.lng};
  const phone=clean(x.phone)||clean(x.whatsapp)||(contactPhone(x)&&"+"+contactPhone(x));
  if(phone)structured.telephone=phone;
- const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:image,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:image};
+ const open=openingHours(x);if(open.length)structured.openingHoursSpecification=open;
+ const values={seoCanonical:canonical,seoOgTitle:headline,seoOgDescription:desc,seoOgUrl:canonical,seoOgImage:preview.url,seoTwitterTitle:headline,seoTwitterDescription:desc,seoTwitterImage:preview.url};
  const html=template.replace(/<title>[^<]*<\/title>/,()=>"<title>"+esc(headline)+"</title>")
  .replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">')
  .replace(/<(?:link|meta) id="(seo\w+)"[^>]+>/g,(tag,key)=>values[key]?tag.replace(/(href|content)="[^"]*"/,(_,attr)=>attr+'="'+esc(values[key])+'"'):tag)
+ .replace(/<meta id="seoOgImage"[^>]*>/,tag=>tag+shareImage.size(preview))
  .replace('<script id="seoStructuredData" type="application/ld+json">{}</script>',()=>'<script id="seoStructuredData" type="application/ld+json" data-rendered="true">'+JSON.stringify(structured).replace(/</g,"\\u003c")+'</script>');
  const near=nearby(x,all);
  const canton=CANTONS.find(c=>c.id===(x.cantonId||"loja"));
@@ -119,8 +149,9 @@ module.exports=async function handler(req,res){
   const found=await findPlace(String(req.query.slug||""));
   if(!found){res.setHeader("Content-Type","text/html; charset=utf-8");res.setHeader("Cache-Control","no-store");return res.status(404).send(notFound);}
   res.setHeader("Content-Type","text/html; charset=utf-8");
+  // Sin copia en la red: un negocio retirado debe desaparecer al instante.
   res.setHeader("Cache-Control","no-store");
   res.status(200).send(metadata(found.place,found.all));
- }catch(e){console.error("business page",e);res.status(500).send("No se pudo cargar la parada.")}
+ }catch(e){console.error("business page",e);return require("../js/busy-page.cjs")(res)}
 };
 module.exports._test={nearby,thumb,distance,metadata};

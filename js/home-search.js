@@ -60,6 +60,13 @@
     pin.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
     return row('/canton/' + id, cantons[id], english() ? 'Canton of Loja province' : 'Cantón de la provincia', pin);
   }
+  function shortcutRow(item, external) {
+    const pin = make('span', 'pin');
+    pin.innerHTML = external ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const link = row(item.href, item.short || item.title, item.detail, pin);
+    if (external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    return link;
+  }
   function update() {
     const query = input.value.trim(), q = model.normalize(query);
     if (q.length < 2) return close();
@@ -68,7 +75,10 @@
     const useful = found.length && found.length < places().length ? found : [];
     const near = Object.keys(cantons).filter(id => id.startsWith(q)).slice(0, 2);
     const similar = useful.length || near.length ? [] : model.suggestions(places(), { query }).map(item => places().find(place => place.id === item.id)).filter(Boolean);
-    const rows = [...near.map(cantonRow), ...[...useful, ...similar].slice(0, 5 - near.length).map(placeRow)];
+    const shortcuts = window.VisitaLojaShortcuts?.find(query, en) || [];
+    const rows = [...shortcuts.map(item => shortcutRow(item)), ...near.map(cantonRow), ...[...useful, ...similar].slice(0, 5 - near.length - shortcuts.length).map(placeRow)];
+    const outside = !rows.length && !found.length && window.VisitaLojaShortcuts?.maps(query, en);
+    if (outside) rows.push(shortcutRow(outside, true));
     if (!rows.length) return close();
     box.replaceChildren(...rows);
     if (useful.length) {

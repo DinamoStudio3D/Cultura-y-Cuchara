@@ -88,7 +88,7 @@
     const media = window.VisitaLojaLocalMedia, photos = [place.customLogoUrl, ...(Array.isArray(place.gallery) ? place.gallery : []).map(item => item?.img)].filter(Boolean);
     const src = photos.find(item => item === place.customLogoUrl || media?.isLogo?.(item)) || photos[0], url = window.VisitaLojaPodcastMedia?.safeMediaUrl?.(String(src || '')) || '/assets/photos/photo-unavailable.svg';
     const until = end ? say('hasta las ', 'until ') + clock(end) : '';
-    return `<li><a href="${safe(window.buildLocationShareUrl?.(place) || '/#establecimientos')}"><img class="logo" src="${safe(url)}" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>${safe((en() && place.titleEn) || place.title)}</b><small><em>${live ? say('Abierto ahora', 'Open now') : say('Abierto', 'Open')}</em>${until ? ' · ' + until : ''}</small></span></a></li>`;
+    return `<li><a href="${safe(window.buildLocationShareUrl?.(place) || '/#establecimientos')}"><img class="logo" src="${safe(url)}"${window.VisitaLojaResponsivePhotos?.attrs(url, '64px') || ''} onerror="this.removeAttribute('srcset')" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>${safe((en() && place.titleEn) || place.title)}</b><small><em>${live ? say('Abierto ahora', 'Open now') : say('Abierto', 'Open')}</em>${until ? ' · ' + until : ''}</small></span></a></li>`;
   }
   function spot(id) {
     const s = spots[id], at = en() ? 4 : 2;

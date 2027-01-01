@@ -125,3 +125,13 @@
 @layer vl-layout {
   html.vl-alive-preview body#body-content #misiones#misiones#misiones .vl-adventure-character .vl-chaba-token, html.vl-alive-preview body#body-content #misiones#misiones#misiones .vl-adventure-character .vl-chaba-token i { --vl-text: #123b66; --vl-accent: #123b66; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; }
 }
+
+/* Cómo se cumple una misión: tres pasos antes de la lista. */
+@layer vl-layout {
+  html.vl-alive-preview body#body-content #misiones#misiones .vl-mission-how { display: grid; gap: 12px; margin: 0 0 24px !important; padding: 18px !important; border-radius: 16px; background: #ffffff12; list-style: none; }
+  html.vl-alive-preview body#body-content #misiones#misiones .vl-mission-how li { display: flex; align-items: center; gap: 12px; }
+  html.vl-alive-preview body#body-content #misiones#misiones .vl-mission-how b { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #ffcf85 !important; --vl-text: #123b66; --vl-accent: #123b66; color: #123b66 !important; -webkit-text-fill-color: #123b66 !important; font-size: 15px; }
+  html.vl-alive-preview body#body-content #misiones#misiones .vl-mission-how span { font-size: 15px !important; line-height: 1.45; }
+  html.vl-alive-preview body#body-content #misiones#misiones #chabaquitoV2Start { scroll-margin-top: var(--vl-navigation-offset, 106px) !important; }
+  @media (min-width: 900px) { html.vl-alive-preview body#body-content #misiones#misiones .vl-mission-how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+}

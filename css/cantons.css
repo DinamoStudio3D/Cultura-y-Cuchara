@@ -198,3 +198,18 @@ body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { di
     body.canton-detail-page #cantones#cantones #cantonAbout > #cantonHighlights { grid-area: 2 / 2 !important; }
   }
 }
+
+/* El logo llega con la configuración: su sitio queda reservado para que la cabecera no salte. */
+@layer vl-layout {
+  body:is(.canton-directory-page, .canton-detail-page) .canton-top .canton-brand img[data-public-brand-logo][hidden] { display: block !important; visibility: hidden !important; }
+}
+
+/* La barra azul acompaña al bajar. En el teléfono tiene dos filas: se queda la del menú. */
+@layer vl-layout {
+  body:is(.canton-directory-page, .canton-detail-page) .canton-top { position: sticky !important; top: 0 !important; z-index: 30 !important; }
+  body:is(.canton-directory-page, .canton-detail-page) #cantones :is(#cantonResults, #cantonGuide, #cantonMapSection, #cantonRoutesSection, #cantonAbout) { scroll-margin-top: 84px !important; }
+  @media (max-width: 760px) {
+    body:is(.canton-directory-page, .canton-detail-page) .canton-top { top: -60px !important; }
+  }
+  @media print { body:is(.canton-directory-page, .canton-detail-page) .canton-top { position: static !important; } }
+}

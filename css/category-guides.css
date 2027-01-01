@@ -11,3 +11,7 @@
 .routes-nav{display:flex;align-items:center;gap:22px}.routes-nav a{display:flex;align-items:center;min-height:44px;font-weight:750;color:#075bb2}.routes-nav a:hover{text-decoration:underline;text-underline-offset:4px}
 /* Línea dorada del pie, igual en toda la web. */
 body > footer { border-top: 3px solid #d9962e !important; }
+
+/* La barra azul acompaña al bajar en guías, rutas, categorías, planes y tienda. */
+html{scroll-padding-top:84px}.site-header{position:sticky;top:0;z-index:30}
+@media print{.site-header{position:static}}
