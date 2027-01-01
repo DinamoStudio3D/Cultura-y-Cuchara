@@ -20,7 +20,7 @@ test('solo enlaza lugares publicados y escapa sus textos',()=>{
 test('se sirven, se listan y siguen en pie si no cargan las fichas',async()=>{
  const old=global.fetch,log=console.error;global.fetch=async()=>{throw Error('sin red');};console.error=()=>{};
  try{const ok=await call({guia:'el-cisne'});assert.equal(ok.code,200);assert.match(ok.headers['Cache-Control'],/s-maxage=60$/);assert.equal((await call({guia:'no-existe'})).code,404);const all=await call({guia:''});for(const g of M.GUIDES)assert(all.body.includes('/guias/'+g.id));}finally{global.fetch=old;console.error=log;}
- assert(JSON.parse(read('vercel.json')).rewrites.some(r=>r.source==='/guias/:guia'));assert.equal((read('index.html').match(/href="\/guias"/g)||[]).length,3);assert.match(read('api/sitemap.js'),/travel-guides/);
+ assert(JSON.parse(read('vercel.json')).rewrites.some(r=>r.source==='/guias/:guia'));assert.equal((read('index.html').match(/href="\/guias"/g)||[]).length,4);assert.match(read('api/sitemap.js'),/travel-guides/);
 });
 test('el inglés tiene la misma estructura, sus propias direcciones y vuelve a su par en español',async()=>{
  const spanish=/[¿¡]|\b(guía|lugares|antes|cómo|desde|también|hasta)\b/i;

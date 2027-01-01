@@ -215,3 +215,9 @@ body:is(.canton-directory-page, .canton-detail-page) .canton-footer-legal a { di
 }
 
 .canton-detail-page #cantonMapLinks a { display: inline-flex; align-items: center; min-height: 44px !important; }
+
+/* Tablet: el idioma queda junto a la marca y las secciones pasan completas a la segunda línea. */
+@media (min-width: 600px) and (max-width: 959px) {
+  .canton-top .canton-lang { margin-left: auto !important; }
+  .canton-top .canton-main-nav { order: 3; flex: 1 0 100% !important; justify-content: flex-start !important; }
+}

@@ -23,7 +23,7 @@ test('stored text is escaped and nearby food excludes tourism and distant places
 });
 test('routes are served, linked and listed',()=>{
  const v=JSON.parse(fs.readFileSync(path.join(root,'vercel.json'),'utf8'));assert(v.rewrites.some(r=>r.source==='/rutas/:ruta'));
- assert.equal((fs.readFileSync(path.join(root,'index.html'),'utf8').match(/href="\/rutas"/g)||[]).length,3);assert.match(fs.readFileSync(path.join(root,'api/sitemap.js'),'utf8'),/\["\/rutas","\/en\/routes"\]/);
+ assert.equal((fs.readFileSync(path.join(root,'index.html'),'utf8').match(/href="\/rutas"/g)||[]).length,4);assert.match(fs.readFileSync(path.join(root,'api/sitemap.js'),'utf8'),/\["\/rutas","\/en\/routes"\]/);
 });
 test('the English version covers every route, stop and tip and points to its Spanish pair',()=>{
  for(const r of M.ROUTES){const en=M.ENGLISH[r.id];assert(en,r.id);assert.equal(en.stops.length,r.stops.length);assert.equal(en.tips.length,r.tips.length);for(const key of ['title','lead','time','how','who'])assert(en[key]&&en[key]!==r[key],r.id+' '+key);}
