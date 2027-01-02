@@ -449,3 +449,13 @@ html #splash-screen { transition-duration: .25s; }
 /* Ruta Inteligente: vuelta y enlace con todas las paradas. */
 #smartRouteStops .vl-route-back { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #465f77; }
 #smartRouteStops .vl-route-maps { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; padding: 0 14px; border-radius: 12px; background: #075bb2 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: 14px; font-weight: 800; text-align: center; }
+
+/* Computadora: las secciones principales a la vista en la cabecera; lo demás sigue en el menú. */
+.vl-top-links { display: none; }
+@media (min-width: 960px) {
+  html body#body-content nav.glass-nav .vl-top-links { display: flex !important; align-items: center; gap: 4px; margin-left: auto; }
+  html body#body-content nav.glass-nav .vl-top-links a { --vl-text: #fff; --vl-accent: #fff; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #fff !important; -webkit-text-fill-color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+  html body#body-content nav.glass-nav .vl-top-links a:hover { background: rgba(255, 255, 255, .12) !important; }
+  html body#body-content nav.glass-nav .vl-top-links a[aria-current] { background: #fff !important; color: #123b66 !important; --vl-text: #123b66; --vl-accent: #123b66; -webkit-text-fill-color: #123b66; }
+  html body#body-content nav.glass-nav .vl-top-links a:focus-visible { outline: 3px solid #ffad42; outline-offset: 2px; }
+}
