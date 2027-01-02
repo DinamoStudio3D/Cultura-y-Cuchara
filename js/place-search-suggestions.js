@@ -8,6 +8,9 @@
    const heading=document.createElement('p');heading.textContent=english?'Did you mean one of these places?':'¿Buscabas alguno de estos lugares?';host.append(heading);
    for(const suggestion of suggestions){const button=document.createElement('button');button.type='button';button.textContent=suggestion.title;button.addEventListener('click',()=>root.runSmartSearch(suggestion.query));host.append(button);}
   }
+  // Se muestra la palabra tal como la escribió la persona.
+  const typed=word=>String(options.query).split(/\s+/).find(part=>model.normalize(part)===word)||word;
+  for(const part of suggestions.length?[]:model.parts?.(places,options,isOpen)||[]){const button=document.createElement('button');button.type='button';button.textContent=(english?'See “':'Ver «')+typed(part.word)+(english?'” (':'» (')+part.count+')';button.addEventListener('click',()=>root.runSmartSearch(typed(part.word)));host.append(button);}
   if(!options.savedOnly){
    const relaxed={...options,category:'all',cantonId:'',openOnly:false};
    const count=places.filter(place=>model.matches(place,relaxed,isOpen)).length;

@@ -10,6 +10,9 @@
  ['donde','lugares','sitio','sitios','cosas','hacer','ver','ir','the','where','places','place','to','in'].forEach(word=>ignored.add(word));
  const visit=['turismo','turistico'],sleep=aliases.hotel,sweet=['postre','dulce','pastel','pasteleria','torta','helado'],burger=['hamburguesa','burger'],local=['lojana','lojano'];
  Object.assign(aliases,{cafe:aliases.cafeteria,restaurant:aliases.restaurante,dormir:sleep,hostal:sleep,sleep,turismo:visit,turistico:visit,turistica:visit,atractivo:visit,visitar:visit,visit,postre:sweet,dulce:sweet,torta:sweet,pastel:sweet,dessert:sweet,hamburguesa:burger,burger,lojana:local,lojano:local,bar:['bar'],bus:['bus','buses'],park:['park','parque'],repe:['repe']});
+ // Los «molinos» del Villonaco son aerogeneradores; un recuerdo para llevar es una artesanía.
+ const wind=['aerogenerador','molino'];
+ Object.assign(aliases,{eolico:wind,eolica:wind,molino:wind,viento:[...wind,'viento'],windmill:wind,wind:wind,souvenir:['artesania']});
  // Lo que cada categoría ofrece, dicho como lo escribe la gente.
  const kinds={hotel:'hotel hospedaje',hostal:'hostal hospedaje',cafe:'cafeteria comida',panaderia:'panaderia postre dulce comida',heladeria:'heladeria helado comida',urbana:'comida',hueca:'comida',restaurante:'comida',asadero:'comida',cevicheria:'comida',turismo:'turismo turistico'};
  const cantons=['loja','calvas','catamayo','celica','chaguarpamba','espindola','gonzanama','macara','olmedo','paltas','pindal','puyango','quilanga','saraguro','sozoranga','zapotillo'];
@@ -98,5 +101,11 @@
   }
   return candidates.filter(item=>item.title).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'es')).slice(0,3);
  }
- const api={normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,withoutHours,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
+ // Varias palabras y ningún lugar que las cumpla todas («hotel barato»): cuáles sí tienen lugares.
+ function parts(places,options={},isOpen=()=>false){
+  const words=[...new Set(terms(options.query))];if(words.length<2)return [];
+  const canton=options.cantonId||queryCanton(options.query),openOnly=options.openOnly||openQuery(options.query);
+  return words.filter(word=>!cantons.includes(word)).map(word=>({word,count:places.filter(place=>matches(place,{...options,query:word,cantonId:canton,openOnly},isOpen)).length})).filter(item=>item.count).slice(0,3);
+ }
+ const api={parts,normalize,canton,knownHours,writtenHours,openByWrittenHours,nextOpening,matches,withoutHours,score,suggestions};if(typeof module==='object'&&module.exports)module.exports=api;root.VisitaLojaDiscovery=api;
 })(typeof window==='object'?window:globalThis);

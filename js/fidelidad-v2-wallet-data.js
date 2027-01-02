@@ -55,9 +55,10 @@
     const [places,counters]=await Promise.all([loadPlaces(db,programs),loadCounters(db,user)]);
     return programs.flatMap(baseProgram=>{
       const placeId=String(baseProgram.placeId||baseProgram.localId||baseProgram.businessId||baseProgram.id||'');
-      const place=places.get(placeId)||{},baseCounter=counters.get(placeId)||{},policy=window.VisitaLojaLoyaltySeasonPolicy;
+      const place=places.get(placeId);if(!place)return [];/* negocio retirado */
+      const baseCounter=counters.get(placeId)||{},policy=window.VisitaLojaLoyaltySeasonPolicy;
       const selected=policy?policy.select(baseProgram,baseCounter):{seasonal:false,program:baseProgram,counter:baseCounter};
-      const card=(program,counter,label='')=>({placeId,placeName:(place.title||place.name||program.placeName||program.businessName||'Establecimiento')+label,logo:placeLogo(place),total:Number(counter.visitCount||counter.totalVisits||0),target:Math.max(10,Number(program.targetVisits||10)),reward:rewardTitle(program),rewardDescription:program.rewardDescription||'',stampIcon:stampIcon(program),program,place,counter});
+      const card=(program,counter,label='')=>({placeId,slug:place.slug||place.title||place.name||placeId,placeName:(place.title||place.name||program.placeName||program.businessName||'Establecimiento')+label,logo:placeLogo(place),total:Number(counter.visitCount||counter.totalVisits||0),target:Math.max(10,Number(program.targetVisits||10)),reward:rewardTitle(program),rewardDescription:program.rewardDescription||'',stampIcon:stampIcon(program),program,place,counter});
       const permanentProgram={...baseProgram,...(baseCounter.permanentPolicy||{})};
       const cards=[card({...permanentProgram,active:selected.seasonal?false:baseProgram.active},baseCounter,selected.seasonal?' · habitual en pausa':'')];
       if(selected.seasonal)cards.unshift(card(selected.program,selected.counter,' · '+selected.program.title));

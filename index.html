@@ -493,9 +493,9 @@ html body#body-content #homeBrandsOverview #banco-de-loja-destacado .vl-sponsor-
 <link rel="stylesheet" href="css/video-gallery.css?v=2">
 <link rel="stylesheet" href="css/place-discovery.css?v=2">
 <script src="js/chabaquito-place-config.js?v=1"></script>
-<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=7"></script>
-<link rel="stylesheet" href="css/place-search-suggestions.css?v=3">
-<script src="js/search-shortcuts.js?v=1"></script><script src="js/place-search-suggestions.js?v=2"></script>
+<script src="js/local-media.js?v=10"></script><script src="js/place-discovery.js?v=8"></script>
+<link rel="stylesheet" href="css/place-search-suggestions.css?v=4">
+<script src="js/search-shortcuts.js?v=1"></script><script src="js/place-search-suggestions.js?v=3"></script>
 <link rel="stylesheet" href="/css/place-digital-menu.css?v=1">
 <script src="/js/business-metrics.js?v=1"></script><script src="/js/place-digital-menu.js?v=2"></script>
 <script src="/js/popup-schedule.js?v=2"></script>
@@ -8791,7 +8791,7 @@ function openPromotionPlace(id){const index=locations.findIndex(item=>item.id===
             document.getElementById('smartSearchClearButton')?.classList.toggle('hidden',!query);
             updateClearFiltersButton(Boolean(query||cantonId||openOnly||savedOnly||placeNearOnly||placeDiscoveryCategory!=='all'));
             const savedCount=new Set(favoriteLocations.map(String)).size;document.getElementById('savedPlacesCount').textContent=String(savedCount);document.getElementById('savedPlacesRoute').hidden=savedCount===0;document.getElementById('savedPlacesHint').hidden=!savedOnly;
-            const en=currentLang==='en',emptySaved=savedOnly&&savedCount===0;document.getElementById('placeEmptyTitle').textContent=emptySaved?(en?'No saved places yet':'Todavía no tienes lugares guardados'):(savedOnly?(en?'No favorites match these filters':'No hay favoritos que coincidan con estos filtros'):(en?'No results found for that search.':'No encontramos resultados para esa búsqueda.'));document.getElementById('placeEmptyHelp').textContent=emptySaved?(en?'Tap the leaf on a place card to save it and find it here.':'Toca la hoja en la tarjeta de un lugar para guardarlo y encontrarlo aquí.'):(en?'Try another canton, category or fewer search words.':'Prueba con otro cantón, una categoría diferente o menos palabras.');
+            const en=currentLang==='en',emptySaved=savedOnly&&savedCount===0;document.getElementById('placeEmptyTitle').textContent=emptySaved?(en?'No saved places yet':'Todavía no tienes lugares guardados'):(savedOnly?(en?'No favorites match these filters':'No hay favoritos que coincidan con estos filtros'):(en?'No results found for that search.':'No encontramos resultados para esa búsqueda.'));document.getElementById('placeEmptyHelp').textContent=emptySaved?(en?'Tap the leaf on a place card to save it and find it here.':'Toca la hoja en la tarjeta de un lugar para guardarlo y encontrarlo aquí.'):(!savedOnly&&model.parts?.(locations,{query,category:placeDiscoveryCategory,cantonId,openOnly},isLocOpenNow).length?(en?'No place has all of that. Try one part of it:':'Ningún lugar tiene todo eso. Prueba con una parte:'):en?'Try another canton, category or fewer search words.':'Prueba con otro cantón, una categoría diferente o menos palabras.');
             window.VisitaLojaSearchSuggestions?.render(locations,{query,category:placeDiscoveryCategory,cantonId,openOnly,savedOnly,savedIds:favoriteLocations},isLocOpenNow,visible,en);
             const noHours=model.withoutHours?.(locations,{query,category:placeDiscoveryCategory,cantonId,openOnly,savedOnly,savedIds:favoriteLocations})||0;window.VisitaLojaHoursNote=noHours?(en?` ${noHours===1?'1 place has':noHours+' places have'} no published hours yet.`:` ${noHours===1?'1 lugar todavía no tiene':noHours+' lugares todavía no tienen'} horario publicado.`):'';
             const status=document.getElementById('smartSearchStatus');if(status)status.textContent=(currentLang==='en'?`${visible} ${visible===1?'place matches':'places match'} your filters.`:`${visible===1?'1 parada coincide':visible+' paradas coinciden'} con tu búsqueda y filtros.`)+window.VisitaLojaHoursNote;
