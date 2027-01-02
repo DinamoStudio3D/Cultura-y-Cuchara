@@ -27,7 +27,7 @@
     'Este premio ya fue entregado.': 'This reward was already collected.', 'Este premio fue anulado.': 'This reward was canceled.', 'Este premio ya no está vigente.': 'This reward has expired.', 'Consulta el estado y la vigencia con el negocio antes de retirarlo.': 'Check its status and expiry with the business before collecting it.',
     'MI TARJETA': 'MY CARD', 'MI PROGRESO': 'MY PROGRESS', '¡Completa!': 'Complete!', 'Tarjeta terminada': 'Card finished', 'visita pendiente': 'visit to go', 'visitas pendientes': 'visits to go',
     'TU RECOMPENSA': 'YOUR REWARD', '¡La completaste! Revisa tu recompensa disponible.': 'You completed it! Check your available reward.', 'Completa esta tarjeta para desbloquear este beneficio.': 'Complete this card to unlock this reward.',
-    'Condiciones del beneficio': 'Reward conditions', 'Registrar visita': 'Record a visit', 'Ver negocio': 'See business', 'Anulada': 'Canceled', 'Volver a intentar': 'Try again',
+    'Condiciones del beneficio': 'Reward conditions', 'Registrar visita': 'Record a visit', 'Ver negocio': 'See business', 'Anulada': 'Canceled', 'Esta parada no tiene encargado: escanea el QR que está en el lugar para registrar tu visita.': 'This stop has no staff: scan the QR code at the place to record your visit.', 'Volver a intentar': 'Try again',
     'El código venció. Genera uno nuevo para registrar tu visita.': 'The code expired. Create a new one to record your visit.',
     'Esta parada no tiene un premio activo por ahora. Tu visita se guarda igual.': 'This stop has no active reward right now. Your visit is still saved.',
     'Los premios están agotados por ahora. Tus sellos se siguen guardando.': 'Rewards have run out for now. Your stamps are still being saved.',

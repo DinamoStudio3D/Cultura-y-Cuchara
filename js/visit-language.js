@@ -66,13 +66,17 @@
         'No se pudo validar la visita': 'We could not confirm the visit',
         'No se pudo validar la visita.': 'We could not confirm the visit.',
         'No se pudo verificar el QR escaneado.': 'We could not check the scanned QR code.',
-        'El QR, la ubicación o la configuración de esta parada no cumplen las condiciones de validación.': 'The QR code, your location or this stop’s settings do not meet the check-in conditions.'
+        'La ubicación llegó tarde': 'Your location arrived too late',
+        'Tu lectura GPS tardó demasiado en enviarse. Vuelve a comprobar tu ubicación, si puedes al aire libre.': 'Your GPS reading took too long to send. Check your location again, outdoors if you can.',
+        'Esta parada todavía no está lista': 'This stop is not ready yet',
+        'El código de este lugar necesita una revisión de nuestro equipo. No es un problema de tu teléfono.': 'Our team needs to review the code at this place. Nothing is wrong with your phone.',
+        'El servicio no respondió como debía. Espera un momento y vuelve a intentarlo. Si ya se registró, no se repetirá.': 'The service did not respond properly. Wait a moment and try again. If your visit was already recorded, it will not be repeated.'
     };
     const PATTERNS = [
         [/^Hola, (.+)\.$/, 'Hello, $1.'],
         [/^Referencia para soporte: (.+)$/, 'Support reference: $1'],
         [/^Buscando mejor señal GPS… mejor precisión: ±(\d+) m$/, 'Looking for a better GPS signal… best accuracy: ±$1 m'],
-        [/^Precisión GPS: ±(\d+) m\. Para validar la visita necesitamos ±(\d+) m o mejor\.$/, 'GPS accuracy: ±$1 m. To confirm the visit we need ±$2 m or better. Try again outdoors.'],
+        [/^Precisión GPS: ±(\d+) m\. Para validar la visita necesitamos ±(\d+) m o mejor\. Inténtalo al aire libre\.$/, 'GPS accuracy: ±$1 m. To confirm the visit we need ±$2 m or better. Try again outdoors.'],
         [/^Chabaquito registró tu visita y desbloqueaste (\d+) nueva\(s\) insignia\(s\)\.$/, 'Chabaquito recorded your visit. New badges unlocked: $1.'],
         [/^Desbloqueaste (\d+) nuevas? insignias?\. Sigue explorando Loja con Chabaquito\.$/, 'New badges unlocked: $1. Keep exploring Loja with Chabaquito.'],
         [/^No se pudo iniciar sesión con Google\. Vuelve a intentarlo\. \((.+)\)$/, 'We could not sign you in with Google. Please try again. ($1)']
